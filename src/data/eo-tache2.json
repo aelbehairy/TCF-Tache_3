@@ -18,7 +18,8 @@
       "titles": "site",
       "translations": "site",
       "categoryNamesArEn": "site",
-      "relatedQuestions": "site"
+      "relatedQuestions": "site",
+      "easy": "site"
     },
     "evidenceCheckedOn": "2026-12-01",
     "evidencePolicy": "“Frequently reported in practice materials” requires the scenario to appear in dated or month-labelled Tâche 2 speaking collections from at least two different websites. prepmontcfca.com and tcf-canada.ca print the same parts in the same order for the same months, so they count as one; every ★ therefore also has a differently worded listing on tcfcanada.opal-ca.com, whose 2025 pages reuse lists labelled 2024. Near matches where the examiner plays a different role were not counted. go-tcfcanada.com was excluded because it mirrors tcf-canada.ca. These are unofficial, candidate-reported or practice collections; France Éducation international does not publish exam subjects, so none of this establishes official exam frequency."
@@ -282,7 +283,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-01-entretien-entreprise-canadienne-q2",
@@ -302,7 +304,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-01-entretien-entreprise-canadienne-q4",
@@ -342,7 +345,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-01-entretien-entreprise-canadienne-q8",
@@ -352,7 +356,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-01-entretien-entreprise-canadienne-q9",
@@ -449,7 +454,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-02-transports-voisin-q3",
@@ -459,7 +465,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-02-transports-voisin-q4",
@@ -489,7 +496,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-02-transports-voisin-q7",
@@ -509,7 +517,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-02-transports-voisin-q9",
@@ -596,7 +605,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-03-recevoir-neveux-q2",
@@ -616,7 +626,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-03-recevoir-neveux-q4",
@@ -636,7 +647,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-03-recevoir-neveux-q6",
@@ -646,7 +658,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-03-recevoir-neveux-q7",
@@ -728,7 +741,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-03-recevoir-neveux-v2-q3",
@@ -738,7 +752,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-03-recevoir-neveux-v2-q4",
@@ -748,7 +763,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-03-recevoir-neveux-v2-q5",
@@ -758,7 +774,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-03-recevoir-neveux-v2-q6",
@@ -875,7 +892,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-04-immigrer-ottawa-q2",
@@ -885,7 +903,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-04-immigrer-ottawa-q3",
@@ -945,7 +964,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-04-immigrer-ottawa-q9",
@@ -955,7 +975,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-04-immigrer-ottawa-q10",
@@ -1032,7 +1053,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-05-ecole-enfants-edmonton-q2",
@@ -1062,7 +1084,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-05-ecole-enfants-edmonton-q5",
@@ -1092,7 +1115,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-05-ecole-enfants-edmonton-q8",
@@ -1112,7 +1136,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-05-ecole-enfants-edmonton-q10",
@@ -1154,7 +1179,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-05-ecole-enfants-edmonton-v2-q2",
@@ -1174,7 +1200,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-05-ecole-enfants-edmonton-v2-q4",
@@ -1184,7 +1211,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-05-ecole-enfants-edmonton-v2-q5",
@@ -1224,7 +1252,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-05-ecole-enfants-edmonton-v2-q9",
@@ -1314,7 +1343,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-06-transports-nouvelle-ville-q2",
@@ -1334,7 +1364,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-06-transports-nouvelle-ville-q4",
@@ -1374,7 +1405,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-06-transports-nouvelle-ville-q8",
@@ -1384,7 +1416,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-06-transports-nouvelle-ville-q9",
@@ -1472,7 +1505,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-07-choisir-quartier-q2",
@@ -1492,7 +1526,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-07-choisir-quartier-q4",
@@ -1542,7 +1577,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-07-choisir-quartier-q9",
@@ -1562,7 +1598,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         }
       ],
       "conclusion": {
@@ -1640,7 +1677,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-08-visite-decembre-q3",
@@ -1650,7 +1688,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-08-visite-decembre-q4",
@@ -1660,7 +1699,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-08-visite-decembre-q5",
@@ -1690,7 +1730,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-08-visite-decembre-q8",
@@ -1752,7 +1793,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-08-visite-decembre-v2-q2",
@@ -1762,7 +1804,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-08-visite-decembre-v2-q3",
@@ -1782,7 +1825,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-08-visite-decembre-v2-q5",
@@ -1792,7 +1836,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-08-visite-decembre-v2-q6",
@@ -1914,7 +1959,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-09-decouvrir-quartier-q2",
@@ -1944,7 +1990,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-09-decouvrir-quartier-q5",
@@ -1954,7 +2001,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-09-decouvrir-quartier-q6",
@@ -1964,7 +2012,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-09-decouvrir-quartier-q7",
@@ -2046,7 +2095,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-09-decouvrir-quartier-v2-q3",
@@ -2066,7 +2116,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-09-decouvrir-quartier-v2-q5",
@@ -2086,7 +2137,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-09-decouvrir-quartier-v2-q7",
@@ -2096,7 +2148,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-09-decouvrir-quartier-v2-q8",
@@ -2194,7 +2247,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-10-logement-toronto-q2",
@@ -2224,7 +2278,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-10-logement-toronto-q5",
@@ -2264,7 +2319,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-10-logement-toronto-q9",
@@ -2274,7 +2330,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-10-logement-toronto-q10",
@@ -2349,7 +2406,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-11-chambre-colocation-q2",
@@ -2369,7 +2427,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-11-chambre-colocation-q4",
@@ -2379,7 +2438,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-11-chambre-colocation-q5",
@@ -2399,7 +2459,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-11-chambre-colocation-q7",
@@ -2518,7 +2579,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-12-agence-transports-q3",
@@ -2528,7 +2590,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-12-agence-transports-q4",
@@ -2538,7 +2601,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-12-agence-transports-q5",
@@ -2558,7 +2622,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-12-agence-transports-q7",
@@ -2663,7 +2728,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-13-velo-ottawa-q2",
@@ -2683,7 +2749,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-13-velo-ottawa-q4",
@@ -2693,7 +2760,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-13-velo-ottawa-q5",
@@ -2743,7 +2811,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-13-velo-ottawa-q10",
@@ -2818,7 +2887,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-14-location-velos-q2",
@@ -2838,7 +2908,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-14-location-velos-q4",
@@ -2848,7 +2919,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-14-location-velos-q5",
@@ -2868,7 +2940,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-14-location-velos-q7",
@@ -2974,7 +3047,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-15-piscine-municipale-q2",
@@ -3004,7 +3078,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-15-piscine-municipale-q5",
@@ -3014,7 +3089,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-15-piscine-municipale-q6",
@@ -3024,7 +3100,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-15-piscine-municipale-q7",
@@ -3151,7 +3228,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-16-agence-voyages-q4",
@@ -3161,7 +3239,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-16-agence-voyages-q5",
@@ -3171,7 +3250,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-16-agence-voyages-q6",
@@ -3181,7 +3261,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-16-agence-voyages-q7",
@@ -3286,7 +3367,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-17-sports-hiver-q2",
@@ -3316,7 +3398,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-17-sports-hiver-q5",
@@ -3336,7 +3419,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-17-sports-hiver-q7",
@@ -3346,7 +3430,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-17-sports-hiver-q8",
@@ -3427,7 +3512,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-18-vacances-montagne-q2",
@@ -3457,7 +3543,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-18-vacances-montagne-q5",
@@ -3497,7 +3584,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-18-vacances-montagne-q9",
@@ -3517,7 +3605,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         }
       ],
       "conclusion": {
@@ -3584,7 +3673,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-19-week-end-detente-q2",
@@ -3604,7 +3694,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-19-week-end-detente-q4",
@@ -3624,7 +3715,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-19-week-end-detente-q6",
@@ -3654,7 +3746,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-19-week-end-detente-q9",
@@ -3740,7 +3833,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-20-zoo-famille-q2",
@@ -3750,7 +3844,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-20-zoo-famille-q3",
@@ -3760,7 +3855,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-20-zoo-famille-q4",
@@ -3790,7 +3886,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-20-zoo-famille-q7",
@@ -3911,7 +4008,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-21-nouvelle-serie-q5",
@@ -3921,7 +4019,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-21-nouvelle-serie-q6",
@@ -3931,7 +4030,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-21-nouvelle-serie-q7",
@@ -3951,7 +4051,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-21-nouvelle-serie-q9",
@@ -4046,7 +4147,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-22-concert-q3",
@@ -4056,7 +4158,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-22-concert-q4",
@@ -4086,7 +4189,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-22-concert-q7",
@@ -4096,7 +4200,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-22-concert-q8",
@@ -4177,7 +4282,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-23-atelier-cuisine-q2",
@@ -4207,7 +4313,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-23-atelier-cuisine-q5",
@@ -4217,7 +4324,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-23-atelier-cuisine-q6",
@@ -4227,7 +4335,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-23-atelier-cuisine-q7",
@@ -4318,7 +4427,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-24-theatre-q2",
@@ -4338,7 +4448,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-24-theatre-q4",
@@ -4358,7 +4469,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-24-theatre-q6",
@@ -4398,7 +4510,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-24-theatre-q10",
@@ -4473,7 +4586,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-25-jeu-televise-q2",
@@ -4503,7 +4617,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-25-jeu-televise-q5",
@@ -4513,7 +4628,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-25-jeu-televise-q6",
@@ -4563,7 +4679,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         }
       ],
       "conclusion": {
@@ -4628,7 +4745,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-26-film-cinema-q2",
@@ -4658,7 +4776,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-26-film-cinema-q5",
@@ -4678,7 +4797,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-26-film-cinema-q7",
@@ -4718,7 +4838,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         }
       ],
       "conclusion": {
@@ -4793,7 +4914,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-27-ecole-musique-q3",
@@ -4803,7 +4925,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-27-ecole-musique-q4",
@@ -4813,7 +4936,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-27-ecole-musique-q5",
@@ -4823,7 +4947,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-27-ecole-musique-q6",
@@ -4938,7 +5063,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-28-cours-particuliers-francais-q2",
@@ -4958,7 +5084,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-28-cours-particuliers-francais-q4",
@@ -4968,7 +5095,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-28-cours-particuliers-francais-q5",
@@ -4978,7 +5106,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-28-cours-particuliers-francais-q6",
@@ -5094,7 +5223,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-29-velo-electrique-q2",
@@ -5124,7 +5254,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-29-velo-electrique-q5",
@@ -5134,7 +5265,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-29-velo-electrique-q6",
@@ -5174,7 +5306,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-29-velo-electrique-q10",
@@ -5261,7 +5394,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-30-ski-de-fond-q3",
@@ -5271,7 +5405,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-30-ski-de-fond-q4",
@@ -5301,7 +5436,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-30-ski-de-fond-q7",
@@ -5341,7 +5477,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         }
       ],
       "conclusion": {
@@ -5392,7 +5529,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-31-cours-sport-centre-social-q2",
@@ -5412,7 +5550,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-31-cours-sport-centre-social-q4",
@@ -5422,7 +5561,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-31-cours-sport-centre-social-q5",
@@ -5442,7 +5582,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-31-cours-sport-centre-social-q7",
@@ -5557,7 +5698,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-32-benevolat-personnes-agees-q3",
@@ -5567,7 +5709,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-32-benevolat-personnes-agees-q4",
@@ -5607,7 +5750,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-32-benevolat-personnes-agees-q8",
@@ -5637,7 +5781,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         }
       ],
       "conclusion": {
@@ -5690,7 +5835,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-33-bureau-associations-q2",
@@ -5710,7 +5856,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-33-bureau-associations-q4",
@@ -5740,7 +5887,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-33-bureau-associations-q7",
@@ -5750,7 +5898,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-33-bureau-associations-q8",
@@ -5845,7 +5994,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-34-producteur-bio-q2",
@@ -5855,7 +6005,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-34-producteur-bio-q3",
@@ -5875,7 +6026,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-34-producteur-bio-q5",
@@ -5905,7 +6057,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-34-producteur-bio-q8",
@@ -5987,7 +6140,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-34-producteur-bio-v2-q4",
@@ -5997,7 +6151,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-34-producteur-bio-v2-q5",
@@ -6017,7 +6172,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-34-producteur-bio-v2-q7",
@@ -6027,7 +6183,8 @@
               "addedBy": {
                 "ar": "site",
                 "en": "site"
-              }
+              },
+              "easy": true
             },
             {
               "id": "eo2-34-producteur-bio-v2-q8",
@@ -6126,7 +6283,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-35-aperitif-quebec-q2",
@@ -6136,7 +6294,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-35-aperitif-quebec-q3",
@@ -6166,7 +6325,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-35-aperitif-quebec-q6",
@@ -6186,7 +6346,8 @@
           "addedBy": {
             "ar": "site",
             "en": "site"
-          }
+          },
+          "easy": true
         },
         {
           "id": "eo2-35-aperitif-quebec-q8",

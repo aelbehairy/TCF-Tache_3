@@ -1,6 +1,6 @@
 # TCF Canada — Tâche 3
 
-A static study site for TCF Canada, with four sections:
+A static study site for TCF Canada, with six sections:
 
 | Section | Address | Data file in `src/data/` |
 | --- | --- | --- |
@@ -8,8 +8,10 @@ A static study site for TCF Canada, with four sections:
 | Oral T2 — Sujets: 35 role-play subjects | `#/eo-tache2`, `#/eo-tache2/<id or number>` | `eo-tache2.json` |
 | Oral T2 — Questions: 90 all-purpose questions | `#/eo-questions`, `#/eo-questions/<category>` | `eo-questions.json` |
 | Oral T3 — Outils: 69 sentence templates and an answer builder | `#/eo-outils`, `#/eo-outils/<topic id>` | `eo-outils.json` |
+| Lecture: reading answers, 47 tests | `#/exam-lecture`, `#/exam-lecture/<test id>` | `exam-reading.json` |
+| Écoute: listening answers, 47 tests | `#/exam-ecoute`, `#/exam-ecoute/<test id>` | `exam-listening.json` |
 
-The speaking sections load on demand, each with its own data.
+The speaking, reading and listening sections load on demand, each with its own data.
 
 ## Writing Tâche 3
 
@@ -112,6 +114,8 @@ In each file, `meta.source.author` starts with `TODO` because the PDFs name no a
 }
 ```
 
+In each script, 3 to 5 questions have `"easy": true`: short questions this site suggests memorising first. They are highlighted and shown before the others; the file keeps the PDF order.
+
 Each category also has an `icon` (a lucide icon listed in `src/eo/Tache2.tsx`) and `relatedQuestions` (a category id in `eo-questions.json`). A subject can set its own `relatedQuestions` when its topic differs from its PDF category.
 
 **`eo-questions.json`**: `categories` and `questions`, each with `id`, `category`, `sourcePage`, `fr`, `ar` (both from the PDF), `en` (added), and an optional `review`.
@@ -134,6 +138,12 @@ npm run test:e2e
 ```
 
 The tests run against `dist/` served under `/tcf-canada-tache3/`, and against the offline file opened with `file://`.
+
+## Reading and listening answers
+
+`node scripts/import-exams.mjs` copies the answers out of `sources/exam.html` into `src/data/`, unchanged. A letter `—` means the letter is missing in that file.
+
+Wrong-answer marks (`src/exams/marks.ts`) are saved in `localStorage` (`tcf_wrong_v1`, `tcf_wrong_state_v1`) and, while one of these tabs is open, synced with a Firebase database. Its address is in the source, so the database rules decide who can read or change the marks. The browser tests replace the database with a fake one.
 
 ## Saved data
 

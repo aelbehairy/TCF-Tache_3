@@ -5,12 +5,24 @@ const load = (n) => JSON.parse(readFileSync(new URL(`../src/data/${n}.json`, imp
 const t2 = load('eo-tache2')
 const qs = load('eo-questions')
 const ot = load('eo-outils')
+const exams = { lecture: load('exam-reading'), ecoute: load('exam-listening') }
 const topics = load('topics').topics
 const KEY = 'tcf-tache3:v1'
 
 // `go` opens a hash route; every test fails on console errors, page errors or failed requests.
 const test = base.extend({
-  go: async ({ page, context }, provide, info) => {
+  // A fake database, so that tests never read or change the real marks.
+  cloud: async ({ context }, provide) => {
+    const cloud = { data: {}, requests: 0 }
+    await context.route(/firebaseio\.com/, async (route) => {
+      cloud.requests++
+      const req = route.request()
+      if (req.method() === 'PATCH') Object.assign(cloud.data, JSON.parse(req.postData()))
+      await route.fulfill({ json: Object.keys(cloud.data).length ? cloud.data : null, headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, PATCH' } })
+    })
+    await provide(cloud)
+  },
+  go: async ({ page, context, cloud }, provide, info) => {
     const problems = []
     page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()) })
     page.on('pageerror', (e) => problems.push(String(e)))
@@ -31,17 +43,18 @@ const test = base.extend({
 })
 const copied = (page) => page.evaluate(() => window.__copied.at(-1))
 const saved = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY)
+const easyFirst = (v) => [...v.questions.filter((q) => q.easy), ...v.questions.filter((q) => !q.easy)]
 const dir = (loc) => loc.evaluate((el) => getComputedStyle(el).direction)
 
-test('navigation reaches all four sections and the tab shows where you are', async ({ page, go }) => {
+test('navigation reaches all six sections and the tab shows where you are', async ({ page, go }) => {
   await go()
-  for (const [name, h1] of [['Oral T2 — Sujets', /35 sujets/], ['Oral T2 — Questions', /Questions pass-partout/], ['Oral T3 — Outils', /outils/], ['Écrit T3', /78 sujets/]]) {
+  for (const [name, h1] of [['Oral T2 — Sujets', /35 sujets/], ['Oral T2 — Questions', /Questions pass-partout/], ['Oral T3 — Outils', /outils/], ['Lecture — Compréhension écrite', /écrite/], ['Écoute — Compréhension orale', /orale/], ['Écrit T3', /78 sujets/]]) {
     const tab = page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name, exact: true })
     await tab.click()
     await expect(page.locator('h1')).toHaveText(h1)
     await expect(tab).toHaveAttribute('aria-current', 'page')
   }
-  await expect(page.locator('.section-card')).toHaveCount(4)
+  await expect(page.locator('.section-card')).toHaveCount(6)
 })
 
 test('direct links work, including unknown ids', async ({ page, go }) => {
@@ -65,6 +78,9 @@ test('every subject opens with its 10 questions', async ({ page, go }) => {
     await page.evaluate((id) => { location.hash = `#/eo-tache2/${id}` }, s.id)
     await expect(page.locator('h1')).toHaveText(s.title.fr)
     await expect(page.locator('.args .arg')).toHaveCount(10)
+    // Easy questions come first and are the only ones highlighted.
+    await expect(page.locator('.args .arg-fr')).toHaveText(easyFirst(s).map((q) => q.fr))
+    expect(await page.locator('.args .arg').evaluateAll((els) => els.map((e) => e.classList.contains('is-easy')))).toEqual(easyFirst(s).map((q) => !!q.easy))
     await expect(page.locator('.summary')).toContainText(s.scenario.fr)
     const related = t2.categories.find((c) => c.id === (s.relatedQuestions ?? t2.categories.find((x) => x.id === s.category).relatedQuestions))
     await expect(page.locator('.related a')).toHaveText(`Open: ${related.fr}`)
@@ -118,7 +134,7 @@ test('subject: toggles, text direction, copy and whole script', async ({ page, g
   expect(await dir(page.locator('.arg-fr').first())).toBe('ltr')
   expect(await dir(page.locator('.summary [lang=ar]'))).toBe('rtl')
   await page.getByRole('button', { name: 'Copy question 3 in French' }).click()
-  expect(await copied(page)).toBe(s.questions[2].fr)
+  expect(await copied(page)).toBe(easyFirst(s)[2].fr)
   await page.getByRole('button', { name: 'Copy whole script' }).click()
   const all = await copied(page)
   for (const part of [s.introduction.fr, s.questions[9].fr, s.conclusion.fr]) expect(all).toContain(part)
@@ -141,9 +157,9 @@ test('merged subjects keep both scripts', async ({ page, go }) => {
   const s = t2.subjects.find((x) => x.alsoIn.includes('famille-enfants'))
   await go(`#/eo-tache2/${s.id}`)
   await expect(page.locator('.alsoin')).toContainText('Famille / Enfants / Visites')
-  await expect(page.locator('.arg-fr').nth(1)).toHaveText(s.questions[0].fr)
+  await expect(page.locator('.arg-fr').nth(1)).toHaveText(easyFirst(s)[0].fr)
   await page.getByRole('button', { name: /Script 2/ }).click()
-  await expect(page.locator('.arg-fr').nth(1)).toHaveText(s.variants[0].questions[0].fr)
+  await expect(page.locator('.arg-fr').nth(1)).toHaveText(easyFirst(s.variants[0])[0].fr)
 })
 
 test('priority panel shows evidence and the disclaimer', async ({ page, go }) => {
@@ -351,10 +367,96 @@ test('sources page lists all sections and footers credit the right source', asyn
   }
 })
 
+test('every reading and listening test shows exactly its data', async ({ page, go }) => {
+  for (const [tab, list] of Object.entries(exams)) {
+    await go(`#/exam-${tab}`)
+    await expect(page.getByLabel('Choose a test').locator('option')).toHaveCount(47)
+    for (const e of list) {
+      await page.evaluate((h) => { location.hash = h }, `#/exam-${tab}/${e.id}`)
+      await expect(page.locator('.exam h2')).toHaveText(e.opt ?? `Compréhension ${e.id}`)
+      expect(await page.locator('.exam-row').evaluateAll((els) => els.map((el) => ['.arg-n', '.exam-letter', '.arg-fr', '.ar'].map((s) => el.querySelector(s).textContent))))
+        .toEqual(e.rows.map((r) => [String(r.no), r.letter, r.fr, r.ar]))
+    }
+  }
+})
+
+test('exams: next, arrow keys, chooser and last test', async ({ page, go }) => {
+  await go('#/exam-lecture')
+  await expect(page.locator('.exam h2')).toHaveText('Compréhension 1')
+  await page.getByRole('button', { name: 'Next' }).first().click()
+  await expect(page).toHaveURL(/exam-lecture\/2$/)
+  await expect(page.locator('.exam h2')).toHaveText('Compréhension 2')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.exam h2')).toHaveText('Compréhension 3')
+  await page.getByLabel('Choose a test').selectOption({ label: 'Free test 1' })
+  await expect(page).toHaveURL(/exam-lecture\/F1$/)
+  await go('#/exam-ecoute')
+  await expect(page.locator('.exam h2')).toHaveText('Compréhension 1')
+  await go('#/exam-lecture')
+  await expect(page.locator('.exam h2')).toHaveText('Free test 1')
+  await go('#/exam-lecture/999')
+  await expect(page.getByRole('alert')).toContainText('does not exist')
+})
+
+test('exams: wrong marks, filter, sync both ways and only on these tabs', async ({ page, go, cloud }) => {
+  cloud.data['listening-1-5'] = [1, 1000]
+  await go()
+  await expect(page.locator('.section-card')).toHaveCount(6)
+  expect(cloud.requests).toBe(0)
+  await go('#/exam-lecture/1')
+  await page.getByLabel('Question 7 wrong').check()
+  await page.getByLabel('Question 39 wrong').check()
+  await expect(page.locator('.wrong-count')).toContainText('2 wrong')
+  await expect.poll(() => cloud.data['reading-1-39']?.[0]).toBe(1)
+  await page.getByRole('button', { name: 'Wrong only (2)' }).click()
+  await expect(page.locator('.exam-row')).toHaveCount(2)
+  await page.getByLabel('Question 39 wrong').click() // clearing it removes the row from this view
+  await expect(page.locator('.exam-row')).toHaveCount(1)
+  await expect.poll(() => cloud.data['reading-1-39']?.[0]).toBe(0)
+  await page.reload()
+  await expect(page.getByLabel('Question 7 wrong')).toBeChecked()
+  await expect(page.getByLabel('Question 39 wrong')).not.toBeChecked()
+  // A mark made on another device arrives; clearing one there clears it here.
+  await go('#/exam-ecoute/1')
+  await expect(page.getByLabel('Question 5 wrong')).toBeChecked()
+  cloud.data['reading-1-7'] = [0, Date.now() + 1000]
+  await go('#/exam-lecture/1')
+  await page.reload()
+  await expect(page.locator('.sync-status')).toContainText('متزامن')
+  await expect(page.getByLabel('Question 7 wrong')).not.toBeChecked()
+})
+
+test('exams: marks of the older app and transfer code', async ({ page, go, cloud }) => {
+  await go()
+  await page.evaluate(() => localStorage.setItem('tcf_wrong_v1', '["reading-41b-3"]'))
+  await page.reload()
+  await go('#/exam-lecture/41b')
+  await expect(page.getByLabel('Question 3 wrong')).toBeChecked()
+  await page.locator('.sync-panel summary').click()
+  const box = page.getByLabel('Transfer code')
+  await page.getByRole('button', { name: 'نسخ الكود' }).click()
+  await expect(box).toHaveValue('TCFW1:' + Buffer.from('["reading-41b-3"]').toString('base64'))
+  await box.fill('nonsense')
+  await page.getByRole('button', { name: 'دمج' }).click()
+  await expect(page.locator('.sync-panel [role=status]')).toHaveText('الكود غير صحيح')
+  const code = 'TCFW1:' + Buffer.from('["reading-41b-4"]').toString('base64')
+  await box.fill(code)
+  await page.getByRole('button', { name: 'دمج' }).click()
+  await expect(page.getByLabel('Question 4 wrong')).toBeChecked()
+  await expect(page.getByLabel('Question 3 wrong')).toBeChecked()
+  page.once('dialog', (d) => d.dismiss())
+  await page.getByRole('button', { name: 'استبدال' }).click()
+  await expect(page.getByLabel('Question 3 wrong')).toBeChecked()
+  page.once('dialog', (d) => d.accept())
+  await page.getByRole('button', { name: 'استبدال' }).click()
+  await expect(page.getByLabel('Question 3 wrong')).not.toBeChecked()
+  await expect.poll(() => cloud.data['reading-41b-3']?.[0]).toBe(0)
+})
+
 for (const width of [320, 360, 390, 768, 1024, 1280]) {
   test(`no horizontal overflow and one-line tabs at ${width}px`, async ({ page, go }) => {
     await page.setViewportSize({ width, height: 800 })
-    for (const hash of ['#/', '#/eo-tache2', '#/eo-tache2/3', '#/eo-questions', '#/eo-outils/t71-sieste-au-travail', '#/topic/71', '#/about']) {
+    for (const hash of ['#/', '#/eo-tache2', '#/eo-tache2/3', '#/eo-questions', '#/eo-outils/t71-sieste-au-travail', '#/exam-lecture/27', '#/exam-ecoute/11', '#/topic/71', '#/about']) {
       await go(hash)
       await expect(page.locator('h1')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), hash).toBeLessThanOrEqual(0)
@@ -366,7 +468,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280]) {
 }
 
 test('every Arabic text node is right to left and every French or English one left to right', async ({ page, go }) => {
-  for (const hash of ['#/eo-tache2', '#/eo-tache2/8', '#/eo-questions', '#/eo-outils', '#/about']) {
+  for (const hash of ['#/eo-tache2', '#/eo-tache2/8', '#/eo-questions', '#/eo-outils', '#/exam-lecture/1', '#/exam-ecoute/1', '#/about']) {
     await go(hash)
     await expect(page.locator('h1')).toBeVisible()
     for (const g of await page.getByRole('button', { name: 'English' }).all()) if ((await g.getAttribute('aria-pressed')) === 'false') await g.click()

@@ -60,7 +60,9 @@ const script = (s, where) => {
     siteMark(s[k], ['ar'], `${where}.${k}`)
   }
   if (list(s.questions, `${where}.questions`).length !== 10) err(`${where}: expected 10 questions, found ${s.questions?.length}`)
-  s.questions.forEach((q) => { id(q.id, `${s.id}-q`); tri(q, q.id); siteMark(q, ['ar', 'en'], q.id) })
+  s.questions.forEach((q) => { id(q.id, `${s.id}-q`); tri(q, q.id); siteMark(q, ['ar', 'en'], q.id); if (q.easy !== undefined && q.easy !== true) err(`${q.id}: easy must be true or absent`) })
+  const easy = s.questions.filter((q) => q.easy).length
+  if (easy < 3 || easy > 5) err(`${where}: expected 3 to 5 easy questions, found ${easy}`)
 }
 t2.subjects.forEach((s, i) => {
   const w = `subject ${s.id}`

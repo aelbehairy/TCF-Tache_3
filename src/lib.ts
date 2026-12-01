@@ -17,15 +17,17 @@ export type Route =
   | { name: 'eo-tache2'; id?: string }
   | { name: 'eo-questions'; id?: string }
   | { name: 'eo-outils'; id?: string }
+  | { name: 'exam-lecture'; id?: string }
+  | { name: 'exam-ecoute'; id?: string }
   | { name: 'notfound' }
 
 export function parseHash(hash: string): Route {
   const path = decodeURIComponent(hash.replace(/^#/, '')).replace(/\/+$/, '')
   if (path === '' || path === '/') return { name: 'home' }
   if (path === '/about') return { name: 'about' }
-  // Speaking sections load their data lazily, so the page itself checks the id.
-  const eo = path.match(/^\/(eo-tache2|eo-questions|eo-outils)(?:\/([\w-]+))?$/)
-  if (eo) return { name: eo[1] as 'eo-tache2' | 'eo-questions' | 'eo-outils', id: eo[2] }
+  // These sections load their data lazily, so the page itself checks the id.
+  const lazy = path.match(/^\/(eo-tache2|eo-questions|eo-outils|exam-lecture|exam-ecoute)(?:\/([\w-]+))?$/)
+  if (lazy) return { name: lazy[1] as 'eo-tache2' | 'eo-questions' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute', id: lazy[2] }
   const m = path.match(/^\/topic\/([\w-]+)$/)
   if (m) {
     // Accept the full id ("t07-cuisine-...") or just the number ("7").
@@ -39,6 +41,7 @@ export function parseHash(hash: string): Route {
 export const topicHref = (id: string) => `#/topic/${id}`
 export const eo2Href = (id: string) => `#/eo-tache2/${id}`
 export const eoQuestionsHref = (category: string) => `#/eo-questions/${category}`
+export const examHref = (skill: 'reading' | 'listening', id: string) => `#/${skill === 'reading' ? 'exam-lecture' : 'exam-ecoute'}/${id}`
 export const eoBuilderHref = (topicId: string) => `#/eo-outils/${topicId}`
 
 function subscribeHash(cb: () => void) {

@@ -79,7 +79,8 @@ export interface EoSpeech {
 
 export interface EoScript {
   introduction: EoSpeech
-  questions: EoLine[]
+  /** In PDF order. `easy` marks the short questions this site suggests memorising first. */
+  questions: (EoLine & { easy?: true })[]
   conclusion: EoSpeech
 }
 
@@ -148,6 +149,16 @@ export interface EoOutilsData {
   schemaVersion: number
   meta: { title: string; source: EoSource; review: string[] }
   sections: EoSection[]
+}
+
+/** One reading or listening test, as imported by scripts/import-exams.mjs. */
+export interface Exam {
+  id: number | string
+  label: string
+  title?: string | null
+  opt?: string | null
+  /** `dup` lists the same answer in other tests: "4-1>D" is test 4, question 1, letter D. */
+  rows: { no: number; letter: string; fr: string; ar: string; dup: string }[]
 }
 
 export interface StudyData {

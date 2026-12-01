@@ -1,0 +1,29 @@
+// Validates the reading and listening answers before every build. Run: npm run validate
+import { readFileSync } from 'node:fs'
+
+const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'))
+const counts = load('exam-counts')
+const errors = []
+for (const skill of ['reading', 'listening']) {
+  const exams = load(`exam-${skill}`)
+  const ids = new Set()
+  for (const e of exams) {
+    const where = `${skill} ${e.id}`
+    if (!/^[0-9A-Za-z]+$/.test(String(e.id)) || ids.has(String(e.id))) errors.push(`${where}: bad or duplicate id`)
+    ids.add(String(e.id))
+    if (e.rows.length !== 39) errors.push(`${where}: expected 39 rows, found ${e.rows.length}`)
+    e.rows.forEach((r, i) => {
+      if (r.no !== i + 1) errors.push(`${where}: question ${r.no} out of order`)
+      if (!/^[A-D—]$/.test(r.letter)) errors.push(`${where} q${r.no}: bad letter "${r.letter}"`)
+      for (const k of ['fr', 'ar']) if (typeof r[k] !== 'string' || !r[k].trim()) errors.push(`${where} q${r.no}: missing ${k}`)
+      if (typeof r.dup !== 'string') errors.push(`${where} q${r.no}: dup must be text`)
+    })
+  }
+  const total = exams.reduce((n, e) => n + e.rows.length, 0)
+  if (counts[skill] !== total) errors.push(`exam-counts.json: ${skill} is ${counts[skill]}, should be ${total}`)
+}
+if (errors.length) {
+  console.error(`✗ exam data has ${errors.length} problem(s):\n  - ` + errors.join('\n  - '))
+  process.exit(1)
+}
+console.log(`✓ exam data OK — ${counts.reading} reading and ${counts.listening} listening answers`)

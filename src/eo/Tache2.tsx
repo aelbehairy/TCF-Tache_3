@@ -196,8 +196,11 @@ function SubjectCard({ subject: s, api: { prefs } }: { subject: EoSubject; api: 
 
 /* ========================================================= Subject page */
 
+/** Easy questions first; otherwise the PDF order. */
+const easyFirst = (v: EoScript) => [...v.questions.filter((q) => q.easy), ...v.questions.filter((q) => !q.easy)]
+
 const scriptText = (v: EoScript) =>
-  [v.introduction.fr, ...v.questions.map((q, i) => `${i + 1}. ${q.fr}`), v.conclusion.fr].join('\n\n')
+  [v.introduction.fr, ...easyFirst(v).map((q, i) => `${i + 1}. ${q.fr}`), v.conclusion.fr].join('\n\n')
 
 function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi }) {
   const { prefs, update, toggleIn } = api
@@ -211,6 +214,8 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
   const [practice, setPractice] = useState(false)
   const [revealed, setRevealed] = useState(0)
   const script = scripts[active]
+  const questions = easyFirst(script)
+  const easyCount = questions.filter((q) => q.easy).length
   const studied = prefs.eo2Studied.includes(s.id)
   const marked = prefs.eo2Bookmarks.includes(s.id)
 
@@ -295,11 +300,18 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
           <div className="arg-row"><span /><p className="arg-fr" lang="fr">{script.introduction.fr}</p><CopyButton text={script.introduction.fr} label="Copy the introduction in French" /></div>
           <Translations ar={script.introduction.ar} showAr={prefs.eo2ShowAr} showEn={prefs.eo2ShowEn} />
         </div>
+        <p className="easy-note">
+          <Star size={15} aria-hidden="true" fill="currentColor" />
+          <strong>{easyCount} easy questions to memorise first</strong>
+          <strong lang="ar" dir="rtl">أسئلة سهلة للحفظ</strong>
+          <span className="small">Chosen by this site. The PDF lists its questions in another order.</span>
+        </p>
         <ol className="args">
-          {script.questions.map((q, i) => {
+          {questions.map((q, i) => {
             const hidden = practice && i >= revealed
             return (
-              <li className="arg" id={q.id} key={q.id}>
+              <li className={`arg ${q.easy ? 'is-easy' : ''}`} id={q.id} key={q.id}>
+                {q.easy && <span className="badge badge-easy"><Star size={13} aria-hidden="true" fill="currentColor" /> Easy</span>}
                 <div className="arg-row">
                   <span className="arg-n" aria-hidden="true">{i + 1}</span>
                   {hidden ? <p className="hidden-q">Question hidden</p> : <p className="arg-fr" lang="fr">{q.fr}</p>}

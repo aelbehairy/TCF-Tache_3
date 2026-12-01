@@ -11,10 +11,12 @@ import {
 import { SectionFooter, SectionNav, SectionsSummary, sectionOf } from './sections'
 import { CopyButton, LoadBoundary, PriorityBadge, PriorityPanel, priorityRank, type PrefsApi } from './shared'
 
-// Each speaking section ships in its own chunk together with its JSON.
+// Each section below ships in its own chunk together with its JSON.
 const EoTache2 = lazy(() => import('./eo/Tache2'))
 const EoQuestions = lazy(() => import('./eo/Questions'))
 const EoOutils = lazy(() => import('./eo/Outils'))
+const Reading = lazy(() => import('./exams/Reading'))
+const Listening = lazy(() => import('./exams/Listening'))
 const AboutEo = lazy(() => import('./eo/AboutEo'))
 
 type ListFilter = 'all' | 'priority' | 'reported' | 'recommended' | 'bookmarked' | 'todo' | 'studied'
@@ -67,12 +69,14 @@ export default function App() {
         )}
         {route.name === 'topic' && <TopicPage key={route.id} topic={topicById.get(route.id)!} api={api} />}
         {route.name === 'about' && <About api={api} />}
-        {route.name.startsWith('eo-') && (
+        {/^(eo|exam)-/.test(route.name) && (
           <LoadBoundary key={route.name}>
             <Suspense fallback={<p className="wrap loading" role="status">Loading…</p>}>
               {route.name === 'eo-tache2' && <EoTache2 id={route.id} api={api} />}
               {route.name === 'eo-questions' && <EoQuestions category={route.id} api={api} />}
               {route.name === 'eo-outils' && <EoOutils topicId={route.id} api={api} />}
+              {route.name === 'exam-lecture' && <Reading id={route.id} />}
+              {route.name === 'exam-ecoute' && <Listening id={route.id} />}
             </Suspense>
           </LoadBoundary>
         )}
@@ -517,14 +521,15 @@ function About({ api }: { api: PrefsApi }) {
       </LoadBoundary>
 
       <h2>Your data</h2>
-      <p>Bookmarks, stars, progress, drafts and language choices for all four sections are saved only in this browser (localStorage). Nothing is sent anywhere.</p>
+      <p>Bookmarks, stars, progress, drafts and language choices for the writing and speaking sections are saved only in this browser (localStorage) and are not sent anywhere.</p>
+      <p>The wrong-answer marks of the two Compréhension tabs are also saved in this browser. While one of those tabs is open, they are synced with one shared online database (Firebase), so everyone who uses this site shares the same marks. The reset button below does not erase them.</p>
       {confirmReset ? (
         <p>
           <button className="btn danger" onClick={() => { api.reset(); setConfirmReset(false) }}>Yes, erase my progress</button>{' '}
           <button className="btn ghost" onClick={() => setConfirmReset(false)}>Cancel</button>
         </p>
       ) : (
-        <button className="btn ghost" onClick={() => setConfirmReset(true)}>Reset progress & bookmarks (all sections)</button>
+        <button className="btn ghost" onClick={() => setConfirmReset(true)}>Reset progress & bookmarks (writing and speaking)</button>
       )}
     </div>
   )
