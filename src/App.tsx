@@ -1,15 +1,22 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
-  ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Check, CheckCircle2, ChevronDown, Circle, Copy, Eye, EyeOff,
-  ExternalLink, FileText, Flag, GraduationCap, Info, Languages, Lightbulb, Search, Star, ThumbsDown, ThumbsUp, X,
+  ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, ChevronDown, Circle, Eye, EyeOff,
+  ExternalLink, FileText, Flag, GraduationCap, Info, Languages, Lightbulb, Mic, Search, Star, ThumbsDown, ThumbsUp, X,
 } from 'lucide-react'
 import type { Argument, Topic } from './types'
 import {
-  categoryById, copyText, data, search, sourceById, topicById, topicHref, topics, usePrefs, useRoute,
+  categoryById, data, eoBuilderHref, search, sourceById, topicById, topicHref, topics, usePrefs, useRoute,
   type Prefs,
 } from './lib'
+import { SectionFooter, SectionNav, SectionsSummary, sectionOf } from './sections'
+import { CopyButton, LoadBoundary, PriorityBadge, PriorityPanel, priorityRank, type PrefsApi } from './shared'
 
-type PrefsApi = ReturnType<typeof usePrefs>
+// Each speaking section ships in its own chunk together with its JSON.
+const EoTache2 = lazy(() => import('./eo/Tache2'))
+const EoQuestions = lazy(() => import('./eo/Questions'))
+const EoOutils = lazy(() => import('./eo/Outils'))
+const AboutEo = lazy(() => import('./eo/AboutEo'))
+
 type ListFilter = 'all' | 'priority' | 'reported' | 'recommended' | 'bookmarked' | 'todo' | 'studied'
 
 /* ================================================================ App */
@@ -29,9 +36,9 @@ export default function App() {
     } else if (route.name === 'about') {
       document.title = 'Sources & notes — TCF Canada Tâche 3'
       window.scrollTo(0, 0)
-    } else {
+    } else if (route.name === 'home' || route.name === 'notfound') {
       document.title = 'TCF Canada — Tâche 3'
-    }
+    } // the speaking pages set their own title
   }, [route])
 
   return (
@@ -44,11 +51,12 @@ export default function App() {
           <a className="brand" href="#/">
             <span className="brand-mark" aria-hidden="true">T3</span>
             <span>
-              <span className="brand-title">TCF Canada — Tâche 3</span>
-              <span className="brand-sub">POUR / CONTRE · FR · عربي · EN</span>
+              <span className="brand-title">TCF Canada</span>
+              <span className="brand-sub">Écrit &amp; oral · FR · عربي · EN</span>
             </span>
           </a>
-          <nav aria-label="Main">
+          <SectionNav current={sectionOf(route)} />
+          <nav aria-label="About this site">
             <a href="#/about" className="nav-link" aria-label="Sources and notes"><Info size={18} aria-hidden="true" /> <span>Sources</span></a>
           </nav>
         </div>
@@ -59,6 +67,15 @@ export default function App() {
         )}
         {route.name === 'topic' && <TopicPage key={route.id} topic={topicById.get(route.id)!} api={api} />}
         {route.name === 'about' && <About api={api} />}
+        {route.name.startsWith('eo-') && (
+          <LoadBoundary key={route.name}>
+            <Suspense fallback={<p className="wrap loading" role="status">Loading…</p>}>
+              {route.name === 'eo-tache2' && <EoTache2 id={route.id} api={api} />}
+              {route.name === 'eo-questions' && <EoQuestions category={route.id} api={api} />}
+              {route.name === 'eo-outils' && <EoOutils topicId={route.id} api={api} />}
+            </Suspense>
+          </LoadBoundary>
+        )}
         {route.name === 'notfound' && (
           <div className="wrap narrow empty">
             <h1>Topic not found</h1>
@@ -69,10 +86,7 @@ export default function App() {
       </main>
       <footer className="site-footer">
         <div className="wrap">
-          <p>
-            Topics and argument ideas: <strong>Sara Toumi</strong>, <cite>{data.meta.source.work}</cite> ({data.meta.source.handle}).
-            French wording is paraphrased; Arabic and English explanations are study aids written for this site.
-          </p>
+          <SectionFooter section={sectionOf(route)} />
           <p>Unofficial study tool. Not affiliated with France Éducation international or IRCC.</p>
         </div>
       </footer>
@@ -102,7 +116,9 @@ function Home(props: {
       case 'studied': list = list.filter((t) => prefs.studied.includes(t.id)); break
       case 'todo': list = list.filter((t) => !prefs.studied.includes(t.id)); break
     }
-    return list
+    // Priority topics first, then guide order. While searching, keep best matches first.
+    // Copy before sorting: search('') returns the shared topics array.
+    return query.trim() ? list : [...list].sort((a, b) => priorityRank(a.priority) - priorityRank(b.priority) || a.number - b.number)
   }, [query, category, filter, prefs.bookmarks, prefs.studied])
 
   const studiedCount = prefs.studied.length
@@ -134,6 +150,7 @@ function Home(props: {
           <div className="progress-bar"><span style={{ width: `${pct}%` }} /></div>
           <span className="progress-text">{studiedCount} / {topics.length} studied</span>
         </div>
+        <SectionsSummary prefs={prefs} />
       </section>
 
       <div className="toolbar">
@@ -208,7 +225,7 @@ function Home(props: {
       {results.length === 0 ? (
         <div className="empty"><p>No topic matches. Try another word, or reset the filters.</p></div>
       ) : (
-        <ul className="card-grid">
+        <ul className="card-list">
           {results.map((t) => (
             <li key={t.id}><TopicCard topic={t} prefs={prefs} /></li>
           ))}
@@ -237,14 +254,6 @@ function TopicCard({ topic: t, prefs }: { topic: Topic; prefs: Prefs }) {
       <p className="card-en" lang="en">{t.title.en}</p>
       {t.priority && <PriorityBadge type={t.priority.type} />}
     </a>
-  )
-}
-
-function PriorityBadge({ type }: { type: 'reported' | 'recommended' }) {
-  return type === 'reported' ? (
-    <span className="badge badge-reported"><Star size={14} aria-hidden="true" fill="currentColor" /> Frequently reported in practice materials</span>
-  ) : (
-    <span className="badge badge-recommended"><Lightbulb size={14} aria-hidden="true" /> Recommended practice</span>
   )
 }
 
@@ -299,7 +308,7 @@ function TopicPage({ topic: t, api }: { topic: Topic; api: PrefsApi }) {
         {t.bodyPage !== t.sourcePage && <> · le sujet commence p. {t.bodyPage}</>}
       </p>
 
-      {t.priority && <PriorityPanel topic={t} />}
+      {t.priority && <PriorityPanel priority={t.priority} sources={sourceById} checkedOn={data.meta.evidenceCheckedOn} noun="topic" />}
 
       <section className="summary" aria-label="About this topic">
         <p lang="fr">{t.summary.fr}</p>
@@ -335,6 +344,7 @@ function TopicPage({ topic: t, api }: { topic: Topic; api: PrefsApi }) {
         <button className={`btn ${studied ? 'done' : 'ghost'}`} aria-pressed={studied} onClick={() => toggleIn('studied', t.id)}>
           {studied ? <CheckCircle2 size={18} aria-hidden="true" /> : <Circle size={18} aria-hidden="true" />} {studied ? 'Studied' : 'Mark studied'}
         </button>
+        <a className="btn ghost" href={eoBuilderHref(t.id)}><Mic size={18} aria-hidden="true" /> Practise this topic orally</a>
       </div>
 
       {prefs.studyMode && (
@@ -427,29 +437,16 @@ function ArgGroup(props: {
 }
 
 function ArgItem({ arg, n, prefs, shown, onReveal }: { arg: Argument; n: number; prefs: Prefs; shown: boolean; onReveal: () => void }) {
-  const [copied, setCopied] = useState(false)
-  const timer = useRef<number | undefined>(undefined)
-  useEffect(() => () => window.clearTimeout(timer.current), [])
   const anyLang = prefs.showAr || prefs.showEn
   const explId = `${arg.id}-expl`
-
-  const onCopy = async () => {
-    const ok = await copyText(arg.fr)
-    setCopied(ok)
-    window.clearTimeout(timer.current)
-    timer.current = window.setTimeout(() => setCopied(false), 1600)
-  }
 
   return (
     <li className="arg" id={arg.id}>
       <div className="arg-row">
         <span className="arg-n" aria-hidden="true">{n}</span>
         <p className="arg-fr" lang="fr">{arg.fr}</p>
-        <button className="icon-btn copy" onClick={onCopy} aria-label={copied ? 'Copied' : `Copy argument ${n} in French`} title="Copy French text">
-          {copied ? <Check size={17} /> : <Copy size={17} />}
-        </button>
+        <CopyButton text={arg.fr} label={`Copy argument ${n} in French`} />
       </div>
-      <span className="sr-only" aria-live="polite">{copied ? 'Copied to clipboard' : ''}</span>
       {anyLang && (
         prefs.studyMode && !shown ? (
           <button className="reveal" onClick={onReveal} aria-expanded="false" aria-controls={explId}>
@@ -468,51 +465,6 @@ function ArgItem({ arg, n, prefs, shown, onReveal }: { arg: Argument; n: number;
         )
       )}
     </li>
-  )
-}
-
-function PriorityPanel({ topic: t }: { topic: Topic }) {
-  const p = t.priority!
-  return (
-    <details className={`priority priority-${p.type}`}>
-      <summary>
-        <PriorityBadge type={p.type} />
-        <span className="why">Why?</span>
-      </summary>
-      <div className="priority-body">
-        {p.type === 'reported' ? (
-          <>
-            <p>
-              This topic appears in dated subject collections from at least two different websites. These are
-              unofficial, candidate-reported or practice lists: they do <strong>not</strong> show how often the
-              subject appears in the official exam.
-            </p>
-            <p><strong>What the evidence covers:</strong> {p.coverage}</p>
-          </>
-        ) : (
-          <>
-            <p><strong>Selection reason:</strong> {p.reason.en}</p>
-            <p lang="fr" className="muted">{p.reason.fr}</p>
-            <p lang="ar" dir="rtl" className="muted ar">{p.reason.ar}</p>
-            <p className="small">Not enough independent, dated reports to call this topic frequently reported.</p>
-          </>
-        )}
-        {p.evidence.length > 0 && (
-          <ul className="evidence">
-            {p.evidence.map((e, i) => {
-              const s = sourceById.get(e.source)!
-              return (
-                <li key={i}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">{s.label} <ExternalLink size={13} aria-hidden="true" /><span className="sr-only">(opens in a new tab)</span></a>
-                  <span className="ev-meta">{s.dateKind}: {s.date} · listed as <q lang="fr">{e.reportedAs}</q></span>
-                </li>
-              )
-            })}
-          </ul>
-        )}
-        <p className="small muted">Checked on {data.meta.evidenceCheckedOn}. <a href="#/about">Method and all sources</a></p>
-      </div>
-    </details>
   )
 }
 
@@ -560,15 +512,19 @@ function About({ api }: { api: PrefsApi }) {
         )))}
       </ul>
 
+      <LoadBoundary>
+        <Suspense fallback={<p className="muted" role="status">Loading the speaking sources…</p>}><AboutEo /></Suspense>
+      </LoadBoundary>
+
       <h2>Your data</h2>
-      <p>Bookmarks, progress and language choices are saved only in this browser (localStorage). Nothing is sent anywhere.</p>
+      <p>Bookmarks, stars, progress, drafts and language choices for all four sections are saved only in this browser (localStorage). Nothing is sent anywhere.</p>
       {confirmReset ? (
         <p>
           <button className="btn danger" onClick={() => { api.reset(); setConfirmReset(false) }}>Yes, erase my progress</button>{' '}
           <button className="btn ghost" onClick={() => setConfirmReset(false)}>Cancel</button>
         </p>
       ) : (
-        <button className="btn ghost" onClick={() => setConfirmReset(true)}>Reset progress & bookmarks</button>
+        <button className="btn ghost" onClick={() => setConfirmReset(true)}>Reset progress & bookmarks (all sections)</button>
       )}
     </div>
   )

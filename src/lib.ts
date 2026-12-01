@@ -14,12 +14,18 @@ export type Route =
   | { name: 'home' }
   | { name: 'topic'; id: string }
   | { name: 'about' }
+  | { name: 'eo-tache2'; id?: string }
+  | { name: 'eo-questions'; id?: string }
+  | { name: 'eo-outils'; id?: string }
   | { name: 'notfound' }
 
 export function parseHash(hash: string): Route {
   const path = decodeURIComponent(hash.replace(/^#/, '')).replace(/\/+$/, '')
   if (path === '' || path === '/') return { name: 'home' }
   if (path === '/about') return { name: 'about' }
+  // Speaking sections load their data lazily, so the page itself checks the id.
+  const eo = path.match(/^\/(eo-tache2|eo-questions|eo-outils)(?:\/([\w-]+))?$/)
+  if (eo) return { name: eo[1] as 'eo-tache2' | 'eo-questions' | 'eo-outils', id: eo[2] }
   const m = path.match(/^\/topic\/([\w-]+)$/)
   if (m) {
     // Accept the full id ("t07-cuisine-...") or just the number ("7").
@@ -31,6 +37,9 @@ export function parseHash(hash: string): Route {
 }
 
 export const topicHref = (id: string) => `#/topic/${id}`
+export const eo2Href = (id: string) => `#/eo-tache2/${id}`
+export const eoQuestionsHref = (category: string) => `#/eo-questions/${category}`
+export const eoBuilderHref = (topicId: string) => `#/eo-outils/${topicId}`
 
 function subscribeHash(cb: () => void) {
   window.addEventListener('hashchange', cb)
@@ -46,27 +55,88 @@ export function useRoute(): Route {
 
 const STORAGE_KEY = 'tcf-tache3:v1'
 
+/** Draft of the "Build my answer" tool: one template and any number of arguments per section. */
+export interface BuilderDraft {
+  topic: string | null
+  picks: Record<string, string>
+  args: Record<string, string[]>
+}
+
 export interface Prefs {
+  /** 2: Arabic is shown by default in all the speaking sections. */
+  version: 2
   showAr: boolean
   showEn: boolean
   studyMode: boolean
   bookmarks: string[]
   studied: string[]
+  // Speaking sections (added later; missing in older saved data, so every field has a default).
+  eo2Bookmarks: string[]
+  eo2Studied: string[]
+  eo2ShowAr: boolean
+  eo2ShowEn: boolean
+  eo2TimerSec: number
+  eoqStarred: string[]
+  eoqShowAr: boolean
+  eoqShowEn: boolean
+  eotShowAr: boolean
+  eotShowEn: boolean
+  eotTimerSec: number
+  eoBuilder: BuilderDraft
 }
 
-const DEFAULT_PREFS: Prefs = { showAr: false, showEn: false, studyMode: false, bookmarks: [], studied: [] }
+export type ListKey = 'bookmarks' | 'studied' | 'eo2Bookmarks' | 'eo2Studied' | 'eoqStarred'
+
+const DEFAULT_PREFS: Prefs = {
+  version: 2,
+  showAr: false, showEn: false, studyMode: false, bookmarks: [], studied: [],
+  eo2Bookmarks: [], eo2Studied: [], eo2ShowAr: true, eo2ShowEn: false, eo2TimerSec: 210,
+  eoqStarred: [], eoqShowAr: true, eoqShowEn: false,
+  eotShowAr: true, eotShowEn: false, eotTimerSec: 270,
+  eoBuilder: { topic: null, picks: {}, args: {} },
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+const strings = (v: unknown, pattern: RegExp) =>
+  Array.isArray(v) ? [...new Set(v.filter((x): x is string => typeof x === 'string' && pattern.test(x)))] : []
+
+function readBuilder(v: unknown): BuilderDraft {
+  if (!isRecord(v)) return DEFAULT_PREFS.eoBuilder
+  const picks: BuilderDraft['picks'] = {}
+  const args: BuilderDraft['args'] = {}
+  if (isRecord(v.picks)) for (const [k, x] of Object.entries(v.picks)) if (typeof x === 'string') picks[k] = x
+  if (isRecord(v.args)) for (const [k, x] of Object.entries(v.args)) args[k] = strings(x, /^t\d+-/)
+  return { topic: typeof v.topic === 'string' && topicById.has(v.topic) ? v.topic : null, picks, args }
+}
+
+const seconds = (v: unknown, fallback: number) => (typeof v === 'number' && v >= 30 && v <= 1200 ? Math.round(v) : fallback)
 
 function readPrefs(): Prefs {
   try {
     const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
     if (!parsed || typeof parsed !== 'object') return DEFAULT_PREFS
     const ids = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && topicById.has(x)) : [])
+    // Version 1 saved the old default (Arabic off) without the visitor choosing it, so it is not kept.
+    const shown = (v: unknown) => parsed.version !== 2 || v !== false
     return {
+      version: 2,
       showAr: parsed.showAr === true,
       showEn: parsed.showEn === true,
       studyMode: parsed.studyMode === true,
       bookmarks: ids(parsed.bookmarks),
       studied: ids(parsed.studied),
+      eo2Bookmarks: strings(parsed.eo2Bookmarks, /^eo2-/),
+      eo2Studied: strings(parsed.eo2Studied, /^eo2-/),
+      eo2ShowAr: shown(parsed.eo2ShowAr),
+      eo2ShowEn: parsed.eo2ShowEn === true,
+      eo2TimerSec: seconds(parsed.eo2TimerSec, DEFAULT_PREFS.eo2TimerSec),
+      eoqStarred: strings(parsed.eoqStarred, /^eoq-/),
+      eoqShowAr: parsed.eoqShowAr !== false,
+      eoqShowEn: parsed.eoqShowEn === true,
+      eotShowAr: shown(parsed.eotShowAr),
+      eotShowEn: parsed.eotShowEn === true,
+      eotTimerSec: seconds(parsed.eotTimerSec, DEFAULT_PREFS.eotTimerSec),
+      eoBuilder: readBuilder(parsed.eoBuilder),
     }
   } catch {
     return DEFAULT_PREFS
@@ -95,7 +165,7 @@ export function usePrefs() {
 
   const update = useCallback((patch: Partial<Prefs>) => setPrefs((p) => ({ ...p, ...patch })), [])
   const toggleIn = useCallback(
-    (key: 'bookmarks' | 'studied', id: string) =>
+    (key: ListKey, id: string) =>
       setPrefs((p) => ({ ...p, [key]: p[key].includes(id) ? p[key].filter((x) => x !== id) : [...p[key], id] })),
     [],
   )
@@ -124,13 +194,33 @@ export function normalize(s: string): string {
     .trim()
 }
 
-interface Indexed {
-  topic: Topic
+/** One searchable item: words found in `title` rank above words found in `body`. Both must be normalized. */
+export interface Indexed<T> {
+  item: T
   title: string
   body: string
 }
 
-const index: Indexed[] = topics.map((t) => {
+/** Returns items matching every search word, title matches first, otherwise in their original order. */
+export function searchIndex<T>(index: Indexed<T>[], query: string): T[] {
+  const words = normalize(query).split(' ').filter(Boolean)
+  if (!words.length) return index.map((e) => e.item)
+  return index
+    .map((e) => {
+      let score = 0
+      for (const w of words) {
+        if (e.title.includes(w)) score += 3
+        else if (e.body.includes(w)) score += 1
+        else return null
+      }
+      return { item: e.item, score }
+    })
+    .filter((x): x is { item: T; score: number } => x !== null)
+    .sort((a, b) => b.score - a.score)
+    .map((x) => x.item)
+}
+
+const index: Indexed<Topic>[] = topics.map((t) => {
   const cat = categoryById.get(t.category)
   const title = normalize([t.title.fr, t.title.ar, t.title.en, String(t.number)].join(' '))
   const body = normalize(
@@ -143,26 +233,12 @@ const index: Indexed[] = topics.map((t) => {
       t.id.includes('collocation') ? 'colocation' : '',
     ].join(' '),
   )
-  return { topic: t, title, body }
+  return { item: t, title, body }
 })
 
 /** Returns topics matching every search word, title matches first. */
 export function search(query: string): Topic[] {
-  const words = normalize(query).split(' ').filter(Boolean)
-  if (!words.length) return topics
-  return index
-    .map((e) => {
-      let score = 0
-      for (const w of words) {
-        if (e.title.includes(w)) score += 3
-        else if (e.body.includes(w)) score += 1
-        else return null
-      }
-      return { t: e.topic, score }
-    })
-    .filter((x): x is { t: Topic; score: number } => x !== null)
-    .sort((a, b) => b.score - a.score || a.t.number - b.t.number)
-    .map((x) => x.t)
+  return searchIndex(index, query)
 }
 
 /* -------------------------------------------------------------- clipboard */

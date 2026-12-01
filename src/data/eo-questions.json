@@ -1,0 +1,1119 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "TCF Canada — Expression orale, Tâche 2 : questions pass-partout",
+    "source": {
+      "author": "TODO: author name (the PDF names no author)",
+      "work": "questions pass-partout.pdf",
+      "note": "Source PDF provided by the user (8 pages). French and Arabic are the PDF’s text; the English translations, and the Arabic and English category names, were added by this site."
+    },
+    "addedBy": {
+      "en": "site",
+      "categoryNamesArEn": "site"
+    },
+    "review": [
+      "The Arabic was retyped from the page images because the text layer breaks lam-alef ligatures and reverses bracketed parts. Every string was then compared letter by letter with the text layer.",
+      "Many entries are note-style prompts (“Calendrier (début, fin, vacances) ?”), not full sentences. They are kept as printed; turn them into full questions when you speak.",
+      "The PDF has nine categories; the subjects PDF has twelve. “Sport / Santé”, “Famille / Enfants” and “Préparatifs d’un voyage” have no matching list, so this site links them to the closest one."
+    ]
+  },
+  "categories": [
+    {
+      "id": "installation-vie-quotidienne",
+      "fr": "Installation / Vie quotidienne au Canada",
+      "ar": "الاستقرار / الحياة اليومية في كندا",
+      "en": "Settling in / Daily life in Canada",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      }
+    },
+    {
+      "id": "logement",
+      "fr": "Logement",
+      "ar": "السكن",
+      "en": "Housing",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      }
+    },
+    {
+      "id": "transports-mobilite",
+      "fr": "Transports / Mobilité",
+      "ar": "المواصلات / التنقل",
+      "en": "Transport / Mobility",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      }
+    },
+    {
+      "id": "voyages-tourisme",
+      "fr": "Voyages / Vacances / Tourisme",
+      "ar": "السفر / العطل / السياحة",
+      "en": "Travel / Holidays / Tourism",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      }
+    },
+    {
+      "id": "loisirs-culture",
+      "fr": "Loisirs / Culture / Activités",
+      "ar": "الترفيه / الثقافة / الأنشطة",
+      "en": "Leisure / Culture / Activities",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      }
+    },
+    {
+      "id": "education-formation",
+      "fr": "Éducation / Formation",
+      "ar": "التعليم / التدريب",
+      "en": "Education / Training",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      }
+    },
+    {
+      "id": "vie-professionnelle",
+      "fr": "Vie professionnelle / Engagement",
+      "ar": "الحياة المهنية / الالتزام",
+      "en": "Working life / Commitment",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      }
+    },
+    {
+      "id": "consommation-services",
+      "fr": "Consommation / Services",
+      "ar": "الاستهلاك / الخدمات",
+      "en": "Shopping / Services",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      }
+    },
+    {
+      "id": "nouveau-quartier",
+      "fr": "Vie dans un nouveau quartier / Intégration locale",
+      "ar": "الحياة في حي جديد / الاندماج المحلي",
+      "en": "Life in a new neighbourhood / Local integration",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "eoq-installation-vie-quotidienne-01",
+      "category": "installation-vie-quotidienne",
+      "sourcePage": 1,
+      "fr": "Où est-ce que c’est exactement ?",
+      "ar": "أين يقع هذا بالضبط ؟",
+      "en": "Where exactly is it?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-installation-vie-quotidienne-02",
+      "category": "installation-vie-quotidienne",
+      "sourcePage": 1,
+      "fr": "Quels sont les horaires habituels ?",
+      "ar": "ما هي الأوقات المعتادة ؟",
+      "en": "What are the usual hours?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-installation-vie-quotidienne-03",
+      "category": "installation-vie-quotidienne",
+      "sourcePage": 1,
+      "fr": "Combien ça coûte en moyenne ? Y a-t-il des réductions ?",
+      "ar": "كم يبلغ متوسط السعر ؟ وهل هناك تخفيضات ؟",
+      "en": "How much does it cost on average? Are there discounts?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-installation-vie-quotidienne-04",
+      "category": "installation-vie-quotidienne",
+      "sourcePage": 1,
+      "fr": "Quels modes de paiement sont acceptés ?",
+      "ar": "ما هي طرق الدفع المقبولة ؟",
+      "en": "What payment methods are accepted?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-installation-vie-quotidienne-05",
+      "category": "installation-vie-quotidienne",
+      "sourcePage": 1,
+      "fr": "Faut-il réserver à l’avance ?",
+      "ar": "هل يجب الحجز مسبقًا ؟",
+      "en": "Do you have to book in advance?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-installation-vie-quotidienne-06",
+      "category": "installation-vie-quotidienne",
+      "sourcePage": 1,
+      "fr": "Y a-t-il du stationnement ? Payant ou gratuit ?",
+      "ar": "هل هناك موقف سيارات ؟ وهل هو مدفوع أم مجاني ؟",
+      "en": "Is there parking? Paid or free?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-installation-vie-quotidienne-07",
+      "category": "installation-vie-quotidienne",
+      "sourcePage": 1,
+      "fr": "Est-ce accessible en transport en commun ?",
+      "ar": "هل يمكن الوصول إليه بوسائل النقل العام ؟",
+      "en": "Is it accessible by public transport?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-installation-vie-quotidienne-08",
+      "category": "installation-vie-quotidienne",
+      "sourcePage": 1,
+      "fr": "Y a-t-il une application ou un site pour les infos en temps réel ?",
+      "ar": "هل يوجد تطبيق أو موقع للحصول على المعلومات في الوقت الحقيقي ؟",
+      "en": "Is there an app or website for real-time information?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-installation-vie-quotidienne-09",
+      "category": "installation-vie-quotidienne",
+      "sourcePage": 1,
+      "fr": "Qui contacter en cas de question ou de problème ?",
+      "ar": "من يمكنني الاتصال به في حال وجود سؤال أو مشكلة ؟",
+      "en": "Who should I contact if there is a question or problem?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-installation-vie-quotidienne-10",
+      "category": "installation-vie-quotidienne",
+      "sourcePage": 1,
+      "fr": "As-tu un conseil pratique pour un(e) nouvel(le) arrivant(e) ?",
+      "ar": "هل لديك نصيحة عملية لشخص جديد هنا ؟",
+      "en": "Do you have a practical tip for a newcomer?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-logement-01",
+      "category": "logement",
+      "sourcePage": 1,
+      "fr": "Quel est le loyer total (charges incluses) ?",
+      "ar": "ما هو إجمالي الإيجار (مع الرسوم) ؟",
+      "en": "What is the total rent (utilities included)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-logement-02",
+      "category": "logement",
+      "sourcePage": 1,
+      "fr": "Quelles charges sont comprises (eau, électricité, internet) ?",
+      "ar": "ما هي المصاريف المشمولة (الماء، الكهرباء، الإنترنت) ؟",
+      "en": "Which charges are included (water, electricity, internet)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-logement-03",
+      "category": "logement",
+      "sourcePage": 2,
+      "fr": "Quel est le dépôt de garantie et les conditions de remboursement ?",
+      "ar": "ما هو مبلغ التأمين وشروط استرداده ؟",
+      "en": "What are the security deposit and the refund conditions?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-logement-04",
+      "category": "logement",
+      "sourcePage": 2,
+      "fr": "Quels documents faut-il fournir (revenus, références) ?",
+      "ar": "ما هي الوثائق المطلوبة (دخل، مراجع) ؟",
+      "en": "What documents must be provided (income, references)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-logement-05",
+      "category": "logement",
+      "sourcePage": 2,
+      "fr": "Le quartier est-il calme et bien desservi ?",
+      "ar": "هل الحي هادئ ومجهز جيدًا بالخدمات ؟",
+      "en": "Is the neighbourhood quiet and well served?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-logement-06",
+      "category": "logement",
+      "sourcePage": 2,
+      "fr": "Y a-t-il un stationnement ou un local vélo ?",
+      "ar": "هل يوجد موقف سيارات أو مكان للدراجات ؟",
+      "en": "Is there parking or a bike room?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-logement-07",
+      "category": "logement",
+      "sourcePage": 2,
+      "fr": "Le bail dure combien de temps ? Préavis de départ ?",
+      "ar": "كم مدة عقد الإيجار ؟ وهل هناك إشعار مسبق عند المغادرة ؟",
+      "en": "How long is the lease? Is notice required before leaving?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-logement-08",
+      "category": "logement",
+      "sourcePage": 2,
+      "fr": "L’appartement est-il meublé ? Quel équipement est inclus ?",
+      "ar": "هل الشقة مفروشة ؟ وما هي التجهيزات المتوفرة ؟",
+      "en": "Is the apartment furnished? What equipment is included?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-logement-09",
+      "category": "logement",
+      "sourcePage": 2,
+      "fr": "Y a-t-il des réparations/entretien pris en charge par le propriétaire ?",
+      "ar": "هل يتكفل المالك بالصيانة والإصلاحات ؟",
+      "en": "Are there repairs/maintenance covered by the landlord?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-logement-10",
+      "category": "logement",
+      "sourcePage": 2,
+      "fr": "Quels sont les points forts et les points à vérifier avant de signer ?",
+      "ar": "ما هي المزايا والنقاط التي يجب التحقق منها قبل التوقيع ؟",
+      "en": "What are the strong points and the things to check before signing?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-transports-mobilite-01",
+      "category": "transports-mobilite",
+      "sourcePage": 2,
+      "fr": "Quels types de transport sont disponibles ici ?",
+      "ar": "ما هي أنواع وسائل النقل المتوفرة هنا ؟",
+      "en": "What types of transport are available here?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-transports-mobilite-02",
+      "category": "transports-mobilite",
+      "sourcePage": 2,
+      "fr": "Où acheter les billets/cartes ? Peut-on recharger en ligne ?",
+      "ar": "أين يمكن شراء التذاكر/البطاقات ؟ وهل يمكن إعادة شحنها عبر الإنترنت ؟",
+      "en": "Where can you buy tickets/cards? Can you top up online?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-transports-mobilite-03",
+      "category": "transports-mobilite",
+      "sourcePage": 2,
+      "fr": "Quels sont les tarifs et abonnements (étudiants, familles) ?",
+      "ar": "ما هي الأسعار والاشتراكات (للطلاب، للعائلات) ؟",
+      "en": "What are the fares and passes (students, families)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-transports-mobilite-04",
+      "category": "transports-mobilite",
+      "sourcePage": 2,
+      "fr": "Faut-il valider le titre à chaque trajet ?",
+      "ar": "هل يجب التحقق من التذكرة في كل رحلة ؟",
+      "en": "Do you have to validate the ticket on every trip?",
+      "addedBy": {
+        "en": "site"
+      },
+      "review": [
+        "The PDF’s Arabic says “verify the ticket”; the French means “validate” it."
+      ]
+    },
+    {
+      "id": "eoq-transports-mobilite-05",
+      "category": "transports-mobilite",
+      "sourcePage": 2,
+      "fr": "Quelle est la fréquence aux heures de pointe et le soir ?",
+      "ar": "ما هو معدل المرور في أوقات الذروة وفي المساء ؟",
+      "en": "How frequent is service at rush hour and in the evening?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-transports-mobilite-06",
+      "category": "transports-mobilite",
+      "sourcePage": 3,
+      "fr": "Jusqu’à quelle heure ça circule ?",
+      "ar": "إلى أي ساعة تعمل وسائل النقل ؟",
+      "en": "Until what time does it run?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-transports-mobilite-07",
+      "category": "transports-mobilite",
+      "sourcePage": 3,
+      "fr": "L’appli officielle pour horaires et itinéraires ?",
+      "ar": "ما هو التطبيق الرسمي لمواعيد وخطوط السير ؟",
+      "en": "What is the official app for schedules and routes?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-transports-mobilite-08",
+      "category": "transports-mobilite",
+      "sourcePage": 3,
+      "fr": "Le même ticket fonctionne-t-il sur bus/métro/train ?",
+      "ar": "هل تعمل نفس التذكرة في الحافلة/المترو/القطار ؟",
+      "en": "Does the same ticket work on the bus/metro/train?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-transports-mobilite-09",
+      "category": "transports-mobilite",
+      "sourcePage": 3,
+      "fr": "Peut-on embarquer un vélo ou une poussette facilement ?",
+      "ar": "هل يمكن حمل دراجة أو عربة أطفال بسهولة ؟",
+      "en": "Can you easily bring a bike or a stroller on board?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-transports-mobilite-10",
+      "category": "transports-mobilite",
+      "sourcePage": 3,
+      "fr": "Y a-t-il des perturbations fréquentes en hiver ?",
+      "ar": "هل تحدث اضطرابات متكررة في الشتاء ؟",
+      "en": "Are there frequent disruptions in winter?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-voyages-tourisme-01",
+      "category": "voyages-tourisme",
+      "sourcePage": 3,
+      "fr": "Quelles sont les meilleures périodes pour y aller ?",
+      "ar": "ما هي أفضل الفترات للذهاب إلى هناك ؟",
+      "en": "What are the best times to go there?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-voyages-tourisme-02",
+      "category": "voyages-tourisme",
+      "sourcePage": 3,
+      "fr": "Quel budget moyen pour X jours (hébergement + activités) ?",
+      "ar": "ما هو متوسط الميزانية لعدد X من الأيام (الإقامة + الأنشطة) ؟",
+      "en": "What is the average budget for X days (accommodation + activities)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-voyages-tourisme-03",
+      "category": "voyages-tourisme",
+      "sourcePage": 3,
+      "fr": "Les activités sont-elles incluses ou à part ?",
+      "ar": "هل الأنشطة مشمولة أم منفصلة ؟",
+      "en": "Are the activities included or separate?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-voyages-tourisme-04",
+      "category": "voyages-tourisme",
+      "sourcePage": 3,
+      "fr": "Y a-t-il des offres/promo en ce moment ?",
+      "ar": "هل توجد عروض أو تخفيضات حاليًا ؟",
+      "en": "Are there any offers/promotions at the moment?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-voyages-tourisme-05",
+      "category": "voyages-tourisme",
+      "sourcePage": 3,
+      "fr": "Quels documents/assurances sont nécessaires ?",
+      "ar": "ما هي الوثائق/التأمينات المطلوبة ؟",
+      "en": "What documents/insurance are needed?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-voyages-tourisme-06",
+      "category": "voyages-tourisme",
+      "sourcePage": 3,
+      "fr": "Comment se déplacer sur place (pass, navettes) ?",
+      "ar": "كيف يمكن التنقل في المكان (بطاقة، حافلات صغيرة) ؟",
+      "en": "How do you get around there (pass, shuttles)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-voyages-tourisme-07",
+      "category": "voyages-tourisme",
+      "sourcePage": 3,
+      "fr": "Faut-il réserver les visites à l’avance ?",
+      "ar": "هل يجب حجز الزيارات مسبقًا ؟",
+      "en": "Do visits have to be booked in advance?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-voyages-tourisme-08",
+      "category": "voyages-tourisme",
+      "sourcePage": 3,
+      "fr": "Options adaptées aux familles/enfants ?",
+      "ar": "هل هناك خيارات مناسبة للعائلات/الأطفال ؟",
+      "en": "Are there options suitable for families/children?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-voyages-tourisme-09",
+      "category": "voyages-tourisme",
+      "sourcePage": 4,
+      "fr": "Recommandations d’hébergements bien situés ?",
+      "ar": "هل هناك توصيات لإقامات جيدة الموقع ؟",
+      "en": "Any recommendations for well-located accommodation?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-voyages-tourisme-10",
+      "category": "voyages-tourisme",
+      "sourcePage": 4,
+      "fr": "Ton conseil numéro 1 pour éviter les mauvaises surprises ?",
+      "ar": "ما هي نصيحتك الأولى لتجنب المفاجآت غير السارة ؟",
+      "en": "What is your number 1 tip for avoiding nasty surprises?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-loisirs-culture-01",
+      "category": "loisirs-culture",
+      "sourcePage": 4,
+      "fr": "Quel est le programme/les activités proposées ?",
+      "ar": "ما هو البرنامج/الأنشطة المقترحة ؟",
+      "en": "What is the programme / what activities are offered?",
+      "addedBy": {
+        "en": "site"
+      },
+      "review": [
+        "Printed this way in the PDF; the singular “Quel est” does not agree with “les activités”."
+      ]
+    },
+    {
+      "id": "eoq-loisirs-culture-02",
+      "category": "loisirs-culture",
+      "sourcePage": 4,
+      "fr": "Quels sont les horaires et la durée ?",
+      "ar": "ما هي المواعيد والمدة ؟",
+      "en": "What are the times and the duration?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-loisirs-culture-03",
+      "category": "loisirs-culture",
+      "sourcePage": 4,
+      "fr": "Faut-il réserver ou on peut venir directement ?",
+      "ar": "هل يجب الحجز أم يمكن الحضور مباشرة ؟",
+      "en": "Do you have to book or can you just come?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-loisirs-culture-04",
+      "category": "loisirs-culture",
+      "sourcePage": 4,
+      "fr": "Quel est le prix ? Y a-t-il un tarif réduit ?",
+      "ar": "ما هو السعر ؟ وهل هناك تخفيض ؟",
+      "en": "What is the price? Is there a reduced rate?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-loisirs-culture-05",
+      "category": "loisirs-culture",
+      "sourcePage": 4,
+      "fr": "Le lieu est-il accessible (transport, stationnement) ?",
+      "ar": "هل المكان سهل الوصول (النقل، مواقف السيارات) ؟",
+      "en": "Is the venue accessible (transport, parking)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-loisirs-culture-06",
+      "category": "loisirs-culture",
+      "sourcePage": 4,
+      "fr": "Niveau requis ou ouvert aux débutants ?",
+      "ar": "هل يتطلب مستوى معين أم مفتوح للمبتدئين ؟",
+      "en": "Is a certain level required, or is it open to beginners?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-loisirs-culture-07",
+      "category": "loisirs-culture",
+      "sourcePage": 4,
+      "fr": "Le matériel est-il fourni ?",
+      "ar": "هل يتم توفير المعدات ؟",
+      "en": "Is the equipment provided?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-loisirs-culture-08",
+      "category": "loisirs-culture",
+      "sourcePage": 4,
+      "fr": "Est-ce adapté aux enfants/familles ?",
+      "ar": "هل هو مناسب للأطفال/العائلات ؟",
+      "en": "Is it suitable for children/families?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-loisirs-culture-09",
+      "category": "loisirs-culture",
+      "sourcePage": 4,
+      "fr": "Y a-t-il des règles particulières (tenue, sécurité) ?",
+      "ar": "هل هناك قواعد خاصة (لباس، سلامة) ؟",
+      "en": "Are there special rules (clothing, safety)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-loisirs-culture-10",
+      "category": "loisirs-culture",
+      "sourcePage": 4,
+      "fr": "Où trouver les avis ou photos des précédentes éditions ?",
+      "ar": "أين يمكن العثور على آراء أو صور للنسخ السابقة ؟",
+      "en": "Where can you find reviews or photos of previous editions?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-education-formation-01",
+      "category": "education-formation",
+      "sourcePage": 5,
+      "fr": "Quels niveaux et formats (en ligne / présentiel) ?",
+      "ar": "ما هي المستويات والأشكال (عبر الإنترنت/حضوري) ؟",
+      "en": "What levels and formats are there (online / in person)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-education-formation-02",
+      "category": "education-formation",
+      "sourcePage": 5,
+      "fr": "Méthode d’enseignement et objectifs du cours ?",
+      "ar": "ما هي طريقة التدريس وأهداف الدورة ؟",
+      "en": "What are the teaching method and the course objectives?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-education-formation-03",
+      "category": "education-formation",
+      "sourcePage": 5,
+      "fr": "Combien d’heures par semaine recommandez-vous ?",
+      "ar": "كم عدد الساعات الموصى بها في الأسبوع ؟",
+      "en": "How many hours per week do you recommend?",
+      "addedBy": {
+        "en": "site"
+      },
+      "review": [
+        "The PDF’s Arabic reads “how many hours are recommended”; the French addresses the person directly."
+      ]
+    },
+    {
+      "id": "eoq-education-formation-04",
+      "category": "education-formation",
+      "sourcePage": 5,
+      "fr": "Quel est le coût total et les modalités de paiement ?",
+      "ar": "ما هي التكلفة الإجمالية وطرق الدفع ؟",
+      "en": "What are the total cost and the payment terms?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-education-formation-05",
+      "category": "education-formation",
+      "sourcePage": 5,
+      "fr": "Matériel pédagogique inclus ?",
+      "ar": "هل يتم تضمين المواد التعليمية ؟",
+      "en": "Are teaching materials included?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-education-formation-06",
+      "category": "education-formation",
+      "sourcePage": 5,
+      "fr": "Test de niveau ou séance d’essai possible ?",
+      "ar": "هل هناك اختبار مستوى أو حصة تجريبية ممكنة ؟",
+      "en": "Is a placement test or a trial session possible?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-education-formation-07",
+      "category": "education-formation",
+      "sourcePage": 5,
+      "fr": "Calendrier (début, fin, vacances) ?",
+      "ar": "ما هو الجدول الزمني (بداية، نهاية، عطلات) ؟",
+      "en": "What is the calendar (start, end, holidays)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-education-formation-08",
+      "category": "education-formation",
+      "sourcePage": 5,
+      "fr": "Taille des groupes et profil des enseignants ?",
+      "ar": "ما هو حجم المجموعات وخلفية المعلمين ؟",
+      "en": "What are the group sizes and the teachers' profiles?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-education-formation-09",
+      "category": "education-formation",
+      "sourcePage": 5,
+      "fr": "Préparation aux examens/certificats disponible ?",
+      "ar": "هل توجد تحضيرات للامتحانات/الشهادات ؟",
+      "en": "Is preparation for exams/certificates available?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-education-formation-10",
+      "category": "education-formation",
+      "sourcePage": 5,
+      "fr": "Politique d’annulation ou de report ?",
+      "ar": "ما هي سياسة الإلغاء أو التأجيل ؟",
+      "en": "What is the cancellation or postponement policy?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-01",
+      "category": "vie-professionnelle",
+      "sourcePage": 5,
+      "fr": "Quelles sont les attentes principales pour ce poste/rôle ?",
+      "ar": "ما هي التوقعات الرئيسية لهذا المنصب/الدور ؟",
+      "en": "What are the main expectations for this position/role?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-02",
+      "category": "vie-professionnelle",
+      "sourcePage": 5,
+      "fr": "Quelles compétences sont les plus valorisées ?",
+      "ar": "ما هي المهارات الأكثر تقديرًا ؟",
+      "en": "Which skills are the most valued?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-03",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Comment se déroule le processus (étapes, délais) ?",
+      "ar": "كيف تتم العملية (المراحل، المواعيد) ؟",
+      "en": "How does the process work (stages, time frames)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-04",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Durée type d’un entretien et format (en ligne/sur place) ?",
+      "ar": "ما هي مدة المقابلة ونوعها (عبر الإنترنت/حضوري) ؟",
+      "en": "What are the typical length and format of an interview (online/on site)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-05",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Code vestimentaire recommandé ?",
+      "ar": "ما هو اللباس الموصى به ؟",
+      "en": "What is the recommended dress code?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-06",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Possibilités de formation ou d’évolution ?",
+      "ar": "هل توجد فرص تدريب أو تطور وظيفي ؟",
+      "en": "Are there opportunities for training or advancement?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-07",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Horaires, flexibilité, télétravail ?",
+      "ar": "ما هي ساعات العمل، المرونة، والعمل عن بُعد ؟",
+      "en": "What about hours, flexibility and remote work?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-08",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Rémunération et avantages (assurance, transport) ?",
+      "ar": "ما هي الرواتب والمزايا (تأمين، نقل) ؟",
+      "en": "What are the pay and benefits (insurance, transport)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-09",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Contacts de référence ou témoignages disponibles ?",
+      "ar": "هل توجد مراجع أو شهادات متاحة ؟",
+      "en": "Are reference contacts or testimonials available?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-10",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Bonnes pratiques pour se préparer efficacement ?",
+      "ar": "ما هي أفضل الممارسات للاستعداد بفعالية ؟",
+      "en": "What are good practices for preparing effectively?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-consommation-services-01",
+      "category": "consommation-services",
+      "sourcePage": 6,
+      "fr": "Quels produits/services exactement ?",
+      "ar": "ما هي المنتجات/الخدمات بالضبط ؟",
+      "en": "What products/services exactly?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-consommation-services-02",
+      "category": "consommation-services",
+      "sourcePage": 6,
+      "fr": "Quels sont les prix et les packs disponibles ?",
+      "ar": "ما هي الأسعار والباقات المتوفرة ؟",
+      "en": "What prices and packages are available?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-consommation-services-03",
+      "category": "consommation-services",
+      "sourcePage": 6,
+      "fr": "Y a-t-il une garantie ou un service après-vente ?",
+      "ar": "هل هناك ضمان أو خدمة ما بعد البيع ؟",
+      "en": "Is there a warranty or after-sales service?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-consommation-services-04",
+      "category": "consommation-services",
+      "sourcePage": 6,
+      "fr": "Quels moyens de paiement acceptez-vous ?",
+      "ar": "ما هي طرق الدفع التي تقبلونها ؟",
+      "en": "What payment methods do you accept?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-consommation-services-05",
+      "category": "consommation-services",
+      "sourcePage": 6,
+      "fr": "Livraison possible ? Délais et frais ?",
+      "ar": "هل التوصيل متاح ؟ وما هي المدة والتكاليف ؟",
+      "en": "Is delivery possible? What are the time frames and fees?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-consommation-services-06",
+      "category": "consommation-services",
+      "sourcePage": 7,
+      "fr": "Politique de retour/échange ?",
+      "ar": "ما هي سياسة الاسترجاع/التبديل ؟",
+      "en": "What is the return/exchange policy?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-consommation-services-07",
+      "category": "consommation-services",
+      "sourcePage": 7,
+      "fr": "Y a-t-il des réductions (étudiants, volume) ?",
+      "ar": "هل توجد تخفيضات (طلاب، كمية) ؟",
+      "en": "Are there discounts (students, volume)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-consommation-services-08",
+      "category": "consommation-services",
+      "sourcePage": 7,
+      "fr": "Peut-on tester/démonstration avant d’acheter ?",
+      "ar": "هل يمكن التجربة/العرض قبل الشراء ؟",
+      "en": "Can you try it / get a demonstration before buying?",
+      "addedBy": {
+        "en": "site"
+      },
+      "review": [
+        "Printed this way in the PDF; the sentence is not grammatical. Say “Peut-on tester le produit ou avoir une démonstration avant d’acheter ?”."
+      ]
+    },
+    {
+      "id": "eoq-consommation-services-09",
+      "category": "consommation-services",
+      "sourcePage": 7,
+      "fr": "Où consulter les avis clients ?",
+      "ar": "أين يمكن الاطلاع على آراء العملاء ؟",
+      "en": "Where can you read customer reviews?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-consommation-services-10",
+      "category": "consommation-services",
+      "sourcePage": 7,
+      "fr": "Qui contacter pour un devis personnalisé ?",
+      "ar": "من يمكن الاتصال به للحصول على عرض أسعار خاص ؟",
+      "en": "Who should I contact for a personalized quote?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-nouveau-quartier-01",
+      "category": "nouveau-quartier",
+      "sourcePage": 7,
+      "fr": "Quels commerces essentiels sont à proximité ?",
+      "ar": "ما هي المتاجر الأساسية القريبة ؟",
+      "en": "Which essential shops are nearby?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-nouveau-quartier-02",
+      "category": "nouveau-quartier",
+      "sourcePage": 7,
+      "fr": "Comment est l’ambiance et la sécurité du quartier ?",
+      "ar": "كيف هي الأجواء والأمن في الحي ؟",
+      "en": "What are the atmosphere and safety of the neighbourhood like?",
+      "addedBy": {
+        "en": "site"
+      },
+      "review": [
+        "Singular verb with two subjects; kept as printed."
+      ]
+    },
+    {
+      "id": "eoq-nouveau-quartier-03",
+      "category": "nouveau-quartier",
+      "sourcePage": 7,
+      "fr": "Parcs, bibliothèques, centres communautaires à recommander ?",
+      "ar": "هل توجد حدائق، مكتبات، مراكز مجتمعية ينصح بها ؟",
+      "en": "Any parks, libraries or community centres to recommend?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-nouveau-quartier-04",
+      "category": "nouveau-quartier",
+      "sourcePage": 7,
+      "fr": "Écoles, garderies, médecins près d’ici ?",
+      "ar": "هل هناك مدارس، حضانات، أطباء قريبون من هنا ؟",
+      "en": "Are there schools, daycares or doctors near here?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-nouveau-quartier-05",
+      "category": "nouveau-quartier",
+      "sourcePage": 7,
+      "fr": "Événements locaux (marchés, fêtes, activités) ?",
+      "ar": "هل توجد فعاليات محلية (أسواق، احتفالات، أنشطة) ؟",
+      "en": "Are there local events (markets, festivals, activities)?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-nouveau-quartier-06",
+      "category": "nouveau-quartier",
+      "sourcePage": 7,
+      "fr": "Lignes de bus/métro les plus pratiques ?",
+      "ar": "ما هي خطوط الحافلات/المترو الأكثر ملاءمة ؟",
+      "en": "Which bus/metro lines are the most convenient?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-nouveau-quartier-07",
+      "category": "nouveau-quartier",
+      "sourcePage": 7,
+      "fr": "Stationnement résidentiel : règles et coûts ?",
+      "ar": "مواقف السيارات السكنية : ما هي القواعد والتكاليف ؟",
+      "en": "Residential parking: what are the rules and costs?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-nouveau-quartier-08",
+      "category": "nouveau-quartier",
+      "sourcePage": 7,
+      "fr": "Groupes ou pages locales pour s’informer ?",
+      "ar": "هل توجد مجموعات أو صفحات محلية للحصول على المعلومات ؟",
+      "en": "Are there local groups or pages for getting information?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-nouveau-quartier-09",
+      "category": "nouveau-quartier",
+      "sourcePage": 8,
+      "fr": "Services municipaux (déchets, neige) : comment ça marche ?",
+      "ar": "الخدمات البلدية (النفايات، الثلوج) : كيف تعمل ؟",
+      "en": "Municipal services (waste, snow): how do they work?",
+      "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-nouveau-quartier-10",
+      "category": "nouveau-quartier",
+      "sourcePage": 8,
+      "fr": "Un “bon plan” de voisin à partager ?",
+      "ar": "هل لديك نصيحة أو مكان مفضل كجيران لتشاركه ؟",
+      "en": "A neighbour's \"good tip\" to share?",
+      "addedBy": {
+        "en": "site"
+      }
+    }
+  ]
+}

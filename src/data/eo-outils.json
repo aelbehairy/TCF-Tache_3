@@ -1,0 +1,1316 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "TCF Canada — Expression orale, Tâche 3 : outils",
+    "source": {
+      "author": "TODO: author name (the PDF names no author)",
+      "work": "outil orale .pdf",
+      "note": "Source PDF provided by the user (5 pages). The French templates, titles and hints are the PDF’s text; the Arabic translations, the Arabic and English titles and the “when to use it” explanations were added by this site."
+    },
+    "addedBy": {
+      "ar": "site",
+      "en": "site"
+    },
+    "review": [
+      "Section numbers in the PDF jump from 1 to 7; the other sections have no number."
+    ]
+  },
+  "sections": [
+    {
+      "id": "introduction",
+      "fr": "INTRODUCTION DU SUJET – ORAL",
+      "hint": "(ton naturel, calme)",
+      "hintAr": "(نبرة طبيعية وهادئة)",
+      "ar": "مقدمة الموضوع",
+      "en": "Introducing the topic",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      },
+      "sourcePage": 1,
+      "review": [
+        "Printed with the number 1 in the PDF; “Donner son opinion” has no number.",
+        "Template 6 (p. 1): two double spaces removed."
+      ],
+      "templates": [
+        {
+          "id": "eot-introduction-01",
+          "sourcePage": 1,
+          "fr": "Alors, aujourd’hui, on parle d’un sujet qui fait beaucoup discuter, surtout dans les médias et sur les réseaux sociaux.",
+          "translation": {
+            "ar": "حسنًا، نتحدث اليوم عن موضوع يثير الكثير من الجدل، وخاصةً في وسائل الإعلام وعلى شبكات التواصل الاجتماعي.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لبدء الكلام بنبرة طبيعية عن موضوع منتشر في الإعلام ووسائل التواصل.",
+          "en": "Opens naturally when the topic is all over the media and social networks.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-introduction-02",
+          "sourcePage": 1,
+          "fr": "C’est un thème qu’on entend souvent ces derniers temps, parce qu’il concerne directement notre vie quotidienne.",
+          "translation": {
+            "ar": "إنه موضوع نسمع عنه كثيرًا في الآونة الأخيرة، لأنه يمسّ حياتنا اليومية مباشرةً.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للربط بين الموضوع والحياة اليومية.",
+          "en": "Links the topic to everyday life.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-introduction-03",
+          "sourcePage": 1,
+          "fr": "Personnellement, je trouve que c’est un sujet très actuel, et beaucoup de gens n’ont pas la même opinion à ce propos.",
+          "translation": {
+            "ar": "شخصيًا، أجد أنه موضوع راهن جدًا، وكثير من الناس لا يتفقون في الرأي بشأنه.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للدلالة على أن الموضوع راهن ويختلف الناس حوله.",
+          "en": "Shows the topic is current and divides opinion.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-introduction-04",
+          "sourcePage": 1,
+          "fr": "On parle de plus en plus de cette question, notamment parce qu’elle a un impact sur notre manière de vivre.",
+          "translation": {
+            "ar": "يزداد الحديث عن هذه المسألة يومًا بعد يوم، ولا سيما لأن لها تأثيرًا في طريقة عيشنا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للإشارة إلى تزايد الاهتمام بالموضوع وتأثيره في نمط العيش.",
+          "en": "Says interest in the topic is growing because it affects how we live.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-introduction-05",
+          "sourcePage": 1,
+          "fr": "C’est un sujet qui revient souvent dans les discussions, que ce soit entre amis, en famille ou au travail.",
+          "translation": {
+            "ar": "إنه موضوع يتكرر كثيرًا في النقاشات، سواء بين الأصدقاء أو في العائلة أو في العمل.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لتقديم موضوع مألوف في أحاديث الأصدقاء أو العائلة أو العمل.",
+          "en": "Introduces a familiar topic among friends, family or colleagues.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-introduction-06",
+          "sourcePage": 1,
+          "fr": "Aujourd’hui, je pense que ce thème touche beaucoup de personnes.",
+          "translation": {
+            "ar": "أعتقد أن هذا الموضوع يمسّ اليوم كثيرًا من الناس.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لبداية بسيطة تبرز أن كثيرين معنيون بالموضوع.",
+          "en": "A simple opening: many people are affected.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-introduction-07",
+          "sourcePage": 1,
+          "fr": "Alors, ce sujet est assez important, car il concerne différentes catégories de la population.",
+          "translation": {
+            "ar": "حسنًا، هذا الموضوع مهم إلى حد ما، لأنه يخص فئات مختلفة من السكان.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "حين يمس الموضوع فئات مختلفة من الناس.",
+          "en": "When the topic concerns different groups of people.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-introduction-08",
+          "sourcePage": 1,
+          "fr": "C’est un thème intéressant, puisqu’il a des conséquences à la fois positives et négatives.",
+          "translation": {
+            "ar": "إنه موضوع مثير للاهتمام، لأن له نتائج إيجابية وسلبية في آن واحد.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للتمهيد لنقاش متوازن بين الإيجابيات والسلبيات.",
+          "en": "Prepares a balanced discussion of pros and cons.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-introduction-09",
+          "sourcePage": 1,
+          "fr": "Ce sujet est très présent dans notre société actuelle.",
+          "translation": {
+            "ar": "هذا الموضوع حاضر بقوة في مجتمعنا الحالي.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "جملة قصيرة وآمنة تصلح لأي موضوع تقريبًا.",
+          "en": "Short, safe opener for almost any topic.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-introduction-10",
+          "sourcePage": 1,
+          "fr": "Je vais vous parler d’un sujet qui suscite beaucoup d’avis différents.",
+          "translation": {
+            "ar": "سأحدثكم عن موضوع يثير الكثير من الآراء المختلفة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للإعلان صراحةً عن موضوع تتعدد فيه الآراء.",
+          "en": "Announces openly that opinions differ.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        }
+      ]
+    },
+    {
+      "id": "opinion",
+      "fr": "DONNER SON OPINION",
+      "hint": "(10 modèles)",
+      "hintAr": "(10 نماذج)",
+      "ar": "إبداء الرأي",
+      "en": "Giving your opinion",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      },
+      "sourcePage": 1,
+      "review": [
+        "The PDF announces “10 modèles” but lists only 9. The tenth was not invented."
+      ],
+      "templates": [
+        {
+          "id": "eot-opinion-01",
+          "sourcePage": 1,
+          "fr": "Pour ma part, je pense que cette question mérite une analyse approfondie avant de prendre position.",
+          "translation": {
+            "ar": "من جهتي، أعتقد أن هذه المسألة تستحق تحليلًا معمقًا قبل اتخاذ موقف.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لإبداء رأي حذر قبل اتخاذ موقف.",
+          "en": "A cautious opinion before taking a side.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-opinion-02",
+          "sourcePage": 1,
+          "fr": "À mon avis, cette réalité présente plus d’avantages que d’inconvénients lorsqu’elle est bien encadrée.",
+          "translation": {
+            "ar": "في رأيي، لهذا الواقع مزايا أكثر من العيوب عندما يكون منظمًا جيدًا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لتأييد مشروط: الإيجابيات أكثر إذا وُجد إطار منظم.",
+          "en": "Conditional support: more pros than cons if well regulated.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-opinion-03",
+          "sourcePage": 2,
+          "fr": "Personnellement, je suis plutôt favorable à cette idée, car elle apporte plusieurs bénéfices.",
+          "translation": {
+            "ar": "شخصيًا، أميل إلى تأييد هذه الفكرة، لأنها تحقق عدة فوائد.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للتعبير عن موافقة واضحة يليها سبب.",
+          "en": "States you are in favour and leads into a reason.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-opinion-04",
+          "sourcePage": 2,
+          "fr": "Il me semble que cette situation peut être positive si elle est utilisée de manière raisonnable.",
+          "translation": {
+            "ar": "يبدو لي أن هذا الوضع يمكن أن يكون إيجابيًا إذا استُخدم بطريقة معقولة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لرأي معتدل يربط الفائدة بالاستخدام المعقول.",
+          "en": "A moderate opinion tied to reasonable use.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-opinion-05",
+          "sourcePage": 2,
+          "fr": "Je considère que ce phénomène joue un rôle important dans la vie des individus.",
+          "translation": {
+            "ar": "أرى أن هذه الظاهرة تؤدي دورًا مهمًا في حياة الأفراد.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للتأكيد على أهمية الظاهرة في حياة الأفراد.",
+          "en": "Stresses how important the phenomenon is for individuals.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-opinion-06",
+          "sourcePage": 2,
+          "fr": "Selon moi, il est essentiel d’adopter une approche équilibrée face à cette question.",
+          "translation": {
+            "ar": "في نظري، من الضروري اعتماد نهج متوازن إزاء هذه المسألة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للدعوة إلى موقف متوازن.",
+          "en": "Calls for a balanced approach.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-opinion-07",
+          "sourcePage": 2,
+          "fr": "De mon point de vue, cette pratique peut être bénéfique à condition de respecter certaines limites.",
+          "translation": {
+            "ar": "من وجهة نظري، يمكن أن تكون هذه الممارسة مفيدة بشرط احترام حدود معينة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لموافقة مشروطة باحترام حدود معينة.",
+          "en": "Agrees, provided certain limits are respected.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-opinion-08",
+          "sourcePage": 2,
+          "fr": "À titre personnel, je pense que cette réalité répond à des besoins actuels.",
+          "translation": {
+            "ar": "على الصعيد الشخصي، أعتقد أن هذا الواقع يلبي احتياجات راهنة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لتبرير الظاهرة بأنها تلبي حاجات حالية.",
+          "en": "Justifies the practice by current needs.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-opinion-09",
+          "sourcePage": 2,
+          "fr": "Il me paraît évident que cette situation peut avoir des effets positifs sur le long terme.",
+          "translation": {
+            "ar": "يبدو لي واضحًا أن هذا الوضع يمكن أن تكون له آثار إيجابية على المدى الطويل.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للتعبير عن رأي واثق بشأن الأثر بعيد المدى.",
+          "en": "A confident view about long-term effects.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nuancer",
+      "fr": "NUANCER",
+      "hint": "(10 modèles)",
+      "hintAr": "(10 نماذج)",
+      "ar": "التلطيف والتوازن",
+      "en": "Nuancing",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      },
+      "sourcePage": 2,
+      "review": [
+        "Numbered 7 in the PDF, directly after the unnumbered “Donner son opinion”: numbers 2 to 6 do not appear. It comes before the first argument in the PDF; that order is kept. In a real answer you may prefer to nuance after your arguments."
+      ],
+      "templates": [
+        {
+          "id": "eot-nuancer-01",
+          "sourcePage": 2,
+          "fr": "Cependant, il est important de reconnaître certains inconvénients.",
+          "translation": {
+            "ar": "ومع ذلك، من المهم الاعتراف ببعض العيوب.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للانتقال من التأييد إلى ذكر العيوب.",
+          "en": "Moves from support to the drawbacks.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-nuancer-02",
+          "sourcePage": 2,
+          "fr": "Toutefois, cette situation peut poser des problèmes si elle est mal utilisée.",
+          "translation": {
+            "ar": "غير أن هذا الوضع قد يسبب مشكلات إذا أسيء استخدامه.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للتحذير من سوء الاستخدام.",
+          "en": "Warns about misuse.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-nuancer-03",
+          "sourcePage": 2,
+          "fr": "Néanmoins, certains aspects négatifs ne doivent pas être ignorés.",
+          "translation": {
+            "ar": "ومع ذلك، لا ينبغي تجاهل بعض الجوانب السلبية.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للتذكير بأن السلبيات لا ينبغي تجاهلها.",
+          "en": "Reminds the listener not to ignore the downsides.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-nuancer-04",
+          "sourcePage": 2,
+          "fr": "Il est vrai que cette réalité présente des limites.",
+          "translation": {
+            "ar": "صحيح أن لهذا الواقع حدودًا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للاعتراف بحدود الفكرة بلطف.",
+          "en": "Gently concedes limits.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-nuancer-05",
+          "sourcePage": 2,
+          "fr": "Malgré ces avantages, certains risques existent.",
+          "translation": {
+            "ar": "على الرغم من هذه المزايا، توجد بعض المخاطر.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للتنازل جزئيًا بعد ذكر المزايا.",
+          "en": "Concedes risks after listing advantages.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-nuancer-06",
+          "sourcePage": 2,
+          "fr": "Cependant, tout dépend de la manière dont cette pratique est appliquée.",
+          "translation": {
+            "ar": "ومع ذلك، كل شيء يتوقف على طريقة تطبيق هذه الممارسة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للقول إن النتيجة تتوقف على طريقة التطبيق.",
+          "en": "Says the result depends on how it is applied.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-nuancer-07",
+          "sourcePage": 2,
+          "fr": "Toutefois, un manque de contrôle peut entraîner des effets négatifs.",
+          "translation": {
+            "ar": "غير أن نقص الرقابة قد يؤدي إلى آثار سلبية.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لربط المشكلة بغياب الرقابة.",
+          "en": "Links the problem to a lack of control.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-nuancer-08",
+          "sourcePage": 2,
+          "fr": "Il faut reconnaître que cette situation n’est pas parfaite.",
+          "translation": {
+            "ar": "يجب الاعتراف بأن هذا الوضع ليس مثاليًا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للاعتراف ببساطة بأن الوضع ليس مثاليًا.",
+          "en": "Simply admits the situation is not perfect.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-nuancer-09",
+          "sourcePage": 2,
+          "fr": "Néanmoins, ces inconvénients peuvent être réduits.",
+          "translation": {
+            "ar": "ومع ذلك، يمكن الحد من هذه العيوب.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لتخفيف أثر العيوب بالقول إنه يمكن الحد منها.",
+          "en": "Softens the drawbacks: they can be reduced.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-nuancer-10",
+          "sourcePage": 2,
+          "fr": "Cependant, une utilisation excessive peut poser problème.",
+          "translation": {
+            "ar": "ومع ذلك، قد يسبب الاستخدام المفرط مشكلة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للتحذير من الإفراط.",
+          "en": "Warns against excess.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        }
+      ]
+    },
+    {
+      "id": "premier-argument",
+      "fr": "PREMIER ARGUMENT – ORAL",
+      "hint": "(début clair)",
+      "hintAr": "(بداية واضحة)",
+      "ar": "الحجة الأولى",
+      "en": "First argument",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      },
+      "sourcePage": 3,
+      "review": [
+        "This section is present in the PDF (page 3, 10 templates), although the numbering jump suggests a missing part."
+      ],
+      "templates": [
+        {
+          "id": "eot-premier-argument-01",
+          "sourcePage": 3,
+          "fr": "Tout d’abord, il y a un point très important à souligner.",
+          "translation": {
+            "ar": "بدايةً، هناك نقطة مهمة جدًا ينبغي التشديد عليها.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لافتتاح الحجة الأولى والتشديد على أهميتها.",
+          "en": "Opens the first argument and stresses its importance.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-premier-argument-02",
+          "sourcePage": 3,
+          "fr": "Premièrement, ça permet d’améliorer certains aspects de la vie.",
+          "translation": {
+            "ar": "أولًا، يتيح ذلك تحسين بعض جوانب الحياة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لبدء حجة عن تحسين جانب من الحياة.",
+          "en": "Starts an argument about improving some part of life.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-premier-argument-03",
+          "sourcePage": 3,
+          "fr": "D’abord, il faut dire que cette situation a plusieurs avantages.",
+          "translation": {
+            "ar": "أولًا، يجب القول إن لهذا الوضع عدة مزايا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للإعلان عن عدة مزايا قبل تفصيلها.",
+          "en": "Announces several advantages before detailing them.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-premier-argument-04",
+          "sourcePage": 3,
+          "fr": "Le premier avantage, c’est que ça aide beaucoup les personnes concernées.",
+          "translation": {
+            "ar": "الميزة الأولى هي أن ذلك يساعد المعنيين كثيرًا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لإبراز الفائدة المباشرة للمعنيين.",
+          "en": "Highlights the direct benefit to those concerned.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-premier-argument-05",
+          "sourcePage": 3,
+          "fr": "En premier lieu, cette pratique peut vraiment être bénéfique.",
+          "translation": {
+            "ar": "في المقام الأول، يمكن أن تكون هذه الممارسة مفيدة حقًا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لبداية رسمية نوعًا ما لحجة إيجابية.",
+          "en": "A slightly more formal start to a positive argument.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-premier-argument-06",
+          "sourcePage": 3,
+          "fr": "Ce qui est intéressant, c’est que cela permet de se développer.",
+          "translation": {
+            "ar": "المثير للاهتمام هو أن ذلك يتيح للمرء أن يتطور.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لجذب الانتباه إلى فكرة التطور.",
+          "en": "Draws attention to the idea of growth.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-premier-argument-07",
+          "sourcePage": 3,
+          "fr": "Tout d’abord, cette situation joue un rôle important.",
+          "translation": {
+            "ar": "بدايةً، يؤدي هذا الوضع دورًا مهمًا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لافتتاح عام يليه شرح للدور.",
+          "en": "A general opening; follow it with the role you mean.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-premier-argument-08",
+          "sourcePage": 3,
+          "fr": "Un premier point positif, c’est l’impact sur le quotidien.",
+          "translation": {
+            "ar": "أول نقطة إيجابية هي الأثر في الحياة اليومية.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "حين تتعلق الحجة بالحياة اليومية.",
+          "en": "When the argument is about daily life.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-premier-argument-09",
+          "sourcePage": 3,
+          "fr": "D’abord, on peut dire que cette réalité est utile.",
+          "translation": {
+            "ar": "أولًا، يمكن القول إن هذا الواقع مفيد.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لحجة بسيطة عن الفائدة.",
+          "en": "A simple argument about usefulness.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-premier-argument-10",
+          "sourcePage": 3,
+          "fr": "Le premier aspect positif concerne le développement personnel.",
+          "translation": {
+            "ar": "الجانب الإيجابي الأول يتعلق بالتطور الشخصي.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "حين تتعلق الحجة بالنمو الشخصي.",
+          "en": "When the argument is about personal development.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deuxieme-argument",
+      "fr": "DEUXIÈME ARGUMENT – ORAL",
+      "hint": "(enchaînement fluide)",
+      "hintAr": "(انتقال سلس)",
+      "ar": "الحجة الثانية",
+      "en": "Second argument",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      },
+      "sourcePage": 3,
+      "review": [
+        "Template 10 starts with “Enfin”: use it only for your last point."
+      ],
+      "templates": [
+        {
+          "id": "eot-deuxieme-argument-01",
+          "sourcePage": 3,
+          "fr": "Ensuite, il y a un autre point important à mentionner.",
+          "translation": {
+            "ar": "ثم هناك نقطة مهمة أخرى ينبغي ذكرها.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للانتقال إلى فكرة ثانية.",
+          "en": "Moves on to a second idea.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-deuxieme-argument-02",
+          "sourcePage": 3,
+          "fr": "De plus, cette situation a aussi des effets positifs sur les relations.",
+          "translation": {
+            "ar": "وعلاوةً على ذلك، لهذا الوضع أيضًا آثار إيجابية في العلاقات.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لإضافة حجة عن العلاقات.",
+          "en": "Adds an argument about relationships.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-deuxieme-argument-03",
+          "sourcePage": 3,
+          "fr": "Un autre avantage, c’est que ça favorise les échanges.",
+          "translation": {
+            "ar": "ومن المزايا الأخرى أن ذلك يشجع على التبادل بين الناس.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لإضافة ميزة تتعلق بالتبادل بين الناس.",
+          "en": "Adds an advantage about exchanges between people.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-deuxieme-argument-04",
+          "sourcePage": 3,
+          "fr": "Par ailleurs, cela permet de mieux communiquer avec les autres.",
+          "translation": {
+            "ar": "ومن ناحية أخرى، يتيح ذلك التواصل مع الآخرين بشكل أفضل.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لإضافة حجة عن التواصل.",
+          "en": "Adds an argument about communication.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-deuxieme-argument-05",
+          "sourcePage": 3,
+          "fr": "Il y a aussi le fait que cette pratique rapproche les gens.",
+          "translation": {
+            "ar": "وهناك أيضًا كون هذه الممارسة تقرّب بين الناس.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لإبراز التقارب بين الناس.",
+          "en": "Highlights how it brings people together.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-deuxieme-argument-06",
+          "sourcePage": 3,
+          "fr": "En plus, cette réalité peut améliorer l’ambiance générale.",
+          "translation": {
+            "ar": "وبالإضافة إلى ذلك، يمكن لهذا الواقع أن يحسّن الأجواء العامة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لإضافة سريعة عن تحسين الأجواء.",
+          "en": "A quick addition about a better atmosphere.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-deuxieme-argument-07",
+          "sourcePage": 3,
+          "fr": "Un deuxième point positif concerne l’aspect social.",
+          "translation": {
+            "ar": "نقطة إيجابية ثانية تتعلق بالجانب الاجتماعي.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للإعلان بوضوح عن حجة اجتماعية.",
+          "en": "Clearly announces a social argument.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-deuxieme-argument-08",
+          "sourcePage": 3,
+          "fr": "Ensuite, on peut parler de l’impact sur la vie sociale.",
+          "translation": {
+            "ar": "ثم يمكن الحديث عن الأثر في الحياة الاجتماعية.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لفتح الحديث عن الأثر الاجتماعي.",
+          "en": "Opens the subject of social impact.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-deuxieme-argument-09",
+          "sourcePage": 4,
+          "fr": "De plus, ça aide à créer des liens.",
+          "translation": {
+            "ar": "وعلاوةً على ذلك، يساعد ذلك على بناء الروابط.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لحجة قصيرة عن بناء الروابط.",
+          "en": "A short argument about building bonds.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-deuxieme-argument-10",
+          "sourcePage": 4,
+          "fr": "Enfin, cette situation favorise une meilleure coopération.",
+          "translation": {
+            "ar": "وأخيرًا، يشجع هذا الوضع على تعاون أفضل.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لآخر حجة في السلسلة، عن التعاون.",
+          "en": "Last argument in a series, about cooperation.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        }
+      ]
+    },
+    {
+      "id": "exemple",
+      "fr": "DONNER UN EXEMPLE – ORAL",
+      "hint": "(simple et sûr)",
+      "hintAr": "(بسيط ومضمون)",
+      "ar": "إعطاء مثال",
+      "en": "Giving an example",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      },
+      "sourcePage": 4,
+      "review": [],
+      "templates": [
+        {
+          "id": "eot-exemple-01",
+          "sourcePage": 4,
+          "fr": "Par exemple, dans la vie quotidienne, on voit souvent ce genre de situation.",
+          "translation": {
+            "ar": "على سبيل المثال، نرى كثيرًا هذا النوع من المواقف في الحياة اليومية.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لمثال عام من الحياة اليومية.",
+          "en": "A general example from daily life.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-exemple-02",
+          "sourcePage": 4,
+          "fr": "C’est le cas, par exemple, quand on observe le comportement des gens.",
+          "translation": {
+            "ar": "هذا هو الحال، مثلًا، عندما نلاحظ سلوك الناس.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "حين يعتمد المثال على سلوك الناس.",
+          "en": "When the example relies on how people behave.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-exemple-03",
+          "sourcePage": 4,
+          "fr": "On peut prendre un exemple très simple.",
+          "translation": {
+            "ar": "يمكن أن نأخذ مثالًا بسيطًا جدًا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للتمهيد لمثال تذكره مباشرة بعدها.",
+          "en": "Introduces an example you give right after.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-exemple-04",
+          "sourcePage": 4,
+          "fr": "Dans la pratique, ça se voit assez facilement.",
+          "translation": {
+            "ar": "عمليًا، يمكن ملاحظة ذلك بسهولة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للقول إن الأمر ملاحظ في الواقع.",
+          "en": "Says it is easy to see in practice.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-exemple-05",
+          "sourcePage": 4,
+          "fr": "Par exemple, beaucoup de personnes vivent cette situation.",
+          "translation": {
+            "ar": "على سبيل المثال، يعيش كثير من الناس هذا الوضع.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لمثال عن تجربة يعيشها كثيرون.",
+          "en": "An example many people live through.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-exemple-06",
+          "sourcePage": 4,
+          "fr": "On le remarque surtout dans certaines situations.",
+          "translation": {
+            "ar": "نلاحظ ذلك خصوصًا في بعض المواقف.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لتقييد المثال بمواقف معينة.",
+          "en": "Limits the example to certain situations.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-exemple-07",
+          "sourcePage": 4,
+          "fr": "C’est quelque chose qu’on observe régulièrement.",
+          "translation": {
+            "ar": "إنه أمر نلاحظه بانتظام.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للتأكيد على تكرار الظاهرة.",
+          "en": "Stresses that it happens regularly.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-exemple-08",
+          "sourcePage": 4,
+          "fr": "Par exemple, dans certains contextes, cela fonctionne très bien.",
+          "translation": {
+            "ar": "على سبيل المثال، ينجح ذلك جيدًا في بعض السياقات.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لإظهار نجاح الفكرة في سياق محدد.",
+          "en": "Shows that it works in a given context.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-exemple-09",
+          "sourcePage": 4,
+          "fr": "On peut le constater dans la vie de tous les jours.",
+          "translation": {
+            "ar": "يمكن ملاحظة ذلك في حياتنا اليومية.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للاستشهاد بالحياة اليومية.",
+          "en": "Appeals to everyday life.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-exemple-10",
+          "sourcePage": 4,
+          "fr": "C’est un exemple parmi beaucoup d’autres.",
+          "translation": {
+            "ar": "هذا مثال من بين أمثلة كثيرة أخرى.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لإنهاء المثال والعودة إلى الفكرة.",
+          "en": "Closes the example and returns to the idea.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "fr": "CONCLUSION – ORAL",
+      "hint": "(calme et claire)",
+      "hintAr": "(هادئة وواضحة)",
+      "ar": "الخاتمة",
+      "en": "Conclusion",
+      "addedBy": {
+        "ar": "site",
+        "en": "site"
+      },
+      "sourcePage": 4,
+      "review": [],
+      "templates": [
+        {
+          "id": "eot-conclusion-01",
+          "sourcePage": 4,
+          "fr": "Pour conclure, je dirais que c’est globalement une bonne chose.",
+          "translation": {
+            "ar": "ختامًا، أقول إنه أمر جيد بوجه عام.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لخاتمة إيجابية بوجه عام.",
+          "en": "A broadly positive ending.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-conclusion-02",
+          "sourcePage": 4,
+          "fr": "En résumé, les avantages sont plus nombreux que les inconvénients.",
+          "translation": {
+            "ar": "خلاصة القول، المزايا أكثر من العيوب.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لتلخيص الموازنة لصالح المزايا.",
+          "en": "Sums up in favour of the advantages.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-conclusion-03",
+          "sourcePage": 4,
+          "fr": "Donc, à mon avis, il faut trouver un équilibre.",
+          "translation": {
+            "ar": "إذن، في رأيي، يجب إيجاد توازن.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لخاتمة متوازنة برأي شخصي.",
+          "en": "A balanced ending with a personal view.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-conclusion-04",
+          "sourcePage": 4,
+          "fr": "Pour finir, tout dépend de la manière dont on utilise cette pratique.",
+          "translation": {
+            "ar": "وفي النهاية، كل شيء يتوقف على طريقة استخدام هذه الممارسة.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لخاتمة مشروطة بطريقة الاستخدام.",
+          "en": "Ends by saying it depends on use.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-conclusion-05",
+          "sourcePage": 4,
+          "fr": "En conclusion, c’est une solution intéressante si elle est bien encadrée.",
+          "translation": {
+            "ar": "وفي الختام، إنه حل مثير للاهتمام إذا كان منظمًا جيدًا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لخاتمة مؤيدة بشرط التنظيم.",
+          "en": "Supportive ending, on condition of regulation.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-conclusion-06",
+          "sourcePage": 4,
+          "fr": "Pour conclure, il faut rester raisonnable.",
+          "translation": {
+            "ar": "ختامًا، يجب أن نبقى معتدلين.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لخاتمة قصيرة تدعو إلى الاعتدال.",
+          "en": "A short ending calling for reason.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-conclusion-07",
+          "sourcePage": 5,
+          "fr": "En résumé, cette situation peut être positive.",
+          "translation": {
+            "ar": "خلاصة القول، يمكن أن يكون هذا الوضع إيجابيًا.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لتلخيص إيجابي حذر.",
+          "en": "A cautious positive summary.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-conclusion-08",
+          "sourcePage": 5,
+          "fr": "Donc, je pense qu’il faut l’utiliser avec modération.",
+          "translation": {
+            "ar": "إذن، أعتقد أنه يجب استخدامه باعتدال.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "للدعوة إلى الاستخدام باعتدال.",
+          "en": "Recommends moderate use.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-conclusion-09",
+          "sourcePage": 5,
+          "fr": "Pour finir, c’est une question d’équilibre.",
+          "translation": {
+            "ar": "وفي النهاية، إنها مسألة توازن.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لخاتمة بسيطة عن التوازن.",
+          "en": "A simple ending about balance.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        },
+        {
+          "id": "eot-conclusion-10",
+          "sourcePage": 5,
+          "fr": "En conclusion, une approche responsable reste la meilleure solution.",
+          "translation": {
+            "ar": "وفي الختام، يبقى النهج المسؤول هو الحل الأفضل.",
+            "addedBy": {
+              "ar": "site"
+            }
+          },
+          "ar": "لخاتمة قوية تدعو إلى المسؤولية.",
+          "en": "A strong ending calling for responsibility.",
+          "addedBy": {
+            "ar": "site",
+            "en": "site"
+          }
+        }
+      ]
+    }
+  ]
+}

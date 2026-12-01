@@ -51,6 +51,105 @@ export interface EvidenceSource {
   covers: string
 }
 
+/* ------------------------------------------------------- speaking sections */
+
+/** Marks text written for this site. Text without a mark comes from the source PDF. */
+export type AddedBy = 'site'
+
+export interface EoSource {
+  author: string
+  work: string
+  note: string
+}
+
+export interface EoLine {
+  id: string
+  fr: string
+  ar: string
+  en: string
+  addedBy: Partial<Record<Lang, AddedBy>>
+}
+
+/** French text with an Arabic translation written for this site. */
+export interface EoSpeech {
+  fr: string
+  ar: string
+  addedBy: { ar: AddedBy }
+}
+
+export interface EoScript {
+  introduction: EoSpeech
+  questions: EoLine[]
+  conclusion: EoSpeech
+}
+
+export interface EoVariant extends EoScript {
+  id: string
+  category: string
+  sourcePage: number
+  sourceRef?: string
+}
+
+export interface EoSubject extends EoScript {
+  id: string
+  number: number
+  category: string
+  alsoIn: string[]
+  /** Question category that fits the topic, when the PDF category's own link does not. */
+  relatedQuestions?: string
+  sourcePage: number
+  sourceRef?: string
+  title: Trilingual & { addedBy: AddedBy }
+  scenario: Trilingual & { addedBy: Partial<Record<Lang, AddedBy>> }
+  variants: EoVariant[]
+  priority?: Priority
+  review: string[]
+}
+
+export interface EoTache2Data {
+  schemaVersion: number
+  meta: {
+    title: string
+    source: EoSource
+    pdfEntries: number
+    review: string[]
+    evidenceCheckedOn: string
+    evidencePolicy: string
+  }
+  categories: (Category & { icon: string; relatedQuestions: string })[]
+  evidenceSources: EvidenceSource[]
+  subjects: EoSubject[]
+}
+
+export interface EoQuestion extends EoLine {
+  category: string
+  sourcePage: number
+  review?: string[]
+}
+
+export interface EoQuestionsData {
+  schemaVersion: number
+  meta: { title: string; source: EoSource; review: string[] }
+  categories: Category[]
+  questions: EoQuestion[]
+}
+
+export interface EoSection extends Trilingual {
+  id: string
+  hint: string
+  hintAr: string
+  sourcePage: number
+  review: string[]
+  /** `translation` renders the French; the line's own `ar` and `en` say when to use it. */
+  templates: (EoLine & { sourcePage: number; translation: { ar: string; addedBy: { ar: AddedBy } } })[]
+}
+
+export interface EoOutilsData {
+  schemaVersion: number
+  meta: { title: string; source: EoSource; review: string[] }
+  sections: EoSection[]
+}
+
 export interface StudyData {
   schemaVersion: number
   meta: {

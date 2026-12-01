@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "validate": "node scripts/validate-data.mjs",
-    "build": "node scripts/validate-data.mjs && tsc -b && vite build",
-    "preview": "vite preview"
+    "validate": "node scripts/validate-data.mjs && node scripts/validate-eo.mjs",
+    "build": "npm run validate && tsc -b && vite build",
+    "preview": "vite preview",
+    "offline": "npm run validate && tsc -b && node scripts/make-offline.mjs",
+    "test:e2e": "npm run build && npm run offline && playwright test"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",
@@ -15,6 +17,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

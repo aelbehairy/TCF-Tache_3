@@ -1,6 +1,19 @@
 # TCF Canada — Tâche 3
 
-A static study site for the TCF Canada writing **Tâche 3**. It has 78 debate topics, each with **POUR** and **CONTRE** arguments written in French. Each argument also has an Arabic and an English explanation that you can show or hide.
+A static study site for TCF Canada, with four sections:
+
+| Section | Address | Data file in `src/data/` |
+| --- | --- | --- |
+| Écrit T3: 78 writing topics | `#/`, `#/topic/<id>` | `topics.json` |
+| Oral T2 — Sujets: 35 role-play subjects | `#/eo-tache2`, `#/eo-tache2/<id or number>` | `eo-tache2.json` |
+| Oral T2 — Questions: 90 all-purpose questions | `#/eo-questions`, `#/eo-questions/<category>` | `eo-questions.json` |
+| Oral T3 — Outils: 69 sentence templates and an answer builder | `#/eo-outils`, `#/eo-outils/<topic id>` | `eo-outils.json` |
+
+The speaking sections load on demand, each with its own data.
+
+## Writing Tâche 3
+
+It has 78 debate topics, each with **POUR** and **CONTRE** arguments written in French. Each argument also has an Arabic and an English explanation that you can show or hide.
 
 Topics, categories and argument ideas come from **Sara Toumi**, *Idées et structure tâche 3 expression écrite TCF Canada* (2025, @SARATOUMITCF). The French wording on the site is paraphrased, and the Arabic and English explanations were written for this site.
 
@@ -15,6 +28,8 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # checks the data, type-checks, and outputs dist/
 npm run preview    # serves dist/ locally
+npm run offline    # writes dist-offline/tcf-canada.html, one file that works without a server
+npm run test:e2e   # browser tests; needs @playwright/test and Google Chrome (see below)
 ```
 
 ## Deploy to GitHub Pages
@@ -30,9 +45,9 @@ Topic links take one of these forms:
 - `…/#/topic/t71-sieste-au-travail` (full topic ID)
 - `…/#/topic/71` (topic number)
 
-## Update the topic data
+## Update the writing topics
 
-All content lives in **`src/data/topics.json`**. Edit that file, then run `npm run validate`. The build runs the same check and stops if it finds a problem.
+The writing content lives in **`src/data/topics.json`**. Edit that file, then run `npm run validate`. The build runs the same check and stops if it finds a problem.
 
 ```jsonc
 {
@@ -71,6 +86,55 @@ The validator enforces these rules:
 
 To add evidence, first add the source to `evidenceSources` with its URL, date and what it covers. Then reference it from the topic.
 
+## Update the speaking data
+
+Run `npm run validate` after editing. Text that this site wrote is marked `"addedBy": "site"` (or `{"ar": "site", "en": "site"}` per language). Text without a mark comes from the source PDF and must stay as printed; write every correction in `review`.
+
+In each file, `meta.source.author` starts with `TODO` because the PDFs name no author. Replace it with the name and the pages will show it instead of "source PDF provided by the user".
+
+**`eo-tache2.json`**
+
+```jsonc
+{
+  "id": "eo2-13-velo-ottawa",          // stable, used in URLs and saved progress. Don't rename it.
+  "number": 13,
+  "category": "transports-mobilite",   // an id in "categories"
+  "alsoIn": [],                        // other categories where the PDF repeats this subject
+  "sourcePage": 10, "sourceRef": "(Partie 6 – Sujet 2)",
+  "title":    { "fr": "…", "ar": "…", "en": "…", "addedBy": "site" },
+  "scenario": { "fr": "…", "ar": "…", "en": "…", "addedBy": { "ar": "site", "en": "site" } },
+  "introduction": { "fr": "…", "ar": "…", "addedBy": { "ar": "site" } },
+  "questions": [ { "id": "eo2-13-velo-ottawa-q1", "fr": "…", "ar": "…", "en": "…", "addedBy": { … } } ],  // 10
+  "conclusion": { "fr": "…", "ar": "…", "addedBy": { "ar": "site" } },
+  "variants": [],                      // same scenario printed again with another script
+  "priority": { … },                   // same format as topics.json
+  "review": []
+}
+```
+
+Each category also has an `icon` (a lucide icon listed in `src/eo/Tache2.tsx`) and `relatedQuestions` (a category id in `eo-questions.json`). A subject can set its own `relatedQuestions` when its topic differs from its PDF category.
+
+**`eo-questions.json`**: `categories` and `questions`, each with `id`, `category`, `sourcePage`, `fr`, `ar` (both from the PDF), `en` (added), and an optional `review`.
+
+**`eo-outils.json`**: `sections` in speech order, each with `id`, `fr`, `hint`, `hintAr`, `ar`, `en`, `sourcePage`, `review` and `templates` (`id`, `sourcePage`, `fr`, its Arabic translation in `translation.ar`, plus `ar`/`en` explanations of when to use it).
+
+**`eo-counts.json`**: totals for the home page. The validator tells you when to change them.
+
+The validator also rejects duplicate IDs, empty text, unknown categories, leftover emoji or invisible characters, and broken lam-alef sequences such as `األ`.
+
+### Speaking priority badges
+
+The rules are the same as for writing. prepmontcfca.com and tcf-canada.ca print the same lists, so they count as one site. The full policy is in `meta.evidencePolicy`.
+
+## Browser tests
+
+```bash
+npm install -D @playwright/test
+npm run test:e2e
+```
+
+The tests run against `dist/` served under `/tcf-canada-tache3/`, and against the offline file opened with `file://`.
+
 ## Saved data
 
-Bookmarks, "Studied" progress, explanation languages and study mode are saved in the browser's `localStorage` under the key `tcf-tache3:v1`. Nothing is sent to a server. The **Sources** page has a button that resets them.
+Bookmarks, "Studied" progress, explanation languages and study mode, plus speaking bookmarks, starred questions, timers and the answer draft (`eo2…`, `eoq…`, `eot…`, `eoBuilder`), are saved in the browser's `localStorage` under the key `tcf-tache3:v1`. Nothing is sent to a server. The **Sources** page has a button that resets them.
