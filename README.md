@@ -6,7 +6,7 @@ A static study site for TCF Canada, with six sections:
 | --- | --- | --- |
 | Écrit T3: 78 writing topics | `#/`, `#/topic/<id>` | `topics.json` |
 | Oral T2 — Sujets: 35 role-play subjects | `#/eo-tache2`, `#/eo-tache2/<id or number>` | `eo-tache2.json` |
-| Oral T2 — Questions: 90 all-purpose questions | `#/eo-questions`, `#/eo-questions/<category>` | `eo-questions.json` |
+| Oral T2 — Questions: 93 all-purpose questions | `#/eo-questions`, `#/eo-questions/<category>` | `eo-questions.json` |
 | Oral T3 — Outils: 69 sentence templates and an answer builder | `#/eo-outils`, `#/eo-outils/<topic id>` | `eo-outils.json` |
 | Lecture: reading answers, 47 tests | `#/exam-lecture`, `#/exam-lecture/<test id>` | `exam-reading.json` |
 | Écoute: listening answers, 47 tests | `#/exam-ecoute`, `#/exam-ecoute/<test id>` | `exam-listening.json` |

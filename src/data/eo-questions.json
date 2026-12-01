@@ -14,7 +14,8 @@
     "review": [
       "The Arabic was retyped from the page images because the text layer breaks lam-alef ligatures and reverses bracketed parts. Every string was then compared letter by letter with the text layer.",
       "Many entries are note-style prompts (“Calendrier (début, fin, vacances) ?”), not full sentences. They are kept as printed; turn them into full questions when you speak.",
-      "The PDF has nine categories; the subjects PDF has twelve. “Sport / Santé”, “Famille / Enfants” and “Préparatifs d’un voyage” have no matching list, so this site links them to the closest one."
+      "The PDF has nine categories; the subjects PDF has twelve. “Sport / Santé”, “Famille / Enfants” and “Préparatifs d’un voyage” have no matching list, so this site links them to the closest one.",
+      "Questions 11 to 13 of “Vie professionnelle / Engagement” are not in the PDF. They turn its prompt “Horaires, flexibilité, télétravail ?” (question 7) into full questions."
     ]
   },
   "categories": [
@@ -886,6 +887,45 @@
       "ar": "ما هي أفضل الممارسات للاستعداد بفعالية ؟",
       "en": "What are good practices for preparing effectively?",
       "addedBy": {
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-11",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Quels sont les horaires de travail ?",
+      "ar": "ما هي مواعيد العمل ؟",
+      "en": "What are the working hours?",
+      "addedBy": {
+        "fr": "site",
+        "ar": "site",
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-12",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Est-ce que les horaires de travail sont flexibles ?",
+      "ar": "هل مواعيد العمل مرنة ؟",
+      "en": "Are the working hours flexible?",
+      "addedBy": {
+        "fr": "site",
+        "ar": "site",
+        "en": "site"
+      }
+    },
+    {
+      "id": "eoq-vie-professionnelle-13",
+      "category": "vie-professionnelle",
+      "sourcePage": 6,
+      "fr": "Est-il possible de télétravailler ?",
+      "ar": "هل من الممكن العمل عن بُعد ؟",
+      "en": "Is it possible to work remotely?",
+      "addedBy": {
+        "fr": "site",
+        "ar": "site",
         "en": "site"
       }
     },

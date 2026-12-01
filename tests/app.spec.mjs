@@ -238,8 +238,8 @@ test('timer announces the end', async ({ page, go }) => {
 
 test('questions: defaults, toggles, direction, search, copy and star', async ({ page, go }) => {
   await go('#/eo-questions')
-  await expect(page.locator('.arg')).toHaveCount(90)
-  await expect(page.locator('.arg .expl [lang=ar]')).toHaveCount(90)
+  await expect(page.locator('.arg')).toHaveCount(93)
+  await expect(page.locator('.arg .expl [lang=ar]')).toHaveCount(93)
   await expect(page.locator('.arg .expl [lang=en]')).toHaveCount(0)
   // The Arabic on screen is exactly the data, right to left.
   expect(await page.locator('.arg .expl [lang=ar]').allTextContents()).toEqual(qs.questions.map((q) => q.ar))
@@ -247,7 +247,7 @@ test('questions: defaults, toggles, direction, search, copy and star', async ({ 
   expect(await dir(page.locator('.arg-fr').first())).toBe('ltr')
   const toggles = page.getByRole('group', { name: 'Show Arabic and English' })
   await toggles.getByRole('button', { name: 'English' }).click()
-  await expect(page.locator('.arg .expl [lang=en]')).toHaveCount(90)
+  await expect(page.locator('.arg .expl [lang=en]')).toHaveCount(93)
   expect(await dir(page.locator('.arg .expl [lang=en]').first())).toBe('ltr')
   await toggles.getByRole('button', { name: 'العربية' }).click()
   await expect(page.locator('.arg .expl [lang=ar]')).toHaveCount(0)
@@ -277,8 +277,8 @@ test('a subject opens only its matching question category, highlighted', async (
   await expect(nav.locator('[aria-current=page]')).toHaveText('Logement')
   await nav.getByRole('link', { name: 'Éducation / Formation' }).click()
   await expect(page.locator('.arg')).toHaveCount(count('education-formation'))
-  await page.getByRole('link', { name: 'Show all 90 questions' }).click()
-  await expect(page.locator('.arg')).toHaveCount(90)
+  await page.getByRole('link', { name: 'Show all 93 questions' }).click()
+  await expect(page.locator('.arg')).toHaveCount(93)
   await expect(page.locator('.is-focus')).toHaveCount(0)
 })
 
