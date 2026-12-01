@@ -145,6 +145,10 @@ The tests run against `dist/` served under `/tcf-canada-tache3/`, and against th
 
 Wrong-answer marks (`src/exams/marks.ts`) are saved in `localStorage` (`tcf_wrong_v1`, `tcf_wrong_state_v1`) and, while one of these tabs is open, synced with a Firebase database. Its address is in the source, so the database rules decide who can read or change the marks. The browser tests replace the database with a fake one.
 
+## Printing
+
+The writing topics and speaking Tâche 2 subjects have print buttons: the list prints every item it currently shows, and a topic or subject page prints that one. French is always printed; the Arabic and English buttons decide which translations are added. ★ marks frequently reported items and easy questions.
+
 ## Saved data
 
 Bookmarks, "Studied" progress, explanation languages and study mode, plus speaking bookmarks, starred questions, timers and the answer draft (`eo2…`, `eoq…`, `eot…`, `eoBuilder`), are saved in the browser's `localStorage` under the key `tcf-tache3:v1`. Nothing is sent to a server. The **Sources** page has a button that resets them.

@@ -9,7 +9,8 @@ import {
   type Prefs,
 } from './lib'
 import { SectionFooter, SectionNav, SectionsSummary, sectionOf } from './sections'
-import { CopyButton, LoadBoundary, PriorityBadge, PriorityPanel, priorityRank, type PrefsApi } from './shared'
+import { CopyButton, LangToggles, LoadBoundary, PriorityBadge, PriorityPanel, priorityRank, type PrefsApi } from './shared'
+import { PrintButton, PrintLine } from './print'
 
 // Each section below ships in its own chunk together with its JSON.
 const EoTache2 = lazy(() => import('./eo/Tache2'))
@@ -229,11 +230,20 @@ function Home(props: {
       {results.length === 0 ? (
         <div className="empty"><p>No topic matches. Try another word, or reset the filters.</p></div>
       ) : (
-        <ul className="card-list">
-          {results.map((t) => (
-            <li key={t.id}><TopicCard topic={t} prefs={prefs} /></li>
-          ))}
-        </ul>
+        <>
+          <div className="print-bar">
+            <PrintButton
+              label={results.length === topics.length ? `Print all ${topics.length} topics` : `Print these topics (${results.length})`}
+              sheet={() => results.map((t) => <TopicSheet key={t.id} topic={t} prefs={prefs} />)}
+            />
+            <LangToggles ar={prefs.showAr} en={prefs.showEn} label="Print with" onChange={({ ar, en }) => api.update({ showAr: ar, showEn: en })} />
+          </div>
+          <ul className="card-list">
+            {results.map((t) => (
+              <li key={t.id}><TopicCard topic={t} prefs={prefs} /></li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   )
@@ -261,6 +271,33 @@ function TopicCard({ topic: t, prefs }: { topic: Topic; prefs: Prefs }) {
   )
 }
 
+const groupLabels = (t: Topic) => t.groupLabels ?? {
+  pour: { fr: 'POUR', ar: 'مع', en: 'FOR' },
+  contre: { fr: 'CONTRE', ar: 'ضد', en: 'AGAINST' },
+}
+
+function TopicSheet({ topic: t, prefs }: { topic: Topic; prefs: Prefs }) {
+  const shown = { showAr: prefs.showAr, showEn: prefs.showEn }
+  const labels = groupLabels(t)
+  return (
+    <article className="ps-item">
+      <p className="ps-cat" lang="fr">{categoryById.get(t.category)!.fr}{t.priority?.type === 'reported' && ' ★'}</p>
+      <h2 lang="fr">{t.number}. {t.title.fr}</h2>
+      {shown.showAr && <p className="ps-title" lang="ar" dir="rtl">{t.title.ar}</p>}
+      {shown.showEn && <p className="ps-title ps-en" lang="en">{t.title.en}</p>}
+      <PrintLine {...t.summary} {...shown} />
+      <div className="ps-columns">
+        {(['pour', 'contre'] as const).map((kind) => (
+          <section key={kind}>
+            <h3 lang="fr">{labels[kind].fr}</h3>
+            <ol>{t[kind].map((a) => <li key={a.id}><PrintLine fr={a.fr} ar={a.ar} en={a.en} {...shown} /></li>)}</ol>
+          </section>
+        ))}
+      </div>
+    </article>
+  )
+}
+
 /* ========================================================== Topic page */
 
 function TopicPage({ topic: t, api }: { topic: Topic; api: PrefsApi }) {
@@ -274,10 +311,7 @@ function TopicPage({ topic: t, api }: { topic: Topic; api: PrefsApi }) {
   const anyLang = prefs.showAr || prefs.showEn
   const studied = prefs.studied.includes(t.id)
   const marked = prefs.bookmarks.includes(t.id)
-  const labels = t.groupLabels ?? {
-    pour: { fr: 'POUR', ar: 'مع', en: 'FOR' },
-    contre: { fr: 'CONTRE', ar: 'ضد', en: 'AGAINST' },
-  }
+  const labels = groupLabels(t)
 
   const toggleReveal = (id: string) =>
     setRevealed((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
@@ -349,6 +383,7 @@ function TopicPage({ topic: t, api }: { topic: Topic; api: PrefsApi }) {
           {studied ? <CheckCircle2 size={18} aria-hidden="true" /> : <Circle size={18} aria-hidden="true" />} {studied ? 'Studied' : 'Mark studied'}
         </button>
         <a className="btn ghost" href={eoBuilderHref(t.id)}><Mic size={18} aria-hidden="true" /> Practise this topic orally</a>
+        <PrintButton label="Print" sheet={() => <TopicSheet topic={t} prefs={prefs} />} />
       </div>
 
       {prefs.studyMode && (

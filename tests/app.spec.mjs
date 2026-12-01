@@ -57,6 +57,41 @@ test('navigation reaches all six sections and the tab shows where you are', asyn
   await expect(page.locator('.section-card')).toHaveCount(6)
 })
 
+test('print: all, filtered or one, with the chosen languages', async ({ page, go }) => {
+  await page.addInitScript(() => { window.__prints = 0; window.print = () => { window.__prints++ } })
+  const items = page.locator('.print-sheet .ps-item')
+  for (const [hash, all, some, list, one] of [
+    ['#/', 'Print all 78 topics', /^Print these topics/, topics, '#/topic/71'],
+    ['#/eo-tache2', 'Print all 35 subjects', /^Print these subjects/, t2.subjects, '#/eo-tache2/8'],
+  ]) {
+    await go(hash)
+    await page.evaluate(() => { window.__prints = 0 })
+    const ar = page.getByRole('button', { name: 'العربية' })
+    if ((await ar.getAttribute('aria-pressed')) === 'false') await ar.click()
+    await page.getByRole('button', { name: all }).click()
+    await expect(items).toHaveCount(list.length)
+    expect(await page.evaluate(() => window.__prints)).toBe(1)
+    const printed = list.flatMap((s) => s.pour ? [...s.pour, ...s.contre] : [s, ...s.variants].flatMap((v) => v.questions)).length
+    await expect(page.locator('.print-sheet li')).toHaveCount(printed)
+    expect(await dir(page.locator('.print-sheet [lang=ar]').first())).toBe('rtl')
+    await expect(page.locator('.print-sheet')).toBeHidden()
+    await page.emulateMedia({ media: 'print' })
+    await expect(page.locator('.print-sheet')).toBeVisible()
+    await expect(page.locator('#root')).toBeHidden()
+    await page.emulateMedia({ media: null })
+    // Any action removes the sheet; without Arabic nothing Arabic is printed.
+    await ar.click()
+    await expect(items).toHaveCount(0)
+    await page.getByRole('button', { name: 'Priority' }).first().click()
+    await page.getByRole('button', { name: some }).click()
+    await expect(items).toHaveCount(list.filter((s) => s.priority).length)
+    await expect(page.locator('.print-sheet [lang=ar]')).toHaveCount(0)
+    await page.goto(page.url().split('#')[0] + one)
+    await page.getByRole('button', { name: 'Print', exact: true }).click()
+    await expect(items).toHaveCount(1)
+  }
+})
+
 test('direct links work, including unknown ids', async ({ page, go }) => {
   await go('#/eo-tache2/eo2-13-velo-ottawa')
   await expect(page.locator('h1')).toHaveText('Se déplacer à vélo à Ottawa')

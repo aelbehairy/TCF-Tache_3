@@ -7,6 +7,7 @@ import {
 import raw from '../data/eo-tache2.json'
 import { eo2Href, eoQuestionsHref, normalize, searchIndex } from '../lib'
 import { CopyButton, CountdownTimer, LangToggles, PriorityBadge, PriorityPanel, priorityRank, sourceCredit, Translations, type PrefsApi } from '../shared'
+import { PrintButton, PrintLine } from '../print'
 import type { EoScript, EoSubject, EoTache2Data } from '../types'
 
 const data = raw as unknown as EoTache2Data
@@ -155,9 +156,18 @@ function Overview(props: {
       {results.length === 0 ? (
         <div className="empty"><p>No subject matches. Try another word, or reset the filters.</p></div>
       ) : (
-        <ul className="card-list">
-          {results.map((s) => <li key={s.id}><SubjectCard subject={s} api={api} /></li>)}
-        </ul>
+        <>
+          <div className="print-bar">
+            <PrintButton
+              label={results.length === subjects.length ? `Print all ${subjects.length} subjects` : `Print these subjects (${results.length})`}
+              sheet={() => results.map((s) => <SubjectSheet key={s.id} subject={s} api={api} />)}
+            />
+            <LangToggles ar={prefs.eo2ShowAr} en={prefs.eo2ShowEn} label="Print with" onChange={({ ar, en }) => api.update({ eo2ShowAr: ar, eo2ShowEn: en })} />
+          </div>
+          <ul className="card-list">
+            {results.map((s) => <li key={s.id}><SubjectCard subject={s} api={api} /></li>)}
+          </ul>
+        </>
       )}
 
       <section className="review" aria-label="Review notes">
@@ -201,6 +211,29 @@ const easyFirst = (v: EoScript) => [...v.questions.filter((q) => q.easy), ...v.q
 
 const scriptText = (v: EoScript) =>
   [v.introduction.fr, ...easyFirst(v).map((q, i) => `${i + 1}. ${q.fr}`), v.conclusion.fr].join('\n\n')
+
+function SubjectSheet({ subject: s, api: { prefs } }: { subject: EoSubject; api: PrefsApi }) {
+  const shown = { showAr: prefs.eo2ShowAr, showEn: prefs.eo2ShowEn }
+  const scripts: EoScript[] = [s, ...s.variants]
+  return (
+    <article className="ps-item">
+      <p className="ps-cat" lang="fr">{categoryById.get(s.category)!.fr}{s.priority?.type === 'reported' && ' ★'}</p>
+      <h2 lang="fr">{s.number}. {s.title.fr}</h2>
+      {shown.showAr && <p className="ps-title" lang="ar" dir="rtl">{s.title.ar}</p>}
+      <PrintLine fr={<><strong>Sujet :</strong> {s.scenario.fr}</>} ar={s.scenario.ar} en={s.scenario.en} {...shown} />
+      {scripts.map((v, n) => (
+        <section key={n}>
+          {scripts.length > 1 && <h3>Script {n + 1}</h3>}
+          <PrintLine fr={v.introduction.fr} ar={v.introduction.ar} {...shown} />
+          <ol>
+            {easyFirst(v).map((q) => <li key={q.id}><PrintLine fr={<>{q.easy && '★ '}{q.fr}</>} ar={q.ar} en={q.en} {...shown} /></li>)}
+          </ol>
+          <PrintLine fr={v.conclusion.fr} ar={v.conclusion.ar} {...shown} />
+        </section>
+      ))}
+    </article>
+  )
+}
 
 function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi }) {
   const { prefs, update, toggleIn } = api
@@ -265,6 +298,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
           {studied ? <CheckCircle2 size={18} aria-hidden="true" /> : <Circle size={18} aria-hidden="true" />} {studied ? 'Studied' : 'Mark studied'}
         </button>
         <CopyButton text={scriptText(script)} label="Copy introduction, questions and conclusion">Copy whole script</CopyButton>
+        <PrintButton label="Print" sheet={() => <SubjectSheet subject={s} api={api} />} />
       </div>
 
       <CountdownTimer
