@@ -9,13 +9,15 @@
     },
     "addedBy": {
       "en": "site",
-      "categoryNamesArEn": "site"
+      "categoryNamesArEn": "site",
+      "level": "site"
     },
     "review": [
       "The Arabic was retyped from the page images because the text layer breaks lam-alef ligatures and reverses bracketed parts. Every string was then compared letter by letter with the text layer.",
       "Many entries are note-style prompts (“Calendrier (début, fin, vacances) ?”), not full sentences. They are kept as printed; turn them into full questions when you speak.",
       "The PDF has nine categories; the subjects PDF has twelve. “Sport / Santé”, “Famille / Enfants” and “Préparatifs d’un voyage” have no matching list, so this site links them to the closest one.",
-      "Questions 11 to 13 of “Vie professionnelle / Engagement” are not in the PDF. They turn its prompt “Horaires, flexibilité, télétravail ?” (question 7) into full questions."
+      "Questions 11 to 13 of “Vie professionnelle / Engagement” are not in the PDF. They turn its prompt “Horaires, flexibilité, télétravail ?” (question 7) into full questions.",
+      "The CEFR level (A1 to C2) beside each question was added by this site. It estimates the grammar and vocabulary you need to ask the question and understand it; it is not an official rating."
     ]
   },
   "categories": [
@@ -118,6 +120,7 @@
       "fr": "Où est-ce que c’est exactement ?",
       "ar": "أين يقع هذا بالضبط ؟",
       "en": "Where exactly is it?",
+      "level": "A1",
       "addedBy": {
         "en": "site"
       }
@@ -129,6 +132,7 @@
       "fr": "Quels sont les horaires habituels ?",
       "ar": "ما هي الأوقات المعتادة ؟",
       "en": "What are the usual hours?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -140,6 +144,7 @@
       "fr": "Combien ça coûte en moyenne ? Y a-t-il des réductions ?",
       "ar": "كم يبلغ متوسط السعر ؟ وهل هناك تخفيضات ؟",
       "en": "How much does it cost on average? Are there discounts?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -151,6 +156,7 @@
       "fr": "Quels modes de paiement sont acceptés ?",
       "ar": "ما هي طرق الدفع المقبولة ؟",
       "en": "What payment methods are accepted?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -162,6 +168,7 @@
       "fr": "Faut-il réserver à l’avance ?",
       "ar": "هل يجب الحجز مسبقًا ؟",
       "en": "Do you have to book in advance?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -173,6 +180,7 @@
       "fr": "Y a-t-il du stationnement ? Payant ou gratuit ?",
       "ar": "هل هناك موقف سيارات ؟ وهل هو مدفوع أم مجاني ؟",
       "en": "Is there parking? Paid or free?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -184,6 +192,7 @@
       "fr": "Est-ce accessible en transport en commun ?",
       "ar": "هل يمكن الوصول إليه بوسائل النقل العام ؟",
       "en": "Is it accessible by public transport?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -195,6 +204,7 @@
       "fr": "Y a-t-il une application ou un site pour les infos en temps réel ?",
       "ar": "هل يوجد تطبيق أو موقع للحصول على المعلومات في الوقت الحقيقي ؟",
       "en": "Is there an app or website for real-time information?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -206,6 +216,7 @@
       "fr": "Qui contacter en cas de question ou de problème ?",
       "ar": "من يمكنني الاتصال به في حال وجود سؤال أو مشكلة ؟",
       "en": "Who should I contact if there is a question or problem?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -217,6 +228,7 @@
       "fr": "As-tu un conseil pratique pour un(e) nouvel(le) arrivant(e) ?",
       "ar": "هل لديك نصيحة عملية لشخص جديد هنا ؟",
       "en": "Do you have a practical tip for a newcomer?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -228,6 +240,7 @@
       "fr": "Quel est le loyer total (charges incluses) ?",
       "ar": "ما هو إجمالي الإيجار (مع الرسوم) ؟",
       "en": "What is the total rent (utilities included)?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -239,6 +252,7 @@
       "fr": "Quelles charges sont comprises (eau, électricité, internet) ?",
       "ar": "ما هي المصاريف المشمولة (الماء، الكهرباء، الإنترنت) ؟",
       "en": "Which charges are included (water, electricity, internet)?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -250,6 +264,7 @@
       "fr": "Quel est le dépôt de garantie et les conditions de remboursement ?",
       "ar": "ما هو مبلغ التأمين وشروط استرداده ؟",
       "en": "What are the security deposit and the refund conditions?",
+      "level": "B2",
       "addedBy": {
         "en": "site"
       }
@@ -261,6 +276,7 @@
       "fr": "Quels documents faut-il fournir (revenus, références) ?",
       "ar": "ما هي الوثائق المطلوبة (دخل، مراجع) ؟",
       "en": "What documents must be provided (income, references)?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -272,6 +288,7 @@
       "fr": "Le quartier est-il calme et bien desservi ?",
       "ar": "هل الحي هادئ ومجهز جيدًا بالخدمات ؟",
       "en": "Is the neighbourhood quiet and well served?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -283,6 +300,7 @@
       "fr": "Y a-t-il un stationnement ou un local vélo ?",
       "ar": "هل يوجد موقف سيارات أو مكان للدراجات ؟",
       "en": "Is there parking or a bike room?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -294,6 +312,7 @@
       "fr": "Le bail dure combien de temps ? Préavis de départ ?",
       "ar": "كم مدة عقد الإيجار ؟ وهل هناك إشعار مسبق عند المغادرة ؟",
       "en": "How long is the lease? Is notice required before leaving?",
+      "level": "B2",
       "addedBy": {
         "en": "site"
       }
@@ -305,6 +324,7 @@
       "fr": "L’appartement est-il meublé ? Quel équipement est inclus ?",
       "ar": "هل الشقة مفروشة ؟ وما هي التجهيزات المتوفرة ؟",
       "en": "Is the apartment furnished? What equipment is included?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -316,6 +336,7 @@
       "fr": "Y a-t-il des réparations/entretien pris en charge par le propriétaire ?",
       "ar": "هل يتكفل المالك بالصيانة والإصلاحات ؟",
       "en": "Are there repairs/maintenance covered by the landlord?",
+      "level": "B2",
       "addedBy": {
         "en": "site"
       }
@@ -327,6 +348,7 @@
       "fr": "Quels sont les points forts et les points à vérifier avant de signer ?",
       "ar": "ما هي المزايا والنقاط التي يجب التحقق منها قبل التوقيع ؟",
       "en": "What are the strong points and the things to check before signing?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -338,6 +360,7 @@
       "fr": "Quels types de transport sont disponibles ici ?",
       "ar": "ما هي أنواع وسائل النقل المتوفرة هنا ؟",
       "en": "What types of transport are available here?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -349,6 +372,7 @@
       "fr": "Où acheter les billets/cartes ? Peut-on recharger en ligne ?",
       "ar": "أين يمكن شراء التذاكر/البطاقات ؟ وهل يمكن إعادة شحنها عبر الإنترنت ؟",
       "en": "Where can you buy tickets/cards? Can you top up online?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -360,6 +384,7 @@
       "fr": "Quels sont les tarifs et abonnements (étudiants, familles) ?",
       "ar": "ما هي الأسعار والاشتراكات (للطلاب، للعائلات) ؟",
       "en": "What are the fares and passes (students, families)?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -371,6 +396,7 @@
       "fr": "Faut-il valider le titre à chaque trajet ?",
       "ar": "هل يجب التحقق من التذكرة في كل رحلة ؟",
       "en": "Do you have to validate the ticket on every trip?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       },
@@ -385,6 +411,7 @@
       "fr": "Quelle est la fréquence aux heures de pointe et le soir ?",
       "ar": "ما هو معدل المرور في أوقات الذروة وفي المساء ؟",
       "en": "How frequent is service at rush hour and in the evening?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -396,6 +423,7 @@
       "fr": "Jusqu’à quelle heure ça circule ?",
       "ar": "إلى أي ساعة تعمل وسائل النقل ؟",
       "en": "Until what time does it run?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -407,6 +435,7 @@
       "fr": "L’appli officielle pour horaires et itinéraires ?",
       "ar": "ما هو التطبيق الرسمي لمواعيد وخطوط السير ؟",
       "en": "What is the official app for schedules and routes?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -418,6 +447,7 @@
       "fr": "Le même ticket fonctionne-t-il sur bus/métro/train ?",
       "ar": "هل تعمل نفس التذكرة في الحافلة/المترو/القطار ؟",
       "en": "Does the same ticket work on the bus/metro/train?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -429,6 +459,7 @@
       "fr": "Peut-on embarquer un vélo ou une poussette facilement ?",
       "ar": "هل يمكن حمل دراجة أو عربة أطفال بسهولة ؟",
       "en": "Can you easily bring a bike or a stroller on board?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -440,6 +471,7 @@
       "fr": "Y a-t-il des perturbations fréquentes en hiver ?",
       "ar": "هل تحدث اضطرابات متكررة في الشتاء ؟",
       "en": "Are there frequent disruptions in winter?",
+      "level": "B2",
       "addedBy": {
         "en": "site"
       }
@@ -451,6 +483,7 @@
       "fr": "Quelles sont les meilleures périodes pour y aller ?",
       "ar": "ما هي أفضل الفترات للذهاب إلى هناك ؟",
       "en": "What are the best times to go there?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -462,6 +495,7 @@
       "fr": "Quel budget moyen pour X jours (hébergement + activités) ?",
       "ar": "ما هو متوسط الميزانية لعدد X من الأيام (الإقامة + الأنشطة) ؟",
       "en": "What is the average budget for X days (accommodation + activities)?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -473,6 +507,7 @@
       "fr": "Les activités sont-elles incluses ou à part ?",
       "ar": "هل الأنشطة مشمولة أم منفصلة ؟",
       "en": "Are the activities included or separate?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -484,6 +519,7 @@
       "fr": "Y a-t-il des offres/promo en ce moment ?",
       "ar": "هل توجد عروض أو تخفيضات حاليًا ؟",
       "en": "Are there any offers/promotions at the moment?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -495,6 +531,7 @@
       "fr": "Quels documents/assurances sont nécessaires ?",
       "ar": "ما هي الوثائق/التأمينات المطلوبة ؟",
       "en": "What documents/insurance are needed?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -506,6 +543,7 @@
       "fr": "Comment se déplacer sur place (pass, navettes) ?",
       "ar": "كيف يمكن التنقل في المكان (بطاقة، حافلات صغيرة) ؟",
       "en": "How do you get around there (pass, shuttles)?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -517,6 +555,7 @@
       "fr": "Faut-il réserver les visites à l’avance ?",
       "ar": "هل يجب حجز الزيارات مسبقًا ؟",
       "en": "Do visits have to be booked in advance?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -528,6 +567,7 @@
       "fr": "Options adaptées aux familles/enfants ?",
       "ar": "هل هناك خيارات مناسبة للعائلات/الأطفال ؟",
       "en": "Are there options suitable for families/children?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -539,6 +579,7 @@
       "fr": "Recommandations d’hébergements bien situés ?",
       "ar": "هل هناك توصيات لإقامات جيدة الموقع ؟",
       "en": "Any recommendations for well-located accommodation?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -550,6 +591,7 @@
       "fr": "Ton conseil numéro 1 pour éviter les mauvaises surprises ?",
       "ar": "ما هي نصيحتك الأولى لتجنب المفاجآت غير السارة ؟",
       "en": "What is your number 1 tip for avoiding nasty surprises?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -561,6 +603,7 @@
       "fr": "Quel est le programme/les activités proposées ?",
       "ar": "ما هو البرنامج/الأنشطة المقترحة ؟",
       "en": "What is the programme / what activities are offered?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       },
@@ -575,6 +618,7 @@
       "fr": "Quels sont les horaires et la durée ?",
       "ar": "ما هي المواعيد والمدة ؟",
       "en": "What are the times and the duration?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -586,6 +630,7 @@
       "fr": "Faut-il réserver ou on peut venir directement ?",
       "ar": "هل يجب الحجز أم يمكن الحضور مباشرة ؟",
       "en": "Do you have to book or can you just come?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -597,6 +642,7 @@
       "fr": "Quel est le prix ? Y a-t-il un tarif réduit ?",
       "ar": "ما هو السعر ؟ وهل هناك تخفيض ؟",
       "en": "What is the price? Is there a reduced rate?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -608,6 +654,7 @@
       "fr": "Le lieu est-il accessible (transport, stationnement) ?",
       "ar": "هل المكان سهل الوصول (النقل، مواقف السيارات) ؟",
       "en": "Is the venue accessible (transport, parking)?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -619,6 +666,7 @@
       "fr": "Niveau requis ou ouvert aux débutants ?",
       "ar": "هل يتطلب مستوى معين أم مفتوح للمبتدئين ؟",
       "en": "Is a certain level required, or is it open to beginners?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -630,6 +678,7 @@
       "fr": "Le matériel est-il fourni ?",
       "ar": "هل يتم توفير المعدات ؟",
       "en": "Is the equipment provided?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -641,6 +690,7 @@
       "fr": "Est-ce adapté aux enfants/familles ?",
       "ar": "هل هو مناسب للأطفال/العائلات ؟",
       "en": "Is it suitable for children/families?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -652,6 +702,7 @@
       "fr": "Y a-t-il des règles particulières (tenue, sécurité) ?",
       "ar": "هل هناك قواعد خاصة (لباس، سلامة) ؟",
       "en": "Are there special rules (clothing, safety)?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -663,6 +714,7 @@
       "fr": "Où trouver les avis ou photos des précédentes éditions ?",
       "ar": "أين يمكن العثور على آراء أو صور للنسخ السابقة ؟",
       "en": "Where can you find reviews or photos of previous editions?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -674,6 +726,7 @@
       "fr": "Quels niveaux et formats (en ligne / présentiel) ?",
       "ar": "ما هي المستويات والأشكال (عبر الإنترنت/حضوري) ؟",
       "en": "What levels and formats are there (online / in person)?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -685,6 +738,7 @@
       "fr": "Méthode d’enseignement et objectifs du cours ?",
       "ar": "ما هي طريقة التدريس وأهداف الدورة ؟",
       "en": "What are the teaching method and the course objectives?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -696,6 +750,7 @@
       "fr": "Combien d’heures par semaine recommandez-vous ?",
       "ar": "كم عدد الساعات الموصى بها في الأسبوع ؟",
       "en": "How many hours per week do you recommend?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       },
@@ -710,6 +765,7 @@
       "fr": "Quel est le coût total et les modalités de paiement ?",
       "ar": "ما هي التكلفة الإجمالية وطرق الدفع ؟",
       "en": "What are the total cost and the payment terms?",
+      "level": "B2",
       "addedBy": {
         "en": "site"
       }
@@ -721,6 +777,7 @@
       "fr": "Matériel pédagogique inclus ?",
       "ar": "هل يتم تضمين المواد التعليمية ؟",
       "en": "Are teaching materials included?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -732,6 +789,7 @@
       "fr": "Test de niveau ou séance d’essai possible ?",
       "ar": "هل هناك اختبار مستوى أو حصة تجريبية ممكنة ؟",
       "en": "Is a placement test or a trial session possible?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -743,6 +801,7 @@
       "fr": "Calendrier (début, fin, vacances) ?",
       "ar": "ما هو الجدول الزمني (بداية، نهاية، عطلات) ؟",
       "en": "What is the calendar (start, end, holidays)?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -754,6 +813,7 @@
       "fr": "Taille des groupes et profil des enseignants ?",
       "ar": "ما هو حجم المجموعات وخلفية المعلمين ؟",
       "en": "What are the group sizes and the teachers' profiles?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -765,6 +825,7 @@
       "fr": "Préparation aux examens/certificats disponible ?",
       "ar": "هل توجد تحضيرات للامتحانات/الشهادات ؟",
       "en": "Is preparation for exams/certificates available?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -776,6 +837,7 @@
       "fr": "Politique d’annulation ou de report ?",
       "ar": "ما هي سياسة الإلغاء أو التأجيل ؟",
       "en": "What is the cancellation or postponement policy?",
+      "level": "B2",
       "addedBy": {
         "en": "site"
       }
@@ -787,6 +849,7 @@
       "fr": "Quelles sont les attentes principales pour ce poste/rôle ?",
       "ar": "ما هي التوقعات الرئيسية لهذا المنصب/الدور ؟",
       "en": "What are the main expectations for this position/role?",
+      "level": "B2",
       "addedBy": {
         "en": "site"
       }
@@ -798,6 +861,7 @@
       "fr": "Quelles compétences sont les plus valorisées ?",
       "ar": "ما هي المهارات الأكثر تقديرًا ؟",
       "en": "Which skills are the most valued?",
+      "level": "B2",
       "addedBy": {
         "en": "site"
       }
@@ -809,6 +873,7 @@
       "fr": "Comment se déroule le processus (étapes, délais) ?",
       "ar": "كيف تتم العملية (المراحل، المواعيد) ؟",
       "en": "How does the process work (stages, time frames)?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -820,6 +885,7 @@
       "fr": "Durée type d’un entretien et format (en ligne/sur place) ?",
       "ar": "ما هي مدة المقابلة ونوعها (عبر الإنترنت/حضوري) ؟",
       "en": "What are the typical length and format of an interview (online/on site)?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -831,6 +897,7 @@
       "fr": "Code vestimentaire recommandé ?",
       "ar": "ما هو اللباس الموصى به ؟",
       "en": "What is the recommended dress code?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -842,6 +909,7 @@
       "fr": "Possibilités de formation ou d’évolution ?",
       "ar": "هل توجد فرص تدريب أو تطور وظيفي ؟",
       "en": "Are there opportunities for training or advancement?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -853,6 +921,7 @@
       "fr": "Horaires, flexibilité, télétravail ?",
       "ar": "ما هي ساعات العمل، المرونة، والعمل عن بُعد ؟",
       "en": "What about hours, flexibility and remote work?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -864,6 +933,7 @@
       "fr": "Rémunération et avantages (assurance, transport) ?",
       "ar": "ما هي الرواتب والمزايا (تأمين، نقل) ؟",
       "en": "What are the pay and benefits (insurance, transport)?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -875,6 +945,7 @@
       "fr": "Contacts de référence ou témoignages disponibles ?",
       "ar": "هل توجد مراجع أو شهادات متاحة ؟",
       "en": "Are reference contacts or testimonials available?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -886,6 +957,7 @@
       "fr": "Bonnes pratiques pour se préparer efficacement ?",
       "ar": "ما هي أفضل الممارسات للاستعداد بفعالية ؟",
       "en": "What are good practices for preparing effectively?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -897,6 +969,7 @@
       "fr": "Quels sont les horaires de travail ?",
       "ar": "ما هي مواعيد العمل ؟",
       "en": "What are the working hours?",
+      "level": "A2",
       "addedBy": {
         "fr": "site",
         "ar": "site",
@@ -910,6 +983,7 @@
       "fr": "Est-ce que les horaires de travail sont flexibles ?",
       "ar": "هل مواعيد العمل مرنة ؟",
       "en": "Are the working hours flexible?",
+      "level": "A2",
       "addedBy": {
         "fr": "site",
         "ar": "site",
@@ -923,6 +997,7 @@
       "fr": "Est-il possible de télétravailler ?",
       "ar": "هل من الممكن العمل عن بُعد ؟",
       "en": "Is it possible to work remotely?",
+      "level": "B1",
       "addedBy": {
         "fr": "site",
         "ar": "site",
@@ -936,6 +1011,7 @@
       "fr": "Quels produits/services exactement ?",
       "ar": "ما هي المنتجات/الخدمات بالضبط ؟",
       "en": "What products/services exactly?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -947,6 +1023,7 @@
       "fr": "Quels sont les prix et les packs disponibles ?",
       "ar": "ما هي الأسعار والباقات المتوفرة ؟",
       "en": "What prices and packages are available?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -958,6 +1035,7 @@
       "fr": "Y a-t-il une garantie ou un service après-vente ?",
       "ar": "هل هناك ضمان أو خدمة ما بعد البيع ؟",
       "en": "Is there a warranty or after-sales service?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -969,6 +1047,7 @@
       "fr": "Quels moyens de paiement acceptez-vous ?",
       "ar": "ما هي طرق الدفع التي تقبلونها ؟",
       "en": "What payment methods do you accept?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -980,6 +1059,7 @@
       "fr": "Livraison possible ? Délais et frais ?",
       "ar": "هل التوصيل متاح ؟ وما هي المدة والتكاليف ؟",
       "en": "Is delivery possible? What are the time frames and fees?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -991,6 +1071,7 @@
       "fr": "Politique de retour/échange ?",
       "ar": "ما هي سياسة الاسترجاع/التبديل ؟",
       "en": "What is the return/exchange policy?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -1002,6 +1083,7 @@
       "fr": "Y a-t-il des réductions (étudiants, volume) ?",
       "ar": "هل توجد تخفيضات (طلاب، كمية) ؟",
       "en": "Are there discounts (students, volume)?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -1013,6 +1095,7 @@
       "fr": "Peut-on tester/démonstration avant d’acheter ?",
       "ar": "هل يمكن التجربة/العرض قبل الشراء ؟",
       "en": "Can you try it / get a demonstration before buying?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       },
@@ -1027,6 +1110,7 @@
       "fr": "Où consulter les avis clients ?",
       "ar": "أين يمكن الاطلاع على آراء العملاء ؟",
       "en": "Where can you read customer reviews?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -1038,6 +1122,7 @@
       "fr": "Qui contacter pour un devis personnalisé ?",
       "ar": "من يمكن الاتصال به للحصول على عرض أسعار خاص ؟",
       "en": "Who should I contact for a personalized quote?",
+      "level": "B2",
       "addedBy": {
         "en": "site"
       }
@@ -1049,6 +1134,7 @@
       "fr": "Quels commerces essentiels sont à proximité ?",
       "ar": "ما هي المتاجر الأساسية القريبة ؟",
       "en": "Which essential shops are nearby?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -1060,6 +1146,7 @@
       "fr": "Comment est l’ambiance et la sécurité du quartier ?",
       "ar": "كيف هي الأجواء والأمن في الحي ؟",
       "en": "What are the atmosphere and safety of the neighbourhood like?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       },
@@ -1074,6 +1161,7 @@
       "fr": "Parcs, bibliothèques, centres communautaires à recommander ?",
       "ar": "هل توجد حدائق، مكتبات، مراكز مجتمعية ينصح بها ؟",
       "en": "Any parks, libraries or community centres to recommend?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -1085,6 +1173,7 @@
       "fr": "Écoles, garderies, médecins près d’ici ?",
       "ar": "هل هناك مدارس، حضانات، أطباء قريبون من هنا ؟",
       "en": "Are there schools, daycares or doctors near here?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -1096,6 +1185,7 @@
       "fr": "Événements locaux (marchés, fêtes, activités) ?",
       "ar": "هل توجد فعاليات محلية (أسواق، احتفالات، أنشطة) ؟",
       "en": "Are there local events (markets, festivals, activities)?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -1107,6 +1197,7 @@
       "fr": "Lignes de bus/métro les plus pratiques ?",
       "ar": "ما هي خطوط الحافلات/المترو الأكثر ملاءمة ؟",
       "en": "Which bus/metro lines are the most convenient?",
+      "level": "A2",
       "addedBy": {
         "en": "site"
       }
@@ -1118,6 +1209,7 @@
       "fr": "Stationnement résidentiel : règles et coûts ?",
       "ar": "مواقف السيارات السكنية : ما هي القواعد والتكاليف ؟",
       "en": "Residential parking: what are the rules and costs?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -1129,6 +1221,7 @@
       "fr": "Groupes ou pages locales pour s’informer ?",
       "ar": "هل توجد مجموعات أو صفحات محلية للحصول على المعلومات ؟",
       "en": "Are there local groups or pages for getting information?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -1140,6 +1233,7 @@
       "fr": "Services municipaux (déchets, neige) : comment ça marche ?",
       "ar": "الخدمات البلدية (النفايات، الثلوج) : كيف تعمل ؟",
       "en": "Municipal services (waste, snow): how do they work?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }
@@ -1151,6 +1245,7 @@
       "fr": "Un “bon plan” de voisin à partager ?",
       "ar": "هل لديك نصيحة أو مكان مفضل كجيران لتشاركه ؟",
       "en": "A neighbour's \"good tip\" to share?",
+      "level": "B1",
       "addedBy": {
         "en": "site"
       }

@@ -1,4 +1,6 @@
 export type Lang = 'fr' | 'ar' | 'en'
+/** CEFR level needed to ask and understand a question, estimated by this site. */
+export type CefrLevel = 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'
 export type Trilingual = Record<Lang, string>
 
 export interface Argument {
@@ -80,7 +82,7 @@ export interface EoSpeech {
 export interface EoScript {
   introduction: EoSpeech
   /** In PDF order. `easy` marks the short questions this site suggests memorising first. */
-  questions: (EoLine & { easy?: true })[]
+  questions: (EoLine & { level: CefrLevel; easy?: true })[]
   conclusion: EoSpeech
 }
 
@@ -123,6 +125,7 @@ export interface EoTache2Data {
 }
 
 export interface EoQuestion extends EoLine {
+  level: CefrLevel
   category: string
   sourcePage: number
   review?: string[]
@@ -159,6 +162,31 @@ export interface Exam {
   opt?: string | null
   /** `dup` lists the same answer in other tests: "4-1>D" is test 4, question 1, letter D. */
   rows: { no: number; letter: string; fr: string; ar: string; dup: string }[]
+}
+
+/** One B2–C2 question from the reading or listening bank, as imported by scripts/import-qcm.mjs. */
+export interface QcmQuestion {
+  id: string
+  level: 'B2' | 'C1' | 'C2'
+  /** Number in the source PDF, within its level for listening. */
+  n: number
+  /** Tests the question appeared in: "01-21" is test 1, question 21 (reading); "01" is test 1 (listening). */
+  tests: string[]
+  /** Empty for some listening questions, where the question is not separated from the transcript. */
+  question: string
+  /** Reading passage or listening transcript; paragraphs are separated by \n. */
+  text: string
+  options: string[]
+  /** Index of the correct option (0 = A). */
+  answer: number
+  /** Arabic translation of the correct answer (reading only). */
+  answerAr?: string
+}
+
+export interface QcmData {
+  schemaVersion: number
+  meta: { source: { work: string; note: string }; levels: Record<'B2' | 'C1' | 'C2', number> }
+  questions: QcmQuestion[]
 }
 
 export interface StudyData {

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "validate": "node scripts/validate-data.mjs && node scripts/validate-eo.mjs && node scripts/validate-exams.mjs",
+    "validate": "node scripts/validate-data.mjs && node scripts/validate-eo.mjs && node scripts/validate-exams.mjs && node scripts/validate-qcm.mjs",
     "build": "npm run validate && tsc -b && vite build",
     "preview": "vite preview",
     "offline": "npm run validate && tsc -b && node scripts/make-offline.mjs",

@@ -19,6 +19,8 @@ const id = (v, prefix) => {
   if (ids.has(v)) err(`duplicate id ${v}`)
   ids.add(v)
 }
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']
+const level = (q) => { if (!LEVELS.includes(q.level)) err(`${q.id}: level must be one of ${LEVELS.join(', ')}`) }
 const siteMark = (o, langs, where) => langs.forEach((l) => { if (o?.addedBy?.[l] !== 'site') err(`${where}: addedBy.${l} must be "site"`) })
 
 // Every string in every file: no blanks, no emoji or invisible characters, no broken lam-alef.
@@ -60,7 +62,7 @@ const script = (s, where) => {
     siteMark(s[k], ['ar'], `${where}.${k}`)
   }
   if (list(s.questions, `${where}.questions`).length !== 10) err(`${where}: expected 10 questions, found ${s.questions?.length}`)
-  s.questions.forEach((q) => { id(q.id, `${s.id}-q`); tri(q, q.id); siteMark(q, ['ar', 'en'], q.id); if (q.easy !== undefined && q.easy !== true) err(`${q.id}: easy must be true or absent`) })
+  s.questions.forEach((q) => { id(q.id, `${s.id}-q`); tri(q, q.id); level(q); siteMark(q, ['ar', 'en'], q.id); if (q.easy !== undefined && q.easy !== true) err(`${q.id}: easy must be true or absent`) })
   const easy = s.questions.filter((q) => q.easy).length
   if (easy < 3 || easy > 5) err(`${where}: expected 3 to 5 easy questions, found ${easy}`)
 }
@@ -107,6 +109,7 @@ qs.questions.forEach((q) => {
   if (!qCats.has(q.category)) err(`${q.id}: unknown category`)
   page(q.sourcePage, q.id)
   tri(q, q.id)
+  level(q)
   siteMark(q, ['en'], q.id)
 })
 

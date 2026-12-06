@@ -58,7 +58,7 @@ export function SectionsSummary({ prefs }: { prefs: Prefs }) {
         const p = progress[s.id]
         return (
           <li key={s.id}>
-            <a className="section-card" href={s.href}>
+            <a className={`section-card sec-${s.id}`} href={s.href}>
               <strong lang="fr"><s.icon size={17} aria-hidden="true" /> {s.long}</strong>
               <span className="progress-bar" aria-hidden="true"><span style={{ width: `${Math.min(100, (p.done / p.total) * 100)}%` }} /></span>
               <span className="progress-text">{p.done} / {p.total} {p.text}</span>

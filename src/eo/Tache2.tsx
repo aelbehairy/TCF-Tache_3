@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
   ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Briefcase, Bus, CheckCircle2, ChevronDown, Circle, Drama, Dumbbell, Eye,
-  FileText, Flag, GraduationCap, House, KeyRound, Lightbulb, Luggage, MapPin, MessageCircleQuestion, Plane, Search,
+  FileText, Flag, GraduationCap, House, KeyRound, Lightbulb, ListChecks, Luggage, MapPin, MessageCircleQuestion, Plane, Search,
   ShoppingCart, Star, Users, X, type LucideIcon,
 } from 'lucide-react'
 import raw from '../data/eo-tache2.json'
+import qsRaw from '../data/eo-questions.json'
 import { eo2Href, eoQuestionsHref, normalize, searchIndex } from '../lib'
-import { CopyButton, CountdownTimer, LangToggles, PriorityBadge, PriorityPanel, priorityRank, sourceCredit, Translations, type PrefsApi } from '../shared'
+import { CopyButton, CountdownTimer, LangToggles, LevelBadge, LevelNote, PriorityBadge, PriorityPanel, priorityRank, sourceCredit, Translations, type PrefsApi } from '../shared'
 import { PrintButton, PrintLine } from '../print'
-import type { EoScript, EoSubject, EoTache2Data } from '../types'
+import type { EoQuestionsData, EoScript, EoSubject, EoTache2Data } from '../types'
 
 const data = raw as unknown as EoTache2Data
 const { subjects } = data
@@ -17,6 +18,17 @@ const categoryById = new Map(data.categories.map((c) => [c.id, c]))
 const sourceById = new Map(data.evidenceSources.map((s) => [s.id, s]))
 const ICONS: Record<string, LucideIcon> = { Briefcase, Bus, Drama, Dumbbell, GraduationCap, House, KeyRound, Luggage, MapPin, Plane, ShoppingCart, Users }
 const inCategory = (s: EoSubject, id: string) => s.category === id || s.alsoIn.includes(id)
+
+// Ticked questions are saved per subject, because several subjects share one pass-partout category.
+const passPartout = (qsRaw as unknown as EoQuestionsData).questions
+const relatedOf = (s: EoSubject) => s.relatedQuestions ?? categoryById.get(s.category)!.relatedQuestions
+const relatedQuestionsOf = (s: EoSubject) => passPartout.filter((q) => q.category === relatedOf(s))
+const questionIdsOf = (s: EoSubject) => [...[s, ...s.variants].flatMap((v) => v.questions.map((q) => q.id)), ...relatedQuestionsOf(s).map((q) => q.id)]
+/** The subject's ticked questions that still exist, in page order. */
+const selectedFor = (s: EoSubject, prefs: PrefsApi['prefs']) => {
+  const ticked = new Set(prefs.eo2Selected[s.id] ?? [])
+  return questionIdsOf(s).filter((id) => ticked.has(id))
+}
 
 const index = subjects.map((s) => ({
   item: s,
@@ -80,6 +92,7 @@ function Overview(props: {
   }, [query, category, filter, prefs.eo2Bookmarks, prefs.eo2Studied])
 
   const studied = prefs.eo2Studied.length
+  const withPicks = subjects.filter((s) => selectedFor(s, prefs).length)
   const filters: { id: ListFilter; label: string; icon?: ReactNode }[] = [
     { id: 'all', label: 'All' },
     { id: 'priority', label: 'Priority subjects', icon: <Star size={15} aria-hidden="true" /> },
@@ -162,6 +175,12 @@ function Overview(props: {
               label={results.length === subjects.length ? `Print all ${subjects.length} subjects` : `Print these subjects (${results.length})`}
               sheet={() => results.map((s) => <SubjectSheet key={s.id} subject={s} api={api} />)}
             />
+            {withPicks.length > 0 && (
+              <PrintButton
+                label={`Print selected questions (${withPicks.length} ${withPicks.length === 1 ? 'subject' : 'subjects'})`}
+                sheet={() => withPicks.map((s) => <SubjectSheet key={s.id} subject={s} api={api} selected={selectedFor(s, prefs)} />)}
+              />
+            )}
             <LangToggles ar={prefs.eo2ShowAr} en={prefs.eo2ShowEn} label="Print with" onChange={({ ar, en }) => api.update({ eo2ShowAr: ar, eo2ShowEn: en })} />
           </div>
           <ul className="card-list">
@@ -185,12 +204,14 @@ function CategoryLabel({ id }: { id: string }) {
 
 function SubjectCard({ subject: s, api: { prefs } }: { subject: EoSubject; api: PrefsApi }) {
   const studied = prefs.eo2Studied.includes(s.id)
+  const picks = selectedFor(s, prefs).length
   return (
     <a className={`card ${studied ? 'is-studied' : ''}`} href={eo2Href(s.id)}>
       <div className="card-top">
         <span className="num">{s.number}</span>
         <CategoryLabel id={s.category} />
         <span className="card-icons">
+          {picks > 0 && <span className="card-picks" aria-label={`${picks} questions selected for printing`} title="Questions selected for printing"><ListChecks size={16} aria-hidden="true" />{picks}</span>}
           {prefs.eo2Bookmarks.includes(s.id) && <BookmarkCheck size={17} aria-label="Bookmarked" />}
           {studied && <CheckCircle2 size={17} aria-label="Studied" className="ok" />}
         </span>
@@ -206,28 +227,60 @@ function SubjectCard({ subject: s, api: { prefs } }: { subject: EoSubject; api: 
 
 /* ========================================================= Subject page */
 
+function PickBox({ checked, onChange, label }: { checked: boolean; onChange: () => void; label: string }) {
+  return <input type="checkbox" className="pick" checked={checked} onChange={onChange} aria-label={label} title="Select for printing" />
+}
+
+function PickBar({ label, ids, selected, setMany }: { label: string; ids: string[]; selected: string[]; setMany: (ids: string[], on: boolean) => void }) {
+  const n = ids.filter((id) => selected.includes(id)).length
+  return (
+    <p className="pick-bar" role="group" aria-label={label}>
+      <ListChecks size={16} aria-hidden="true" />
+      <span>{n} of {ids.length} selected for printing</span>
+      <button className="link-btn" onClick={() => setMany(ids, true)} disabled={n === ids.length}>Select all</button>
+      <button className="link-btn" onClick={() => setMany(ids, false)} disabled={n === 0}>Clear</button>
+    </p>
+  )
+}
+
 /** Easy questions first; otherwise the PDF order. */
 const easyFirst = (v: EoScript) => [...v.questions.filter((q) => q.easy), ...v.questions.filter((q) => !q.easy)]
 
 const scriptText = (v: EoScript) =>
   [v.introduction.fr, ...easyFirst(v).map((q, i) => `${i + 1}. ${q.fr}`), v.conclusion.fr].join('\n\n')
 
-function SubjectSheet({ subject: s, api: { prefs } }: { subject: EoSubject; api: PrefsApi }) {
+/** A whole subject, or, with `selected`, only the ticked questions: script questions, then related pass-partout ones. */
+function SubjectSheet({ subject: s, api: { prefs }, selected }: { subject: EoSubject; api: PrefsApi; selected?: string[] }) {
   const shown = { showAr: prefs.eo2ShowAr, showEn: prefs.eo2ShowEn }
-  const scripts: EoScript[] = [s, ...s.variants]
+  const pick = selected && new Set(selected)
+  const all = [s, ...s.variants].map((v, n) => ({ v, n, qs: easyFirst(v).filter((q) => !pick || pick.has(q.id)) }))
+  const withQs = all.filter((x) => x.qs.length)
+  // Only related questions ticked: still print the first script's introduction and conclusion.
+  const scripts = !pick ? all : withQs.length ? withQs : [all[0]]
+  const related = pick ? relatedQuestionsOf(s).filter((q) => pick.has(q.id)) : []
   return (
     <article className="ps-item">
       <p className="ps-cat" lang="fr">{categoryById.get(s.category)!.fr}{s.priority?.type === 'reported' && ' ★'}</p>
       <h2 lang="fr">{s.number}. {s.title.fr}</h2>
       {shown.showAr && <p className="ps-title" lang="ar" dir="rtl">{s.title.ar}</p>}
       <PrintLine fr={<><strong>Sujet :</strong> {s.scenario.fr}</>} ar={s.scenario.ar} en={s.scenario.en} {...shown} />
-      {scripts.map((v, n) => (
-        <section key={n}>
-          {scripts.length > 1 && <h3>Script {n + 1}</h3>}
+      {scripts.map(({ v, n, qs }, i) => (
+        <section key={v.id ?? n}>
+          {all.length > 1 && <h3>Script {n + 1}</h3>}
           <PrintLine fr={v.introduction.fr} ar={v.introduction.ar} {...shown} />
-          <ol>
-            {easyFirst(v).map((q) => <li key={q.id}><PrintLine fr={<>{q.easy && '★ '}{q.fr}</>} ar={q.ar} en={q.en} {...shown} /></li>)}
-          </ol>
+          {qs.length > 0 && (
+            <ol>
+              {qs.map((q) => <li key={q.id}><PrintLine fr={<>{q.easy && '★ '}{q.fr} <small>({q.level})</small></>} ar={q.ar} en={q.en} {...shown} /></li>)}
+            </ol>
+          )}
+          {i === scripts.length - 1 && related.length > 0 && (
+            <>
+              <h3>Questions pass-partout — <span lang="fr">{categoryById.get(relatedOf(s))!.fr}</span></h3>
+              <ol>
+                {related.map((q) => <li key={q.id}><PrintLine fr={<>{q.fr} <small>({q.level})</small></>} ar={q.ar} en={q.en} {...shown} /></li>)}
+              </ol>
+            </>
+          )}
           <PrintLine fr={v.conclusion.fr} ar={v.conclusion.ar} {...shown} />
         </section>
       ))}
@@ -251,6 +304,16 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
   const easyCount = questions.filter((q) => q.easy).length
   const studied = prefs.eo2Studied.includes(s.id)
   const marked = prefs.eo2Bookmarks.includes(s.id)
+  const relQs = relatedQuestionsOf(s)
+  const selected = selectedFor(s, prefs)
+  const setSelected = (ids: string[]) => {
+    const next = { ...prefs.eo2Selected }
+    if (ids.length) next[s.id] = ids
+    else delete next[s.id]
+    update({ eo2Selected: next })
+  }
+  const toggle = (id: string) => setSelected(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id])
+  const setMany = (ids: string[], on: boolean) => setSelected(on ? [...new Set([...selected, ...ids])] : selected.filter((x) => !ids.includes(x)))
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -299,6 +362,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
         </button>
         <CopyButton text={scriptText(script)} label="Copy introduction, questions and conclusion">Copy whole script</CopyButton>
         <PrintButton label="Print" sheet={() => <SubjectSheet subject={s} api={api} />} />
+        <PrintButton label={`Print selected (${selected.length})`} disabled={!selected.length} sheet={() => <SubjectSheet subject={s} api={api} selected={selected} />} />
       </div>
 
       <CountdownTimer
@@ -328,7 +392,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
         </div>
       )}
 
-      <section className="group group-eo" aria-label="Script">
+      <section className="group group-eo script" aria-label="Script">
         <div className="speech">
           <h3 lang="fr">Introduction</h3>
           <div className="arg-row"><span /><p className="arg-fr" lang="fr">{script.introduction.fr}</p><CopyButton text={script.introduction.fr} label="Copy the introduction in French" /></div>
@@ -340,6 +404,8 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
           <strong lang="ar" dir="rtl">أسئلة سهلة للحفظ</strong>
           <span className="small">Chosen by this site. The PDF lists its questions in another order.</span>
         </p>
+        <LevelNote />
+        <PickBar label="Script questions" ids={script.questions.map((q) => q.id)} selected={selected} setMany={setMany} />
         <ol className="args">
           {questions.map((q, i) => {
             const hidden = practice && i >= revealed
@@ -349,7 +415,13 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
                 <div className="arg-row">
                   <span className="arg-n" aria-hidden="true">{i + 1}</span>
                   {hidden ? <p className="hidden-q">Question hidden</p> : <p className="arg-fr" lang="fr">{q.fr}</p>}
-                  {hidden ? <span /> : <CopyButton text={q.fr} label={`Copy question ${i + 1} in French`} />}
+                  {hidden ? <span /> : (
+                    <span className="row-actions">
+                      <PickBox checked={selected.includes(q.id)} onChange={() => toggle(q.id)} label={`Select question ${i + 1} for printing`} />
+                      <LevelBadge level={q.level} />
+                      <CopyButton text={q.fr} label={`Copy question ${i + 1} in French`} />
+                    </span>
+                  )}
                 </div>
                 {hidden
                   ? i === revealed && <button className="reveal" onClick={() => setRevealed(i + 1)}><Eye size={16} aria-hidden="true" /> Reveal question {i + 1}</button>
@@ -363,6 +435,30 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
           <div className="arg-row"><span /><p className="arg-fr" lang="fr">{script.conclusion.fr}</p><CopyButton text={script.conclusion.fr} label="Copy the conclusion in French" /></div>
           <Translations ar={script.conclusion.ar} showAr={prefs.eo2ShowAr} showEn={prefs.eo2ShowEn} />
         </div>
+      </section>
+
+      <section className="group group-eo related-qs" aria-labelledby="relq-h">
+        <h2 className="group-h" id="relq-h">
+          <span>Related pass-partout questions</span>
+          <span className="group-sub" lang="fr">{categoryById.get(related)!.fr}</span>
+        </h2>
+        <PickBar label="Related questions" ids={relQs.map((q) => q.id)} selected={selected} setMany={setMany} />
+        <ol className="args">
+          {relQs.map((q, i) => (
+            <li className="arg" key={q.id}>
+              <div className="arg-row">
+                <span className="arg-n" aria-hidden="true">{i + 1}</span>
+                <p className="arg-fr" lang="fr">{q.fr}</p>
+                <span className="row-actions">
+                  <PickBox checked={selected.includes(q.id)} onChange={() => toggle(q.id)} label={`Select related question ${i + 1} for printing`} />
+                  <LevelBadge level={q.level} />
+                  <CopyButton text={q.fr} label={`Copy related question ${i + 1} in French`} />
+                </span>
+              </div>
+              <Translations ar={q.ar} en={q.en} showAr={prefs.eo2ShowAr} showEn={prefs.eo2ShowEn} />
+            </li>
+          ))}
+        </ol>
       </section>
 
       <aside className="related" aria-labelledby="related-h">

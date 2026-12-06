@@ -12,14 +12,16 @@
       "The PDF heading “Catégorie 9 : Consommation / Services” appears twice (pages 28 and 29); treated as one category.",
       "Categories 11 and 12 contain only a repeated subject, so they list it through “alsoIn”.",
       "Page 33 adds under the heading of category 12: “(Déjà abordé mais réécrit ici de façon ciblée pour cette catégorie)”.",
-      "The PDF contains chat residue on pages 4–5 (“ChatGPT said: …”), which suggests at least part of the scripts was generated with an AI assistant. Have a teacher check anything you plan to memorise."
+      "The PDF contains chat residue on pages 4–5 (“ChatGPT said: …”), which suggests at least part of the scripts was generated with an AI assistant. Have a teacher check anything you plan to memorise.",
+      "The CEFR level (A1 to C2) beside each question was added by this site. It estimates the grammar and vocabulary you need to ask the question and understand it; it is not an official rating."
     ],
     "addedBy": {
       "titles": "site",
       "translations": "site",
       "categoryNamesArEn": "site",
       "relatedQuestions": "site",
-      "easy": "site"
+      "easy": "site",
+      "level": "site"
     },
     "evidenceCheckedOn": "2026-12-01",
     "evidencePolicy": "“Frequently reported in practice materials” requires the scenario to appear in dated or month-labelled Tâche 2 speaking collections from at least two different websites. prepmontcfca.com and tcf-canada.ca print the same parts in the same order for the same months, so they count as one; every ★ therefore also has a differently worded listing on tcfcanada.opal-ca.com, whose 2025 pages reuse lists labelled 2024. Near matches where the examiner plays a different role were not counted. go-tcfcanada.com was excluded because it mirrors tcf-canada.ca. These are unofficial, candidate-reported or practice collections; France Éducation international does not publish exam subjects, so none of this establishes official exam frequency."
@@ -280,6 +282,7 @@
           "fr": "Est-ce qu’il y a un code vestimentaire particulier pour un entretien au Canada ?",
           "ar": "هل هناك لباس معيّن لمقابلة العمل في كندا؟",
           "en": "Is there a particular dress code for an interview in Canada?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -291,6 +294,7 @@
           "fr": "À quelle heure est-il préférable d’arriver pour un entretien ?",
           "ar": "في أي وقت يُفضَّل الوصول إلى المقابلة؟",
           "en": "What time is it best to arrive for an interview?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -301,6 +305,7 @@
           "fr": "Est-ce que les entretiens sont plutôt formels ou décontractés ici ?",
           "ar": "هل المقابلات هنا رسمية أم أقرب إلى البساطة؟",
           "en": "Are interviews here fairly formal or relaxed?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -312,6 +317,7 @@
           "fr": "Quels types de questions posent généralement les recruteurs canadiens ?",
           "ar": "ما أنواع الأسئلة التي يطرحها مسؤولو التوظيف الكنديون عادةً؟",
           "en": "What kinds of questions do Canadian recruiters usually ask?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -322,6 +328,7 @@
           "fr": "Est-ce qu’on attend de moi que je parle de mes qualités personnelles ?",
           "ar": "هل يُتوقَّع مني أن أتحدث عن صفاتي الشخصية؟",
           "en": "Am I expected to talk about my personal qualities?",
+          "level": "B2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -332,6 +339,7 @@
           "fr": "Comment est-ce que je peux me démarquer positivement pendant l’entretien ?",
           "ar": "كيف يمكنني أن أتميّز بشكل إيجابي أثناء المقابلة؟",
           "en": "How can I stand out positively during the interview?",
+          "level": "B2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -342,6 +350,7 @@
           "fr": "Est-ce que je dois apporter mon CV imprimé ?",
           "ar": "هل يجب أن أحضر سيرتي الذاتية مطبوعة؟",
           "en": "Should I bring a printed CV?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -353,6 +362,7 @@
           "fr": "En général, combien de temps dure un entretien ?",
           "ar": "كم تستغرق المقابلة عمومًا؟",
           "en": "In general, how long does an interview last?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -364,6 +374,7 @@
           "fr": "Est-ce que les recruteurs aiment qu’on pose des questions à la fin ?",
           "ar": "هل يحب مسؤولو التوظيف أن نطرح أسئلة في النهاية؟",
           "en": "Do recruiters like you to ask questions at the end?",
+          "level": "B2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -374,6 +385,7 @@
           "fr": "Est-ce que je peux envoyer un e-mail de remerciement après l’entretien ? C’est bien vu ?",
           "ar": "هل يمكنني إرسال رسالة شكر بالبريد الإلكتروني بعد المقابلة؟ هل يُنظر إلى ذلك بإيجابية؟",
           "en": "Can I send a thank-you email after the interview? Is that well regarded?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -441,6 +453,7 @@
           "fr": "Quels sont les moyens de transport disponibles dans la ville ?",
           "ar": "ما وسائل النقل المتوفرة في المدينة؟",
           "en": "What means of transport are available in the city?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -451,6 +464,7 @@
           "fr": "Est-ce qu’il existe un abonnement mensuel ou hebdomadaire ?",
           "ar": "هل يوجد اشتراك شهري أو أسبوعي؟",
           "en": "Is there a monthly or weekly pass?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -462,6 +476,7 @@
           "fr": "Où est-ce que je peux acheter une carte de transport ?",
           "ar": "أين يمكنني شراء بطاقة مواصلات؟",
           "en": "Where can I buy a transit card?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -473,6 +488,7 @@
           "fr": "Est-ce que je dois valider mon ticket à chaque trajet ?",
           "ar": "هل يجب أن أُصدّق تذكرتي في كل رحلة؟",
           "en": "Do I have to validate my ticket on every trip?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -483,6 +499,7 @@
           "fr": "Les bus et les métros sont-ils ponctuels ?",
           "ar": "هل الحافلات والمترو دقيقة في مواعيدها؟",
           "en": "Are the buses and metros punctual?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -493,6 +510,7 @@
           "fr": "Est-ce qu’il y a une application pour consulter les horaires en temps réel ?",
           "ar": "هل يوجد تطبيق لمعرفة المواعيد في الوقت الفعلي؟",
           "en": "Is there an app to check schedules in real time?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -504,6 +522,7 @@
           "fr": "Est-ce que je peux utiliser le même ticket pour plusieurs types de transport ?",
           "ar": "هل يمكنني استخدام التذكرة نفسها لعدة أنواع من المواصلات؟",
           "en": "Can I use the same ticket for several types of transport?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -514,6 +533,7 @@
           "fr": "Y a-t-il des tarifs réduits pour les étudiants ou les familles ?",
           "ar": "هل توجد أسعار مخفضة للطلاب أو العائلات؟",
           "en": "Are there reduced fares for students or families?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -525,6 +545,7 @@
           "fr": "Est-ce que les transports sont sécurisés, même en soirée ?",
           "ar": "هل المواصلات آمنة، حتى في المساء؟",
           "en": "Is public transport safe, even in the evening?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -535,6 +556,7 @@
           "fr": "Est-ce que les conducteurs parlent souvent français ou plutôt anglais ?",
           "ar": "هل يتحدث السائقون الفرنسية غالبًا أم الإنجليزية؟",
           "en": "Do drivers often speak French, or mostly English?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -602,6 +624,7 @@
           "fr": "Est-ce qu’il y a des parcs sympas pour enfants dans le quartier ?",
           "ar": "هل توجد حدائق لطيفة للأطفال في الحي؟",
           "en": "Are there nice parks for children in the neighbourhood?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -613,6 +636,7 @@
           "fr": "Connais-tu des musées ou des activités ludiques adaptés à leur âge ?",
           "ar": "هل تعرف متاحف أو أنشطة ترفيهية تناسب أعمارهم؟",
           "en": "Do you know any museums or fun activities suited to their age?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -623,6 +647,7 @@
           "fr": "Y a-t-il des ateliers ou des animations pendant le week-end ?",
           "ar": "هل توجد ورش أو فعاليات خلال عطلة نهاية الأسبوع؟",
           "en": "Are there any workshops or events at the weekend?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -634,6 +659,7 @@
           "fr": "Est-ce que tu recommandes le zoo ou un autre endroit ?",
           "ar": "هل تنصح بحديقة الحيوان أم بمكان آخر؟",
           "en": "Do you recommend the zoo or somewhere else?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -644,6 +670,7 @@
           "fr": "Est-ce qu’il existe des spectacles pour enfants ?",
           "ar": "هل توجد عروض للأطفال؟",
           "en": "Are there any shows for children?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -655,6 +682,7 @@
           "fr": "Est-ce qu’il y a une piscine ou une patinoire à proximité ?",
           "ar": "هل يوجد مسبح أو حلبة تزلج قريبة؟",
           "en": "Is there a swimming pool or an ice rink nearby?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -666,6 +694,7 @@
           "fr": "Connais-tu des jeux de société éducatifs qu’ils pourraient aimer ?",
           "ar": "هل تعرف ألعابًا جماعية تعليمية قد تعجبهم؟",
           "en": "Do you know any educational board games they might like?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -676,6 +705,7 @@
           "fr": "Est-ce qu’il existe des applis ou sites pour trouver des sorties en famille ?",
           "ar": "هل توجد تطبيقات أو مواقع للعثور على نزهات عائلية؟",
           "en": "Are there apps or websites for finding family outings?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -686,6 +716,7 @@
           "fr": "Est-ce que tu crois qu’ils vont aimer la nourriture canadienne ?",
           "ar": "هل تعتقد أنهم سيحبون الطعام الكندي؟",
           "en": "Do you think they will like Canadian food?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -696,6 +727,7 @@
           "fr": "As-tu un dernier conseil pour bien organiser les journées avec eux ?",
           "ar": "هل لديك نصيحة أخيرة لتنظيم الأيام معهم جيدًا؟",
           "en": "Do you have one last tip for organizing the days with them?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -728,6 +760,7 @@
               "fr": "Quelles activités ludiques pourrais-je leur proposer à la maison ?",
               "ar": "ما الأنشطة الترفيهية التي يمكنني اقتراحها عليهم في البيت؟",
               "en": "What fun activities could I offer them at home?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -738,6 +771,7 @@
               "fr": "Est-ce qu’il y a des jeux de société que tu me recommandes ?",
               "ar": "هل توجد ألعاب جماعية تنصحني بها؟",
               "en": "Are there any board games you recommend?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -749,6 +783,7 @@
               "fr": "Connais-tu des sorties amusantes pour les enfants dans la ville ?",
               "ar": "هل تعرف نزهات ممتعة للأطفال في المدينة؟",
               "en": "Do you know any fun outings for children in the city?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -760,6 +795,7 @@
               "fr": "Est-ce qu’il y a un cinéma avec des films adaptés à leur âge ?",
               "ar": "هل توجد سينما تعرض أفلامًا تناسب أعمارهم؟",
               "en": "Is there a cinema with films suited to their age?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -771,6 +807,7 @@
               "fr": "Y a-t-il un parc ou une aire de jeux sécurisée près d’ici ?",
               "ar": "هل توجد حديقة أو ساحة لعب آمنة قريبة من هنا؟",
               "en": "Is there a park or a safe playground near here?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -782,6 +819,7 @@
               "fr": "Tu connais des ateliers créatifs ou artistiques pour enfants ?",
               "ar": "هل تعرف ورشًا إبداعية أو فنية للأطفال؟",
               "en": "Do you know any creative or art workshops for children?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -792,6 +830,7 @@
               "fr": "Est-ce qu’il existe des centres ou musées interactifs pour les enfants ?",
               "ar": "هل توجد مراكز أو متاحف تفاعلية للأطفال؟",
               "en": "Are there interactive centres or museums for children?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -802,6 +841,7 @@
               "fr": "Que penses-tu d’un pique-nique ou d’une sortie à vélo ?",
               "ar": "ما رأيك في نزهة مع الطعام أو جولة بالدراجة؟",
               "en": "What do you think of a picnic or a bike ride?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -812,6 +852,7 @@
               "fr": "As-tu une idée d’activité calme pour les jours de pluie ?",
               "ar": "هل لديك فكرة لنشاط هادئ في الأيام الممطرة؟",
               "en": "Do you have an idea for a quiet activity on rainy days?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -822,6 +863,7 @@
               "fr": "Un dernier conseil pour qu’ils ne s’ennuient pas du tout chez moi ?",
               "ar": "نصيحة أخيرة حتى لا يملّوا أبدًا عندي؟",
               "en": "One last tip so they don't get bored at all at my place?",
+              "level": "B2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -889,6 +931,7 @@
           "fr": "Comment s’est passée ton arrivée au Canada ?",
           "ar": "كيف كان وصولك إلى كندا؟",
           "en": "How did your arrival in Canada go?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -900,6 +943,7 @@
           "fr": "Est-ce que ça a été facile de trouver un logement à Ottawa ?",
           "ar": "هل كان من السهل العثور على سكن في أوتاوا؟",
           "en": "Was it easy to find housing in Ottawa?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -911,6 +955,7 @@
           "fr": "Quels quartiers recommandes-tu pour une personne seule ou une famille ?",
           "ar": "ما الأحياء التي تنصح بها لشخص وحيد أو لعائلة؟",
           "en": "Which neighbourhoods do you recommend for a single person or a family?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -921,6 +966,7 @@
           "fr": "Est-ce que c’est difficile de trouver un emploi dans ta spécialité ?",
           "ar": "هل من الصعب العثور على عمل في تخصصك؟",
           "en": "Is it hard to find a job in your field?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -931,6 +977,7 @@
           "fr": "Comment as-tu amélioré ton niveau d’anglais ou de français à ton arrivée ?",
           "ar": "كيف حسّنت مستواك في الإنجليزية أو الفرنسية عند وصولك؟",
           "en": "How did you improve your English or French when you arrived?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -941,6 +988,7 @@
           "fr": "As-tu rencontré des difficultés liées aux différences culturelles ?",
           "ar": "هل واجهت صعوبات بسبب الاختلافات الثقافية؟",
           "en": "Did you face any difficulties linked to cultural differences?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -951,6 +999,7 @@
           "fr": "Est-ce que tu t’es senti bien accueilli(e) par les Canadiens ?",
           "ar": "هل شعرت بأن الكنديين رحّبوا بك؟",
           "en": "Did you feel well welcomed by Canadians?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -961,6 +1010,7 @@
           "fr": "Comment est la vie sociale à Ottawa ?",
           "ar": "كيف هي الحياة الاجتماعية في أوتاوا؟",
           "en": "What is social life like in Ottawa?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -972,6 +1022,7 @@
           "fr": "Est-ce qu’il y a des associations ou services pour aider les nouveaux arrivants ?",
           "ar": "هل توجد جمعيات أو خدمات لمساعدة الوافدين الجدد؟",
           "en": "Are there associations or services to help newcomers?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -983,6 +1034,7 @@
           "fr": "Avec le recul, qu’est-ce que tu aurais aimé savoir avant de venir ?",
           "ar": "بالنظر إلى الماضي، ما الذي كنت تود معرفته قبل المجيء؟",
           "en": "Looking back, what would you have liked to know before coming?",
+          "level": "B2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1050,6 +1102,7 @@
           "fr": "Est-ce qu’il y a une école primaire ou secondaire proche d’ici ?",
           "ar": "هل توجد مدرسة ابتدائية أو ثانوية قريبة من هنا؟",
           "en": "Is there a primary or secondary school near here?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1061,6 +1114,7 @@
           "fr": "As-tu une idée des démarches à faire pour les inscriptions ?",
           "ar": "هل لديك فكرة عن إجراءات التسجيل؟",
           "en": "Do you know what steps are needed for enrolment?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1071,6 +1125,7 @@
           "fr": "Est-ce que les écoles publiques sont de bonne qualité dans le secteur ?",
           "ar": "هل المدارس الحكومية جيدة في المنطقة؟",
           "en": "Are the public schools in the area of good quality?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1081,6 +1136,7 @@
           "fr": "Est-ce qu’il existe des écoles francophones ou bilingues ?",
           "ar": "هل توجد مدارس فرنكوفونية أو ثنائية اللغة؟",
           "en": "Are there French-language or bilingual schools?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1092,6 +1148,7 @@
           "fr": "Quelles sont les heures de classe habituelles ici ?",
           "ar": "ما ساعات الدراسة المعتادة هنا؟",
           "en": "What are the usual class hours here?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1102,6 +1159,7 @@
           "fr": "Les enfants peuvent-ils participer à des activités après l’école ?",
           "ar": "هل يمكن للأطفال المشاركة في أنشطة بعد المدرسة؟",
           "en": "Can children take part in after-school activities?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1112,6 +1170,7 @@
           "fr": "Comment sont les repas à la cantine ?",
           "ar": "كيف هي الوجبات في المقصف؟",
           "en": "What are the cafeteria meals like?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1123,6 +1182,7 @@
           "fr": "Est-ce que les enseignants sont accessibles pour les parents ?",
           "ar": "هل يسهل على الأهل التواصل مع المعلمين؟",
           "en": "Are the teachers accessible to parents?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1133,6 +1193,7 @@
           "fr": "Y a-t-il un service de transport scolaire ?",
           "ar": "هل توجد خدمة نقل مدرسي؟",
           "en": "Is there a school transport service?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1144,6 +1205,7 @@
           "fr": "As-tu des conseils pour faciliter leur adaptation à ce nouvel environnement ?",
           "ar": "هل لديك نصائح لتسهيل تأقلمهم مع هذه البيئة الجديدة؟",
           "en": "Do you have any tips to help them adapt to this new environment?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1176,6 +1238,7 @@
               "fr": "Est-ce qu’il y a une école primaire ou secondaire proche d’ici ?",
               "ar": "هل توجد مدرسة ابتدائية أو ثانوية قريبة من هنا؟",
               "en": "Is there a primary or secondary school near here?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1187,6 +1250,7 @@
               "fr": "Est-ce que les écoles sont bien notées dans ce secteur ?",
               "ar": "هل المدارس ذات تقييم جيد في هذه المنطقة؟",
               "en": "Are the schools well rated in this area?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1197,6 +1261,7 @@
               "fr": "Est-ce qu’il y a une école francophone ou bilingue ?",
               "ar": "هل توجد مدرسة فرنكوفونية أو ثنائية اللغة؟",
               "en": "Is there a French-language or bilingual school?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1208,6 +1273,7 @@
               "fr": "Comment se passent les inscriptions ?",
               "ar": "كيف تتم عمليات التسجيل؟",
               "en": "How does enrolment work?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1219,6 +1285,7 @@
               "fr": "Quels sont les horaires scolaires habituels ?",
               "ar": "ما المواعيد المدرسية المعتادة؟",
               "en": "What are the usual school hours?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1229,6 +1296,7 @@
               "fr": "Quelles sont les activités proposées après la classe ?",
               "ar": "ما الأنشطة المقترحة بعد الدراسة؟",
               "en": "What activities are offered after class?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1239,6 +1307,7 @@
               "fr": "Est-ce que les professeurs sont accessibles et à l’écoute ?",
               "ar": "هل يسهل التواصل مع المعلمين وهل يصغون جيدًا؟",
               "en": "Are the teachers accessible and attentive?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1249,6 +1318,7 @@
               "fr": "Y a-t-il une cantine dans l’établissement ?",
               "ar": "هل يوجد مقصف في المدرسة؟",
               "en": "Is there a cafeteria in the school?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1260,6 +1330,7 @@
               "fr": "Comment fonctionne le transport scolaire ici ?",
               "ar": "كيف يعمل النقل المدرسي هنا؟",
               "en": "How does school transport work here?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1270,6 +1341,7 @@
               "fr": "Tu aurais un conseil pour que mes enfants s’intègrent bien ?",
               "ar": "هل لديك نصيحة حتى يندمج أطفالي جيدًا؟",
               "en": "Would you have a tip to help my children fit in well?",
+              "level": "B2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1340,6 +1412,7 @@
           "fr": "Quels sont les moyens de transport disponibles ici ?",
           "ar": "ما وسائل النقل المتوفرة هنا؟",
           "en": "What means of transport are available here?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1351,6 +1424,7 @@
           "fr": "Est-ce que les transports couvrent toute la ville ou seulement certaines zones ?",
           "ar": "هل تغطي المواصلات المدينة كلها أم بعض المناطق فقط؟",
           "en": "Does public transport cover the whole city or only certain areas?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1361,6 +1435,7 @@
           "fr": "Comment est-ce que je peux consulter les horaires ?",
           "ar": "كيف يمكنني الاطلاع على المواعيد؟",
           "en": "How can I check the schedules?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1372,6 +1447,7 @@
           "fr": "Existe-t-il des tickets à l’unité ou des abonnements ?",
           "ar": "هل توجد تذاكر مفردة أو اشتراكات؟",
           "en": "Are there single tickets or passes?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1382,6 +1458,7 @@
           "fr": "Où peut-on acheter les tickets ou recharger une carte ?",
           "ar": "أين يمكن شراء التذاكر أو إعادة شحن البطاقة؟",
           "en": "Where can you buy tickets or top up a card?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1392,6 +1469,7 @@
           "fr": "Est-ce qu’il y a une carte de transport spéciale pour les étudiants ou les aînés ?",
           "ar": "هل توجد بطاقة مواصلات خاصة بالطلاب أو كبار السن؟",
           "en": "Is there a special transit card for students or seniors?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1402,6 +1480,7 @@
           "fr": "Y a-t-il une application mobile pour planifier mes trajets ?",
           "ar": "هل يوجد تطبيق على الهاتف لتخطيط رحلاتي؟",
           "en": "Is there a mobile app to plan my trips?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1413,6 +1492,7 @@
           "fr": "Est-ce que les transports sont fiables en hiver ?",
           "ar": "هل يمكن الاعتماد على المواصلات في الشتاء؟",
           "en": "Is public transport reliable in winter?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1424,6 +1504,7 @@
           "fr": "Y a-t-il des règles particulières à respecter dans le bus ou le métro ?",
           "ar": "هل توجد قواعد خاصة يجب احترامها في الحافلة أو المترو؟",
           "en": "Are there particular rules to follow on the bus or metro?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1434,6 +1515,7 @@
           "fr": "As-tu des conseils pour économiser sur les trajets ?",
           "ar": "هل لديك نصائح لتوفير المال في التنقلات؟",
           "en": "Do you have tips for saving money on trips?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1502,6 +1584,7 @@
           "fr": "Quels sont les quartiers les plus agréables à vivre ?",
           "ar": "ما أكثر الأحياء متعةً للعيش فيها؟",
           "en": "Which neighbourhoods are the most pleasant to live in?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1513,6 +1596,7 @@
           "fr": "Est-ce que certains quartiers sont plus animés que d’autres ?",
           "ar": "هل بعض الأحياء أكثر حيوية من غيرها؟",
           "en": "Are some neighbourhoods livelier than others?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1523,6 +1607,7 @@
           "fr": "Quels sont les prix moyens des loyers dans ta ville ?",
           "ar": "ما متوسط الإيجارات في مدينتك؟",
           "en": "What are average rents in your city?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1534,6 +1619,7 @@
           "fr": "Est-ce qu’il y a des quartiers bien desservis par les transports ?",
           "ar": "هل توجد أحياء مخدومة جيدًا بالمواصلات؟",
           "en": "Are there neighbourhoods well served by public transport?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1544,6 +1630,7 @@
           "fr": "Y a-t-il des écoles ou garderies dans les quartiers résidentiels ?",
           "ar": "هل توجد مدارس أو حضانات في الأحياء السكنية؟",
           "en": "Are there schools or daycares in the residential areas?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1554,6 +1641,7 @@
           "fr": "Est-ce que les services comme les supermarchés ou pharmacies sont accessibles facilement ?",
           "ar": "هل يسهل الوصول إلى خدمات مثل المتاجر والصيدليات؟",
           "en": "Are services such as supermarkets or pharmacies easy to get to?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1564,6 +1652,7 @@
           "fr": "Connais-tu des quartiers calmes et sûrs pour les familles ?",
           "ar": "هل تعرف أحياء هادئة وآمنة للعائلات؟",
           "en": "Do you know any quiet, safe neighbourhoods for families?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1574,6 +1663,7 @@
           "fr": "Est-ce qu’il y a des espaces verts ou des parcs à proximité ?",
           "ar": "هل توجد مساحات خضراء أو حدائق قريبة؟",
           "en": "Are there green spaces or parks nearby?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1585,6 +1675,7 @@
           "fr": "Est-ce qu’il existe un site local pour consulter les annonces immobilières ?",
           "ar": "هل يوجد موقع محلي للاطلاع على الإعلانات العقارية؟",
           "en": "Is there a local website for property listings?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1595,6 +1686,7 @@
           "fr": "Quel est ton quartier préféré, et pourquoi ?",
           "ar": "ما حيّك المفضل، ولماذا؟",
           "en": "What is your favourite neighbourhood, and why?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1664,6 +1756,7 @@
           "fr": "Quelle est la température habituelle en décembre chez toi ?",
           "ar": "ما درجة الحرارة المعتادة في ديسمبر عندك؟",
           "en": "What is the usual December temperature where you live?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1674,6 +1767,7 @@
           "fr": "Est-ce qu’il neige beaucoup à cette période ?",
           "ar": "هل تتساقط الثلوج كثيرًا في هذه الفترة؟",
           "en": "Does it snow a lot at that time?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1685,6 +1779,7 @@
           "fr": "Quel type de vêtements est indispensable ?",
           "ar": "ما نوع الملابس الذي لا غنى عنه؟",
           "en": "What kind of clothing is essential?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1696,6 +1791,7 @@
           "fr": "Est-ce que je dois apporter des bottes spéciales ?",
           "ar": "هل يجب أن أحضر أحذية شتوية خاصة؟",
           "en": "Do I need to bring special boots?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1707,6 +1803,7 @@
           "fr": "Est-ce qu’on peut faire des activités extérieures malgré le froid ?",
           "ar": "هل يمكن ممارسة أنشطة خارجية رغم البرد؟",
           "en": "Can you do outdoor activities despite the cold?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1717,6 +1814,7 @@
           "fr": "Tu as des idées d’activités hivernales à faire ensemble ?",
           "ar": "هل لديك أفكار لأنشطة شتوية نقوم بها معًا؟",
           "en": "Do you have ideas for winter activities to do together?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1727,6 +1825,7 @@
           "fr": "Est-ce que les transports fonctionnent bien en hiver ?",
           "ar": "هل تعمل المواصلات جيدًا في الشتاء؟",
           "en": "Does public transport work well in winter?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1738,6 +1837,7 @@
           "fr": "Est-ce qu’il faut prévoir une assurance voyage pour cette saison ?",
           "ar": "هل يجب الحصول على تأمين سفر لهذا الموسم؟",
           "en": "Should I get travel insurance for this season?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1748,6 +1848,7 @@
           "fr": "Où peut-on acheter des vêtements d’hiver à bon prix ?",
           "ar": "أين يمكن شراء ملابس شتوية بسعر جيد؟",
           "en": "Where can you buy winter clothes at a good price?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1758,6 +1859,7 @@
           "fr": "As-tu un conseil pour profiter de l’hiver canadien sans souffrir du froid ?",
           "ar": "هل لديك نصيحة للاستمتاع بالشتاء الكندي دون معاناة من البرد؟",
           "en": "Do you have a tip for enjoying the Canadian winter without suffering from the cold?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1790,6 +1892,7 @@
               "fr": "Quelle est la température moyenne en décembre dans ta région ?",
               "ar": "ما متوسط درجة الحرارة في ديسمبر في منطقتك؟",
               "en": "What is the average December temperature in your area?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1801,6 +1904,7 @@
               "fr": "Est-ce qu’il neige souvent à cette période ?",
               "ar": "هل تتساقط الثلوج غالبًا في هذه الفترة؟",
               "en": "Does it often snow at that time?",
+              "level": "A1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1812,6 +1916,7 @@
               "fr": "Quels types de vêtements dois-je absolument apporter ?",
               "ar": "ما أنواع الملابس التي يجب أن أحضرها حتمًا؟",
               "en": "What types of clothes must I absolutely bring?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1822,6 +1927,7 @@
               "fr": "Est-ce que des bottes spéciales sont nécessaires ?",
               "ar": "هل الأحذية الشتوية الخاصة ضرورية؟",
               "en": "Are special boots necessary?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1833,6 +1939,7 @@
               "fr": "Quelles activités hivernales peut-on faire ensemble ?",
               "ar": "ما الأنشطة الشتوية التي يمكننا القيام بها معًا؟",
               "en": "What winter activities can we do together?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1844,6 +1951,7 @@
               "fr": "Y a-t-il des fêtes ou marchés typiques à cette saison ?",
               "ar": "هل توجد احتفالات أو أسواق مميزة في هذا الموسم؟",
               "en": "Are there festivals or markets typical of this season?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1854,6 +1962,7 @@
               "fr": "Les routes sont-elles praticables en hiver ?",
               "ar": "هل الطرق سالكة في الشتاء؟",
               "en": "Are the roads passable in winter?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1864,6 +1973,7 @@
               "fr": "Est-ce que les transports fonctionnent bien malgré la neige ?",
               "ar": "هل تعمل المواصلات جيدًا رغم الثلج؟",
               "en": "Does public transport work well despite the snow?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1874,6 +1984,7 @@
               "fr": "Faut-il prévoir une assurance voyage spécifique ?",
               "ar": "هل يجب الحصول على تأمين سفر خاص؟",
               "en": "Should I get specific travel insurance?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1884,6 +1995,7 @@
               "fr": "Tu aurais un conseil personnel pour bien profiter du séjour ?",
               "ar": "هل لديك نصيحة شخصية للاستمتاع بالإقامة؟",
               "en": "Would you have a personal tip for enjoying the stay?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -1956,6 +2068,7 @@
           "fr": "Est-ce qu’il y a des commerces de proximité accessibles à pied ?",
           "ar": "هل توجد متاجر قريبة يمكن الوصول إليها مشيًا؟",
           "en": "Are there local shops within walking distance?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1967,6 +2080,7 @@
           "fr": "Connais-tu un bon supermarché ou une boulangerie dans les environs ?",
           "ar": "هل تعرف متجرًا كبيرًا جيدًا أو مخبزًا في الجوار؟",
           "en": "Do you know a good supermarket or bakery nearby?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1977,6 +2091,7 @@
           "fr": "Est-ce qu’il y a un marché local ou des producteurs bio ?",
           "ar": "هل يوجد سوق محلي أو منتجون للأغذية العضوية؟",
           "en": "Is there a local market or organic producers?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1987,6 +2102,7 @@
           "fr": "Comment est l’ambiance générale du quartier ?",
           "ar": "كيف هي الأجواء العامة للحي؟",
           "en": "What is the general atmosphere of the neighbourhood?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -1998,6 +2114,7 @@
           "fr": "Y a-t-il un parc ou un espace vert pour se promener ?",
           "ar": "هل توجد حديقة أو مساحة خضراء للتنزه؟",
           "en": "Is there a park or green space to walk in?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2009,6 +2126,7 @@
           "fr": "Est-ce que les voisins sont accueillants ?",
           "ar": "هل الجيران ودودون؟",
           "en": "Are the neighbours welcoming?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2020,6 +2138,7 @@
           "fr": "Où se trouvent les services municipaux les plus proches ?",
           "ar": "أين توجد أقرب الخدمات البلدية؟",
           "en": "Where are the nearest municipal services?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2030,6 +2149,7 @@
           "fr": "Connais-tu une bonne école ou garderie dans le coin ?",
           "ar": "هل تعرف مدرسة أو حضانة جيدة في الجوار؟",
           "en": "Do you know a good school or daycare around here?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2040,6 +2160,7 @@
           "fr": "Est-ce qu’il y a des activités culturelles ou sportives proposées localement ?",
           "ar": "هل توجد أنشطة ثقافية أو رياضية محلية؟",
           "en": "Are cultural or sports activities offered locally?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2050,6 +2171,7 @@
           "fr": "As-tu un lieu préféré dans le quartier à me recommander ?",
           "ar": "هل لديك مكان مفضل في الحي تنصحني به؟",
           "en": "Do you have a favourite place in the neighbourhood to recommend?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2082,6 +2204,7 @@
               "fr": "Quels sont les commerces les plus proches (boulangerie, pharmacie, etc.) ?",
               "ar": "ما أقرب المتاجر (مخبز، صيدلية، إلخ)؟",
               "en": "What are the nearest shops (bakery, pharmacy, etc.)?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -2092,6 +2215,7 @@
               "fr": "Est-ce qu’il y a une bonne ambiance entre les voisins ?",
               "ar": "هل الأجواء جيدة بين الجيران؟",
               "en": "Is there a good atmosphere among the neighbours?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -2103,6 +2227,7 @@
               "fr": "Où est le supermarché le plus pratique ?",
               "ar": "أين يقع المتجر الأكثر ملاءمة؟",
               "en": "Where is the most convenient supermarket?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -2113,6 +2238,7 @@
               "fr": "Y a-t-il des cafés ou restaurants sympas dans les environs ?",
               "ar": "هل توجد مقاهٍ أو مطاعم لطيفة في الجوار؟",
               "en": "Are there nice cafés or restaurants nearby?",
+              "level": "A1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -2124,6 +2250,7 @@
               "fr": "Est-ce qu’il y a un parc où on peut se promener ou faire du sport ?",
               "ar": "هل توجد حديقة يمكن التنزه أو ممارسة الرياضة فيها؟",
               "en": "Is there a park where you can walk or exercise?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -2134,6 +2261,7 @@
               "fr": "Est-ce que le quartier est sécurisé, même le soir ?",
               "ar": "هل الحي آمن، حتى في المساء؟",
               "en": "Is the neighbourhood safe, even in the evening?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -2145,6 +2273,7 @@
               "fr": "Est-ce qu’il y a une bibliothèque ou un centre culturel ?",
               "ar": "هل توجد مكتبة أو مركز ثقافي؟",
               "en": "Is there a library or a cultural centre?",
+              "level": "A1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -2156,6 +2285,7 @@
               "fr": "Comment sont les services municipaux (déchets, éclairage, etc.) ?",
               "ar": "كيف هي الخدمات البلدية (النفايات، الإنارة، إلخ)؟",
               "en": "What are the municipal services like (waste, lighting, etc.)?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -2166,6 +2296,7 @@
               "fr": "Connais-tu un bon médecin ou une clinique pas loin ?",
               "ar": "هل تعرف طبيبًا جيدًا أو عيادة غير بعيدة؟",
               "en": "Do you know a good doctor or a clinic not far away?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -2176,6 +2307,7 @@
               "fr": "Y a-t-il un groupe ou une page pour les habitants du quartier ?",
               "ar": "هل توجد مجموعة أو صفحة لسكان الحي؟",
               "en": "Is there a group or page for neighbourhood residents?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -2244,6 +2376,7 @@
           "fr": "Quel est le budget moyen pour louer un appartement à Toronto ?",
           "ar": "ما متوسط الميزانية لاستئجار شقة في تورونتو؟",
           "en": "What is the average budget for renting an apartment in Toronto?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2255,6 +2388,7 @@
           "fr": "Est-ce qu’il vaut mieux chercher dans le centre-ville ou en périphérie ?",
           "ar": "هل من الأفضل البحث في وسط المدينة أم في الضواحي؟",
           "en": "Is it better to look downtown or on the outskirts?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2265,6 +2399,7 @@
           "fr": "Quels sont les quartiers les plus recommandés pour un(e) nouvel(le) arrivant(e) ?",
           "ar": "ما الأحياء الأكثر ملاءمة لوافد جديد؟",
           "en": "Which neighbourhoods are most recommended for a newcomer?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2275,6 +2410,7 @@
           "fr": "Quels sites web ou applis utilises-tu pour chercher des logements ?",
           "ar": "ما المواقع أو التطبيقات التي تستخدمها للبحث عن سكن؟",
           "en": "Which websites or apps do you use to look for housing?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2286,6 +2422,7 @@
           "fr": "Est-ce qu’il y a des arnaques ou pièges à éviter pendant la recherche ?",
           "ar": "هل توجد عمليات احتيال أو فخاخ يجب تجنبها أثناء البحث؟",
           "en": "Are there scams or traps to avoid during the search?",
+          "level": "B2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2296,6 +2433,7 @@
           "fr": "Quels sont les documents nécessaires pour signer un contrat de location ?",
           "ar": "ما الوثائق اللازمة لتوقيع عقد إيجار؟",
           "en": "What documents are needed to sign a lease?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2306,6 +2444,7 @@
           "fr": "Est-ce qu’on demande souvent une lettre de référence ou une preuve de revenu ?",
           "ar": "هل يُطلب غالبًا خطاب توصية أو إثبات دخل؟",
           "en": "Do they often ask for a reference letter or proof of income?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2316,6 +2455,7 @@
           "fr": "Faut-il prévoir de payer un dépôt de garantie ?",
           "ar": "هل يجب توقع دفع مبلغ تأمين؟",
           "en": "Should I expect to pay a security deposit?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2327,6 +2467,7 @@
           "fr": "Est-ce que tu penses que la colocation est une bonne option à Toronto ?",
           "ar": "هل تعتقد أن السكن المشترك خيار جيد في تورونتو؟",
           "en": "Do you think flat-sharing is a good option in Toronto?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2338,6 +2479,7 @@
           "fr": "Tu aurais un conseil personnel pour réussir à trouver rapidement un logement ?",
           "ar": "هل لديك نصيحة شخصية للعثور على سكن بسرعة؟",
           "en": "Would you have a personal tip for finding housing quickly?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2403,6 +2545,7 @@
           "fr": "Quel est le montant du loyer mensuel ?",
           "ar": "كم يبلغ الإيجار الشهري؟",
           "en": "How much is the monthly rent?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2414,6 +2557,7 @@
           "fr": "Est-ce que le loyer inclut les charges (eau, électricité, internet…) ?",
           "ar": "هل يشمل الإيجار المصاريف (الماء، الكهرباء، الإنترنت…)؟",
           "en": "Does the rent include utilities (water, electricity, internet…)?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2424,6 +2568,7 @@
           "fr": "Combien y a-t-il de colocataires dans l’appartement ?",
           "ar": "كم عدد الشركاء في الشقة؟",
           "en": "How many flatmates are there in the apartment?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2435,6 +2580,7 @@
           "fr": "Est-ce qu’il y a une bonne ambiance entre vous ?",
           "ar": "هل الأجواء جيدة بينكم؟",
           "en": "Do you all get along well?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2446,6 +2592,7 @@
           "fr": "Quelle est la superficie de la chambre disponible ?",
           "ar": "ما مساحة الغرفة المتاحة؟",
           "en": "How big is the available room?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2456,6 +2603,7 @@
           "fr": "Est-ce que la chambre est meublée ?",
           "ar": "هل الغرفة مفروشة؟",
           "en": "Is the room furnished?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2467,6 +2615,7 @@
           "fr": "Y a-t-il une règle pour le ménage ou la cuisine partagée ?",
           "ar": "هل توجد قاعدة للتنظيف أو للمطبخ المشترك؟",
           "en": "Is there a rule for cleaning or the shared kitchen?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2477,6 +2626,7 @@
           "fr": "Où se situe exactement l’appartement ? Est-ce proche des transports ?",
           "ar": "أين تقع الشقة بالضبط؟ هل هي قريبة من المواصلات؟",
           "en": "Where exactly is the apartment? Is it close to public transport?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2487,6 +2637,7 @@
           "fr": "Est-ce que les voisins sont calmes ?",
           "ar": "هل الجيران هادئون؟",
           "en": "Are the neighbours quiet?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2497,6 +2648,7 @@
           "fr": "Est-ce que je dois signer un contrat ou donner un préavis si je quitte ?",
           "ar": "هل يجب أن أوقّع عقدًا أو أقدّم إشعارًا مسبقًا إذا غادرت؟",
           "en": "Do I have to sign a contract or give notice if I leave?",
+          "level": "B2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2566,6 +2718,7 @@
           "fr": "Quels sont les types de transport disponibles dans cette ville ?",
           "ar": "ما أنواع المواصلات المتوفرة في هذه المدينة؟",
           "en": "What types of transport are available in this city?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2576,6 +2729,7 @@
           "fr": "Où peut-on acheter les billets ou les cartes de transport ?",
           "ar": "أين يمكن شراء التذاكر أو بطاقات المواصلات؟",
           "en": "Where can you buy tickets or transit cards?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2587,6 +2741,7 @@
           "fr": "Est-ce qu’il existe un abonnement mensuel ou hebdomadaire ?",
           "ar": "هل يوجد اشتراك شهري أو أسبوعي؟",
           "en": "Is there a monthly or weekly pass?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2598,6 +2753,7 @@
           "fr": "Quels sont les tarifs pour un adulte ?",
           "ar": "ما الأسعار بالنسبة إلى شخص بالغ؟",
           "en": "What are the fares for an adult?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2609,6 +2765,7 @@
           "fr": "Y a-t-il des réductions pour les étudiants ou les personnes âgées ?",
           "ar": "هل توجد تخفيضات للطلاب أو لكبار السن؟",
           "en": "Are there discounts for students or seniors?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2619,6 +2776,7 @@
           "fr": "Est-ce que les bus et les métros sont fréquents ?",
           "ar": "هل تمر الحافلات والمترو بشكل متكرر؟",
           "en": "Do the buses and metros run frequently?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2630,6 +2788,7 @@
           "fr": "Jusqu’à quelle heure les transports fonctionnent-ils le soir ?",
           "ar": "إلى أي ساعة تعمل المواصلات في المساء؟",
           "en": "Until what time does public transport run in the evening?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2640,6 +2799,7 @@
           "fr": "Peut-on voyager avec un vélo dans le métro ou le bus ?",
           "ar": "هل يمكن السفر بدراجة في المترو أو الحافلة؟",
           "en": "Can you travel with a bike on the metro or bus?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2650,6 +2810,7 @@
           "fr": "Existe-t-il une application mobile pour planifier ses trajets ?",
           "ar": "هل يوجد تطبيق على الهاتف لتخطيط الرحلات؟",
           "en": "Is there a mobile app to plan trips?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2660,6 +2821,7 @@
           "fr": "Que faire en cas de perte d’un titre de transport ou d’une carte ?",
           "ar": "ماذا نفعل في حال فقدان تذكرة أو بطاقة؟",
           "en": "What should you do if you lose a ticket or card?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2725,6 +2887,7 @@
           "fr": "Est-ce qu’il y a beaucoup de pistes cyclables à Ottawa ?",
           "ar": "هل توجد مسارات كثيرة للدراجات في أوتاوا؟",
           "en": "Are there many bike paths in Ottawa?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2736,6 +2899,7 @@
           "fr": "Est-ce que la ville est bien adaptée aux cyclistes ?",
           "ar": "هل المدينة ملائمة لراكبي الدراجات؟",
           "en": "Is the city well suited to cyclists?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2746,6 +2910,7 @@
           "fr": "Connais-tu un bon endroit pour louer un vélo ?",
           "ar": "هل تعرف مكانًا جيدًا لاستئجار دراجة؟",
           "en": "Do you know a good place to rent a bike?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2757,6 +2922,7 @@
           "fr": "Est-ce qu’il faut porter un casque obligatoirement ?",
           "ar": "هل ارتداء الخوذة إلزامي؟",
           "en": "Is it compulsory to wear a helmet?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2768,6 +2934,7 @@
           "fr": "Faut-il un antivol solide pour éviter les vols ?",
           "ar": "هل يلزم قفل متين لتجنب السرقة؟",
           "en": "Do you need a strong lock to prevent theft?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2778,6 +2945,7 @@
           "fr": "Y a-t-il des endroits sécurisés pour stationner un vélo ?",
           "ar": "هل توجد أماكن آمنة لركن الدراجة؟",
           "en": "Are there secure places to park a bike?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2788,6 +2956,7 @@
           "fr": "Est-ce que c’est pratique de faire ses courses à vélo ?",
           "ar": "هل من العملي التسوق بالدراجة؟",
           "en": "Is it practical to do your shopping by bike?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2798,6 +2967,7 @@
           "fr": "Comment est la circulation l’hiver ? Peut-on toujours faire du vélo ?",
           "ar": "كيف هي حركة السير في الشتاء؟ هل يمكن ركوب الدراجة دائمًا؟",
           "en": "What is getting around like in winter? Can you still cycle?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2808,6 +2978,7 @@
           "fr": "Existe-t-il une carte ou une appli pour les trajets à vélo ?",
           "ar": "هل توجد خريطة أو تطبيق لمسارات الدراجة؟",
           "en": "Is there a map or app for bike routes?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2819,6 +2990,7 @@
           "fr": "Est-ce que tu recommandes le vélo comme moyen de transport principal ici ?",
           "ar": "هل تنصح بالدراجة كوسيلة نقل رئيسية هنا؟",
           "en": "Do you recommend a bike as the main means of transport here?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2884,6 +3056,7 @@
           "fr": "Quels types de vélos proposez-vous à la location ?",
           "ar": "ما أنواع الدراجات التي تؤجرونها؟",
           "en": "What types of bikes do you rent out?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2895,6 +3068,7 @@
           "fr": "Est-ce qu’il y a des vélos pour enfants ou en tandem ?",
           "ar": "هل توجد دراجات للأطفال أو دراجات مزدوجة؟",
           "en": "Do you have children's bikes or tandems?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2905,6 +3079,7 @@
           "fr": "Quels sont les tarifs pour une journée ou une demi-journée ?",
           "ar": "ما أسعار اليوم أو نصف اليوم؟",
           "en": "What are the rates for a day or half a day?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2916,6 +3091,7 @@
           "fr": "Est-ce que vous fournissez un casque et un antivol ?",
           "ar": "هل توفرون خوذة وقفلًا؟",
           "en": "Do you provide a helmet and a lock?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2927,6 +3103,7 @@
           "fr": "Faut-il verser une caution ou montrer une pièce d’identité ?",
           "ar": "هل يجب دفع تأمين أو تقديم بطاقة هوية؟",
           "en": "Do I have to pay a deposit or show ID?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2937,6 +3114,7 @@
           "fr": "Peut-on réserver un vélo en ligne à l’avance ?",
           "ar": "هل يمكن حجز دراجة مسبقًا عبر الإنترنت؟",
           "en": "Can you book a bike online in advance?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2948,6 +3126,7 @@
           "fr": "Est-ce que je peux rendre le vélo dans une autre station ?",
           "ar": "هل يمكنني إعادة الدراجة في محطة أخرى؟",
           "en": "Can I return the bike to another station?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2958,6 +3137,7 @@
           "fr": "Que faire si j’ai un problème technique pendant la location ?",
           "ar": "ماذا أفعل إذا واجهت مشكلة تقنية أثناء فترة الاستئجار؟",
           "en": "What should I do if I have a technical problem during the rental?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2968,6 +3148,7 @@
           "fr": "Est-ce que vous proposez des itinéraires touristiques à vélo ?",
           "ar": "هل تقترحون مسارات سياحية بالدراجة؟",
           "en": "Do you offer tourist routes by bike?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -2978,6 +3159,7 @@
           "fr": "Avez-vous des conseils pour bien profiter de la ville à vélo ?",
           "ar": "هل لديكم نصائح للاستمتاع بالمدينة بالدراجة؟",
           "en": "Do you have any tips for enjoying the city by bike?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3044,6 +3226,7 @@
           "fr": "Est-ce que la piscine est ouverte tous les jours ?",
           "ar": "هل المسبح مفتوح كل يوم؟",
           "en": "Is the pool open every day?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3055,6 +3238,7 @@
           "fr": "Quels sont les horaires les plus calmes pour nager ?",
           "ar": "ما أهدأ الأوقات للسباحة؟",
           "en": "What are the quietest times to swim?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3065,6 +3249,7 @@
           "fr": "Est-ce qu’il faut réserver à l’avance ou on peut venir librement ?",
           "ar": "هل يجب الحجز مسبقًا أم يمكن المجيء بحرية؟",
           "en": "Do you have to book ahead or can you just come?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3075,6 +3260,7 @@
           "fr": "Quel est le prix d’entrée ? Y a-t-il un abonnement ?",
           "ar": "ما سعر الدخول؟ هل يوجد اشتراك؟",
           "en": "How much is admission? Is there a membership?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3086,6 +3272,7 @@
           "fr": "Est-ce qu’il y a un bassin pour les enfants ?",
           "ar": "هل يوجد حوض للأطفال؟",
           "en": "Is there a children's pool?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3097,6 +3284,7 @@
           "fr": "Proposent-ils des cours de natation ou d’aquagym ?",
           "ar": "هل يقدمون دروس سباحة أو رياضة مائية؟",
           "en": "Do they offer swimming or aqua-fitness classes?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3108,6 +3296,7 @@
           "fr": "Est-ce que les vestiaires sont propres et bien équipés ?",
           "ar": "هل غرف تبديل الملابس نظيفة ومجهزة جيدًا؟",
           "en": "Are the changing rooms clean and well equipped?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3118,6 +3307,7 @@
           "fr": "Peut-on emprunter du matériel comme des planches ou des palmes ?",
           "ar": "هل يمكن استعارة أدوات مثل ألواح السباحة أو الزعانف؟",
           "en": "Can you borrow equipment such as kickboards or fins?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3128,6 +3318,7 @@
           "fr": "Y a-t-il un espace extérieur pour l’été ?",
           "ar": "هل توجد مساحة خارجية للصيف؟",
           "en": "Is there an outdoor area for summer?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3138,6 +3329,7 @@
           "fr": "As-tu un conseil pour une première visite à cette piscine ?",
           "ar": "هل لديك نصيحة لأول زيارة إلى هذا المسبح؟",
           "en": "Do you have a tip for a first visit to this pool?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3205,6 +3397,7 @@
           "fr": "Quelles sont les destinations touristiques les plus populaires en ce moment ?",
           "ar": "ما الوجهات السياحية الأكثر شعبية حاليًا؟",
           "en": "Which tourist destinations are the most popular at the moment?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3215,6 +3408,7 @@
           "fr": "Proposez-vous des circuits organisés ou des séjours libres ?",
           "ar": "هل تقدمون جولات منظمة أم إقامات حرة؟",
           "en": "Do you offer organized tours or independent stays?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3225,6 +3419,7 @@
           "fr": "Quel est le prix moyen pour une semaine de vacances ?",
           "ar": "ما متوسط السعر لأسبوع من العطلة؟",
           "en": "What is the average price for a week's holiday?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3236,6 +3431,7 @@
           "fr": "Est-ce que les activités sont incluses dans le tarif ?",
           "ar": "هل الأنشطة مشمولة في السعر؟",
           "en": "Are activities included in the price?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3247,6 +3443,7 @@
           "fr": "Y a-t-il des promotions ou réductions actuellement ?",
           "ar": "هل توجد عروض أو تخفيضات حاليًا؟",
           "en": "Are there any promotions or discounts right now?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3258,6 +3455,7 @@
           "fr": "Est-ce que vous proposez des voyages adaptés aux familles avec enfants ?",
           "ar": "هل تقدمون رحلات تناسب العائلات التي لديها أطفال؟",
           "en": "Do you offer trips suitable for families with children?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3269,6 +3467,7 @@
           "fr": "Quels documents sont nécessaires pour réserver un voyage ?",
           "ar": "ما الوثائق اللازمة لحجز رحلة؟",
           "en": "What documents are needed to book a trip?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3279,6 +3478,7 @@
           "fr": "Est-ce que vous pouvez aider pour les assurances ou les visas ?",
           "ar": "هل يمكنكم المساعدة في التأمين أو التأشيرات؟",
           "en": "Can you help with insurance or visas?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3289,6 +3489,7 @@
           "fr": "Peut-on personnaliser son séjour selon ses préférences ?",
           "ar": "هل يمكن تخصيص الإقامة حسب التفضيلات؟",
           "en": "Can you customize your stay to your preferences?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3299,6 +3500,7 @@
           "fr": "Quel serait votre conseil personnel pour une première expérience touristique au Canada ?",
           "ar": "ما نصيحتكم الشخصية لأول تجربة سياحية في كندا؟",
           "en": "What would be your personal advice for a first tourist experience in Canada?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3364,6 +3566,7 @@
           "fr": "Quelles stations de ski me recommandez-vous ?",
           "ar": "ما محطات التزلج التي تنصحونني بها؟",
           "en": "Which ski resorts do you recommend?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3375,6 +3578,7 @@
           "fr": "Est-ce qu’il y a des formules qui incluent hébergement + forfait ski ?",
           "ar": "هل توجد باقات تشمل الإقامة وتذكرة التزلج؟",
           "en": "Are there packages that include accommodation + ski pass?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3385,6 +3589,7 @@
           "fr": "Quels types d’activités sont disponibles à part le ski ?",
           "ar": "ما أنواع الأنشطة المتوفرة غير التزلج؟",
           "en": "What kinds of activities are available besides skiing?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3395,6 +3600,7 @@
           "fr": "Peut-on louer du matériel sur place ?",
           "ar": "هل يمكن استئجار المعدات في المكان؟",
           "en": "Can you rent equipment on site?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3406,6 +3612,7 @@
           "fr": "Quels sont les prix moyens pour une semaine de vacances ?",
           "ar": "ما متوسط الأسعار لأسبوع من العطلة؟",
           "en": "What are the average prices for a week's holiday?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3416,6 +3623,7 @@
           "fr": "Est-ce que l’hébergement est proche des pistes ?",
           "ar": "هل الإقامة قريبة من مسارات التزلج؟",
           "en": "Is the accommodation close to the slopes?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3427,6 +3635,7 @@
           "fr": "Y a-t-il des cours pour les débutants ?",
           "ar": "هل توجد دروس للمبتدئين؟",
           "en": "Are there lessons for beginners?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3438,6 +3647,7 @@
           "fr": "Est-ce qu’il existe des séjours en famille ?",
           "ar": "هل توجد إقامات عائلية؟",
           "en": "Are there family stays?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3448,6 +3658,7 @@
           "fr": "Est-ce que les stations sont accessibles en transport public ?",
           "ar": "هل يمكن الوصول إلى المحطات بالمواصلات العامة؟",
           "en": "Can the resorts be reached by public transport?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3458,6 +3669,7 @@
           "fr": "Quel est le meilleur moment pour profiter de la neige sans trop de monde ?",
           "ar": "ما أفضل وقت للاستمتاع بالثلج دون ازدحام كبير؟",
           "en": "What is the best time to enjoy the snow without too many people?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3509,6 +3721,7 @@
           "fr": "Où es-tu allé(e) exactement ?",
           "ar": "إلى أين ذهبت بالضبط؟",
           "en": "Where exactly did you go?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3520,6 +3733,7 @@
           "fr": "Comment était le paysage et l’ambiance ?",
           "ar": "كيف كانت المناظر والأجواء؟",
           "en": "What were the scenery and the atmosphere like?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3530,6 +3744,7 @@
           "fr": "Quelles activités as-tu faites sur place ?",
           "ar": "ما الأنشطة التي قمت بها هناك؟",
           "en": "What activities did you do there?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3540,6 +3755,7 @@
           "fr": "Est-ce qu’il y avait de la neige ?",
           "ar": "هل كان هناك ثلج؟",
           "en": "Was there snow?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3551,6 +3767,7 @@
           "fr": "Où as-tu logé ? C’était confortable ?",
           "ar": "أين أقمت؟ هل كان المكان مريحًا؟",
           "en": "Where did you stay? Was it comfortable?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3561,6 +3778,7 @@
           "fr": "Le voyage pour y aller était-il long ou compliqué ?",
           "ar": "هل كانت الرحلة إلى هناك طويلة أو معقدة؟",
           "en": "Was the journey there long or complicated?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3571,6 +3789,7 @@
           "fr": "Est-ce qu’il y avait beaucoup de monde ?",
           "ar": "هل كان هناك الكثير من الناس؟",
           "en": "Were there a lot of people?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3581,6 +3800,7 @@
           "fr": "Est-ce qu’il y avait des restaurants ou cafés sympathiques ?",
           "ar": "هل كانت هناك مطاعم أو مقاهٍ لطيفة؟",
           "en": "Were there any nice restaurants or cafés?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3592,6 +3812,7 @@
           "fr": "Tu as eu besoin d’un équipement spécial ?",
           "ar": "هل احتجت إلى معدات خاصة؟",
           "en": "Did you need any special equipment?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3602,6 +3823,7 @@
           "fr": "Est-ce que tu recommandes cette destination ?",
           "ar": "هل تنصح بهذه الوجهة؟",
           "en": "Do you recommend this destination?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3670,6 +3892,7 @@
           "fr": "As-tu une destination tranquille à me recommander ?",
           "ar": "هل لديك وجهة هادئة تنصحني بها؟",
           "en": "Do you have a quiet destination to recommend?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3681,6 +3904,7 @@
           "fr": "Est-ce qu’il vaut mieux aller à la campagne, à la montagne ou au bord de l’eau ?",
           "ar": "هل الأفضل الذهاب إلى الريف أم الجبل أم إلى شاطئ الماء؟",
           "en": "Is it better to go to the countryside, the mountains or the waterside?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3691,6 +3915,7 @@
           "fr": "Est-ce que je peux y aller facilement en train ou en bus ?",
           "ar": "هل يمكنني الوصول بسهولة بالقطار أو الحافلة؟",
           "en": "Can I get there easily by train or bus?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3702,6 +3927,7 @@
           "fr": "Y a-t-il des hébergements abordables pour deux nuits ?",
           "ar": "هل توجد أماكن إقامة بأسعار معقولة لليلتين؟",
           "en": "Is there affordable accommodation for two nights?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3712,6 +3938,7 @@
           "fr": "Est-ce qu’il y a des spas ou centres de bien-être ?",
           "ar": "هل توجد منتجعات صحية أو مراكز استجمام؟",
           "en": "Are there spas or wellness centres?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3723,6 +3950,7 @@
           "fr": "Que peut-on faire sur place pour vraiment se relaxer ?",
           "ar": "ماذا يمكن أن نفعل هناك للاسترخاء حقًا؟",
           "en": "What can you do there to really relax?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3733,6 +3961,7 @@
           "fr": "Est-ce que c’est une destination adaptée en solo ?",
           "ar": "هل هي وجهة مناسبة لمن يسافر وحده؟",
           "en": "Is it a suitable destination for travelling alone?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3743,6 +3972,7 @@
           "fr": "Faut-il réserver longtemps à l’avance ?",
           "ar": "هل يجب الحجز قبل وقت طويل؟",
           "en": "Do you have to book long in advance?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3754,6 +3984,7 @@
           "fr": "Quel est ton endroit préféré pour un week-end détente ?",
           "ar": "ما مكانك المفضل لعطلة نهاية أسبوع هادئة؟",
           "en": "What is your favourite place for a relaxing weekend?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3764,6 +3995,7 @@
           "fr": "Tu as un conseil pour déconnecter complètement pendant ces deux jours ?",
           "ar": "هل لديك نصيحة للانقطاع تمامًا عن الضغوط خلال هذين اليومين؟",
           "en": "Do you have a tip for switching off completely during those two days?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3830,6 +4062,7 @@
           "fr": "Est-ce que le zoo est ouvert tous les jours ?",
           "ar": "هل حديقة الحيوان مفتوحة كل يوم؟",
           "en": "Is the zoo open every day?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3841,6 +4074,7 @@
           "fr": "Combien coûte l’entrée pour les adultes et les enfants ?",
           "ar": "كم سعر الدخول للكبار والأطفال؟",
           "en": "How much is admission for adults and children?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3852,6 +4086,7 @@
           "fr": "Est-ce qu’il faut réserver les billets en ligne ?",
           "ar": "هل يجب حجز التذاكر عبر الإنترنت؟",
           "en": "Do you have to book tickets online?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3863,6 +4098,7 @@
           "fr": "Quels animaux avez-vous pu voir ?",
           "ar": "ما الحيوانات التي تمكنتم من رؤيتها؟",
           "en": "Which animals were you able to see?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3873,6 +4109,7 @@
           "fr": "Y a-t-il des animations ou spectacles pour les enfants ?",
           "ar": "هل توجد أنشطة أو عروض للأطفال؟",
           "en": "Are there activities or shows for children?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3883,6 +4120,7 @@
           "fr": "Est-ce qu’on peut pique-niquer sur place ?",
           "ar": "هل يمكن تناول الطعام في نزهة داخل المكان؟",
           "en": "Can you picnic on site?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3894,6 +4132,7 @@
           "fr": "Combien de temps dure en moyenne la visite ?",
           "ar": "كم تستغرق الزيارة في المتوسط؟",
           "en": "How long does a visit take on average?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3904,6 +4143,7 @@
           "fr": "Est-ce que le zoo est accessible en transport public ?",
           "ar": "هل يمكن الوصول إلى الحديقة بالمواصلات العامة؟",
           "en": "Can the zoo be reached by public transport?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3914,6 +4154,7 @@
           "fr": "Y a-t-il une boutique ou des souvenirs intéressants ?",
           "ar": "هل يوجد متجر أو تذكارات مثيرة للاهتمام؟",
           "en": "Is there a shop or any interesting souvenirs?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3924,6 +4165,7 @@
           "fr": "Tu me recommandes d’y aller en semaine ou le week-end ?",
           "ar": "هل تنصحني بالذهاب خلال الأسبوع أم في عطلة نهايته؟",
           "en": "Do you recommend going on a weekday or at the weekend?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3975,6 +4217,7 @@
           "fr": "Quelle est la dernière série que tu as regardée et aimée ?",
           "ar": "ما آخر مسلسل شاهدته وأعجبك؟",
           "en": "What is the last series you watched and liked?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3985,6 +4228,7 @@
           "fr": "Quel genre de série recommandes-tu : comédie, drame, policier… ?",
           "ar": "أي نوع من المسلسلات تنصح به: كوميدي، درامي، بوليسي…؟",
           "en": "What kind of series do you recommend: comedy, drama, crime…?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -3995,6 +4239,7 @@
           "fr": "Y a-t-il une série qui t’a vraiment marqué(e) récemment ?",
           "ar": "هل هناك مسلسل أثّر فيك حقًا مؤخرًا؟",
           "en": "Is there a series that really made an impression on you recently?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4005,6 +4250,7 @@
           "fr": "Est-ce qu’elle est disponible sur Netflix ou une autre plateforme ?",
           "ar": "هل هو متوفر على نتفليكس أو منصة أخرى؟",
           "en": "Is it available on Netflix or another platform?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4016,6 +4262,7 @@
           "fr": "Combien d’épisodes ou de saisons compte cette série ?",
           "ar": "كم عدد حلقات أو مواسم هذا المسلسل؟",
           "en": "How many episodes or seasons does this series have?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4027,6 +4274,7 @@
           "fr": "Est-ce que les épisodes sont courts ou longs ?",
           "ar": "هل الحلقات قصيرة أم طويلة؟",
           "en": "Are the episodes short or long?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4038,6 +4286,7 @@
           "fr": "Les acteurs sont-ils connus ou nouveaux ?",
           "ar": "هل الممثلون معروفون أم جدد؟",
           "en": "Are the actors well known or new?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4048,6 +4297,7 @@
           "fr": "Est-ce que c’est une série qu’on peut regarder en famille ?",
           "ar": "هل هو مسلسل يمكن مشاهدته مع العائلة؟",
           "en": "Is it a series you can watch with the family?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4059,6 +4309,7 @@
           "fr": "Est-ce qu’il y a une suite prévue ?",
           "ar": "هل من المقرر إنتاج جزء تالٍ؟",
           "en": "Is a sequel planned?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4069,6 +4320,7 @@
           "fr": "As-tu une série à éviter selon toi ?",
           "ar": "هل هناك مسلسل يجب تجنبه في رأيك؟",
           "en": "Is there a series to avoid, in your opinion?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4134,6 +4386,7 @@
           "fr": "Quel est le genre de musique du concert ?",
           "ar": "ما نوع موسيقى الحفل؟",
           "en": "What kind of music is the concert?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4144,6 +4397,7 @@
           "fr": "Où aura lieu le concert ?",
           "ar": "أين سيقام الحفل؟",
           "en": "Where will the concert take place?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4155,6 +4409,7 @@
           "fr": "À quelle date et à quelle heure commence-t-il ?",
           "ar": "في أي تاريخ وأي ساعة يبدأ؟",
           "en": "On what date and at what time does it start?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4166,6 +4421,7 @@
           "fr": "Est-ce un concert en plein air ou en salle ?",
           "ar": "هل الحفل في الهواء الطلق أم في قاعة؟",
           "en": "Is it an open-air or an indoor concert?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4176,6 +4432,7 @@
           "fr": "Est-ce qu’il y aura plusieurs artistes ?",
           "ar": "هل سيكون هناك عدة فنانين؟",
           "en": "Will there be several artists?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4186,6 +4443,7 @@
           "fr": "Quel est le prix du billet d’entrée ?",
           "ar": "ما سعر تذكرة الدخول؟",
           "en": "How much is the ticket?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4197,6 +4455,7 @@
           "fr": "Peut-on acheter les billets en ligne ?",
           "ar": "هل يمكن شراء التذاكر عبر الإنترنت؟",
           "en": "Can you buy tickets online?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4208,6 +4467,7 @@
           "fr": "Est-ce qu’il y a des places assises ou c’est debout ?",
           "ar": "هل توجد مقاعد أم الحضور وقوفًا؟",
           "en": "Are there seats or is it standing only?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4218,6 +4478,7 @@
           "fr": "Est-ce que l’ambiance est plutôt familiale ou festive ?",
           "ar": "هل الأجواء عائلية أم احتفالية؟",
           "en": "Is the atmosphere more family-friendly or festive?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4228,6 +4489,7 @@
           "fr": "Est-ce qu’on peut y aller en transport public ?",
           "ar": "هل يمكن الذهاب بالمواصلات العامة؟",
           "en": "Can we get there by public transport?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4279,6 +4541,7 @@
           "fr": "Combien de temps dure l’atelier de cuisine ?",
           "ar": "كم تستغرق ورشة الطبخ؟",
           "en": "How long does the cooking workshop last?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4290,6 +4553,7 @@
           "fr": "Quels types de plats apprend-on à préparer ?",
           "ar": "ما أنواع الأطباق التي نتعلم تحضيرها؟",
           "en": "What types of dishes do you learn to make?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4300,6 +4564,7 @@
           "fr": "Est-ce que c’est pour tous les niveaux ou faut-il avoir de l’expérience ?",
           "ar": "هل هي لجميع المستويات أم يجب أن تكون لدي خبرة؟",
           "en": "Is it for all levels or do you need experience?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4310,6 +4575,7 @@
           "fr": "Combien ça coûte ?",
           "ar": "كم التكلفة؟",
           "en": "How much does it cost?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4321,6 +4587,7 @@
           "fr": "Est-ce que le matériel est fourni ?",
           "ar": "هل الأدوات متوفرة؟",
           "en": "Is the equipment provided?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4332,6 +4599,7 @@
           "fr": "Combien de personnes participent à chaque session ?",
           "ar": "كم شخصًا يشارك في كل جلسة؟",
           "en": "How many people take part in each session?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4343,6 +4611,7 @@
           "fr": "Est-ce que l’ambiance est sympa et conviviale ?",
           "ar": "هل الأجواء لطيفة وودية؟",
           "en": "Is the atmosphere nice and friendly?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4353,6 +4622,7 @@
           "fr": "Peut-on goûter ou emporter les plats à la fin ?",
           "ar": "هل يمكن تذوق الأطباق أو أخذها في النهاية؟",
           "en": "Can you taste the dishes or take them home at the end?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4363,6 +4633,7 @@
           "fr": "Y a-t-il plusieurs dates ou c’est à une date fixe ?",
           "ar": "هل توجد عدة تواريخ أم تاريخ محدد؟",
           "en": "Are there several dates or one fixed date?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4373,6 +4644,7 @@
           "fr": "Tu me recommandes vraiment d’y aller ?",
           "ar": "هل تنصحني حقًا بالذهاب؟",
           "en": "Do you really recommend going?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4424,6 +4696,7 @@
           "fr": "Où se déroulent les cours de théâtre ?",
           "ar": "أين تُعقد دروس المسرح؟",
           "en": "Where do the theatre classes take place?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4435,6 +4708,7 @@
           "fr": "À quel jour et à quelle heure ont-ils lieu ?",
           "ar": "في أي يوم وأي ساعة تُعقد؟",
           "en": "On what day and at what time are they held?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4445,6 +4719,7 @@
           "fr": "Quel est le tarif pour une session ou pour l’année ?",
           "ar": "ما سعر الدورة أو السنة؟",
           "en": "What is the price for a session or for the year?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4456,6 +4731,7 @@
           "fr": "Faut-il avoir déjà de l’expérience pour participer ?",
           "ar": "هل يجب أن تكون لدي خبرة سابقة للمشاركة؟",
           "en": "Do you need previous experience to take part?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4466,6 +4742,7 @@
           "fr": "Combien de personnes participent aux ateliers ?",
           "ar": "كم شخصًا يشارك في الورش؟",
           "en": "How many people take part in the workshops?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4477,6 +4754,7 @@
           "fr": "Est-ce que vous préparez un spectacle à la fin ?",
           "ar": "هل تحضّرون عرضًا في النهاية؟",
           "en": "Do you put on a show at the end?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4487,6 +4765,7 @@
           "fr": "Quelle est l’ambiance du groupe ?",
           "ar": "كيف هي أجواء المجموعة؟",
           "en": "What is the group atmosphere like?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4497,6 +4776,7 @@
           "fr": "Est-ce que ça aide vraiment à améliorer la confiance en soi ?",
           "ar": "هل يساعد ذلك حقًا على تحسين الثقة بالنفس؟",
           "en": "Does it really help improve self-confidence?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4507,6 +4787,7 @@
           "fr": "Peut-on faire un cours d’essai gratuit ?",
           "ar": "هل يمكن حضور درس تجريبي مجاني؟",
           "en": "Can you take a free trial class?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4518,6 +4799,7 @@
           "fr": "Tu crois que ça pourrait me plaire ?",
           "ar": "هل تعتقد أن ذلك قد يعجبني؟",
           "en": "Do you think I might like it?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4583,6 +4865,7 @@
           "fr": "Comment as-tu fait pour t’inscrire ?",
           "ar": "كيف قمت بالتسجيل؟",
           "en": "How did you sign up?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4594,6 +4877,7 @@
           "fr": "Est-ce que c’était difficile d’être sélectionné(e) ?",
           "ar": "هل كان من الصعب أن يتم اختيارك؟",
           "en": "Was it hard to get selected?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4604,6 +4888,7 @@
           "fr": "Quel type de jeu était-ce : questions, épreuves, défis ?",
           "ar": "أي نوع من الألعاب كانت: أسئلة، اختبارات، تحديات؟",
           "en": "What type of game was it: questions, trials, challenges?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4614,6 +4899,7 @@
           "fr": "Est-ce que c’était stressant devant les caméras ?",
           "ar": "هل كان الأمر موترًا أمام الكاميرات؟",
           "en": "Was it stressful in front of the cameras?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4625,6 +4911,7 @@
           "fr": "As-tu gagné quelque chose ?",
           "ar": "هل ربحت شيئًا؟",
           "en": "Did you win anything?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4636,6 +4923,7 @@
           "fr": "Combien de temps a duré le tournage ?",
           "ar": "كم استغرق التصوير؟",
           "en": "How long did filming take?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4646,6 +4934,7 @@
           "fr": "As-tu rencontré des célébrités ?",
           "ar": "هل قابلت مشاهير؟",
           "en": "Did you meet any celebrities?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4656,6 +4945,7 @@
           "fr": "Est-ce que tu es passé(e) à la télévision ?",
           "ar": "هل ظهرت على التلفزيون؟",
           "en": "Were you shown on television?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4666,6 +4956,7 @@
           "fr": "Est-ce que tu le referais si tu en avais l’occasion ?",
           "ar": "هل ستكرر التجربة إذا أتيحت لك الفرصة؟",
           "en": "Would you do it again if you had the chance?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4676,6 +4967,7 @@
           "fr": "Tu me conseilles de tenter l’expérience aussi ?",
           "ar": "هل تنصحني بخوض التجربة أيضًا؟",
           "en": "Do you advise me to try it too?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4742,6 +5034,7 @@
           "fr": "Quel est le titre du film que tu as vu ?",
           "ar": "ما عنوان الفيلم الذي شاهدته؟",
           "en": "What is the title of the film you saw?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4753,6 +5046,7 @@
           "fr": "Quel est le genre du film : comédie, drame, suspense… ?",
           "ar": "ما نوع الفيلم: كوميدي، درامي، تشويق…؟",
           "en": "What genre is the film: comedy, drama, thriller…?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4763,6 +5057,7 @@
           "fr": "Quelle est l’histoire principale sans me spoiler ?",
           "ar": "ما القصة الرئيسية دون أن تحرق الأحداث؟",
           "en": "What is the main story, without spoiling it for me?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4773,6 +5068,7 @@
           "fr": "Est-ce que les acteurs sont bons ?",
           "ar": "هل الممثلون جيدون؟",
           "en": "Are the actors good?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4784,6 +5080,7 @@
           "fr": "Est-ce qu’il y a des effets spéciaux impressionnants ?",
           "ar": "هل توجد مؤثرات خاصة مبهرة؟",
           "en": "Are there impressive special effects?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4794,6 +5091,7 @@
           "fr": "Combien de temps dure le film ?",
           "ar": "كم مدة الفيلم؟",
           "en": "How long is the film?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4805,6 +5103,7 @@
           "fr": "Est-ce que c’était bien rythmé ou un peu lent ?",
           "ar": "هل كان إيقاعه جيدًا أم بطيئًا بعض الشيء؟",
           "en": "Was it well paced or a bit slow?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4815,6 +5114,7 @@
           "fr": "Est-ce que le public a bien réagi ?",
           "ar": "هل تفاعل الجمهور جيدًا؟",
           "en": "Did the audience react well?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4825,6 +5125,7 @@
           "fr": "Tu l’as vu en version originale ou doublée ?",
           "ar": "هل شاهدته بنسخته الأصلية أم مدبلجًا؟",
           "en": "Did you see it in the original version or dubbed?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4835,6 +5136,7 @@
           "fr": "Tu me le recommandes vraiment ?",
           "ar": "هل تنصحني به حقًا؟",
           "en": "Do you really recommend it?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4901,6 +5203,7 @@
           "fr": "Quels types d’instruments peut-on apprendre ici ?",
           "ar": "ما أنواع الآلات التي يمكن تعلمها هنا؟",
           "en": "What types of instruments can you learn here?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4911,6 +5214,7 @@
           "fr": "Est-ce que vous proposez des cours pour débutants ?",
           "ar": "هل تقدمون دروسًا للمبتدئين؟",
           "en": "Do you offer lessons for beginners?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4922,6 +5226,7 @@
           "fr": "Quels sont les horaires disponibles pour les cours ?",
           "ar": "ما المواعيد المتاحة للدروس؟",
           "en": "What times are available for lessons?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4933,6 +5238,7 @@
           "fr": "Combien coûte un cours individuel ou en groupe ?",
           "ar": "كم تكلفة الدرس الفردي أو الجماعي؟",
           "en": "How much does an individual or group lesson cost?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4944,6 +5250,7 @@
           "fr": "Peut-on louer un instrument sur place ?",
           "ar": "هل يمكن استئجار آلة هنا؟",
           "en": "Can you rent an instrument here?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4955,6 +5262,7 @@
           "fr": "Combien d’élèves y a-t-il par classe en moyenne ?",
           "ar": "كم عدد الطلاب في الصف في المتوسط؟",
           "en": "How many students are there per class on average?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4965,6 +5273,7 @@
           "fr": "Est-ce que les professeurs sont diplômés ou professionnels ?",
           "ar": "هل المدرسون حاصلون على شهادات أم محترفون؟",
           "en": "Are the teachers qualified or professional musicians?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4975,6 +5284,7 @@
           "fr": "Est-ce qu’on peut faire un essai gratuit avant de s’inscrire ?",
           "ar": "هل يمكن إجراء تجربة مجانية قبل التسجيل؟",
           "en": "Can you have a free trial before signing up?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4985,6 +5295,7 @@
           "fr": "Y a-t-il des concerts ou des spectacles de fin d’année ?",
           "ar": "هل توجد حفلات أو عروض في نهاية السنة؟",
           "en": "Are there end-of-year concerts or shows?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -4995,6 +5306,7 @@
           "fr": "Quelle est la durée d’un cycle d’apprentissage typique ?",
           "ar": "ما مدة دورة التعلم المعتادة؟",
           "en": "How long is a typical learning cycle?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5060,6 +5372,7 @@
           "fr": "Depuis combien de temps enseignez-vous le français ?",
           "ar": "منذ متى تدرّس اللغة الفرنسية؟",
           "en": "How long have you been teaching French?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5071,6 +5384,7 @@
           "fr": "Est-ce que vous avez l’habitude de travailler avec des débutants ?",
           "ar": "هل أنت معتاد على العمل مع المبتدئين؟",
           "en": "Are you used to working with beginners?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5081,6 +5395,7 @@
           "fr": "Quelle est votre méthode d’enseignement ?",
           "ar": "ما طريقتك في التدريس؟",
           "en": "What is your teaching method?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5092,6 +5407,7 @@
           "fr": "Proposez-vous des cours en ligne ou en présentiel ?",
           "ar": "هل تقدم دروسًا عبر الإنترنت أم حضورية؟",
           "en": "Do you offer lessons online or in person?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5103,6 +5419,7 @@
           "fr": "Combien coûte une heure de cours ?",
           "ar": "كم تكلفة ساعة الدرس؟",
           "en": "How much is an hour's lesson?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5114,6 +5431,7 @@
           "fr": "Fournissez-vous le matériel pédagogique ?",
           "ar": "هل توفر المواد التعليمية؟",
           "en": "Do you provide the teaching materials?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5124,6 +5442,7 @@
           "fr": "Est-ce que je peux fixer mon propre rythme d’apprentissage ?",
           "ar": "هل يمكنني تحديد وتيرة التعلم الخاصة بي؟",
           "en": "Can I set my own learning pace?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5134,6 +5453,7 @@
           "fr": "Travaillez-vous aussi sur la préparation aux examens comme le TCF ?",
           "ar": "هل تعمل أيضًا على التحضير لامتحانات مثل TCF؟",
           "en": "Do you also work on preparing for exams such as the TCF?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5144,6 +5464,7 @@
           "fr": "Combien d’heures de cours par semaine recommandez-vous ?",
           "ar": "كم ساعة دروس في الأسبوع تنصح بها؟",
           "en": "How many hours of lessons per week do you recommend?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5154,6 +5475,7 @@
           "fr": "Avez-vous des témoignages d’élèves satisfaits ?",
           "ar": "هل لديك شهادات من طلاب راضين؟",
           "en": "Do you have testimonials from satisfied students?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5220,6 +5542,7 @@
           "fr": "Quel est le prix que tu proposes pour le vélo ?",
           "ar": "ما السعر الذي تطلبه للدراجة؟",
           "en": "What price are you asking for the bike?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5231,6 +5554,7 @@
           "fr": "De quelle marque et de quel modèle s’agit-il ?",
           "ar": "ما ماركتها وطرازها؟",
           "en": "What make and model is it?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5241,6 +5565,7 @@
           "fr": "Quelle est la couleur du vélo ?",
           "ar": "ما لون الدراجة؟",
           "en": "What colour is the bike?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5251,6 +5576,7 @@
           "fr": "Est-ce qu’il est en bon état ?",
           "ar": "هل هي في حالة جيدة؟",
           "en": "Is it in good condition?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5262,6 +5588,7 @@
           "fr": "Combien de temps l’as-tu utilisé ?",
           "ar": "كم من الوقت استخدمتها؟",
           "en": "How long have you used it?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5273,6 +5600,7 @@
           "fr": "Quelle est l’autonomie de la batterie ?",
           "ar": "ما مدة عمل البطارية؟",
           "en": "What is the battery range?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5283,6 +5611,7 @@
           "fr": "Est-ce qu’il est facile à recharger ?",
           "ar": "هل يسهل شحنها؟",
           "en": "Is it easy to recharge?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5293,6 +5622,7 @@
           "fr": "Est-ce que tu fournis les accessoires (casque, antivol…) ?",
           "ar": "هل تعطي معها الملحقات (خوذة، قفل…)؟",
           "en": "Do you include the accessories (helmet, lock…)?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5303,6 +5633,7 @@
           "fr": "Peut-on tester le vélo avant d’acheter ?",
           "ar": "هل يمكن تجربة الدراجة قبل الشراء؟",
           "en": "Can I try the bike before buying?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5314,6 +5645,7 @@
           "fr": "Pourquoi as-tu décidé de le vendre ?",
           "ar": "لماذا قررت بيعها؟",
           "en": "Why did you decide to sell it?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5381,6 +5713,7 @@
           "fr": "Est-ce un sport difficile à apprendre au début ?",
           "ar": "هل هي رياضة صعبة التعلم في البداية؟",
           "en": "Is it a hard sport to learn at first?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5391,6 +5724,7 @@
           "fr": "Quel équipement faut-il pour commencer ?",
           "ar": "ما المعدات اللازمة للبدء؟",
           "en": "What equipment do you need to start?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5402,6 +5736,7 @@
           "fr": "Où peut-on louer ou acheter du matériel ?",
           "ar": "أين يمكن استئجار المعدات أو شراؤها؟",
           "en": "Where can you rent or buy equipment?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5413,6 +5748,7 @@
           "fr": "Est-ce que tu connais un endroit pour prendre des cours ?",
           "ar": "هل تعرف مكانًا لأخذ دروس؟",
           "en": "Do you know somewhere to take lessons?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5423,6 +5759,7 @@
           "fr": "Est-ce qu’il faut des vêtements spécifiques ?",
           "ar": "هل تلزم ملابس خاصة؟",
           "en": "Do you need specific clothing?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5433,6 +5770,7 @@
           "fr": "Est-ce que c’est un sport cher ?",
           "ar": "هل هي رياضة مكلفة؟",
           "en": "Is it an expensive sport?",
+          "level": "A1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5444,6 +5782,7 @@
           "fr": "Est-ce qu’il y a des pistes accessibles pour les débutants ?",
           "ar": "هل توجد مسارات مناسبة للمبتدئين؟",
           "en": "Are there trails accessible to beginners?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5454,6 +5793,7 @@
           "fr": "Le ski de fond est-il praticable en ville ou seulement à la campagne ?",
           "ar": "هل يمكن ممارسة تزلج المسافات الطويلة في المدينة أم في الريف فقط؟",
           "en": "Can you do cross-country skiing in town or only in the countryside?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5464,6 +5804,7 @@
           "fr": "Est-ce que c’est une bonne activité pour garder la forme ?",
           "ar": "هل هي نشاط جيد للحفاظ على اللياقة؟",
           "en": "Is it a good activity for keeping fit?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5474,6 +5815,7 @@
           "fr": "Est-ce qu’on peut en faire en famille ?",
           "ar": "هل يمكن ممارستها مع العائلة؟",
           "en": "Can you do it as a family?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5526,6 +5868,7 @@
           "fr": "Quels types de cours proposes-tu ?",
           "ar": "ما أنواع الدروس التي تقدمها؟",
           "en": "What types of classes do you offer?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5537,6 +5880,7 @@
           "fr": "À quelle fréquence ont lieu les séances ?",
           "ar": "كم مرة تُعقد الحصص؟",
           "en": "How often are the sessions held?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5547,6 +5891,7 @@
           "fr": "Combien de temps dure chaque cours ?",
           "ar": "كم تستغرق كل حصة؟",
           "en": "How long does each class last?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5558,6 +5903,7 @@
           "fr": "Est-ce que c’est pour tous les niveaux ?",
           "ar": "هل هي لجميع المستويات؟",
           "en": "Is it for all levels?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5569,6 +5915,7 @@
           "fr": "Y a-t-il beaucoup de participants ?",
           "ar": "هل هناك مشاركون كثيرون؟",
           "en": "Are there many participants?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5579,6 +5926,7 @@
           "fr": "Quels sont les horaires habituels ?",
           "ar": "ما المواعيد المعتادة؟",
           "en": "What are the usual times?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5590,6 +5938,7 @@
           "fr": "Est-ce qu’il faut apporter son propre matériel ?",
           "ar": "هل يجب إحضار المعدات الخاصة؟",
           "en": "Do you have to bring your own equipment?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5600,6 +5949,7 @@
           "fr": "Est-ce que l’ambiance est conviviale ?",
           "ar": "هل الأجواء ودية؟",
           "en": "Is the atmosphere friendly?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5610,6 +5960,7 @@
           "fr": "Est-ce que c’est mixte ou séparé selon les âges/sexes ?",
           "ar": "هل الدروس مختلطة أم مفصولة حسب العمر أو الجنس؟",
           "en": "Is it mixed or separated by age/sex?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5620,6 +5971,7 @@
           "fr": "Est-ce qu’il faut s’inscrire à l’avance ou venir directement ?",
           "ar": "هل يجب التسجيل مسبقًا أم المجيء مباشرة؟",
           "en": "Do you have to register in advance or just turn up?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5685,6 +6037,7 @@
           "fr": "Quel est le nom de l’association où tu es bénévole ?",
           "ar": "ما اسم الجمعية التي تتطوع فيها؟",
           "en": "What is the name of the association where you volunteer?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5695,6 +6048,7 @@
           "fr": "Quelles sont les principales activités proposées ?",
           "ar": "ما الأنشطة الرئيسية المقترحة؟",
           "en": "What are the main activities offered?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5706,6 +6060,7 @@
           "fr": "Est-ce que les bénévoles doivent suivre une formation ?",
           "ar": "هل يجب على المتطوعين تلقي تدريب؟",
           "en": "Do volunteers have to do training?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5717,6 +6072,7 @@
           "fr": "À quelle fréquence participes-tu aux actions ?",
           "ar": "كم مرة تشارك في الأنشطة؟",
           "en": "How often do you take part?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5727,6 +6083,7 @@
           "fr": "Quel type de personnes âgées accompagnez-vous ?",
           "ar": "أي فئة من كبار السن ترافقون؟",
           "en": "What kind of older people do you support?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5737,6 +6094,7 @@
           "fr": "Est-ce qu’il y a des tâches précises à accomplir ?",
           "ar": "هل توجد مهام محددة يجب إنجازها؟",
           "en": "Are there specific tasks to do?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5747,6 +6105,7 @@
           "fr": "Comment peut-on s’inscrire pour devenir bénévole ?",
           "ar": "كيف يمكن التسجيل لتصبح متطوعًا؟",
           "en": "How can you register to become a volunteer?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5758,6 +6117,7 @@
           "fr": "Faut-il avoir un profil particulier ou tout le monde peut participer ?",
           "ar": "هل يلزم ملف معيّن أم يمكن للجميع المشاركة؟",
           "en": "Do you need a particular profile or can anyone take part?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5768,6 +6128,7 @@
           "fr": "As-tu vécu une expérience marquante dans ce cadre ?",
           "ar": "هل عشت تجربة مؤثرة في هذا الإطار؟",
           "en": "Have you had a memorable experience doing this?",
+          "level": "B2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5778,6 +6139,7 @@
           "fr": "Tu me recommandes vraiment de m’y engager moi aussi ?",
           "ar": "هل تنصحني حقًا بأن أنخرط أنا أيضًا؟",
           "en": "Do you really recommend that I get involved too?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5832,6 +6194,7 @@
           "fr": "Quelles sont les associations actives dans le quartier ?",
           "ar": "ما الجمعيات النشطة في الحي؟",
           "en": "Which associations are active in the neighbourhood?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5843,6 +6206,7 @@
           "fr": "Quels types de bénévolat sont proposés (social, culturel, sportif...) ?",
           "ar": "ما أنواع التطوع المقترحة (اجتماعي، ثقافي، رياضي...)؟",
           "en": "What types of volunteering are offered (social, cultural, sports...)?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5853,6 +6217,7 @@
           "fr": "Est-ce qu’il y a des missions pour les débutants ?",
           "ar": "هل توجد مهام للمبتدئين؟",
           "en": "Are there assignments for beginners?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5864,6 +6229,7 @@
           "fr": "À quels publics s’adressent principalement les associations ?",
           "ar": "ما الفئات التي تخدمها الجمعيات أساسًا؟",
           "en": "Which groups do the associations mainly serve?",
+          "level": "B2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5874,6 +6240,7 @@
           "fr": "Faut-il s’engager sur une période longue ?",
           "ar": "هل يجب الالتزام لفترة طويلة؟",
           "en": "Do you have to commit for a long period?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5884,6 +6251,7 @@
           "fr": "Y a-t-il des horaires flexibles ?",
           "ar": "هل توجد مواعيد مرنة؟",
           "en": "Are there flexible hours?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5895,6 +6263,7 @@
           "fr": "Peut-on faire du bénévolat en famille ?",
           "ar": "هل يمكن التطوع مع العائلة؟",
           "en": "Can you volunteer as a family?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5906,6 +6275,7 @@
           "fr": "Comment se déroule l’inscription ou la première rencontre ?",
           "ar": "كيف يتم التسجيل أو اللقاء الأول؟",
           "en": "How does registration or the first meeting work?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5916,6 +6286,7 @@
           "fr": "Y a-t-il une séance d’orientation ou d’accueil ?",
           "ar": "هل توجد جلسة توجيه أو استقبال؟",
           "en": "Is there an orientation or welcome session?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5926,6 +6297,7 @@
           "fr": "Est-ce qu’il y a des avantages (formation, certificat, etc.) pour les bénévoles ?",
           "ar": "هل توجد مزايا للمتطوعين (تدريب، شهادة، إلخ)؟",
           "en": "Are there benefits for volunteers (training, certificate, etc.)?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -5991,6 +6363,7 @@
           "fr": "Quels types de fruits et légumes proposez-vous ?",
           "ar": "ما أنواع الفواكه والخضار التي تعرضونها؟",
           "en": "What types of fruit and vegetables do you offer?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6002,6 +6375,7 @@
           "fr": "Est-ce que vos produits sont certifiés biologiques ?",
           "ar": "هل منتجاتكم معتمدة كمنتجات عضوية؟",
           "en": "Are your products certified organic?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6013,6 +6387,7 @@
           "fr": "Est-ce que vous avez des paniers déjà composés ou on peut choisir ?",
           "ar": "هل لديكم سلال جاهزة أم يمكن الاختيار؟",
           "en": "Do you have ready-made baskets or can we choose?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6023,6 +6398,7 @@
           "fr": "Quels sont les prix moyens par panier ?",
           "ar": "ما متوسط الأسعار لكل سلة؟",
           "en": "What are the average prices per basket?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6034,6 +6410,7 @@
           "fr": "Est-ce que les produits changent selon la saison ?",
           "ar": "هل تتغير المنتجات حسب الموسم؟",
           "en": "Do the products change with the season?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6044,6 +6421,7 @@
           "fr": "À quelle fréquence peut-on commander ?",
           "ar": "كم مرة يمكن الطلب؟",
           "en": "How often can you order?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6054,6 +6432,7 @@
           "fr": "Est-ce que vous livrez à domicile ?",
           "ar": "هل توصلون إلى المنزل؟",
           "en": "Do you deliver to homes?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6065,6 +6444,7 @@
           "fr": "Y a-t-il un minimum de commande pour la livraison ?",
           "ar": "هل هناك حد أدنى للطلب من أجل التوصيل؟",
           "en": "Is there a minimum order for delivery?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6075,6 +6455,7 @@
           "fr": "Est-ce possible de visiter votre ferme ou votre exploitation ?",
           "ar": "هل يمكن زيارة مزرعتكم؟",
           "en": "Is it possible to visit your farm?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6085,6 +6466,7 @@
           "fr": "Est-ce que vous proposez d’autres produits (œufs, fromage, etc.) ?",
           "ar": "هل تعرضون منتجات أخرى (بيض، جبن، إلخ)؟",
           "en": "Do you offer other products (eggs, cheese, etc.)?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6117,6 +6499,7 @@
               "fr": "Quels types de fruits et légumes proposez-vous actuellement ?",
               "ar": "ما أنواع الفواكه والخضار التي تعرضونها حاليًا؟",
               "en": "What types of fruit and vegetables do you currently offer?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -6127,6 +6510,7 @@
               "fr": "Est-ce que vous cultivez tout vous-même ?",
               "ar": "هل تزرعون كل شيء بأنفسكم؟",
               "en": "Do you grow everything yourselves?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -6137,6 +6521,7 @@
               "fr": "Vos produits sont-ils certifiés bio ?",
               "ar": "هل منتجاتكم معتمدة عضويًا؟",
               "en": "Are your products certified organic?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -6148,6 +6533,7 @@
               "fr": "Quels sont les prix moyens d’un panier de légumes ?",
               "ar": "ما متوسط أسعار سلة الخضار؟",
               "en": "What are the average prices of a vegetable basket?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -6159,6 +6545,7 @@
               "fr": "Proposez-vous des paniers personnalisés selon les besoins ?",
               "ar": "هل تقدمون سلالًا مخصصة حسب الاحتياجات؟",
               "en": "Do you offer baskets customized to people's needs?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -6169,6 +6556,7 @@
               "fr": "Est-ce qu’il est possible de commander en ligne ou par téléphone ?",
               "ar": "هل يمكن الطلب عبر الإنترنت أو الهاتف؟",
               "en": "Is it possible to order online or by phone?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -6180,6 +6568,7 @@
               "fr": "Faites-vous des livraisons à domicile ?",
               "ar": "هل تقومون بالتوصيل إلى المنازل؟",
               "en": "Do you make home deliveries?",
+              "level": "A2",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -6191,6 +6580,7 @@
               "fr": "À quelle fréquence livrez-vous (chaque semaine, chaque mois…) ?",
               "ar": "كم مرة توصلون (كل أسبوع، كل شهر…)؟",
               "en": "How often do you deliver (every week, every month…)?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -6201,6 +6591,7 @@
               "fr": "Est-ce qu’il y a un abonnement ou c’est à la demande ?",
               "ar": "هل يوجد اشتراك أم يكون الأمر حسب الطلب؟",
               "en": "Is there a subscription or is it on demand?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -6211,6 +6602,7 @@
               "fr": "Avez-vous une ferme ou un point de retrait où je peux venir chercher les produits ?",
               "ar": "هل لديكم مزرعة أو نقطة استلام يمكنني أخذ المنتجات منها؟",
               "en": "Do you have a farm or pick-up point where I can collect the products?",
+              "level": "B1",
               "addedBy": {
                 "ar": "site",
                 "en": "site"
@@ -6280,6 +6672,7 @@
           "fr": "Est-ce que les voisins sont sympathiques et accueillants ?",
           "ar": "هل الجيران لطفاء وودودون؟",
           "en": "Are the neighbours nice and welcoming?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6291,6 +6684,7 @@
           "fr": "Y a-t-il des commerces de proximité dans le coin ?",
           "ar": "هل توجد متاجر قريبة في الجوار؟",
           "en": "Are there local shops around here?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6302,6 +6696,7 @@
           "fr": "Est-ce qu’il y a un marché ou une épicerie bio ?",
           "ar": "هل يوجد سوق أو بقالة عضوية؟",
           "en": "Is there a market or an organic grocery?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6312,6 +6707,7 @@
           "fr": "Quelles sont les activités disponibles dans le quartier ?",
           "ar": "ما الأنشطة المتوفرة في الحي؟",
           "en": "What activities are available in the neighbourhood?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6322,6 +6718,7 @@
           "fr": "Est-ce qu’il y a un centre communautaire ou culturel ?",
           "ar": "هل يوجد مركز مجتمعي أو ثقافي؟",
           "en": "Is there a community or cultural centre?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6333,6 +6730,7 @@
           "fr": "Y a-t-il des événements locaux comme des fêtes de quartier ?",
           "ar": "هل توجد فعاليات محلية مثل احتفالات الحي؟",
           "en": "Are there local events such as neighbourhood parties?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6343,6 +6741,7 @@
           "fr": "Est-ce que c’est un quartier plutôt calme ou animé ?",
           "ar": "هل الحي هادئ أم حيوي؟",
           "en": "Is it more of a quiet or a lively neighbourhood?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6354,6 +6753,7 @@
           "fr": "Où peut-on faire du sport ou se détendre ?",
           "ar": "أين يمكن ممارسة الرياضة أو الاسترخاء؟",
           "en": "Where can you do sport or relax?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6364,6 +6764,7 @@
           "fr": "Est-ce que les transports en commun sont pratiques ici ?",
           "ar": "هل المواصلات العامة عملية هنا؟",
           "en": "Is public transport convenient here?",
+          "level": "A2",
           "addedBy": {
             "ar": "site",
             "en": "site"
@@ -6374,6 +6775,7 @@
           "fr": "Tu aurais un bon plan ou un endroit préféré à me conseiller ?",
           "ar": "هل لديك نصيحة مفيدة أو مكان مفضل تنصحني به؟",
           "en": "Would you have a good tip or a favourite place to recommend?",
+          "level": "B1",
           "addedBy": {
             "ar": "site",
             "en": "site"

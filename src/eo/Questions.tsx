@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Flag, GraduationCap, Search, Shuffle, Star, X } from 'lucide-react'
 import raw from '../data/eo-questions.json'
 import { eoQuestionsHref, normalize, searchIndex } from '../lib'
-import { CopyButton, LangToggles, sourceCredit, Translations, type PrefsApi } from '../shared'
+import { CopyButton, LangToggles, LevelBadge, LevelNote, sourceCredit, Translations, type PrefsApi } from '../shared'
 import type { EoQuestion, EoQuestionsData } from '../types'
 
 const data = raw as unknown as EoQuestionsData
@@ -61,6 +61,7 @@ export default function EoQuestions({ category, api }: { category?: string; api:
         </div>
         <LangToggles ar={prefs.eoqShowAr} en={prefs.eoqShowEn} label="Show Arabic and English" onChange={({ ar, en }) => update({ eoqShowAr: ar, eoqShowEn: en })} />
         {prefs.eoqShowEn && <p className="site-tag">English: translation added by this site, not part of the PDF.</p>}
+        <LevelNote />
       </div>
 
       {practice && <Flashcards category={cardCategory} setCategory={setCardCategory} showEn={prefs.eoqShowEn} />}
@@ -100,6 +101,7 @@ export default function EoQuestions({ category, api }: { category?: string; api:
                       <span className="arg-n" aria-hidden="true">{Number(q.id.slice(-2))}</span>
                       <p className="arg-fr" lang="fr">{q.fr}</p>
                       <span className="row-actions">
+                        <LevelBadge level={q.level} />
                         <button className="icon-btn" aria-pressed={starred} aria-label={`Star: ${q.fr}`} title="Add to my list" onClick={() => toggleIn('eoqStarred', q.id)}><Star size={17} aria-hidden="true" /></button>
                         <CopyButton text={q.fr} label={`Copy: ${q.fr}`} />
                       </span>

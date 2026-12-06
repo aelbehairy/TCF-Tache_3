@@ -92,6 +92,49 @@ test('print: all, filtered or one, with the chosen languages', async ({ page, go
   }
 })
 
+test('selected questions: ticked per subject, printed with the related ones', async ({ page, go }) => {
+  await page.addInitScript(() => { window.print = () => {} })
+  const [s1, s32] = ['eo2-01-entretien-entreprise-canadienne', 'eo2-32-benevolat-personnes-agees'].map((id) => t2.subjects.find((s) => s.id === id))
+  const rel = qs.questions.filter((q) => q.category === 'vie-professionnelle')
+  const open = (s) => page.goto(page.url().split('#')[0] + `#/eo-tache2/${s.id}`)
+  const box = (name) => page.getByRole('checkbox', { name })
+  const printSel = page.getByRole('button', { name: /^Print selected/ })
+  const sheet = page.locator('.print-sheet')
+
+  await go(`#/eo-tache2/${s1.id}`)
+  await expect(printSel).toBeDisabled()
+  await expect(page.locator('.related-qs .arg-fr')).toHaveText(rel.map((q) => q.fr))
+  await box('Select question 1 for printing').check()
+  await box('Select question 2 for printing').check()
+  await box(`Select related question ${rel.length} for printing`).check()
+  await expect(printSel).toHaveText('Print selected (3)')
+  await expect(page.getByRole('group', { name: 'Script questions' })).toContainText('2 of 10 selected')
+
+  // Ticks survive a reload and belong to this subject only, though subject 32 shares the related list.
+  await page.reload()
+  await expect(box('Select question 1 for printing')).toBeChecked()
+  await open(s32)
+  await expect(page.locator('.pick:checked')).toHaveCount(0)
+  await page.getByRole('group', { name: 'Related questions' }).getByRole('button', { name: 'Select all' }).click()
+  await expect(printSel).toHaveText(`Print selected (${rel.length})`)
+  // Only related questions ticked: the introduction and conclusion are still printed.
+  await printSel.click()
+  await expect(sheet.locator('li')).toHaveCount(rel.length)
+  await expect(sheet).toContainText(s32.introduction.fr)
+
+  await open(s1)
+  await printSel.click()
+  await expect(sheet.locator('li')).toHaveText([easyFirst(s1)[0].fr, easyFirst(s1)[1].fr, rel.at(-1).fr].map((t) => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))))
+  for (const t of [s1.introduction.fr, s1.conclusion.fr, 'Questions pass-partout']) await expect(sheet).toContainText(t)
+
+  await page.goto(page.url().split('#')[0] + '#/eo-tache2')
+  await expect(page.locator('.card-picks')).toHaveCount(2)
+  await expect(page.getByLabel('3 questions selected for printing', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Print selected questions (2 subjects)' }).click()
+  await expect(sheet.locator('.ps-item')).toHaveCount(2)
+  await expect(sheet.locator('li')).toHaveCount(3 + rel.length)
+})
+
 test('direct links work, including unknown ids', async ({ page, go }) => {
   await go('#/eo-tache2/eo2-13-velo-ottawa')
   await expect(page.locator('h1')).toHaveText('Se déplacer à vélo à Ottawa')
@@ -112,10 +155,10 @@ test('every subject opens with its 10 questions', async ({ page, go }) => {
   for (const s of t2.subjects) {
     await page.evaluate((id) => { location.hash = `#/eo-tache2/${id}` }, s.id)
     await expect(page.locator('h1')).toHaveText(s.title.fr)
-    await expect(page.locator('.args .arg')).toHaveCount(10)
+    await expect(page.locator('.script .args .arg')).toHaveCount(10)
     // Easy questions come first and are the only ones highlighted.
-    await expect(page.locator('.args .arg-fr')).toHaveText(easyFirst(s).map((q) => q.fr))
-    expect(await page.locator('.args .arg').evaluateAll((els) => els.map((e) => e.classList.contains('is-easy')))).toEqual(easyFirst(s).map((q) => !!q.easy))
+    await expect(page.locator('.script .args .arg-fr')).toHaveText(easyFirst(s).map((q) => q.fr))
+    expect(await page.locator('.script .args .arg').evaluateAll((els) => els.map((e) => e.classList.contains('is-easy')))).toEqual(easyFirst(s).map((q) => !!q.easy))
     await expect(page.locator('.summary')).toContainText(s.scenario.fr)
     const related = t2.categories.find((c) => c.id === (s.relatedQuestions ?? t2.categories.find((x) => x.id === s.category).relatedQuestions))
     await expect(page.locator('.related a')).toHaveText(`Open: ${related.fr}`)
@@ -161,8 +204,8 @@ test('subject: toggles, text direction, copy and whole script', async ({ page, g
   await expect(page.locator('.expl')).toHaveCount(0)
   await toggles.getByRole('button', { name: 'العربية' }).click()
   await toggles.getByRole('button', { name: 'English' }).click()
-  await expect(page.locator('.arg .expl [lang=ar]')).toHaveCount(10)
-  await expect(page.locator('.arg .expl [lang=en]')).toHaveCount(10)
+  await expect(page.locator('.script .arg .expl [lang=ar]')).toHaveCount(10)
+  await expect(page.locator('.script .arg .expl [lang=en]')).toHaveCount(10)
   await expect(page.getByText('Translations added by this site')).toBeVisible()
   expect(await dir(page.locator('.arg [lang=ar]').first())).toBe('rtl')
   expect(await dir(page.locator('.arg [lang=en]').first())).toBe('ltr')
@@ -175,6 +218,15 @@ test('subject: toggles, text direction, copy and whole script', async ({ page, g
   for (const part of [s.introduction.fr, s.questions[9].fr, s.conclusion.fr]) expect(all).toContain(part)
   await page.locator('.related a').click()
   await expect(page.locator('#cat-vie-professionnelle h2')).toBeInViewport()
+})
+
+test('every speaking question shows its CEFR level', async ({ page, go }) => {
+  const s = t2.subjects[0]
+  await go(`#/eo-tache2/${s.id}`)
+  await expect(page.locator('.script .args .arg .level')).toHaveText(easyFirst(s).map((q) => `Level ${q.level}`))
+  await expect(page.locator('.level-note')).toContainText('estimated by this site')
+  await go('#/eo-questions')
+  await expect(page.locator('.arg .level')).toHaveText(qs.categories.flatMap((c) => qs.questions.filter((q) => q.category === c.id)).map((q) => `Level ${q.level}`))
 })
 
 test('subject: practice mode reveals one question at a time', async ({ page, go }) => {
@@ -488,10 +540,65 @@ test('exams: marks of the older app and transfer code', async ({ page, go, cloud
   await expect.poll(() => cloud.data['reading-41b-3']?.[0]).toBe(0)
 })
 
+test('question banks: most repeated first, filters, answers shown or hidden for practice', async ({ page, go }) => {
+  const LV = ['B2', 'C1', 'C2']
+  for (const [path, file] of [['lecture', 'qcm-reading'], ['ecoute', 'qcm-listening']]) {
+    const qs = load(file).questions
+    const sorted = [...qs].sort((a, b) => b.tests.length - a.tests.length || LV.indexOf(a.level) - LV.indexOf(b.level) || a.n - b.n)
+    await go(`#/exam-${path}/1`)
+    await page.getByRole('link', { name: 'Questions B2–C2' }).click()
+    await expect(page).toHaveURL(new RegExp(`exam-${path}/qcm$`))
+    const cards = page.locator('.qcm-card')
+    await expect(cards).toHaveCount(20)
+    expect(await cards.evaluateAll((els) => els.map((e) => e.id))).toEqual(sorted.slice(0, 20).map((q) => q.id))
+    // Answers are shown: exactly one correct option per question, with key words highlighted.
+    await expect(page.locator('.opt.is-correct')).toHaveCount(20)
+    await expect(cards.first().locator('.opt.is-correct')).toContainText(sorted[0].options[sorted[0].answer])
+    await expect(page.locator('.qcm-card .qcm-q .kw-q').first()).toBeVisible()
+    await expect(page.locator('.qcm-card .qcm-text .kw-a').first()).toBeVisible()
+    if (sorted[0].answerAr) await expect(cards.first().locator('.qcm-answer [lang=ar]')).toContainText(sorted[0].answerAr)
+    await page.getByRole('button', { name: /^Show 20 more/ }).click()
+    await expect(cards).toHaveCount(40)
+    // Filters.
+    const levels = page.getByRole('group', { name: 'Level' })
+    await levels.getByRole('button', { name: /^C2/ }).click()
+    await expect(page.locator('.result-count')).toHaveText(`${qs.filter((q) => q.level === 'C2').length} questions`)
+    await levels.getByRole('button', { name: /Repeated 2\+/ }).click()
+    await expect(page.locator('.result-count')).toHaveText(`${qs.filter((q) => q.level === 'C2' && q.tests.length > 1).length} questions`)
+    await levels.getByRole('button', { name: /Repeated 2\+/ }).click()
+    await levels.getByRole('button', { name: /^All/ }).click()
+    await page.getByRole('searchbox').fill('zzzz')
+    await expect(page.locator('.empty')).toBeVisible()
+    await page.getByRole('searchbox').fill('')
+    // Practice: every answer is hidden until you pick one.
+    await page.getByRole('button', { name: /Hide all answers/ }).click()
+    await expect(page.locator('.opt.is-correct')).toHaveCount(0)
+    await expect(page.locator('.qcm-card .kw-a')).toHaveCount(0)
+    const [q1, q2] = sorted
+    await cards.nth(0).locator('button.opt').nth((q1.answer + 1) % 4).click()
+    await expect(cards.nth(0).locator('.opt.is-wrong')).toHaveCount(1)
+    await expect(cards.nth(0).locator('.opt.is-correct')).toContainText(q1.options[q1.answer])
+    await expect(cards.nth(0).locator('.qcm-answer .bad')).toHaveText(`Not quite: the answer is ${'ABCD'[q1.answer]}.`)
+    await cards.nth(1).locator('button.opt').nth(q2.answer).click()
+    await expect(cards.nth(1).locator('.qcm-answer .ok')).toHaveText('Correct!')
+    await expect(page.locator('.qcm-score')).toHaveText('1 correct of 2 answered')
+    // Answers are kept after a reload; clearing them starts again.
+    await page.reload()
+    await page.getByRole('button', { name: /Hide all answers/ }).click()
+    await expect(page.locator('.qcm-score')).toHaveText('1 correct of 2 answered')
+    await expect(cards.nth(2).locator('button.opt')).toHaveCount(4)
+    await page.getByRole('button', { name: 'Clear my answers' }).click()
+    await expect(page.locator('.qcm-score')).toHaveText('0 correct of 0 answered')
+    await expect(cards.nth(0).locator('button.opt')).toHaveCount(4)
+    await page.getByRole('link', { name: 'Tests: answer keys' }).click()
+    await expect(page.locator('.exam-row').first()).toBeVisible()
+  }
+})
+
 for (const width of [320, 360, 390, 768, 1024, 1280]) {
   test(`no horizontal overflow and one-line tabs at ${width}px`, async ({ page, go }) => {
     await page.setViewportSize({ width, height: 800 })
-    for (const hash of ['#/', '#/eo-tache2', '#/eo-tache2/3', '#/eo-questions', '#/eo-outils/t71-sieste-au-travail', '#/exam-lecture/27', '#/exam-ecoute/11', '#/topic/71', '#/about']) {
+    for (const hash of ['#/', '#/eo-tache2', '#/eo-tache2/3', '#/eo-questions', '#/eo-outils/t71-sieste-au-travail', '#/exam-lecture/27', '#/exam-ecoute/11', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/topic/71', '#/about']) {
       await go(hash)
       await expect(page.locator('h1')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), hash).toBeLessThanOrEqual(0)
@@ -503,7 +610,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280]) {
 }
 
 test('every Arabic text node is right to left and every French or English one left to right', async ({ page, go }) => {
-  for (const hash of ['#/eo-tache2', '#/eo-tache2/8', '#/eo-questions', '#/eo-outils', '#/exam-lecture/1', '#/exam-ecoute/1', '#/about']) {
+  for (const hash of ['#/eo-tache2', '#/eo-tache2/8', '#/eo-questions', '#/eo-outils', '#/exam-lecture/1', '#/exam-ecoute/1', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/about']) {
     await go(hash)
     await expect(page.locator('h1')).toBeVisible()
     for (const g of await page.getByRole('button', { name: 'English' }).all()) if ((await g.getAttribute('aria-pressed')) === 'false') await g.click()

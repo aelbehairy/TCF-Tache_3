@@ -1,7 +1,7 @@
 // Components used by more than one section.
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Check, Copy, ExternalLink, Languages, Lightbulb, Pause, Play, RotateCcw, Star, Timer as TimerIcon } from 'lucide-react'
-import type { EoSource, EvidenceSource, Priority } from './types'
+import type { CefrLevel, EoSource, EvidenceSource, Priority } from './types'
 import { copyText, type usePrefs } from './lib'
 
 export type PrefsApi = ReturnType<typeof usePrefs>
@@ -10,6 +10,26 @@ export const priorityRank = (p?: Priority) => (p?.type === 'reported' ? 0 : p ? 
 
 /** Shows the author once someone replaces the TODO in the data file. */
 export const sourceCredit = (s: EoSource) => (s.author.startsWith('TODO') ? 'source PDF provided by the user' : s.author)
+
+/* ----------------------------------------------------------- CEFR level */
+
+export function LevelBadge({ level }: { level: CefrLevel }) {
+  return (
+    <span className={`level level-${level[0].toLowerCase()}`} title={`CEFR level ${level}, estimated by this site`}>
+      <span className="sr-only">Level </span>{level}
+    </span>
+  )
+}
+
+export function LevelNote() {
+  return (
+    <p className="level-note small">
+      <span className="level level-a">A1</span> to <span className="level level-c">C2</span>{' '}
+      CEFR level needed to ask and understand each question, estimated by this site.{' '}
+      <span lang="ar" dir="rtl">مستوى كل سؤال حسب الإطار الأوروبي، تقدير من الموقع.</span>
+    </p>
+  )
+}
 
 /* ------------------------------------------------------------------ copy */
 

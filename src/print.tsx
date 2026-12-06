@@ -3,7 +3,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal, flushSync } from 'react-dom'
 import { Printer } from 'lucide-react'
 
-export function PrintButton({ label, sheet }: { label: string; sheet: () => ReactNode }) {
+export function PrintButton({ label, sheet, disabled }: { label: string; sheet: () => ReactNode; disabled?: boolean }) {
   const [open, setOpen] = useState(false)
 
   // The sheet stays until the next action on the page: phones return from print() before the
@@ -25,7 +25,7 @@ export function PrintButton({ label, sheet }: { label: string; sheet: () => Reac
   }
   return (
     <>
-      <button className="btn ghost" onClick={onPrint}><Printer size={18} aria-hidden="true" /> {label}</button>
+      <button className="btn ghost" onClick={onPrint} disabled={disabled}><Printer size={18} aria-hidden="true" /> {label}</button>
       {open && createPortal(<div className="print-sheet">{sheet()}</div>, document.body)}
     </>
   )

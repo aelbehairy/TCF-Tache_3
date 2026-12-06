@@ -6,6 +6,7 @@ import {
   exportCode, importKeys, lastPosition, markKey, parseCode, rememberPosition, setWrong, totalWrong, useCloudSync, useMarks,
   type Skill, type SyncStatus,
 } from './marks'
+import ExamTabs from './ExamTabs'
 
 const LEVELS = [
   { level: 'A1', from: 1, to: 4 },
@@ -80,6 +81,7 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
         if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) open(dx < 0 ? next : prev)
       }}
     >
+      <ExamTabs skill={skill} current="tests" />
       <section className="hero">
         <h1 lang="fr">{NAMES[skill].title}</h1>
         <p className="lead">{NAMES[skill].noun} answers for {exams.length} tests, in French and Arabic. Tick the ones you got wrong.</p>

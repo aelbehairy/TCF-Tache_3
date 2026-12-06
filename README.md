@@ -10,6 +10,8 @@ A static study site for TCF Canada, with six sections:
 | Oral T3 — Outils: 69 sentence templates and an answer builder | `#/eo-outils`, `#/eo-outils/<topic id>` | `eo-outils.json` |
 | Lecture: reading answers, 47 tests | `#/exam-lecture`, `#/exam-lecture/<test id>` | `exam-reading.json` |
 | Écoute: listening answers, 47 tests | `#/exam-ecoute`, `#/exam-ecoute/<test id>` | `exam-listening.json` |
+| Lecture: 420 B2–C2 reading questions | `#/exam-lecture/qcm` | `qcm-reading.json` |
+| Écoute: 456 B2–C2 listening questions | `#/exam-ecoute/qcm` | `qcm-listening.json` |
 
 The speaking, reading and listening sections load on demand, each with its own data.
 
@@ -116,6 +118,8 @@ In each file, `meta.source.author` starts with `TODO` because the PDFs name no a
 
 In each script, 3 to 5 questions have `"easy": true`: short questions this site suggests memorising first. They are highlighted and shown before the others; the file keeps the PDF order.
 
+Every speaking question, in `eo-tache2.json` and `eo-questions.json`, has a `"level"` from `A1` to `C2`: this site's estimate of the CEFR level needed to ask the question and understand it. It shows as a badge beside the question.
+
 Each category also has an `icon` (a lucide icon listed in `src/eo/Tache2.tsx`) and `relatedQuestions` (a category id in `eo-questions.json`). A subject can set its own `relatedQuestions` when its topic differs from its PDF category.
 
 **`eo-questions.json`**: `categories` and `questions`, each with `id`, `category`, `sourcePage`, `fr`, `ar` (both from the PDF), `en` (added), and an optional `review`.
@@ -143,11 +147,17 @@ The tests run against `dist/` served under `/tcf-canada-tache3/`, and against th
 
 `node scripts/import-exams.mjs` copies the answers out of `sources/exam.html` into `src/data/`, unchanged. A letter `—` means the letter is missing in that file.
 
+`node scripts/import-qcm.mjs` builds the B2–C2 question banks from the two PDFs in `sources/` (« Comprehension ecrite B2 C1 C2 avec traduction.pdf » and « TCF_CO_B2_C1_C2_sans_doublons.pdf »). It reads them with `scripts/pdf-text.mjs`, a small extractor with no dependencies, and turns the Arabic of the reading answers back into logical order. Each question keeps its level, the tests it appeared in, the passage or transcript, the four options, the correct one (`answer`, 0 = A) and, for reading, the Arabic translation of that answer. Some listening questions have an empty `question`: the PDF does not separate it from the transcript. `scripts/validate-qcm.mjs` checks both files on every build.
+
+On the question pages, questions are sorted by how many tests they appeared in. Key words are found automatically (`src/exams/keywords.ts`): the content words of the question are highlighted in blue, and the words of the passage that echo the correct answer in yellow. "Hide all answers and practise" hides every answer until you pick one; picks are saved in the browser.
+
 Wrong-answer marks (`src/exams/marks.ts`) are saved in `localStorage` (`tcf_wrong_v1`, `tcf_wrong_state_v1`) and, while one of these tabs is open, synced with a Firebase database. Its address is in the source, so the database rules decide who can read or change the marks. The browser tests replace the database with a fake one.
 
 ## Printing
 
 The writing topics and speaking Tâche 2 subjects have print buttons: the list prints every item it currently shows, and a topic or subject page prints that one. French is always printed; the Arabic and English buttons decide which translations are added. ★ marks frequently reported items and easy questions.
+
+A speaking subject page also lists its related pass-partout questions. Every question there, from the script or the related list, has a checkbox. Ticks are saved in the browser for that subject only, because several subjects share one pass-partout category. "Print selected" prints the subject's introduction, the ticked questions and the conclusion. On the subjects list, "Print selected questions" does this for every subject that has ticks.
 
 ## Saved data
 
