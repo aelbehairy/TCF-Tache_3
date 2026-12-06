@@ -13,12 +13,14 @@ const KEY = 'tcf-tache3:v1'
 const test = base.extend({
   // A fake database, so that tests never read or change the real marks.
   cloud: async ({ context }, provide) => {
-    const cloud = { data: {}, requests: 0 }
+    // `data` holds the wrong-answer marks, `picks` the questions ticked for printing.
+    const cloud = { data: {}, picks: {}, requests: 0 }
     await context.route(/firebaseio\.com/, async (route) => {
       cloud.requests++
       const req = route.request()
-      if (req.method() === 'PATCH') Object.assign(cloud.data, JSON.parse(req.postData()))
-      await route.fulfill({ json: Object.keys(cloud.data).length ? cloud.data : null, headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, PATCH' } })
+      const doc = req.url().includes('/eo2picks-') ? cloud.picks : cloud.data
+      if (req.method() === 'PATCH') Object.assign(doc, JSON.parse(req.postData()))
+      await route.fulfill({ json: Object.keys(doc).length ? doc : null, headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, PATCH' } })
     })
     await provide(cloud)
   },
@@ -135,19 +137,37 @@ test('selected questions: ticked per subject, printed with the related ones', as
   await expect(sheet.locator('li')).toHaveCount(3 + rel.length)
 })
 
-test('another open tab cannot erase saved ticks, even an older version of the site', async ({ page, context, go }) => {
+test('ticked questions are saved online and reach another device', async ({ page, go, cloud }) => {
   const id = 'eo2-01-entretien-entreprise-canadienne'
+  const s1 = t2.subjects.find((s) => s.id === id)
+  const [q1, q2] = easyFirst(s1)
+  const box = (n) => page.getByRole('checkbox', { name: `Select question ${n} for printing` })
   await go(`#/eo-tache2/${id}`)
-  const other = await context.newPage()
-  await other.goto(page.url())
-  await page.getByRole('checkbox', { name: 'Select question 1 for printing' }).check()
-  await expect.poll(async () => (await saved(other)).eo2Selected?.[id]?.length).toBe(1)
-  // A newer version saved a setting this one does not know: ticking here keeps it.
-  await other.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), future: 1 })), KEY)
-  await page.getByRole('checkbox', { name: 'Select question 2 for printing' }).check()
-  await expect.poll(async () => (await saved(page)).eo2Selected?.[id]?.length).toBe(2)
-  expect((await saved(page)).future).toBe(1)
-  await other.close()
+  await box(1).check()
+  await box(2).check()
+  await expect.poll(() => cloud.picks[`${id}~${q2.id}`]?.[0]).toBe(1)
+  await expect(page.locator('.pick-sync')).toHaveText('Saved online')
+
+  // Another device: nothing saved in the browser, the ticks come from the database.
+  await page.evaluate(() => localStorage.clear())
+  await page.reload()
+  await expect(box(1)).toBeChecked()
+  await expect(box(2)).toBeChecked()
+
+  // Cleared on the other device: cleared here at the next sync.
+  cloud.picks[`${id}~${q1.id}`] = [0, Date.now() + 1000]
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(box(1)).not.toBeChecked()
+  await expect(box(2)).toBeChecked()
+})
+
+test('ticks saved by the older version are kept and sent online', async ({ page, go, cloud }) => {
+  const id = 'eo2-01-entretien-entreprise-canadienne'
+  const q = easyFirst(t2.subjects.find((s) => s.id === id))[0]
+  await page.addInitScript(([k, v]) => { if (!localStorage.getItem('tcf-eo2-picks:v1')) localStorage.setItem(k, v) }, [KEY, JSON.stringify({ version: 2, eo2Selected: { [id]: [q.id] } })])
+  await go(`#/eo-tache2/${id}`)
+  await expect(page.getByRole('checkbox', { name: 'Select question 1 for printing' })).toBeChecked()
+  await expect.poll(() => cloud.picks[`${id}~${q.id}`]?.[0]).toBe(1)
 })
 
 test('direct links work, including unknown ids', async ({ page, go }) => {

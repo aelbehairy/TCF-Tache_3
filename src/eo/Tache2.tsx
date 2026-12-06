@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
-  ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Briefcase, Bus, CheckCircle2, ChevronDown, Circle, Drama, Dumbbell, Eye,
+  ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Briefcase, Bus, CheckCircle2, ChevronDown, Circle, Cloud, CloudOff, Drama, Dumbbell, Eye,
   FileText, Flag, GraduationCap, House, KeyRound, Lightbulb, ListChecks, Luggage, MapPin, MessageCircleQuestion, Plane, Search,
   ShoppingCart, Star, Users, X, type LucideIcon,
 } from 'lucide-react'
@@ -9,6 +9,7 @@ import qsRaw from '../data/eo-questions.json'
 import { eo2Href, eoQuestionsHref, normalize, searchIndex } from '../lib'
 import { CopyButton, CountdownTimer, LangToggles, LevelBadge, LevelNote, PriorityBadge, PriorityPanel, priorityRank, sourceCredit, Translations, type PrefsApi } from '../shared'
 import { PrintButton, PrintLine } from '../print'
+import { setPicked, usePicks, usePicksStatus, usePicksSync } from './picks'
 import type { EoQuestionsData, EoScript, EoSubject, EoTache2Data } from '../types'
 
 const data = raw as unknown as EoTache2Data
@@ -25,9 +26,9 @@ const relatedOf = (s: EoSubject) => s.relatedQuestions ?? categoryById.get(s.cat
 const relatedQuestionsOf = (s: EoSubject) => passPartout.filter((q) => q.category === relatedOf(s))
 const questionIdsOf = (s: EoSubject) => [...[s, ...s.variants].flatMap((v) => v.questions.map((q) => q.id)), ...relatedQuestionsOf(s).map((q) => q.id)]
 /** The subject's ticked questions that still exist, in page order. */
-const selectedFor = (s: EoSubject, prefs: PrefsApi['prefs']) => {
-  const ticked = new Set(prefs.eo2Selected[s.id] ?? [])
-  return questionIdsOf(s).filter((id) => ticked.has(id))
+const selectedFor = (s: EoSubject, ticked: (subject: string) => Set<string>) => {
+  const set = ticked(s.id)
+  return questionIdsOf(s).filter((id) => set.has(id))
 }
 
 const index = subjects.map((s) => ({
@@ -47,6 +48,7 @@ export default function EoTache2({ id, api }: { id?: string; api: PrefsApi }) {
   const [category, setCategory] = useState('all')
   const [filter, setFilter] = useState<ListFilter>('all')
   const subject = id ? byId.get(id) ?? subjects.find((s) => String(s.number) === id) : undefined
+  usePicksSync()
 
   useEffect(() => {
     document.title = subject ? `${subject.number}. ${subject.title.fr} — Oral Tâche 2` : 'Oral Tâche 2 : sujets — TCF Canada'
@@ -76,6 +78,7 @@ function Overview(props: {
 }) {
   const { api, query, setQuery, category, setCategory, filter, setFilter } = props
   const { prefs } = api
+  const { ticked } = usePicks()
   const results = useMemo(() => {
     let list = searchIndex(index, query)
     if (category !== 'all') list = list.filter((s) => inCategory(s, category))
@@ -92,7 +95,7 @@ function Overview(props: {
   }, [query, category, filter, prefs.eo2Bookmarks, prefs.eo2Studied])
 
   const studied = prefs.eo2Studied.length
-  const withPicks = subjects.filter((s) => selectedFor(s, prefs).length)
+  const withPicks = subjects.filter((s) => selectedFor(s, ticked).length)
   const filters: { id: ListFilter; label: string; icon?: ReactNode }[] = [
     { id: 'all', label: 'All' },
     { id: 'priority', label: 'Priority subjects', icon: <Star size={15} aria-hidden="true" /> },
@@ -178,7 +181,7 @@ function Overview(props: {
             {withPicks.length > 0 && (
               <PrintButton
                 label={`Print selected questions (${withPicks.length} ${withPicks.length === 1 ? 'subject' : 'subjects'})`}
-                sheet={() => withPicks.map((s) => <SubjectSheet key={s.id} subject={s} api={api} selected={selectedFor(s, prefs)} />)}
+                sheet={() => withPicks.map((s) => <SubjectSheet key={s.id} subject={s} api={api} selected={selectedFor(s, ticked)} />)}
               />
             )}
             <LangToggles ar={prefs.eo2ShowAr} en={prefs.eo2ShowEn} label="Print with" onChange={({ ar, en }) => api.update({ eo2ShowAr: ar, eo2ShowEn: en })} />
@@ -204,7 +207,7 @@ function CategoryLabel({ id }: { id: string }) {
 
 function SubjectCard({ subject: s, api: { prefs } }: { subject: EoSubject; api: PrefsApi }) {
   const studied = prefs.eo2Studied.includes(s.id)
-  const picks = selectedFor(s, prefs).length
+  const picks = selectedFor(s, usePicks().ticked).length
   return (
     <a className={`card ${studied ? 'is-studied' : ''}`} href={eo2Href(s.id)}>
       <div className="card-top">
@@ -231,7 +234,7 @@ function PickBox({ checked, onChange, label }: { checked: boolean; onChange: () 
   return <input type="checkbox" className="pick" checked={checked} onChange={onChange} aria-label={label} title="Select for printing" />
 }
 
-function PickBar({ label, ids, selected, setMany }: { label: string; ids: string[]; selected: string[]; setMany: (ids: string[], on: boolean) => void }) {
+function PickBar({ label, ids, selected, setMany, sync }: { label: string; ids: string[]; selected: string[]; setMany: (ids: string[], on: boolean) => void; sync?: boolean }) {
   const n = ids.filter((id) => selected.includes(id)).length
   return (
     <p className="pick-bar" role="group" aria-label={label}>
@@ -239,7 +242,25 @@ function PickBar({ label, ids, selected, setMany }: { label: string; ids: string
       <span>{n} of {ids.length} selected for printing</span>
       <button className="link-btn" onClick={() => setMany(ids, true)} disabled={n === ids.length}>Select all</button>
       <button className="link-btn" onClick={() => setMany(ids, false)} disabled={n === 0}>Clear</button>
+      {sync && <PickSync />}
     </p>
+  )
+}
+
+const SYNC_TEXT: Record<ReturnType<typeof usePicksStatus>, string> = {
+  idle: '',
+  syncing: 'Saving online…',
+  synced: 'Saved online',
+  failed: 'Online saving failed: saved on this device',
+  offline: 'Offline: saved on this device, sent online later',
+}
+function PickSync() {
+  const status = usePicksStatus()
+  const off = status === 'failed' || status === 'offline'
+  return (
+    <span className={`pick-sync ${off ? 'is-off' : ''}`} role="status">
+      {off ? <CloudOff size={14} aria-hidden="true" /> : <Cloud size={14} aria-hidden="true" />} {SYNC_TEXT[status]}
+    </span>
   )
 }
 
@@ -305,15 +326,9 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
   const studied = prefs.eo2Studied.includes(s.id)
   const marked = prefs.eo2Bookmarks.includes(s.id)
   const relQs = relatedQuestionsOf(s)
-  const selected = selectedFor(s, prefs)
-  const setSelected = (ids: string[]) => {
-    const next = { ...prefs.eo2Selected }
-    if (ids.length) next[s.id] = ids
-    else delete next[s.id]
-    update({ eo2Selected: next })
-  }
-  const toggle = (id: string) => setSelected(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id])
-  const setMany = (ids: string[], on: boolean) => setSelected(on ? [...new Set([...selected, ...ids])] : selected.filter((x) => !ids.includes(x)))
+  const selected = selectedFor(s, usePicks().ticked)
+  const toggle = (id: string) => setPicked(s.id, [id], !selected.includes(id))
+  const setMany = (ids: string[], on: boolean) => setPicked(s.id, ids, on)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -405,7 +420,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
           <span className="small">Chosen by this site. The PDF lists its questions in another order.</span>
         </p>
         <LevelNote />
-        <PickBar label="Script questions" ids={script.questions.map((q) => q.id)} selected={selected} setMany={setMany} />
+        <PickBar label="Script questions" ids={script.questions.map((q) => q.id)} selected={selected} setMany={setMany} sync />
         <ol className="args">
           {questions.map((q, i) => {
             const hidden = practice && i >= revealed

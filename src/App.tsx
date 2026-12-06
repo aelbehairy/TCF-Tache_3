@@ -557,6 +557,7 @@ function About({ api }: { api: PrefsApi }) {
 
       <h2>Your data</h2>
       <p>Bookmarks, stars, progress, drafts and language choices for the writing and speaking sections are saved only in this browser (localStorage) and are not sent anywhere.</p>
+      <p>The questions ticked for printing on the speaking subjects are saved in this browser and, while the subjects are open, synced with the same online database as the marks below, so they appear on every device. Everyone who uses this site shares the same ticks.</p>
       <p>The wrong-answer marks of the two Compréhension tabs are also saved in this browser. While one of those tabs is open, they are synced with one shared online database (Firebase), so everyone who uses this site shares the same marks. The reset button below does not erase them.</p>
       {confirmReset ? (
         <p>

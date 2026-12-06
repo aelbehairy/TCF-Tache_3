@@ -79,8 +79,6 @@ export interface Prefs {
   eo2ShowAr: boolean
   eo2ShowEn: boolean
   eo2TimerSec: number
-  /** Questions ticked for printing, per subject: its own script questions and its related pass-partout questions. */
-  eo2Selected: Record<string, string[]>
   eoqStarred: string[]
   eoqShowAr: boolean
   eoqShowEn: boolean
@@ -95,7 +93,7 @@ export type ListKey = 'bookmarks' | 'studied' | 'eo2Bookmarks' | 'eo2Studied' | 
 const DEFAULT_PREFS: Prefs = {
   version: 2,
   showAr: false, showEn: false, studyMode: false, bookmarks: [], studied: [],
-  eo2Bookmarks: [], eo2Studied: [], eo2ShowAr: true, eo2ShowEn: false, eo2TimerSec: 210, eo2Selected: {},
+  eo2Bookmarks: [], eo2Studied: [], eo2ShowAr: true, eo2ShowEn: false, eo2TimerSec: 210,
   eoqStarred: [], eoqShowAr: true, eoqShowEn: false,
   eotShowAr: true, eotShowEn: false, eotTimerSec: 270,
   eoBuilder: { topic: null, picks: {}, args: {} },
@@ -112,17 +110,6 @@ function readBuilder(v: unknown): BuilderDraft {
   if (isRecord(v.picks)) for (const [k, x] of Object.entries(v.picks)) if (typeof x === 'string') picks[k] = x
   if (isRecord(v.args)) for (const [k, x] of Object.entries(v.args)) args[k] = strings(x, /^t\d+-/)
   return { topic: typeof v.topic === 'string' && topicById.has(v.topic) ? v.topic : null, picks, args }
-}
-
-function readSelected(v: unknown): Prefs['eo2Selected'] {
-  const out: Prefs['eo2Selected'] = {}
-  if (isRecord(v)) {
-    for (const [k, x] of Object.entries(v)) {
-      const ids = strings(x, /^(eo2|eoq)-/)
-      if (/^eo2-/.test(k) && ids.length) out[k] = ids
-    }
-  }
-  return out
 }
 
 const seconds = (v: unknown, fallback: number) => (typeof v === 'number' && v >= 30 && v <= 1200 ? Math.round(v) : fallback)
@@ -146,7 +133,6 @@ function readPrefs(): Prefs {
       eo2ShowAr: shown(parsed.eo2ShowAr),
       eo2ShowEn: parsed.eo2ShowEn === true,
       eo2TimerSec: seconds(parsed.eo2TimerSec, DEFAULT_PREFS.eo2TimerSec),
-      eo2Selected: readSelected(parsed.eo2Selected),
       eoqStarred: strings(parsed.eoqStarred, /^eoq-/),
       eoqShowAr: parsed.eoqShowAr !== false,
       eoqShowEn: parsed.eoqShowEn === true,
