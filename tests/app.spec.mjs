@@ -135,6 +135,21 @@ test('selected questions: ticked per subject, printed with the related ones', as
   await expect(sheet.locator('li')).toHaveCount(3 + rel.length)
 })
 
+test('another open tab cannot erase saved ticks, even an older version of the site', async ({ page, context, go }) => {
+  const id = 'eo2-01-entretien-entreprise-canadienne'
+  await go(`#/eo-tache2/${id}`)
+  const other = await context.newPage()
+  await other.goto(page.url())
+  await page.getByRole('checkbox', { name: 'Select question 1 for printing' }).check()
+  await expect.poll(async () => (await saved(other)).eo2Selected?.[id]?.length).toBe(1)
+  // A newer version saved a setting this one does not know: ticking here keeps it.
+  await other.evaluate((k) => localStorage.setItem(k, JSON.stringify({ ...JSON.parse(localStorage.getItem(k)), future: 1 })), KEY)
+  await page.getByRole('checkbox', { name: 'Select question 2 for printing' }).check()
+  await expect.poll(async () => (await saved(page)).eo2Selected?.[id]?.length).toBe(2)
+  expect((await saved(page)).future).toBe(1)
+  await other.close()
+})
+
 test('direct links work, including unknown ids', async ({ page, go }) => {
   await go('#/eo-tache2/eo2-13-velo-ottawa')
   await expect(page.locator('h1')).toHaveText('Se déplacer à vélo à Ottawa')

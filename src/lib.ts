@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import raw from './data/topics.json'
 import type { StudyData, Topic } from './types'
 
@@ -162,10 +162,20 @@ function readPrefs(): Prefs {
 
 export function usePrefs() {
   const [prefs, setPrefs] = useState<Prefs>(readPrefs)
+  // Prefs that came from another tab are already saved: writing them back could erase what that tab added.
+  const fromOtherTab = useRef<Prefs | null>(null)
 
   useEffect(() => {
+    if (fromOtherTab.current === prefs) return
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs))
+      // Keep keys this version does not know, so that a newer version open in another tab loses nothing.
+      let stored: unknown = null
+      try {
+        stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null')
+      } catch {
+        /* unreadable: overwrite */
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...(isRecord(stored) ? stored : {}), ...prefs }))
     } catch {
       /* storage unavailable (private mode, quota) — keep in memory */
     }
@@ -174,7 +184,10 @@ export function usePrefs() {
   // Keep several open tabs in sync.
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) setPrefs(readPrefs())
+      if (e.key !== STORAGE_KEY) return
+      const next = readPrefs()
+      fromOtherTab.current = next
+      setPrefs(next)
     }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
