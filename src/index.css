@@ -455,7 +455,9 @@ a.chip { text-decoration: none; }
 .print-bar .controls { margin: 0; }
 .print-sheet { display: none; }
 @media print {
-  @page { margin: 12mm; }
+  /* The browser prints its title and page number inside the top and bottom margins: 20mm keeps them
+     clear of the edge that many printers cannot reach. */
+  @page { margin: 20mm 14mm; }
   body:has(> .print-sheet) > #root { display: none; }
   .site-header, .site-footer, .skip-link, .toolbar, .print-bar, .controls, .timer, .pager, .back, .copy, .related, .sections, .progress { display: none; }
   html, body { background: #fff; color: #000; }
