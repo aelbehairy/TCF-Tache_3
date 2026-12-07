@@ -278,7 +278,8 @@ function SubjectSheet({ subject: s, api: { prefs }, selected }: { subject: EoSub
   const withQs = all.filter((x) => x.qs.length)
   // Only related questions ticked: still print the first script's introduction and conclusion.
   const scripts = !pick ? all : withQs.length ? withQs : [all[0]]
-  const related = pick ? relatedQuestionsOf(s).filter((q) => pick.has(q.id)) : []
+  // All related pass-partout questions, or only the ticked ones.
+  const related = relatedQuestionsOf(s).filter((q) => !pick || pick.has(q.id))
   return (
     <article className="ps-item">
       <p className="ps-cat" lang="fr">{categoryById.get(s.category)!.fr}{s.priority?.type === 'reported' && ' ★'}</p>

@@ -159,7 +159,7 @@ Questions ticked for printing on the speaking subjects (`src/eo/picks.ts`) work 
 
 The writing topics and speaking Tâche 2 subjects have print buttons: the list prints every item it currently shows, and a topic or subject page prints that one. French is always printed; the Arabic and English buttons decide which translations are added. ★ marks frequently reported items and easy questions.
 
-A speaking subject page also lists its related pass-partout questions. Every question there, from the script or the related list, has a checkbox. Ticks are saved in the browser for that subject only, because several subjects share one pass-partout category. "Print selected" prints the subject's introduction, the ticked questions and the conclusion. On the subjects list, "Print selected questions" does this for every subject that has ticks.
+A speaking subject page also lists its related pass-partout questions. Every question there, from the script or the related list, has a checkbox. Ticks are saved for that subject only, because several subjects share one pass-partout category. "Print" prints the whole script with all the related pass-partout questions before the conclusion; "Print selected" prints the subject's introduction, only the ticked questions and the conclusion. "Show only selected" hides the unticked questions on the page. On the subjects list, "Print selected questions" does this for every subject that has ticks.
 
 ## Saved data
 

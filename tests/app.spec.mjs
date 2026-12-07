@@ -45,6 +45,7 @@ const test = base.extend({
 })
 const copied = (page) => page.evaluate(() => window.__copied.at(-1))
 const saved = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY)
+const relatedQs = (s) => qs.questions.filter((q) => q.category === (s.relatedQuestions ?? t2.categories.find((c) => c.id === s.category).relatedQuestions))
 const easyFirst = (v) => [...v.questions.filter((q) => q.easy), ...v.questions.filter((q) => !q.easy)]
 const dir = (loc) => loc.evaluate((el) => getComputedStyle(el).direction)
 
@@ -73,7 +74,8 @@ test('print: all, filtered or one, with the chosen languages', async ({ page, go
     await page.getByRole('button', { name: all }).click()
     await expect(items).toHaveCount(list.length)
     expect(await page.evaluate(() => window.__prints)).toBe(1)
-    const printed = list.flatMap((s) => s.pour ? [...s.pour, ...s.contre] : [s, ...s.variants].flatMap((v) => v.questions)).length
+    // A speaking subject prints its script questions and all its related pass-partout questions.
+    const printed = list.flatMap((s) => s.pour ? [...s.pour, ...s.contre] : [...[s, ...s.variants].flatMap((v) => v.questions), ...relatedQs(s)]).length
     await expect(page.locator('.print-sheet li')).toHaveCount(printed)
     expect(await dir(page.locator('.print-sheet [lang=ar]').first())).toBe('rtl')
     await expect(page.locator('.print-sheet')).toBeHidden()
@@ -91,6 +93,11 @@ test('print: all, filtered or one, with the chosen languages', async ({ page, go
     await page.goto(page.url().split('#')[0] + one)
     await page.getByRole('button', { name: 'Print', exact: true }).click()
     await expect(items).toHaveCount(1)
+    if (hash === '#/eo-tache2') {
+      const s8 = t2.subjects.find((s) => s.number === 8)
+      await expect(items).toContainText('Questions pass-partout')
+      for (const q of relatedQs(s8)) await expect(items).toContainText(q.fr)
+    }
   }
 })
 
