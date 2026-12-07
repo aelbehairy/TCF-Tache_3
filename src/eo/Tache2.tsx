@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
-  ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Briefcase, Bus, CheckCircle2, ChevronDown, Circle, Cloud, CloudOff, Drama, Dumbbell, Eye,
+  ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, Briefcase, Bus, CheckCircle2, ChevronDown, Circle, Cloud, CloudOff, Drama, Dumbbell, Eye, Filter,
   FileText, Flag, GraduationCap, House, KeyRound, Lightbulb, ListChecks, Luggage, MapPin, MessageCircleQuestion, Plane, Search,
   ShoppingCart, Star, Users, X, type LucideIcon,
 } from 'lucide-react'
@@ -329,6 +329,11 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
   const selected = selectedFor(s, usePicks().ticked)
   const toggle = (id: string) => setPicked(s.id, [id], !selected.includes(id))
   const setMany = (ids: string[], on: boolean) => setPicked(s.id, ids, on)
+  // Only the ticked questions; turns itself off when nothing is ticked any more.
+  const [onlyPicked, setOnlyPicked] = useState(false)
+  const filtering = onlyPicked && selected.length > 0
+  const shownQs = filtering ? questions.filter((q) => selected.includes(q.id)) : questions
+  const shownRel = filtering ? relQs.filter((q) => selected.includes(q.id)) : relQs
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -378,6 +383,9 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
         <CopyButton text={scriptText(script)} label="Copy introduction, questions and conclusion">Copy whole script</CopyButton>
         <PrintButton label="Print" sheet={() => <SubjectSheet subject={s} api={api} />} />
         <PrintButton label={`Print selected (${selected.length})`} disabled={!selected.length} sheet={() => <SubjectSheet subject={s} api={api} selected={selected} />} />
+        <button className="btn ghost" aria-pressed={filtering} disabled={!selected.length} onClick={() => { setOnlyPicked(!filtering); setRevealed(0) }}>
+          <Filter size={18} aria-hidden="true" /> {filtering ? 'Show all questions' : `Show only selected (${selected.length})`}
+        </button>
       </div>
 
       <CountdownTimer
@@ -400,8 +408,8 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
         <div className="study-bar" role="status">
           <span>Ask your own question aloud, then reveal one from the script.</span>
           <span className="study-actions">
-            <span className="count">{revealed}/{script.questions.length} revealed</span>
-            <button className="link-btn" onClick={() => setRevealed(script.questions.length)}>Reveal all</button>
+            <span className="count">{revealed}/{shownQs.length} revealed</span>
+            <button className="link-btn" onClick={() => setRevealed(shownQs.length)}>Reveal all</button>
             <button className="link-btn" onClick={() => setRevealed(0)}>Hide all</button>
           </span>
         </div>
@@ -421,9 +429,12 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
         </p>
         <LevelNote />
         <PickBar label="Script questions" ids={script.questions.map((q) => q.id)} selected={selected} setMany={setMany} sync />
+        {filtering && shownQs.length === 0 && <p className="only-note">No question of this script is selected.</p>}
         <ol className="args">
-          {questions.map((q, i) => {
-            const hidden = practice && i >= revealed
+          {shownQs.map((q, j) => {
+            // Numbered as in the full list, so a question keeps its number when the others are hidden.
+            const i = questions.indexOf(q)
+            const hidden = practice && j >= revealed
             return (
               <li className={`arg ${q.easy ? 'is-easy' : ''}`} id={q.id} key={q.id}>
                 {q.easy && <span className="badge badge-easy"><Star size={13} aria-hidden="true" fill="currentColor" /> Easy</span>}
@@ -439,7 +450,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
                   )}
                 </div>
                 {hidden
-                  ? i === revealed && <button className="reveal" onClick={() => setRevealed(i + 1)}><Eye size={16} aria-hidden="true" /> Reveal question {i + 1}</button>
+                  ? j === revealed && <button className="reveal" onClick={() => setRevealed(j + 1)}><Eye size={16} aria-hidden="true" /> Reveal question {i + 1}</button>
                   : <Translations ar={q.ar} en={q.en} showAr={prefs.eo2ShowAr} showEn={prefs.eo2ShowEn} />}
               </li>
             )
@@ -458,8 +469,9 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
           <span className="group-sub" lang="fr">{categoryById.get(related)!.fr}</span>
         </h2>
         <PickBar label="Related questions" ids={relQs.map((q) => q.id)} selected={selected} setMany={setMany} />
+        {filtering && shownRel.length === 0 && <p className="only-note">No related question is selected.</p>}
         <ol className="args">
-          {relQs.map((q, i) => (
+          {shownRel.map((q) => { const i = relQs.indexOf(q); return (
             <li className="arg" key={q.id}>
               <div className="arg-row">
                 <span className="arg-n" aria-hidden="true">{i + 1}</span>
@@ -472,7 +484,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
               </div>
               <Translations ar={q.ar} en={q.en} showAr={prefs.eo2ShowAr} showEn={prefs.eo2ShowEn} />
             </li>
-          ))}
+          ) })}
         </ol>
       </section>
 

@@ -394,6 +394,7 @@ button.opt:hover { border-color: var(--brand); }
 .level-a { background: var(--pour-bg); color: var(--pour); border: 1px solid color-mix(in srgb, var(--pour) 35%, transparent); }
 .level-b { background: var(--rec-bg); color: var(--rec); border: 1px solid color-mix(in srgb, var(--rec) 35%, transparent); }
 .level-c { background: var(--contre-bg); color: var(--contre); border: 1px solid color-mix(in srgb, var(--contre) 35%, transparent); }
+.only-note { color: var(--ink-2); font-style: italic; margin: .4rem 0; }
 .pick-sync { margin-left: auto; color: var(--ink-2); font-size: .8rem; display: inline-flex; align-items: center; gap: .25rem; }
 .pick-sync.is-off { color: var(--contre); }
 .pick { width: 20px; height: 20px; margin: 0 .3rem 0 0; accent-color: var(--rec); cursor: pointer; flex: none; }

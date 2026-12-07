@@ -112,6 +112,21 @@ test('selected questions: ticked per subject, printed with the related ones', as
   await expect(printSel).toHaveText('Print selected (3)')
   await expect(page.getByRole('group', { name: 'Script questions' })).toContainText('2 of 10 selected')
 
+  // Only the ticked questions, from the script and the related list, keeping their numbers.
+  const only = page.getByRole('button', { name: /^Show only selected/ })
+  await expect(only).toHaveText('Show only selected (3)')
+  await only.click()
+  await expect(page.locator('.script .arg')).toHaveCount(2)
+  await expect(page.locator('.related-qs .arg')).toHaveCount(1)
+  await expect(box(`Select related question ${rel.length} for printing`)).toBeChecked()
+  // Unticked while filtering: the question leaves the list.
+  await box('Select question 2 for printing').click()
+  await expect(page.locator('.script .arg')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Show all questions' }).click()
+  await expect(page.locator('.script .arg')).toHaveCount(10)
+  await expect(page.locator('.related-qs .arg')).toHaveCount(rel.length)
+  await box('Select question 2 for printing').check()
+
   // Ticks survive a reload and belong to this subject only, though subject 32 shares the related list.
   await page.reload()
   await expect(box('Select question 1 for printing')).toBeChecked()
