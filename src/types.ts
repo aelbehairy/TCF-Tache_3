@@ -124,6 +124,22 @@ export interface EoTache2Data {
   subjects: EoSubject[]
 }
 
+/** One Oral Tâche 3 subject: an opinion question with three advantages, three disadvantages and an example. */
+export interface EoT3Subject {
+  id: string
+  number: number
+  title: { fr: string; ar: string }
+  pour: { id: string; fr: string; ar: string }[]
+  contre: { id: string; fr: string; ar: string }[]
+  example: { fr: string; ar: string }
+}
+
+export interface EoTache3Data {
+  schemaVersion: number
+  meta: { source: { work: string; note: string } }
+  subjects: EoT3Subject[]
+}
+
 export interface EoQuestion extends EoLine {
   level: CefrLevel
   category: string

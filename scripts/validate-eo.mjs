@@ -1,10 +1,11 @@
-// Validates the three speaking-section files before every build. Run: npm run validate
+// Validates the speaking-section files before every build. Run: npm run validate
 import { readFileSync } from 'node:fs'
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'))
 const t2 = load('eo-tache2')
 const qs = load('eo-questions')
 const ot = load('eo-outils')
+const t3 = load('eo-tache3')
 const counts = load('eo-counts')
 const errors = []
 const err = (m) => errors.push(m)
@@ -40,6 +41,25 @@ for (const [name, d] of Object.entries({ 'eo-tache2': t2, 'eo-questions': qs, 'e
   list(d.meta?.review, `${name}.meta.review`)
   walk(d, name)
 }
+
+/* ------------------------------------------------------------ eo-tache3 */
+// Imported from a spreadsheet by scripts/import-eo3.mjs: French and Arabic only.
+if (!Number.isInteger(t3.schemaVersion)) err('eo-tache3: schemaVersion missing')
+for (const k of ['work', 'note']) str(t3.meta?.source?.[k], `eo-tache3.meta.source.${k}`)
+walk(t3, 'eo-tache3')
+const AR = /[؀-ۿ]/
+const bi = (o, where) => { str(o?.fr, `${where}.fr`); str(o?.ar, `${where}.ar`); if (o?.ar && !AR.test(o.ar)) err(`${where}.ar: not Arabic`); if (o?.fr && AR.test(o.fr)) err(`${where}.fr: contains Arabic`) }
+list(t3.subjects, 'eo-tache3.subjects').forEach((s, i) => {
+  id(s.id, 'eo3-')
+  if (s.number !== i + 1 || s.id !== `eo3-${String(i + 1).padStart(2, '0')}`) err(`${s.id}: number ${s.number}, expected ${i + 1}`)
+  bi(s.title, `${s.id}.title`)
+  bi(s.example, `${s.id}.example`)
+  for (const kind of ['pour', 'contre']) {
+    const items = list(s[kind], `${s.id}.${kind}`)
+    if (items.length !== 3) err(`${s.id}.${kind}: expected 3 items, found ${items.length}`)
+    items.forEach((a) => { id(a.id, `${s.id}-${kind}-`); bi(a, a.id) })
+  }
+})
 
 /* ------------------------------------------------------------ eo-tache2 */
 const qCats = new Set(list(qs.categories, 'eo-questions.categories').map((c) => c.id))
@@ -126,7 +146,7 @@ ot.sections.forEach((s) => {
 const templates = ot.sections.reduce((n, s) => n + s.templates.length, 0)
 
 /* ------------------------------------------------------------ eo-counts */
-const real = { subjects: t2.subjects.length, questions: qs.questions.length, templates, steps: ot.sections.length }
+const real = { subjects: t2.subjects.length, t3Subjects: t3.subjects.length, questions: qs.questions.length, templates, steps: ot.sections.length }
 for (const [k, n] of Object.entries(real)) if (counts[k] !== n) err(`eo-counts.json: ${k} is ${counts[k]}, should be ${n}`)
 
 if (errors.length) {

@@ -14,6 +14,7 @@ import { PrintButton, PrintLine } from './print'
 
 // Each section below ships in its own chunk together with its JSON.
 const EoTache2 = lazy(() => import('./eo/Tache2'))
+const EoTache3 = lazy(() => import('./eo/Tache3'))
 const EoQuestions = lazy(() => import('./eo/Questions'))
 const EoOutils = lazy(() => import('./eo/Outils'))
 const Reading = lazy(() => import('./exams/Reading'))
@@ -74,6 +75,7 @@ export default function App() {
           <LoadBoundary key={route.name}>
             <Suspense fallback={<p className="wrap loading" role="status">Loading…</p>}>
               {route.name === 'eo-tache2' && <EoTache2 id={route.id} api={api} />}
+              {route.name === 'eo-tache3' && <EoTache3 id={route.id} api={api} />}
               {route.name === 'eo-questions' && <EoQuestions category={route.id} api={api} />}
               {route.name === 'eo-outils' && <EoOutils topicId={route.id} api={api} />}
               {route.name === 'exam-lecture' && <Reading id={route.id} />}

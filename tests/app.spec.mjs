@@ -49,15 +49,48 @@ const relatedQs = (s) => qs.questions.filter((q) => q.category === (s.relatedQue
 const easyFirst = (v) => [...v.questions.filter((q) => q.easy), ...v.questions.filter((q) => !q.easy)]
 const dir = (loc) => loc.evaluate((el) => getComputedStyle(el).direction)
 
-test('navigation reaches all six sections and the tab shows where you are', async ({ page, go }) => {
+test('navigation reaches all seven sections and the tab shows where you are', async ({ page, go }) => {
   await go()
-  for (const [name, h1] of [['Oral T2 — Sujets', /35 sujets/], ['Oral T2 — Questions', /Questions pass-partout/], ['Oral T3 — Outils', /outils/], ['Lecture — Compréhension écrite', /écrite/], ['Écoute — Compréhension orale', /orale/], ['Écrit T3', /78 sujets/]]) {
+  for (const [name, h1] of [['Oral T2 — Sujets', /35 sujets/], ['Oral T2 — Questions', /Questions pass-partout/], ['Oral T3 — Sujets', /Tâche 3 : 45 sujets/], ['Oral T3 — Outils', /outils/], ['Lecture — Compréhension écrite', /écrite/], ['Écoute — Compréhension orale', /orale/], ['Écrit T3', /78 sujets/]]) {
     const tab = page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name, exact: true })
     await tab.click()
     await expect(page.locator('h1')).toHaveText(h1)
     await expect(tab).toHaveAttribute('aria-current', 'page')
   }
-  await expect(page.locator('.section-card')).toHaveCount(6)
+  await expect(page.locator('.section-card')).toHaveCount(7)
+})
+
+test('Oral T3 subjects: list, search, page with advantages, disadvantages and example, progress', async ({ page, go }) => {
+  const t3 = load('eo-tache3')
+  await go('#/eo-tache3')
+  await expect(page.locator('.card')).toHaveCount(t3.subjects.length)
+  await page.getByRole('searchbox').fill('tourisme')
+  await expect(page.locator('.card').first()).toContainText(t3.subjects[2].title.fr)
+  await page.getByRole('searchbox').fill('السياحة')
+  await expect(page.locator('.card').first()).toContainText(t3.subjects[2].title.fr)
+  await page.locator('.card').first().click()
+
+  const s = t3.subjects[2]
+  await expect(page.locator('h1')).toHaveText(s.title.fr)
+  await expect(page.locator('.group-pour .arg-fr')).toHaveText(s.pour.map((a) => a.fr))
+  await expect(page.locator('.group-contre .arg-fr')).toHaveText(s.contre.map((a) => a.fr))
+  await expect(page.locator('.t3-example .arg-fr')).toHaveText(s.example.fr)
+  // Arabic is on by default and can be hidden; the choice is remembered.
+  await expect(page.locator('main [lang=ar]', { hasText: s.pour[0].ar })).toBeVisible()
+  await page.locator('.controls').getByRole('button', { name: 'العربية' }).click()
+  await expect(page.locator('main [lang=ar]', { hasText: s.pour[0].ar })).toHaveCount(0)
+  await page.locator('.controls').getByRole('button', { name: 'العربية' }).click()
+  await expect(page.locator('.timer')).toContainText('4:30')
+
+  await page.getByRole('button', { name: 'Mark studied' }).click()
+  await page.getByRole('button', { name: 'Bookmark' }).click()
+  await expect.poll(async () => (await saved(page)).eo3Studied).toEqual([s.id])
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('h1')).toHaveText(t3.subjects[3].title.fr)
+  await page.goto(page.url().split('#')[0] + '#/eo-tache3/999')
+  await expect(page.locator('h1')).toHaveText('Subject not found')
+  await go('#/')
+  await expect(page.locator('.sec-eo-tache3')).toContainText(`1 / ${t3.subjects.length} subjects studied`)
 })
 
 test('print: all, filtered or one, with the chosen languages', async ({ page, go }) => {
@@ -505,7 +538,7 @@ test('sources page lists all sections and footers credit the right source', asyn
   await go('#/about')
   await expect(page.locator('.about')).toContainText('outil orale')
   await expect(page.locator('.about')).toContainText('Sara Toumi')
-  for (const [hash, text] of [['#/', 'Sara Toumi'], ['#/eo-tache2', 'sujets tache 2 EO'], ['#/eo-questions', 'questions pass-partout'], ['#/eo-outils', 'outil orale']]) {
+  for (const [hash, text] of [['#/', 'Sara Toumi'], ['#/eo-tache2', 'sujets tache 2 EO'], ['#/eo-questions', 'questions pass-partout'], ['#/eo-outils', 'outil orale'], ['#/eo-tache3', 'Sujets Expression Orale B1 FR AR']]) {
     await go(hash)
     await expect(page.locator('.site-footer')).toContainText(text)
   }
@@ -545,7 +578,7 @@ test('exams: next, arrow keys, chooser and last test', async ({ page, go }) => {
 test('exams: wrong marks, filter, sync both ways and only on these tabs', async ({ page, go, cloud }) => {
   cloud.data['listening-1-5'] = [1, 1000]
   await go()
-  await expect(page.locator('.section-card')).toHaveCount(6)
+  await expect(page.locator('.section-card')).toHaveCount(7)
   expect(cloud.requests).toBe(0)
   await go('#/exam-lecture/1')
   await page.getByLabel('Question 7 wrong').check()
@@ -655,7 +688,7 @@ test('question banks: most repeated first, filters, answers shown or hidden for 
 for (const width of [320, 360, 390, 768, 1024, 1280]) {
   test(`no horizontal overflow and one-line tabs at ${width}px`, async ({ page, go }) => {
     await page.setViewportSize({ width, height: 800 })
-    for (const hash of ['#/', '#/eo-tache2', '#/eo-tache2/3', '#/eo-questions', '#/eo-outils/t71-sieste-au-travail', '#/exam-lecture/27', '#/exam-ecoute/11', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/topic/71', '#/about']) {
+    for (const hash of ['#/', '#/eo-tache2', '#/eo-tache2/3', '#/eo-tache3', '#/eo-tache3/eo3-32', '#/eo-questions', '#/eo-outils/t71-sieste-au-travail', '#/exam-lecture/27', '#/exam-ecoute/11', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/topic/71', '#/about']) {
       await go(hash)
       await expect(page.locator('h1')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), hash).toBeLessThanOrEqual(0)
@@ -667,7 +700,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280]) {
 }
 
 test('every Arabic text node is right to left and every French or English one left to right', async ({ page, go }) => {
-  for (const hash of ['#/eo-tache2', '#/eo-tache2/8', '#/eo-questions', '#/eo-outils', '#/exam-lecture/1', '#/exam-ecoute/1', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/about']) {
+  for (const hash of ['#/eo-tache2', '#/eo-tache2/8', '#/eo-tache3', '#/eo-tache3/eo3-09', '#/eo-questions', '#/eo-outils', '#/exam-lecture/1', '#/exam-ecoute/1', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/about']) {
     await go(hash)
     await expect(page.locator('h1')).toBeVisible()
     for (const g of await page.getByRole('button', { name: 'English' }).all()) if ((await g.getAttribute('aria-pressed')) === 'false') await g.click()

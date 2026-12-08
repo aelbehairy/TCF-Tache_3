@@ -1,18 +1,19 @@
-// The six sections: navigation, footer credit and progress summary.
+// The seven sections: navigation, footer credit and progress summary.
 // Counts come from a tiny file so that the home page does not load the speaking data.
-import { BookOpenCheck, Headphones, MessageCircleQuestion, Mic, PenLine, Users, type LucideIcon } from 'lucide-react'
+import { BookOpenCheck, Headphones, MessageCircleQuestion, Mic, PenLine, Presentation, Users, type LucideIcon } from 'lucide-react'
 import counts from './data/eo-counts.json'
 import examCounts from './data/exam-counts.json'
 import { useMarks } from './exams/marks'
 import { data, topics, type Prefs, type Route } from './lib'
 
-export type SectionId = 'ecrit' | 'eo-tache2' | 'eo-questions' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute'
+export type SectionId = 'ecrit' | 'eo-tache2' | 'eo-questions' | 'eo-tache3' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute'
 
 /** `long` names the section, `short` is its tab, `tiny` its tab on a phone. */
 const SECTIONS: { id: SectionId; href: string; long: string; short: string; tiny: string; icon: LucideIcon }[] = [
   { id: 'ecrit', href: '#/', long: 'Écrit T3', short: 'Écrit T3', tiny: 'Écrit', icon: PenLine },
   { id: 'eo-tache2', href: '#/eo-tache2', long: 'Oral T2 — Sujets', short: 'Sujets T2', tiny: 'Sujets', icon: Users },
   { id: 'eo-questions', href: '#/eo-questions', long: 'Oral T2 — Questions', short: 'Questions', tiny: 'Quest.', icon: MessageCircleQuestion },
+  { id: 'eo-tache3', href: '#/eo-tache3', long: 'Oral T3 — Sujets', short: 'Sujets T3', tiny: 'T3', icon: Presentation },
   { id: 'eo-outils', href: '#/eo-outils', long: 'Oral T3 — Outils', short: 'Outils T3', tiny: 'Outils', icon: Mic },
   { id: 'exam-lecture', href: '#/exam-lecture', long: 'Lecture — Compréhension écrite', short: 'Lecture', tiny: 'Lecture', icon: BookOpenCheck },
   { id: 'exam-ecoute', href: '#/exam-ecoute', long: 'Écoute — Compréhension orale', short: 'Écoute', tiny: 'Écoute', icon: Headphones },
@@ -48,6 +49,7 @@ export function SectionsSummary({ prefs }: { prefs: Prefs }) {
     ecrit: { done: prefs.studied.length, total: topics.length, text: 'topics studied' },
     'eo-tache2': { done: prefs.eo2Studied.length, total: counts.subjects, text: 'subjects studied' },
     'eo-questions': { done: prefs.eoqStarred.length, total: counts.questions, text: 'questions starred' },
+    'eo-tache3': { done: prefs.eo3Studied.length, total: counts.t3Subjects, text: 'subjects studied' },
     'eo-outils': { done: Object.keys(prefs.eoBuilder.picks).length, total: counts.steps, text: 'steps in your draft' },
     'exam-lecture': { done: countWrong('reading'), total: examCounts.reading, text: 'marked wrong' },
     'exam-ecoute': { done: countWrong('listening'), total: examCounts.listening, text: 'marked wrong' },
@@ -74,8 +76,9 @@ export function SectionFooter({ section }: { section: SectionId | null }) {
   if (section === 'exam-lecture' || section === 'exam-ecoute') {
     return <p>Test answers and Arabic translations: imported from the user’s own study app. Wrong-answer marks are synced online. <a href="#/about">About your data</a></p>
   }
-  if (section === 'eo-tache2' || section === 'eo-questions' || section === 'eo-outils') {
+  if (section === 'eo-tache2' || section === 'eo-questions' || section === 'eo-tache3' || section === 'eo-outils') {
     const what = {
+      'eo-tache3': <>Tâche 3 subjects, advantages, disadvantages and examples in French and Arabic: spreadsheet provided by the user, <cite>Sujets Expression Orale B1 FR AR</cite>.</>,
       'eo-tache2': <>Speaking subjects and scripts: source PDF provided by the user, <cite>sujets tache 2 EO en categorie</cite>. Short titles and Arabic/English translations were added by this site.</>,
       'eo-questions': <>Questions in French and Arabic: source PDF provided by the user, <cite>questions pass-partout</cite>. English translations were added by this site.</>,
       'eo-outils': <>Sentence templates: source PDF provided by the user, <cite>outil orale</cite>. Arabic translations and Arabic/English explanations were added by this site. POUR/CONTRE arguments in the builder: ideas from <strong>Sara Toumi</strong>.</>,

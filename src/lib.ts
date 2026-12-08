@@ -15,6 +15,7 @@ export type Route =
   | { name: 'topic'; id: string }
   | { name: 'about' }
   | { name: 'eo-tache2'; id?: string }
+  | { name: 'eo-tache3'; id?: string }
   | { name: 'eo-questions'; id?: string }
   | { name: 'eo-outils'; id?: string }
   | { name: 'exam-lecture'; id?: string }
@@ -26,8 +27,8 @@ export function parseHash(hash: string): Route {
   if (path === '' || path === '/') return { name: 'home' }
   if (path === '/about') return { name: 'about' }
   // These sections load their data lazily, so the page itself checks the id.
-  const lazy = path.match(/^\/(eo-tache2|eo-questions|eo-outils|exam-lecture|exam-ecoute)(?:\/([\w-]+))?$/)
-  if (lazy) return { name: lazy[1] as 'eo-tache2' | 'eo-questions' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute', id: lazy[2] }
+  const lazy = path.match(/^\/(eo-tache2|eo-tache3|eo-questions|eo-outils|exam-lecture|exam-ecoute)(?:\/([\w-]+))?$/)
+  if (lazy) return { name: lazy[1] as 'eo-tache2' | 'eo-tache3' | 'eo-questions' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute', id: lazy[2] }
   const m = path.match(/^\/topic\/([\w-]+)$/)
   if (m) {
     // Accept the full id ("t07-cuisine-...") or just the number ("7").
@@ -40,6 +41,7 @@ export function parseHash(hash: string): Route {
 
 export const topicHref = (id: string) => `#/topic/${id}`
 export const eo2Href = (id: string) => `#/eo-tache2/${id}`
+export const eo3Href = (id: string) => `#/eo-tache3/${id}`
 export const eoQuestionsHref = (category: string) => `#/eo-questions/${category}`
 export const examHref = (skill: 'reading' | 'listening', id: string) => `#/${skill === 'reading' ? 'exam-lecture' : 'exam-ecoute'}/${id}`
 export const eoBuilderHref = (topicId: string) => `#/eo-outils/${topicId}`
@@ -79,6 +81,9 @@ export interface Prefs {
   eo2ShowAr: boolean
   eo2ShowEn: boolean
   eo2TimerSec: number
+  /** Oral Tâche 3 subjects; their translations and timer are shared with the Tâche 3 tools (`eot…`). */
+  eo3Bookmarks: string[]
+  eo3Studied: string[]
   eoqStarred: string[]
   eoqShowAr: boolean
   eoqShowEn: boolean
@@ -88,12 +93,13 @@ export interface Prefs {
   eoBuilder: BuilderDraft
 }
 
-export type ListKey = 'bookmarks' | 'studied' | 'eo2Bookmarks' | 'eo2Studied' | 'eoqStarred'
+export type ListKey = 'bookmarks' | 'studied' | 'eo2Bookmarks' | 'eo2Studied' | 'eo3Bookmarks' | 'eo3Studied' | 'eoqStarred'
 
 const DEFAULT_PREFS: Prefs = {
   version: 2,
   showAr: false, showEn: false, studyMode: false, bookmarks: [], studied: [],
   eo2Bookmarks: [], eo2Studied: [], eo2ShowAr: true, eo2ShowEn: false, eo2TimerSec: 210,
+  eo3Bookmarks: [], eo3Studied: [],
   eoqStarred: [], eoqShowAr: true, eoqShowEn: false,
   eotShowAr: true, eotShowEn: false, eotTimerSec: 270,
   eoBuilder: { topic: null, picks: {}, args: {} },
@@ -133,6 +139,8 @@ function readPrefs(): Prefs {
       eo2ShowAr: shown(parsed.eo2ShowAr),
       eo2ShowEn: parsed.eo2ShowEn === true,
       eo2TimerSec: seconds(parsed.eo2TimerSec, DEFAULT_PREFS.eo2TimerSec),
+      eo3Bookmarks: strings(parsed.eo3Bookmarks, /^eo3-\d+$/),
+      eo3Studied: strings(parsed.eo3Studied, /^eo3-\d+$/),
       eoqStarred: strings(parsed.eoqStarred, /^eoq-/),
       eoqShowAr: parsed.eoqShowAr !== false,
       eoqShowEn: parsed.eoqShowEn === true,

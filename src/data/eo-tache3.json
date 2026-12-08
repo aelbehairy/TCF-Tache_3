@@ -1,0 +1,2081 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "source": {
+      "work": "Sujets Expression Orale B1 FR AR",
+      "note": "Spreadsheet provided by the user: subject, 3 advantages, 3 disadvantages and a concrete example, in French (level B1) with an Arabic translation."
+    }
+  },
+  "subjects": [
+    {
+      "id": "eo3-01",
+      "number": 1,
+      "title": {
+        "fr": "Les célébrités ont leur place en politique, que pensez-vous ?",
+        "ar": "المشاهير لهم مكان في السياسة، ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-01-pour-1",
+          "fr": "Elles attirent facilement l'attention des médias.",
+          "ar": "يجذبون انتباه وسائل الإعلام بسهولة."
+        },
+        {
+          "id": "eo3-01-pour-2",
+          "fr": "Elles sensibilisent les jeunes aux problèmes sociaux.",
+          "ar": "يوعّون الشباب بالقضايا الاجتماعية."
+        },
+        {
+          "id": "eo3-01-pour-3",
+          "fr": "Elles ont déjà une grande popularité auprès du public.",
+          "ar": "لديهم بالفعل شعبية كبيرة لدى الجمهور."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-01-contre-1",
+          "fr": "Elles manquent souvent d'expérience politique.",
+          "ar": "يفتقرون غالباً إلى الخبرة السياسية."
+        },
+        {
+          "id": "eo3-01-contre-2",
+          "fr": "Elles peuvent utiliser la politique pour leur propre publicité.",
+          "ar": "قد يستخدمون السياسة للدعاية لأنفسهم."
+        },
+        {
+          "id": "eo3-01-contre-3",
+          "fr": "Elles risquent de négliger leurs responsabilités officielles.",
+          "ar": "قد يهملون مسؤولياتهم الرسمية."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, l'acteur Arnold Schwarzenegger est devenu gouverneur de Californie grâce à sa notoriété.",
+        "ar": "على سبيل المثال، أصبح الممثل أرنولد شوارزنيجر حاكماً لولاية كاليفورنيا بفضل شهرته."
+      }
+    },
+    {
+      "id": "eo3-02",
+      "number": 2,
+      "title": {
+        "fr": "Les métiers difficiles sont les plus rémunérés, que pensez-vous ?",
+        "ar": "المهن الصعبة هي الأعلى أجراً، ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-02-pour-1",
+          "fr": "Un bon salaire motive les travailleurs à accepter des tâches pénibles.",
+          "ar": "الراتب الجيد يحفز العمال على قبول المهام الشاقة."
+        },
+        {
+          "id": "eo3-02-pour-2",
+          "fr": "Cela récompense les risques pris pour la santé ou la sécurité.",
+          "ar": "يكافئ المخاطر التي يتعرضون لها على صحتهم أو سلامتهم."
+        },
+        {
+          "id": "eo3-02-pour-3",
+          "fr": "Cela permet de compenser le manque de main-d'œuvre dans ces secteurs.",
+          "ar": "يساعد في تعويض نقص اليد العاملة في هذه القطاعات."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-02-contre-1",
+          "fr": "En réalité, beaucoup de métiers physiques sont mal payés.",
+          "ar": "في الواقع، كثير من المهن البدنية أجورها منخفضة."
+        },
+        {
+          "id": "eo3-02-contre-2",
+          "fr": "L'argent ne remplace pas la santé perdue à cause de la fatigue.",
+          "ar": "المال لا يعوض الصحة المفقودة بسبب الإرهاق."
+        },
+        {
+          "id": "eo3-02-contre-3",
+          "fr": "Cela crée des inégalités avec les métiers intellectuels essentiels.",
+          "ar": "يخلق ذلك عدم مساواة مع المهن الفكرية الأساسية."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, les travailleurs sur les plateformes pétrolières gagnent beaucoup d'argent car le travail est très dangereux.",
+        "ar": "على سبيل المثال، يكسب العاملون على منصات النفط أموالاً طائلة لأن العمل خطير جداً."
+      }
+    },
+    {
+      "id": "eo3-03",
+      "number": 3,
+      "title": {
+        "fr": "Le tourisme détruit l'environnement, que pensez-vous ?",
+        "ar": "السياحة تدمر البيئة، ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-03-pour-1",
+          "fr": "Le tourisme finance la protection des parcs naturels.",
+          "ar": "تموّل السياحة حماية المتنزهات الطبيعية."
+        },
+        {
+          "id": "eo3-03-pour-2",
+          "fr": "Il sensibilise les voyageurs à la beauté de la nature.",
+          "ar": "توعّي المسافرين بجمال الطبيعة."
+        },
+        {
+          "id": "eo3-03-pour-3",
+          "fr": "Il encourage le développement de l'écotourisme durable.",
+          "ar": "تشجع على تطوير السياحة البيئية المستدامة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-03-contre-1",
+          "fr": "Les avions et les voitures augmentent fortement la pollution.",
+          "ar": "الطائرات والسيارات تزيد التلوث بشكل كبير."
+        },
+        {
+          "id": "eo3-03-contre-2",
+          "fr": "La construction d'hôtels détruit les paysages naturels.",
+          "ar": "بناء الفنادق يدمر المناظر الطبيعية."
+        },
+        {
+          "id": "eo3-03-contre-3",
+          "fr": "Les touristes laissent beaucoup de déchets sur les plages et les montagnes.",
+          "ar": "يترك السياح الكثير من النفايات على الشواطئ والجبال."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, à Venise, le tourisme de masse a fragilisé l'écosystème de la lagune.",
+        "ar": "على سبيل المثال، في البندقية، أضعفت السياحة الجماعية النظام البيئي للبحيرة."
+      }
+    },
+    {
+      "id": "eo3-04",
+      "number": 4,
+      "title": {
+        "fr": "Peut-on développer l'économie du pays tout en préservant l'environnement ?",
+        "ar": "هل يمكن تطوير اقتصاد البلاد مع الحفاظ على البيئة في نفس الوقت؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-04-pour-1",
+          "fr": "Les énergies renouvelables créent de nouveaux emplois verts.",
+          "ar": "الطاقات المتجددة تخلق وظائف خضراء جديدة."
+        },
+        {
+          "id": "eo3-04-pour-2",
+          "fr": "Les entreprises écologiques attirent des investisseurs modernes.",
+          "ar": "الشركات الصديقة للبيئة تجذب المستثمرين العصريين."
+        },
+        {
+          "id": "eo3-04-pour-3",
+          "fr": "Réduire le gaspillage permet aux usines d'économiser de l'argent.",
+          "ar": "تقليل الهدر يتيح للمصانع توفير المال."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-04-contre-1",
+          "fr": "La transition écologique coûte très cher au début.",
+          "ar": "التحول البيئي مكلف جداً في البداية."
+        },
+        {
+          "id": "eo3-04-contre-2",
+          "fr": "Certaines industries traditionnelles risquent de fermer.",
+          "ar": "بعض الصناعات التقليدية مهددة بالإغلاق."
+        },
+        {
+          "id": "eo3-04-contre-3",
+          "fr": "Les règles environnementales peuvent ralentir la production rapide.",
+          "ar": "القوانين البيئية قد تبطئ الإنتاج السريع."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, des pays comme le Danemark ont une économie forte tout en utilisant beaucoup d'énergie éolienne.",
+        "ar": "على سبيل المثال، تمتلك دول مثل الدنمارك اقتصاداً قوياً مع استخدامها الكبير لطاقة الرياح."
+      }
+    },
+    {
+      "id": "eo3-05",
+      "number": 5,
+      "title": {
+        "fr": "Le recyclage des déchets, vous êtes pour ou contre ?",
+        "ar": "إعادة تدوير النفايات، هل أنت مع أم ضد؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-05-pour-1",
+          "fr": "Il réduit la quantité de déchets dans la nature.",
+          "ar": "يقلل من كمية النفايات في الطبيعة."
+        },
+        {
+          "id": "eo3-05-pour-2",
+          "fr": "Il permet d'économiser les ressources naturelles comme le bois et l'eau.",
+          "ar": "يوفر الموارد الطبيعية مثل الخشب والماء."
+        },
+        {
+          "id": "eo3-05-pour-3",
+          "fr": "Il crée des emplois dans les centres de tri.",
+          "ar": "يخلق فرص عمل في مراكز الفرز."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-05-contre-1",
+          "fr": "Le processus de recyclage consomme aussi de l'énergie.",
+          "ar": "عملية إعادة التدوير تستهلك الطاقة أيضاً."
+        },
+        {
+          "id": "eo3-05-contre-2",
+          "fr": "Certains plastiques ne peuvent pas être recyclés plusieurs fois.",
+          "ar": "بعض أنواع البلاستيك لا يمكن تدويرها عدة مرات."
+        },
+        {
+          "id": "eo3-05-contre-3",
+          "fr": "Beaucoup de gens trouvent le tri difficile au quotidien.",
+          "ar": "يجد كثير من الناس صعوبة في الفرز يومياً."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, recycler une tonne de papier permet de sauver environ dix-sept arbres.",
+        "ar": "على سبيل المثال، إعادة تدوير طن واحد من الورق ينقذ حوالي سبع عشرة شجرة."
+      }
+    },
+    {
+      "id": "eo3-06",
+      "number": 6,
+      "title": {
+        "fr": "Aujourd'hui, tout le monde veut devenir végétarien, que pensez-vous ?",
+        "ar": "اليوم، الجميع يريد أن يصبح نباتياً، ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-06-pour-1",
+          "fr": "C'est excellent pour la santé cardiovasculaire.",
+          "ar": "إنه ممتاز لصحة القلب والأوعية الدموية."
+        },
+        {
+          "id": "eo3-06-pour-2",
+          "fr": "Cela réduit la souffrance des animaux.",
+          "ar": "يقلل من معاناة الحيوانات."
+        },
+        {
+          "id": "eo3-06-pour-3",
+          "fr": "L'élevage pollue beaucoup, donc manger moins de viande aide la planète.",
+          "ar": "تربية الماشية تلوث كثيراً، لذا أكل لحوم أقل يساعد الكوكب."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-06-contre-1",
+          "fr": "Il y a un risque de carence en vitamines comme la B12 ou le fer.",
+          "ar": "هناك خطر نقص في الفيتامينات مثل B12 أو الحديد."
+        },
+        {
+          "id": "eo3-06-contre-2",
+          "fr": "Il est parfois difficile de trouver des plats adaptés au restaurant.",
+          "ar": "يصعب أحياناً إيجاد أطباق مناسبة في المطاعم."
+        },
+        {
+          "id": "eo3-06-contre-3",
+          "fr": "Les produits végétariens spéciaux peuvent être chers.",
+          "ar": "المنتجات النباتية الخاصة قد تكون باهظة الثمن."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, de nombreux sportifs adoptent un régime végétarien pour améliorer leur digestion et leur énergie.",
+        "ar": "على سبيل المثال، يتبع العديد من الرياضيين نظاماً نباتياً لتحسين الهضم والطاقة لديهم."
+      }
+    },
+    {
+      "id": "eo3-07",
+      "number": 7,
+      "title": {
+        "fr": "La chirurgie esthétique, vous êtes pour ou contre ?",
+        "ar": "جراحة التجميل، هل أنت مع أم ضد؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-07-pour-1",
+          "fr": "Elle aide à corriger des défauts physiques après un accident.",
+          "ar": "تساعد في تصحيح العيوب الجسدية بعد الحوادث."
+        },
+        {
+          "id": "eo3-07-pour-2",
+          "fr": "Elle améliore la confiance en soi de certaines personnes.",
+          "ar": "تحسّن الثقة بالنفس لدى بعض الأشخاص."
+        },
+        {
+          "id": "eo3-07-pour-3",
+          "fr": "Les techniques médicales modernes sont très précises.",
+          "ar": "التقنيات الطبية الحديثة دقيقة جداً."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-07-contre-1",
+          "fr": "Elle comporte des risques médicaux comme toute opération.",
+          "ar": "تنطوي على مخاطر طبية مثل أي عملية جراحية."
+        },
+        {
+          "id": "eo3-07-contre-2",
+          "fr": "Elle coûte très cher et n'est pas remboursée.",
+          "ar": "تكلفتها باهظة جداً ولا يغطيها التأمين."
+        },
+        {
+          "id": "eo3-07-contre-3",
+          "fr": "Elle peut devenir une addiction chez les jeunes.",
+          "ar": "قد تصبح إدماناً لدى الشباب."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, la chirurgie réparatrice permet aux grands brûlés de retrouver une vie normale.",
+        "ar": "على سبيل المثال، تتيح الجراحة الترميمية لضحايا الحروق الشديدة استعادة حياة طبيعية."
+      }
+    },
+    {
+      "id": "eo3-08",
+      "number": 8,
+      "title": {
+        "fr": "Le stress est-il un bon stimulant ?",
+        "ar": "هل التوتر محفز جيد؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-08-pour-1",
+          "fr": "Un léger stress aide à rester concentré avant un examen.",
+          "ar": "التوتر الخفيف يساعد على البقاء مركزاً قبل الامتحان."
+        },
+        {
+          "id": "eo3-08-pour-2",
+          "fr": "Il donne l'énergie nécessaire pour respecter les délais.",
+          "ar": "يمنح الطاقة اللازمة للالتزام بالمواعيد النهائية."
+        },
+        {
+          "id": "eo3-08-pour-3",
+          "fr": "Il pousse à se dépasser dans les moments importants.",
+          "ar": "يدفع الشخص لتجاوز قدراته في اللحظات المهمة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-08-contre-1",
+          "fr": "Le stress chronique provoque des problèmes de sommeil et de cœur.",
+          "ar": "التوتر المزمن يسبب مشاكل في النوم والقلب."
+        },
+        {
+          "id": "eo3-08-contre-2",
+          "fr": "Trop de stress bloque la mémoire et la réflexion.",
+          "ar": "التوتر الزائد يشل الذاكرة والتفكير."
+        },
+        {
+          "id": "eo3-08-contre-3",
+          "fr": "Il rend les gens nerveux et agressifs avec leur entourage.",
+          "ar": "يجعل الناس عصبيين وعدوانيين مع من حولهم."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, un acteur utilise le trac avant d'entrer sur scène pour jouer avec plus d'émotion.",
+        "ar": "على سبيل المثال، يستخدم الممثل رهبة المسرح قبل الدخول ليؤدي دوره بمشاعر أكبر."
+      }
+    },
+    {
+      "id": "eo3-09",
+      "number": 9,
+      "title": {
+        "fr": "Qui doit aider les personnes âgées / les personnes pauvres : l'État ou les citoyens ?",
+        "ar": "من يجب أن يساعد كبار السن والفقراء: الدولة أم المواطنون؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-09-pour-1",
+          "fr": "L'État a les moyens financiers pour créer des aides durables.",
+          "ar": "الدولة تملك الإمكانات المالية لتقديم مساعدات مستدامة."
+        },
+        {
+          "id": "eo3-09-pour-2",
+          "fr": "Les citoyens apportent un soutien humain et chaleureux.",
+          "ar": "المواطنون يقدمون دعماً إنسانياً ودافئاً."
+        },
+        {
+          "id": "eo3-09-pour-3",
+          "fr": "La solidarité nationale renforce la paix sociale.",
+          "ar": "التضامن الوطني يعزز السلم الاجتماعي."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-09-contre-1",
+          "fr": "L'État est parfois trop lent à cause de la bureaucratie.",
+          "ar": "الدولة بطيئة أحياناً بسبب البيروقراطية."
+        },
+        {
+          "id": "eo3-09-contre-2",
+          "fr": "Les citoyens n'ont pas toujours assez d'argent ou de temps.",
+          "ar": "المواطنون لا يملكون دائماً ما يكفي من المال أو الوقت."
+        },
+        {
+          "id": "eo3-09-contre-3",
+          "fr": "Compter uniquement sur les dons privés est instable.",
+          "ar": "الاعتماد فقط على التبرعات الخاصة أمر غير مستقر."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, en France, l'État verse des pensions de retraite tandis que des associations distribuent des repas.",
+        "ar": "على سبيل المثال، في فرنسا، تدفع الدولة معاشات التقاعد بينما توزع الجمعيات الوجبات."
+      }
+    },
+    {
+      "id": "eo3-10",
+      "number": 10,
+      "title": {
+        "fr": "Les objets connectés, pour ou contre ?",
+        "ar": "الأجهزة الذكية المتصلة بالإنترنت، مع أم ضد؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-10-pour-1",
+          "fr": "Ils facilitent la vie quotidienne à la maison.",
+          "ar": "تسهل الحياة اليومية في المنزل."
+        },
+        {
+          "id": "eo3-10-pour-2",
+          "fr": "Ils permettent de surveiller sa santé en temps réel.",
+          "ar": "تتيح مراقبة الصحة في الوقت الفعلي."
+        },
+        {
+          "id": "eo3-10-pour-3",
+          "fr": "Ils aident à économiser l'énergie grâce au chauffage intelligent.",
+          "ar": "تساعد على توفير الطاقة بفضل التدفئة الذكية."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-10-contre-1",
+          "fr": "Ils menacent la vie privée et les données personnelles.",
+          "ar": "تهدد الخصوصية والبيانات الشخصية."
+        },
+        {
+          "id": "eo3-10-contre-2",
+          "fr": "Ils rendent les gens trop dépendants de la technologie.",
+          "ar": "تجعل الناس يعتمدون بشكل مفرط على التكنولوجيا."
+        },
+        {
+          "id": "eo3-10-contre-3",
+          "fr": "Ils coûtent cher et consomment de l'électricité en continu.",
+          "ar": "باهظة الثمن وتستهلك الكهرباء باستمرار."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, une montre connectée peut détecter une anomalie cardiaque et alerter les secours.",
+        "ar": "على سبيل المثال، يمكن للساعة الذكية اكتشاف خلل في نبضات القلب وتنبيه الإسعاف."
+      }
+    },
+    {
+      "id": "eo3-11",
+      "number": 11,
+      "title": {
+        "fr": "Tous les membres de la famille doivent participer aux tâches ménagères, que pensez-vous ?",
+        "ar": "يجب على جميع أفراد الأسرة المشاركة في الأعمال المنزلية، ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-11-pour-1",
+          "fr": "Cela apprend l'autonomie et la responsabilité aux enfants.",
+          "ar": "يعلم الأطفال الاستقلالية وتحمل المسؤولية."
+        },
+        {
+          "id": "eo3-11-pour-2",
+          "fr": "Cela réduit la fatigue des parents qui travaillent.",
+          "ar": "يقلل من إرهاق الوالدين العاملين."
+        },
+        {
+          "id": "eo3-11-pour-3",
+          "fr": "Cela renforce l'esprit d'équipe et l'égalité à la maison.",
+          "ar": "يعزز روح الفريق والمساواة في المنزل."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-11-contre-1",
+          "fr": "Les enfants peuvent faire des erreurs ou casser des objets.",
+          "ar": "قد يرتكب الأطفال أخطاء أو يكسرون بعض الأغراض."
+        },
+        {
+          "id": "eo3-11-contre-2",
+          "fr": "Cela peut créer des disputes si les règles ne sont pas claires.",
+          "ar": "قد يسبب خلافات إذا لم تكن القواعد واضحة."
+        },
+        {
+          "id": "eo3-11-contre-3",
+          "fr": "Les adolescents ont parfois besoin de temps pour leurs études.",
+          "ar": "يحتاج المراهقون أحياناً إلى وقت لدراستهم."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, si chacun débarrasse son assiette après le repas, la cuisine est rangée en cinq minutes.",
+        "ar": "على سبيل المثال، إذا رفع كل فرد طبقه بعد الوجبة، يتم ترتيب المطبخ في خمس دقائق."
+      }
+    },
+    {
+      "id": "eo3-12",
+      "number": 12,
+      "title": {
+        "fr": "Le télétravail, qu'en pensez-vous ?",
+        "ar": "العمل عن بُعد، ما رأيك فيه؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-12-pour-1",
+          "fr": "On gagne beaucoup de temps en évitant les transports.",
+          "ar": "يوفر الكثير من الوقت بتجنب المواصلات."
+        },
+        {
+          "id": "eo3-12-pour-2",
+          "fr": "On peut mieux concilier vie professionnelle et vie familiale.",
+          "ar": "يتيح التوفيق بشكل أفضل بين الحياة المهنية والأسرية."
+        },
+        {
+          "id": "eo3-12-pour-3",
+          "fr": "L'entreprise économise sur les frais de bureau.",
+          "ar": "توفر الشركة في مصاريف المكاتب."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-12-contre-1",
+          "fr": "Le travailleur peut se sentir isolé de ses collègues.",
+          "ar": "قد يشعر العامل بالعزلة عن زملائه."
+        },
+        {
+          "id": "eo3-12-contre-2",
+          "fr": "Il est difficile de séparer le temps de travail et le repos.",
+          "ar": "يصعب الفصل بين وقت العمل ووقت الراحة."
+        },
+        {
+          "id": "eo3-12-contre-3",
+          "fr": "Il faut avoir une très bonne connexion Internet à la maison.",
+          "ar": "يتطلب اتصالاً جيداً جداً بالإنترنت في المنزل."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, un développeur informatique peut travailler depuis la campagne tout en collaborant avec une équipe à Paris.",
+        "ar": "على سبيل المثال، يمكن لمطور برمجيات العمل من الريف بينما يتعاون مع فريق في باريس."
+      }
+    },
+    {
+      "id": "eo3-13",
+      "number": 13,
+      "title": {
+        "fr": "Peut-on vivre sans voiture ?",
+        "ar": "هل يمكن العيش بدون سيارة؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-13-pour-1",
+          "fr": "On fait de grandes économies sur l'essence et l'assurance.",
+          "ar": "يوفر مبالغ كبيرة من الوقود والتأمين."
+        },
+        {
+          "id": "eo3-13-pour-2",
+          "fr": "On réduit la pollution de l'air en ville.",
+          "ar": "يقلل من تلوث الهواء في المدينة."
+        },
+        {
+          "id": "eo3-13-pour-3",
+          "fr": "Marcher ou faire du vélo améliore la condition physique.",
+          "ar": "المشي أو ركوب الدراجة يحسن اللياقة البدنية."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-13-contre-1",
+          "fr": "À la campagne, les transports en commun sont souvent rares.",
+          "ar": "في الريف، غالباً ما تكون وسائل النقل العام نادرة."
+        },
+        {
+          "id": "eo3-13-contre-2",
+          "fr": "Porter des courses lourdes devient très difficile.",
+          "ar": "يصبح حمل المشتريات الثقيلة أمراً صعباً جداً."
+        },
+        {
+          "id": "eo3-13-contre-3",
+          "fr": "On dépend des horaires des bus et des trains.",
+          "ar": "يعتمد الشخص على مواعيد الحافلات والقطارات."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, à Amsterdam, la majorité des habitants se déplacent uniquement à vélo ou en tramway.",
+        "ar": "على سبيل المثال، في أمستردام، يتنقل غالبية السكان بالدراجة أو الترام فقط."
+      }
+    },
+    {
+      "id": "eo3-14",
+      "number": 14,
+      "title": {
+        "fr": "S'intégrer dans la culture du pays d'accueil ou préserver sa propre culture ?",
+        "ar": "الاندماج في ثقافة البلد المضيف أم الحفاظ على الثقافة الأصلية؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-14-pour-1",
+          "fr": "S'intégrer facilite l'accès à l'emploi et aux amis locaux.",
+          "ar": "الاندماج يسهل الحصول على عمل وتكوين صداقات محلية."
+        },
+        {
+          "id": "eo3-14-pour-2",
+          "fr": "Garder sa culture préserve son identité et ses racines.",
+          "ar": "الحفاظ على الثقافة يصون الهوية والجذور."
+        },
+        {
+          "id": "eo3-14-pour-3",
+          "fr": "Mélanger les deux enrichit la société et ouvre l'esprit.",
+          "ar": "المزج بينهما يثري المجتمع ويوسع الأفق."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-14-contre-1",
+          "fr": "Rejeter sa culture d'origine peut créer un sentiment de vide.",
+          "ar": "رفض الثقافة الأصلية قد يخلق شعوراً بالفراغ."
+        },
+        {
+          "id": "eo3-14-contre-2",
+          "fr": "Refuser la culture locale mène à l'isolement social.",
+          "ar": "رفض الثقافة المحلية يؤدي إلى العزلة الاجتماعية."
+        },
+        {
+          "id": "eo3-14-contre-3",
+          "fr": "Les enfants peuvent être perdus entre deux systèmes de valeurs.",
+          "ar": "قد يشعر الأطفال بالضياع بين نظامين من القيم."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, on peut parler français au travail tout en cuisinant des plats traditionnels de son pays le week-end.",
+        "ar": "على سبيل المثال، يمكن التحدث بالفرنسية في العمل مع طهي أطباق تقليدية من البلد الأم في عطلة نهاية الأسبوع."
+      }
+    },
+    {
+      "id": "eo3-15",
+      "number": 15,
+      "title": {
+        "fr": "Vivre avec ses parents à l'âge adulte, pour ou contre ?",
+        "ar": "العيش مع الوالدين في سن الرشد، مع أم ضد؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-15-pour-1",
+          "fr": "Cela permet d'économiser de l'argent pour acheter un logement.",
+          "ar": "يتيح توفير المال لشراء مسكن مستقبلاً."
+        },
+        {
+          "id": "eo3-15-pour-2",
+          "fr": "On bénéficie d'un soutien affectif et pratique au quotidien.",
+          "ar": "يستفيد الشخص من الدعم العاطفي والعملي يومياً."
+        },
+        {
+          "id": "eo3-15-pour-3",
+          "fr": "On peut aider ses parents s'ils deviennent âgés.",
+          "ar": "يمكن مساعدة الوالدين إذا تقدما في السن."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-15-contre-1",
+          "fr": "On a moins d'intimité et de liberté personnelle.",
+          "ar": "تقل الخصوصية والحرية الشخصية."
+        },
+        {
+          "id": "eo3-15-contre-2",
+          "fr": "Cela peut retarder l'apprentissage de l'autonomie complète.",
+          "ar": "قد يؤخر تعلم الاستقلالية الكاملة."
+        },
+        {
+          "id": "eo3-15-contre-3",
+          "fr": "Des conflits de générations peuvent apparaître.",
+          "ar": "قد تظهر صراعات بين الأجيال."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, en Italie, beaucoup de jeunes adultes restent chez leurs parents jusqu'à trente ans en raison du coût des loyers.",
+        "ar": "على سبيل المثال، في إيطاليا، يبقى كثير من الشباب البالغين عند والديهم حتى سن الثلاثين بسبب ارتفاع الإيجارات."
+      }
+    },
+    {
+      "id": "eo3-16",
+      "number": 16,
+      "title": {
+        "fr": "Internet rend les gens plus solitaires ?",
+        "ar": "هل الإنترنت يجعل الناس أكثر وحدة؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-16-pour-1",
+          "fr": "Il permet de garder le contact avec la famille à l'étranger.",
+          "ar": "يتيح البقاء على تواصل مع العائلة في الخارج."
+        },
+        {
+          "id": "eo3-16-pour-2",
+          "fr": "Il aide les personnes timides à trouver des communautés.",
+          "ar": "يساعد الأشخاص الخجولين في إيجاد مجتمعات تشبههم."
+        },
+        {
+          "id": "eo3-16-pour-3",
+          "fr": "Il facilite l'organisation de rencontres réelles.",
+          "ar": "يسهل تنظيم لقاءات واقعية."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-16-contre-1",
+          "fr": "Les relations virtuelles remplacent souvent les vraies sorties.",
+          "ar": "العلاقات الافتراضية تحل غالباً محل الخروج الحقيقي."
+        },
+        {
+          "id": "eo3-16-contre-2",
+          "fr": "Les gens passent trop de temps seuls devant leur écran.",
+          "ar": "يقضي الناس وقتاً طويلاً بمفردهم أمام الشاشات."
+        },
+        {
+          "id": "eo3-16-contre-3",
+          "fr": "Les réseaux sociaux donnent une fausse impression d'amitié.",
+          "ar": "مواقع التواصل تعطي انطباعاً زائفاً بالصداقة."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, au restaurant, on voit souvent des amis qui regardent leur téléphone au lieu de se parler.",
+        "ar": "على سبيل المثال، في المطعم، نرى غالباً أصدقاء ينظرون إلى هواتفهم بدلاً من التحدث مع بعضهم."
+      }
+    },
+    {
+      "id": "eo3-17",
+      "number": 17,
+      "title": {
+        "fr": "Si vous choisissez une activité sociale (pour aider) laquelle choisissez-vous ?",
+        "ar": "إذا اخترت نشاطاً اجتماعياً للمساعدة، فماذا تختار؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-17-pour-1",
+          "fr": "Donner des cours gratuits aide les enfants en difficulté scolaire.",
+          "ar": "تقديم دروس مجانية يساعد الأطفال المتعثرين دراسياً."
+        },
+        {
+          "id": "eo3-17-pour-2",
+          "fr": "Distribuer des repas lutte directement contre la pauvreté.",
+          "ar": "توزيع الوجبات يحارب الفقر بشكل مباشر."
+        },
+        {
+          "id": "eo3-17-pour-3",
+          "fr": "Rendre visite aux personnes âgées brise leur solitude.",
+          "ar": "زيارة كبار السن تكسر عزلتهم."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-17-contre-1",
+          "fr": "Le bénévolat demande beaucoup de temps libre et de régularité.",
+          "ar": "العمل التطوعي يتطلب الكثير من وقت الفراغ والالتزام."
+        },
+        {
+          "id": "eo3-17-contre-2",
+          "fr": "Il peut être émotionnellement difficile face à la misère.",
+          "ar": "قد يكون صعباً عاطفياً عند مواجهة البؤس."
+        },
+        {
+          "id": "eo3-17-contre-3",
+          "fr": "Les associations manquent parfois de moyens matériels.",
+          "ar": "تفتقر الجمعيات أحياناً إلى الإمكانات المادية."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, je choisirais le soutien scolaire pour aider les jeunes de mon quartier à réussir leurs examens.",
+        "ar": "على سبيل المثال، سأختار الدعم الدراسي لمساعدة شباب حيي على النجاح في امتحاناتهم."
+      }
+    },
+    {
+      "id": "eo3-18",
+      "number": 18,
+      "title": {
+        "fr": "De nos jours, tout le monde veut être beau, que pensez-vous ?",
+        "ar": "في أيامنا هذه، الجميع يريد أن يكون جميلاً، ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-18-pour-1",
+          "fr": "Prendre soin de soi améliore l'hygiène et la santé.",
+          "ar": "الاعتناء بالنفس يحسن النظافة والصحة."
+        },
+        {
+          "id": "eo3-18-pour-2",
+          "fr": "Une belle apparence donne souvent plus d'assurance.",
+          "ar": "المظهر الجميل يمنح ثقة أكبر بالنفس غالباً."
+        },
+        {
+          "id": "eo3-18-pour-3",
+          "fr": "Cela encourage une alimentation saine et le sport.",
+          "ar": "يشجع على التغذية الصحية وممارسة الرياضة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-18-contre-1",
+          "fr": "Les réseaux sociaux créent des complexes physiques chez les jeunes.",
+          "ar": "مواقع التواصل تخلق عقداً نفسية جسدية لدى الشباب."
+        },
+        {
+          "id": "eo3-18-contre-2",
+          "fr": "Les gens dépensent trop d'argent en produits cosmétiques.",
+          "ar": "ينفق الناس أموالاً طائلة على مستحضرات التجميل."
+        },
+        {
+          "id": "eo3-18-contre-3",
+          "fr": "On juge trop les autres sur le physique plutôt que sur l'intelligence.",
+          "ar": "يُحكم على الآخرين من مظهرهم أكثر من ذكائهم."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, beaucoup d'adolescents utilisent des filtres sur Instagram pour cacher leurs imperfections naturelles.",
+        "ar": "على سبيل المثال، يستخدم كثير من المراهقين الفلاتر على إنستغرام لإخفاء عيوبهم الطبيعية."
+      }
+    },
+    {
+      "id": "eo3-19",
+      "number": 19,
+      "title": {
+        "fr": "Comment un État peut-il faciliter l'intégration des étrangers ?",
+        "ar": "كيف يمكن للدولة أن تسهل اندماج الأجانب؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-19-pour-1",
+          "fr": "Offrir des cours de langue gratuits facilite la communication.",
+          "ar": "توفير دورات لغة مجانية يسهل التواصل."
+        },
+        {
+          "id": "eo3-19-pour-2",
+          "fr": "Reconnaître les diplômes étrangers permet de trouver un travail.",
+          "ar": "الاعتراف بالشهادات الأجنبية يتيح إيجاد عمل."
+        },
+        {
+          "id": "eo3-19-pour-3",
+          "fr": "Organiser des événements culturels rapproche les habitants.",
+          "ar": "تنظيم فعاليات ثقافية يقرب بين السكان."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-19-contre-1",
+          "fr": "Ces programmes coûtent cher au budget de l'État.",
+          "ar": "هذه البرامج تكلف ميزانية الدولة أموالاً طائلة."
+        },
+        {
+          "id": "eo3-19-contre-2",
+          "fr": "Les démarches administratives restent souvent trop longues.",
+          "ar": "الإجراءات الإدارية تظل طويلة جداً في كثير من الأحيان."
+        },
+        {
+          "id": "eo3-19-contre-3",
+          "fr": "Sans effort personnel des arrivants, l'aide publique ne suffit pas.",
+          "ar": "بدون جهد شخصي من الوافدين، المساعدة الحكومية لا تكفي."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, le Canada propose des programmes d'accueil gratuits avec des cours d'anglais et d'aide à l'emploi.",
+        "ar": "على سبيل المثال، تقدم كندا برامج استقبال مجانية تشمل دورات لغة إنجليزية ومساعدة في التوظيف."
+      }
+    },
+    {
+      "id": "eo3-20",
+      "number": 20,
+      "title": {
+        "fr": "Apprendre l'anglais / la langue du pays d'accueil est-il important ?",
+        "ar": "هل تعلم الإنجليزية أو لغة البلد المضيف مهم؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-20-pour-1",
+          "fr": "Cela ouvre de nombreuses portes sur le marché du travail.",
+          "ar": "يفتح أبواباً كثيرة في سوق العمل."
+        },
+        {
+          "id": "eo3-20-pour-2",
+          "fr": "On devient autonome pour les démarches médicales et administratives.",
+          "ar": "يصبح الشخص مستقلاً في المعاملات الطبية والإدارية."
+        },
+        {
+          "id": "eo3-20-pour-3",
+          "fr": "Cela permet de comprendre la culture et de se faire des amis.",
+          "ar": "يتيح فهم الثقافة وتكوين صداقات."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-20-contre-1",
+          "fr": "Apprendre une nouvelle langue demande beaucoup de temps et d'efforts.",
+          "ar": "تعلم لغة جديدة يتطلب الكثير من الوقت والجهد."
+        },
+        {
+          "id": "eo3-20-contre-2",
+          "fr": "Les cours privés peuvent être coûteux.",
+          "ar": "الدورات الخاصة قد تكون مكلفة."
+        },
+        {
+          "id": "eo3-20-contre-3",
+          "fr": "La peur de faire des fautes bloque parfois les débutants.",
+          "ar": "الخوف من ارتكاب الأخطاء يعيق المبتدئين أحياناً."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, un médecin étranger ne peut pas exercer en France s'il ne maîtrise pas bien le français.",
+        "ar": "على سبيل المثال، لا يستطيع الطبيب الأجنبي ممارسة مهنته في فرنسا إذا لم يتقن الفرنسية جيداً."
+      }
+    },
+    {
+      "id": "eo3-21",
+      "number": 21,
+      "title": {
+        "fr": "Les matières artistiques doivent être enseignées à l'école ?",
+        "ar": "هل يجب تدريس المواد الفنية في المدرسة؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-21-pour-1",
+          "fr": "Elles développent la créativité et l'imagination des élèves.",
+          "ar": "تنمي الإبداع والخيال لدى الطلاب."
+        },
+        {
+          "id": "eo3-21-pour-2",
+          "fr": "Elles permettent de réduire le stress des matières scientifiques.",
+          "ar": "تساعد في تقليل ضغط المواد العلمية."
+        },
+        {
+          "id": "eo3-21-pour-3",
+          "fr": "Elles aident certains jeunes à découvrir leur futur métier.",
+          "ar": "تساعد بعض الشباب على اكتشاف مهنتهم المستقبلية."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-21-contre-1",
+          "fr": "Elles prennent du temps sur les matières principales comme les maths.",
+          "ar": "تأخذ وقتاً من المواد الأساسية مثل الرياضيات."
+        },
+        {
+          "id": "eo3-21-contre-2",
+          "fr": "Les écoles manquent souvent de matériel et de budget.",
+          "ar": "تفتقر المدارس غالباً إلى الأدوات والميزانية."
+        },
+        {
+          "id": "eo3-21-contre-3",
+          "fr": "Certains élèves ne s'y intéressent pas et s'ennuient.",
+          "ar": "بعض الطلاب لا يهتمون بها ويشعرون بالملل."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, apprendre la musique à l'école améliore aussi la mémoire et la concentration des enfants.",
+        "ar": "على سبيل المثال، تعلم الموسيقى في المدرسة يحسن أيضاً ذاكرة الأطفال وتركيزهم."
+      }
+    },
+    {
+      "id": "eo3-22",
+      "number": 22,
+      "title": {
+        "fr": "Peut-on connaître les autres cultures sans voyager ?",
+        "ar": "هل يمكن التعرف على الثقافات الأخرى بدون سفر؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-22-pour-1",
+          "fr": "Les livres, les films et Internet donnent accès au monde entier.",
+          "ar": "الكتب والأفلام والإنترنت تتيح الوصول إلى العالم كله."
+        },
+        {
+          "id": "eo3-22-pour-2",
+          "fr": "On peut goûter la cuisine étrangère dans sa propre ville.",
+          "ar": "يمكن تذوق المأكولات الأجنبية في مدينتك."
+        },
+        {
+          "id": "eo3-22-pour-3",
+          "fr": "On peut discuter en ligne avec des gens de tous les pays.",
+          "ar": "يمكن الدردشة عبر الإنترنت مع أشخاص من كل الدول."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-22-contre-1",
+          "fr": "Rien ne remplace l'expérience réelle et les émotions sur place.",
+          "ar": "لا شيء يعوض التجربة الواقعية والمشاعر على أرض الواقع."
+        },
+        {
+          "id": "eo3-22-contre-2",
+          "fr": "Les médias montrent parfois des clichés ou des stéréotypes.",
+          "ar": "تعرض وسائل الإعلام أحياناً صوراً نمطية."
+        },
+        {
+          "id": "eo3-22-contre-3",
+          "fr": "On ne ressent pas l'ambiance quotidienne d'un pays à travers un écran.",
+          "ar": "لا يشعر المرء بأجواء البلد اليومية من خلف شاشة."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, regarder des documentaires et lire des romans japonais permet déjà de bien comprendre les traditions du Japon.",
+        "ar": "على سبيل المثال، مشاهدة الأفلام الوثائقية وقراءة الروايات اليابانية تتيح فهماً جيداً لتقاليد اليابان."
+      }
+    },
+    {
+      "id": "eo3-23",
+      "number": 23,
+      "title": {
+        "fr": "Dans une entreprise, tout le monde devrait avoir le même salaire ?",
+        "ar": "في الشركة، هل يجب أن يحصل الجميع على نفس الراتب؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-23-pour-1",
+          "fr": "Cela supprimerait la jalousie et les conflits entre collègues.",
+          "ar": "سيلغي الغيرة والصراعات بين الزملاء."
+        },
+        {
+          "id": "eo3-23-pour-2",
+          "fr": "Tout le monde se sentirait respecté de manière égale.",
+          "ar": "سيشعر الجميع بالاحترام بشكل متساوٍ."
+        },
+        {
+          "id": "eo3-23-pour-3",
+          "fr": "Cela réduirait les grandes inégalités sociales.",
+          "ar": "سيقلل من الفوارق الاجتماعية الكبيرة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-23-contre-1",
+          "fr": "Les employés très diplômés ou travailleurs ne seraient plus motivés.",
+          "ar": "الموظفون أصحاب الشهادات العليا أو المجتهدون لن يعودوا متحفزين."
+        },
+        {
+          "id": "eo3-23-contre-2",
+          "fr": "Celui qui prend de grandes responsabilités mérite plus.",
+          "ar": "من يتحمل مسؤوليات كبيرة يستحق أجراً أعلى."
+        },
+        {
+          "id": "eo3-23-contre-3",
+          "fr": "Les meilleurs talents quitteraient l'entreprise pour gagner plus ailleurs.",
+          "ar": "ستغادر أفضل الكفاءات الشركة لتكسب أكثر في مكان آخر."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, un chirurgien qui a fait dix ans d'études ne peut pas gagner le même salaire qu'un débutant sans diplôme.",
+        "ar": "على سبيل المثال، الجراح الذي درس عشر سنوات لا يمكن أن يتقاضى نفس راتب مبتدئ بدون شهادة."
+      }
+    },
+    {
+      "id": "eo3-24",
+      "number": 24,
+      "title": {
+        "fr": "L'État doit-il interdire la vente de tabac et d'alcool ?",
+        "ar": "هل يجب على الدولة منع بيع التبغ والكحول؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-24-pour-1",
+          "fr": "Cela protégerait la santé publique et éviterait des maladies graves.",
+          "ar": "سيحمي الصحة العامة ويتجنب أمراضاً خطيرة."
+        },
+        {
+          "id": "eo3-24-pour-2",
+          "fr": "L'État économiserait des milliards dans les hôpitaux.",
+          "ar": "ستوفر الدولة المليارات في المستشفيات."
+        },
+        {
+          "id": "eo3-24-pour-3",
+          "fr": "Cela réduirait les accidents de la route et la violence.",
+          "ar": "سيقلل من حوادث السير والعنف."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-24-contre-1",
+          "fr": "Une interdiction totale créerait un marché noir illégal et dangereux.",
+          "ar": "المنع التام سيخلق سوقاً سوداء غير قانونية وخطيرة."
+        },
+        {
+          "id": "eo3-24-contre-2",
+          "fr": "Cela limiterait la liberté individuelle des adultes.",
+          "ar": "سيحد من الحرية الشخصية للبالغين."
+        },
+        {
+          "id": "eo3-24-contre-3",
+          "fr": "L'État perdrait beaucoup d'impôts et d'emplois dans ces secteurs.",
+          "ar": "ستخسر الدولة الكثير من الضرائب والوظائف في هذه القطاعات."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, aux États-Unis dans les années 1920, l'interdiction de l'alcool a provoqué le développement de la mafia.",
+        "ar": "على سبيل المثال، في الولايات المتحدة في عشرينيات القرن الماضي، أدى حظر الكحول إلى نمو المافيا."
+      }
+    },
+    {
+      "id": "eo3-25",
+      "number": 25,
+      "title": {
+        "fr": "Les voyages dans l'espace coûtent très cher et sont inutiles, qu'en pensez-vous ?",
+        "ar": "الرحلات إلى الفضاء مكلفة جداً وغير مفيدة، ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-25-pour-1",
+          "fr": "La recherche spatiale invente des technologies utiles sur Terre (GPS, météo).",
+          "ar": "أبحاث الفضاء تبتكر تقنيات مفيدة على الأرض (مثل GPS والطقس)."
+        },
+        {
+          "id": "eo3-25-pour-2",
+          "fr": "Elle permet de mieux comprendre le changement climatique.",
+          "ar": "تتيح فهماً أفضل للتغير المناخي."
+        },
+        {
+          "id": "eo3-25-pour-3",
+          "fr": "Elle fait avancer la science et inspire les jeunes.",
+          "ar": "تدفع العلم للأمام وتلهم الشباب."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-25-contre-1",
+          "fr": "Cet argent pourrait servir à lutter contre la faim et les maladies.",
+          "ar": "يمكن استخدام هذه الأموال لمحاربة الجوع والأمراض."
+        },
+        {
+          "id": "eo3-25-contre-2",
+          "fr": "Les fusées polluent beaucoup l'atmosphère.",
+          "ar": "الصواريخ تلوث الغلاف الجوي كثيراً."
+        },
+        {
+          "id": "eo3-25-contre-3",
+          "fr": "Le tourisme spatial est réservé uniquement aux milliardaires.",
+          "ar": "السياحة الفضائية مقتصرة فقط على المليارديرات."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, les satellites dans l'espace sont indispensables pour nos téléphones et pour prévoir les tempêtes.",
+        "ar": "على سبيل المثال، الأقمار الصناعية في الفضاء ضرورية لهواتفنا ولتوقع العواصف."
+      }
+    },
+    {
+      "id": "eo3-26",
+      "number": 26,
+      "title": {
+        "fr": "Les jeux vidéo pour les enfants, pour ou contre ?",
+        "ar": "ألعاب الفيديو للأطفال، مع أم ضد؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-26-pour-1",
+          "fr": "Certains jeux développent les réflexes et la logique.",
+          "ar": "بعض الألعاب تنمي سرعة البديهة والمنطق."
+        },
+        {
+          "id": "eo3-26-pour-2",
+          "fr": "Les jeux en langue étrangère aident à apprendre l'anglais.",
+          "ar": "الألعاب بلغة أجنبية تساعد على تعلم الإنجليزية."
+        },
+        {
+          "id": "eo3-26-pour-3",
+          "fr": "Ils permettent aux enfants de se détendre après l'école.",
+          "ar": "تتيح للأطفال الاسترخاء بعد المدرسة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-26-contre-1",
+          "fr": "Passer trop d'heures devant un écran abîme les yeux et le sommeil.",
+          "ar": "قضاء ساعات طويلة أمام الشاشة يضر العينين والنوم."
+        },
+        {
+          "id": "eo3-26-contre-2",
+          "fr": "Les jeux violents peuvent rendre certains enfants agressifs.",
+          "ar": "الألعاب العنيفة قد تجعل بعض الأطفال عدوانيين."
+        },
+        {
+          "id": "eo3-26-contre-3",
+          "fr": "Les enfants font moins de sport et de devoirs.",
+          "ar": "يمارس الأطفال رياضة أقل ويهملون واجباتهم."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, un jeu comme Minecraft encourage la créativité et la construction chez les jeunes joueurs.",
+        "ar": "على سبيل المثال، تشجع لعبة مثل ماينكرافت الإبداع والبناء لدى اللاعبين الصغار."
+      }
+    },
+    {
+      "id": "eo3-27",
+      "number": 27,
+      "title": {
+        "fr": "Internet a changé le comportement au travail, pour ou contre cette affirmation ?",
+        "ar": "الإنترنت غيّر السلوك في العمل، هل تؤيد أم تعارض هذه المقولة؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-27-pour-1",
+          "fr": "La communication par e-mail et visioconférence est beaucoup plus rapide.",
+          "ar": "التواصل عبر البريد الإلكتروني ومكالمات الفيديو أصبح أسرع بكثير."
+        },
+        {
+          "id": "eo3-27-pour-2",
+          "fr": "On trouve des informations et des solutions en quelques secondes.",
+          "ar": "نجد المعلومات والحلول في ثوانٍ معدودة."
+        },
+        {
+          "id": "eo3-27-pour-3",
+          "fr": "On peut travailler en équipe avec des collègues à l'autre bout du monde.",
+          "ar": "يمكن العمل كفريق مع زملاء في الطرف الآخر من العالم."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-27-contre-1",
+          "fr": "Les employés sont distraits par les réseaux sociaux pendant le travail.",
+          "ar": "يتشتت الموظفون بمواقع التواصل الاجتماعي أثناء العمل."
+        },
+        {
+          "id": "eo3-27-contre-2",
+          "fr": "On reçoit des messages professionnels même le soir et le week-end.",
+          "ar": "يتلقى الموظف رسائل عمل حتى في المساء وعطلة نهاية الأسبوع."
+        },
+        {
+          "id": "eo3-27-contre-3",
+          "fr": "Les relations humaines directes entre collègues diminuent.",
+          "ar": "تقل العلاقات الإنسانية المباشرة بين الزملاء."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, aujourd'hui, un manager peut organiser une réunion avec dix pays différents sans quitter son bureau.",
+        "ar": "على سبيل المثال، اليوم يمكن للمدير تنظيم اجتماع مع عشر دول مختلفة دون مغادرة مكتبه."
+      }
+    },
+    {
+      "id": "eo3-28",
+      "number": 28,
+      "title": {
+        "fr": "La gentillesse aide-t-elle toujours à se faire écouter et respecter ? Êtes-vous d'accord ?",
+        "ar": "هل تساعد اللطافة دائماً على أن يُستمع إليك ويُحترم رأيك؟ هل توافق؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-28-pour-1",
+          "fr": "Une personne gentille crée un climat de confiance et de calme.",
+          "ar": "الشخص اللطيف يخلق جواً من الثقة والهدوء."
+        },
+        {
+          "id": "eo3-28-pour-2",
+          "fr": "Les gens préfèrent écouter quelqu'un de poli plutôt qu'une personne agressive.",
+          "ar": "يفضل الناس الاستماع لشخص مهذب بدلاً من شخص عدواني."
+        },
+        {
+          "id": "eo3-28-pour-3",
+          "fr": "La bienveillance favorise la coopération au travail.",
+          "ar": "اللطف يعزز التعاون في العمل."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-28-contre-1",
+          "fr": "Certains profitent de la gentillesse des autres par faiblesse.",
+          "ar": "يستغل البعض لطافة الآخرين ويعتبرونها ضعفاً."
+        },
+        {
+          "id": "eo3-28-contre-2",
+          "fr": "Dans les situations d'urgence, il faut parfois être ferme et direct.",
+          "ar": "في الحالات الطارئة، يجب أحياناً أن يكون الشخص حازماً ومباشراً."
+        },
+        {
+          "id": "eo3-28-contre-3",
+          "fr": "Être trop gentil empêche parfois de dire « non ».",
+          "ar": "اللطافة الزائدة تمنع أحياناً من قول «لا»."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, un chef d'équipe respectueux obtient souvent de meilleurs résultats qu'un patron qui crie tout le temps.",
+        "ar": "على سبيل المثال، يحصل قائد الفريق المحترم غالباً على نتائج أفضل من المدير الذي يصرخ طوال الوقت."
+      }
+    },
+    {
+      "id": "eo3-29",
+      "number": 29,
+      "title": {
+        "fr": "Selon vous, est-il important de dédier une journée aux droits des femmes ? Pourquoi ?",
+        "ar": "برأيك، هل من المهم تخصيص يوم لحقوق المرأة؟ ولماذا؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-29-pour-1",
+          "fr": "Cela rappelle les combats historiques pour l'égalité.",
+          "ar": "يذكّر بالنضالات التاريخية من أجل المساواة."
+        },
+        {
+          "id": "eo3-29-pour-2",
+          "fr": "Cela attire l'attention sur les injustices qui existent encore (salaires, violences).",
+          "ar": "يلفت الانتباه إلى مظاهر الظلم التي لا تزال موجودة (الرواتب، العنف)."
+        },
+        {
+          "id": "eo3-29-pour-3",
+          "fr": "Cela encourage les jeunes filles à poursuivre leurs ambitions.",
+          "ar": "يشجع الفتيات الصغيرات على تحقيق طموحاتهن."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-29-contre-1",
+          "fr": "Certaines entreprises l'utilisent uniquement pour faire du marketing.",
+          "ar": "تستخدمه بعض الشركات للتسويق التجاري فقط."
+        },
+        {
+          "id": "eo3-29-contre-2",
+          "fr": "Il ne faut pas défendre les droits des femmes seulement un jour par an.",
+          "ar": "لا ينبغي الدفاع عن حقوق المرأة ليوم واحد فقط في السنة."
+        },
+        {
+          "id": "eo3-29-contre-3",
+          "fr": "Certains pensent que cela crée une division entre hommes et femmes.",
+          "ar": "يعتقد البعض أنه يخلق انقساماً بين الرجال والنساء."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, le 8 mars, des conférences et des marches sont organisées partout dans le monde pour promouvoir l'égalité.",
+        "ar": "على سبيل المثال، في 8 مارس، تُنظم مؤتمرات ومسيرات في جميع أنحاء العالم لتعزيز المساواة."
+      }
+    },
+    {
+      "id": "eo3-30",
+      "number": 30,
+      "title": {
+        "fr": "Regarder la télévision, est-ce un bon moyen pour apprendre de nouvelles choses ?",
+        "ar": "مشاهدة التلفزيون، هل هي وسيلة جيدة لتعلم أشياء جديدة؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-30-pour-1",
+          "fr": "Les documentaires scientifiques et historiques sont très instructifs.",
+          "ar": "الأفلام الوثائقية العلمية والتاريخية مفيدة جداً."
+        },
+        {
+          "id": "eo3-30-pour-2",
+          "fr": "Les journaux télévisés permettent de suivre l'actualité mondiale.",
+          "ar": "نشرات الأخبار تتيح متابعة الأحداث العالمية."
+        },
+        {
+          "id": "eo3-30-pour-3",
+          "fr": "C'est un moyen gratuit et accessible à toute la famille.",
+          "ar": "وسيلة مجانية ومتاحة لجميع أفراد الأسرة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-30-contre-1",
+          "fr": "Il y a beaucoup d'émissions de téléréalité sans intérêt culturel.",
+          "ar": "هناك الكثير من برامج تلفزيون الواقع التي لا فائدة ثقافية منها."
+        },
+        {
+          "id": "eo3-30-contre-2",
+          "fr": "Le téléspectateur reste passif devant l'écran.",
+          "ar": "يبقى المشاهد سلبياً أمام الشاشة."
+        },
+        {
+          "id": "eo3-30-contre-3",
+          "fr": "Les publicités coupent souvent les programmes intéressants.",
+          "ar": "الإعلانات تقطع البرامج المفيدة باستمرار."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, regarder des chaînes comme Arte permet d'apprendre l'histoire et la géographie facilement.",
+        "ar": "على سبيل المثال، مشاهدة قنوات ثقافية مثل Arte تتيح تعلم التاريخ والجغرافيا بسهولة."
+      }
+    },
+    {
+      "id": "eo3-31",
+      "number": 31,
+      "title": {
+        "fr": "À votre avis, est-ce indispensable d'aimer son travail pour réussir sa carrière ?",
+        "ar": "برأيك، هل من الضروري أن تحب عملك لتنجح في مسيرتك المهنية؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-31-pour-1",
+          "fr": "La passion donne de l'énergie et de la motivation chaque matin.",
+          "ar": "الشغف يمنح الطاقة والتحفيز كل صباح."
+        },
+        {
+          "id": "eo3-31-pour-2",
+          "fr": "On apprend plus vite quand on s'intéresse à ce qu'on fait.",
+          "ar": "نتعلم بشكل أسرع عندما نهتم بما نفعله."
+        },
+        {
+          "id": "eo3-31-pour-3",
+          "fr": "On résiste mieux au stress et aux difficultés.",
+          "ar": "نقاوم التوتر والصعوبات بشكل أفضل."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-31-contre-1",
+          "fr": "On peut très bien réussir grâce à la discipline même sans passion.",
+          "ar": "يمكن النجاح بفضل الانضباط حتى بدون شغف."
+        },
+        {
+          "id": "eo3-31-contre-2",
+          "fr": "Parfois, il faut accepter un travail alimentaire pour vivre.",
+          "ar": "أحياناً يجب قبول عمل لكسب العيش فقط."
+        },
+        {
+          "id": "eo3-31-contre-3",
+          "fr": "Mélanger passion et travail peut provoquer une fatigue intense.",
+          "ar": "خلط الشغف بالعمل قد يسبب إرهاقاً شديداً."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, un architecte passionné par le design passera volontiers des heures à perfectionner ses plans.",
+        "ar": "على سبيل المثال، المهندس المعماري الشغوف بالتصميم سيقضي ساعات بكل سرور في إتقان مخططاته."
+      }
+    },
+    {
+      "id": "eo3-32",
+      "number": 32,
+      "title": {
+        "fr": "Pensez-vous que les entreprises doivent accompagner les nouveaux employés pour faciliter leur intégration ?",
+        "ar": "هل تعتقد أن الشركات يجب أن ترافق الموظفين الجدد لتسهيل اندماجهم؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-32-pour-1",
+          "fr": "Le nouvel employé devient efficace et productif plus rapidement.",
+          "ar": "يصبح الموظف الجديد فعالاً ومنتجاً بشكل أسرع."
+        },
+        {
+          "id": "eo3-32-pour-2",
+          "fr": "Cela réduit le stress des premiers jours et évite les erreurs.",
+          "ar": "يقلل من توتر الأيام الأولى ويتجنب الأخطاء."
+        },
+        {
+          "id": "eo3-32-pour-3",
+          "fr": "Le salarié se sent bien accueilli et reste plus longtemps dans l'entreprise.",
+          "ar": "يشعر الموظف بحسن الاستقبال ويبقى فترة أطول في الشركة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-32-contre-1",
+          "fr": "Former un débutant prend du temps aux collègues expérimentés.",
+          "ar": "تدريب المبتدئ يأخذ وقتاً من الزملاء ذوي الخبرة."
+        },
+        {
+          "id": "eo3-32-contre-2",
+          "fr": "Cela représente un coût financier pour l'entreprise.",
+          "ar": "يمثل تكلفة مالية على الشركة."
+        },
+        {
+          "id": "eo3-32-contre-3",
+          "fr": "Trop d'encadrement peut empêcher le nouveau de prendre des initiatives.",
+          "ar": "التوجيه الزائد قد يمنع الموظف الجديد من أخذ المبادرة."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, attribuer un tuteur pendant le premier mois aide le nouvel employé à comprendre les règles de l'équipe.",
+        "ar": "على سبيل المثال، تعيين مرشد خلال الشهر الأول يساعد الموظف الجديد على فهم قواعد الفريق."
+      }
+    },
+    {
+      "id": "eo3-33",
+      "number": 33,
+      "title": {
+        "fr": "Selon vous, vivre dans plusieurs pays offre-t-il un meilleur avenir professionnel ?",
+        "ar": "برأيك، هل العيش في عدة دول يوفر مستقبلاً مهنياً أفضل؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-33-pour-1",
+          "fr": "On maîtrise plusieurs langues étrangères, ce qui est très apprécié.",
+          "ar": "يتقن الشخص عدة لغات أجنبية، وهو أمر مقدّر جداً."
+        },
+        {
+          "id": "eo3-33-pour-2",
+          "fr": "On développe une grande capacité d'adaptation.",
+          "ar": "يطور قدرة كبيرة على التكيف."
+        },
+        {
+          "id": "eo3-33-pour-3",
+          "fr": "On découvre différentes méthodes de travail.",
+          "ar": "يكتشف طرق عمل مختلفة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-33-contre-1",
+          "fr": "Changer souvent de pays rend difficile la construction d'un réseau stable.",
+          "ar": "التنقل المتكرر بين الدول يصعّب بناء شبكة علاقات مستقرة."
+        },
+        {
+          "id": "eo3-33-contre-2",
+          "fr": "L'éloignement de la famille peut peser sur le moral.",
+          "ar": "البعد عن العائلة قد يؤثر سلباً على النفسية."
+        },
+        {
+          "id": "eo3-33-contre-3",
+          "fr": "Les systèmes de retraite ou de diplômes ne sont pas toujours compatibles.",
+          "ar": "أنظمة التقاعد أو الشهادات لا تتوافق دائماً."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, un cadre qui a travaillé en Europe et en Asie est souvent choisi pour diriger des projets internationaux.",
+        "ar": "على سبيل المثال، غالباً ما يتم اختيار المدير الذي عمل في أوروبا وآسيا لإدارة المشاريع الدولية."
+      }
+    },
+    {
+      "id": "eo3-34",
+      "number": 34,
+      "title": {
+        "fr": "Selon vous, l'autorité est-elle indispensable dans l'éducation des enfants ?",
+        "ar": "برأيك، هل السلطة (الحزم) ضرورية في تربية الأطفال؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-34-pour-1",
+          "fr": "Les règles claires rassurent l'enfant et assurent sa sécurité.",
+          "ar": "القواعد الواضحة تطمئن الطفل وتضمن سلامته."
+        },
+        {
+          "id": "eo3-34-pour-2",
+          "fr": "L'autorité apprend le respect des autres et des lois.",
+          "ar": "الحزم يعلم احترام الآخرين والقوانين."
+        },
+        {
+          "id": "eo3-34-pour-3",
+          "fr": "Elle prépare l'enfant à la vie en société et à l'école.",
+          "ar": "يهيئ الطفل للحياة في المجتمع والمدرسة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-34-contre-1",
+          "fr": "Une autorité trop stricte crée de la peur et bloque le dialogue.",
+          "ar": "السلطة الصارمة جداً تخلق الخوف وتمنع الحوار."
+        },
+        {
+          "id": "eo3-34-contre-2",
+          "fr": "L'enfant risque de manquer de confiance en lui.",
+          "ar": "قد يفتقر الطفل إلى الثقة بنفسه."
+        },
+        {
+          "id": "eo3-34-contre-3",
+          "fr": "À l'adolescence, cela peut provoquer une forte rébellion.",
+          "ar": "في سن المراهقة، قد يؤدي ذلك إلى تمرد شديد."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, interdire à un jeune enfant de traverser seul la rue est une règle d'autorité nécessaire pour le protéger.",
+        "ar": "على سبيل المثال، منع طفل صغير من عبور الشارع بمفرده هو قاعدة حزم ضرورية لحمايته."
+      }
+    },
+    {
+      "id": "eo3-35",
+      "number": 35,
+      "title": {
+        "fr": "Quels effets et quels risques voyez-vous dans l'usage quotidien des appareils électroniques ?",
+        "ar": "ما الآثار والمخاطر التي تراها في الاستخدام اليومي للأجهزة الإلكترونية؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-35-pour-1",
+          "fr": "Ils permettent de travailler, étudier et s'informer instantanément.",
+          "ar": "تتيح العمل والدراسة والحصول على المعلومات فوراً."
+        },
+        {
+          "id": "eo3-35-pour-2",
+          "fr": "Ils facilitent la communication avec le monde entier.",
+          "ar": "تسهل التواصل مع العالم بأسره."
+        },
+        {
+          "id": "eo3-35-pour-3",
+          "fr": "Ils offrent de nombreux divertissements (musique, films, lecture).",
+          "ar": "توفر وسائل ترفيه متعددة (موسيقى، أفلام، قراءة)."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-35-contre-1",
+          "fr": "La lumière bleue fatigue les yeux et perturbe le sommeil.",
+          "ar": "الضوء الأزرق يتعب العينين ويضطرب بسببه النوم."
+        },
+        {
+          "id": "eo3-35-contre-2",
+          "fr": "La sédentarité devant les écrans favorise l'obésité et le mal de dos.",
+          "ar": "الجلوس الطويل أمام الشاشات يزيد السمنة وآلام الظهر."
+        },
+        {
+          "id": "eo3-35-contre-3",
+          "fr": "Ils réduisent la capacité de concentration profonde.",
+          "ar": "تقلل من القدرة على التركيز العميق."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, consulter son smartphone juste avant de dormir retarde l'endormissement de trente minutes en moyenne.",
+        "ar": "على سبيل المثال، تصفح الهاتف الذكي قبل النوم مباشرة يؤخر الاستغراق في النوم ثلاثين دقيقة في المتوسط."
+      }
+    },
+    {
+      "id": "eo3-36",
+      "number": 36,
+      "title": {
+        "fr": "Faut-il vivre dans un pays pour en comprendre réellement la culture ?",
+        "ar": "هل يجب العيش في بلد ما لفهم ثقافته حقاً؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-36-pour-1",
+          "fr": "Vivre sur place permet de comprendre les habitudes quotidiennes et l'humour.",
+          "ar": "العيش في المكان يتيح فهم العادات اليومية وروح الدعابة."
+        },
+        {
+          "id": "eo3-36-pour-2",
+          "fr": "On apprend la langue vivante et les expressions de la rue.",
+          "ar": "يتعلم الشخص اللغة الحية وتعبيرات الشارع."
+        },
+        {
+          "id": "eo3-36-pour-3",
+          "fr": "On partage les fêtes et la vie réelle des habitants.",
+          "ar": "يشارك السكان أعيادهم وحياتهم الواقعية."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-36-contre-1",
+          "fr": "Un étranger peut vivre dans un pays sans se mélanger aux locaux.",
+          "ar": "قد يعيش الأجنبي في بلد دون أن يختلط بالسكان المحليين."
+        },
+        {
+          "id": "eo3-36-contre-2",
+          "fr": "Étudier l'histoire et la littérature donne déjà une vision profonde.",
+          "ar": "دراسة التاريخ والأدب تعطي بالفعل رؤية عميقة."
+        },
+        {
+          "id": "eo3-36-contre-3",
+          "fr": "Tout le monde n'a pas les moyens financiers d'expatriation.",
+          "ar": "لا يملك الجميع الإمكانات المالية للاغتراب."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, comprendre l'importance du café et des terrasses en France est plus évident quand on vit à Paris.",
+        "ar": "على سبيل المثال، فهم أهمية المقاهي والجلوس فيها بفرنسا يكون أوضح بكثير عندما تعيش في باريس."
+      }
+    },
+    {
+      "id": "eo3-37",
+      "number": 37,
+      "title": {
+        "fr": "Il faut protéger tous les animaux en danger. Êtes-vous d'accord ?",
+        "ar": "يجب حماية جميع الحيوانات المهددة بالانقراض. هل توافق؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-37-pour-1",
+          "fr": "Chaque espèce joue un rôle essentiel dans l'équilibre de la nature.",
+          "ar": "كل نوع يلعب دوراً أساسياً في توازن الطبيعة."
+        },
+        {
+          "id": "eo3-37-pour-2",
+          "fr": "La disparition d'un animal affecte toute la chaîne alimentaire.",
+          "ar": "انقراض حيوان واحد يؤثر على السلسلة الغذائية بأكملها."
+        },
+        {
+          "id": "eo3-37-pour-3",
+          "fr": "Nous avons une responsabilité morale envers les générations futures.",
+          "ar": "لدينا مسؤولية أخلاقية تجاه الأجيال القادمة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-37-contre-1",
+          "fr": "La protection des espèces sauvages coûte très cher.",
+          "ar": "حماية الأنواع البرية مكلفة جداً."
+        },
+        {
+          "id": "eo3-37-contre-2",
+          "fr": "Parfois, cela limite l'agriculture ou la construction pour les habitants locaux.",
+          "ar": "أحياناً يحد ذلك من الزراعة أو البناء للسكان المحليين."
+        },
+        {
+          "id": "eo3-37-contre-3",
+          "fr": "Il est difficile de sauver toutes les espèces en même temps.",
+          "ar": "من الصعب إنقاذ جميع الأنواع في نفس الوقت."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, la disparition des abeilles menacerait la pollinisation de la majorité de nos fruits et légumes.",
+        "ar": "على سبيل المثال، انقراض النحل سيهدد تلقيح غالبية الفواكه والخضروات لدينا."
+      }
+    },
+    {
+      "id": "eo3-38",
+      "number": 38,
+      "title": {
+        "fr": "Lire est une perte de temps. Êtes-vous d'accord ?",
+        "ar": "القراءة مضيعة للوقت. هل توافق على هذه المقولة؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-38-pour-1",
+          "fr": "La lecture enrichit le vocabulaire et améliore l'orthographe.",
+          "ar": "القراءة تثري المفردات وتحسن الإملاء."
+        },
+        {
+          "id": "eo3-38-pour-2",
+          "fr": "Elle développe l'imagination, l'empathie et l'esprit critique.",
+          "ar": "تنمي الخيال والتعاطف والتفكير النقدي."
+        },
+        {
+          "id": "eo3-38-pour-3",
+          "fr": "Elle permet de se détendre sans écran et réduit le stress.",
+          "ar": "تتيح الاسترخاء بعيداً عن الشاشات وتقلل التوتر."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-38-contre-1",
+          "fr": "Lire un livre demande beaucoup de temps par rapport à une vidéo courte.",
+          "ar": "قراءة كتاب تتطلب وقتاً طويلاً مقارنة بفيديو قصير."
+        },
+        {
+          "id": "eo3-38-contre-2",
+          "fr": "Certains livres théoriques sont trop éloignés de la pratique.",
+          "ar": "بعض الكتب النظرية بعيدة جداً عن الواقع العملي."
+        },
+        {
+          "id": "eo3-38-contre-3",
+          "fr": "L'achat de livres papier peut représenter un budget important.",
+          "ar": "شراء الكتب الورقية قد يمثل ميزانية كبيرة."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, lire quinze minutes chaque soir permet d'apprendre de nouveaux mots et de mieux dormir.",
+        "ar": "على سبيل المثال، القراءة لمدة خمس عشرة دقيقة كل مساء تتيح تعلم كلمات جديدة والنوم بشكل أفضل."
+      }
+    },
+    {
+      "id": "eo3-39",
+      "number": 39,
+      "title": {
+        "fr": "On peut être heureux quand on vit seul. Qu'en pensez-vous ?",
+        "ar": "يمكن أن يكون الإنسان سعيداً عندما يعيش بمفرده. ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-39-pour-1",
+          "fr": "On a une liberté totale pour organiser son temps et son espace.",
+          "ar": "يتمتع الشخص بحرية كاملة في تنظيم وقته ومساحته."
+        },
+        {
+          "id": "eo3-39-pour-2",
+          "fr": "On évite les disputes quotidiennes de la vie commune.",
+          "ar": "يتجنب الخلافات اليومية الناتجة عن السكن المشترك."
+        },
+        {
+          "id": "eo3-39-pour-3",
+          "fr": "On apprend à bien se connaître et à être indépendant.",
+          "ar": "يتعلم معرفة نفسه جيداً ويصبح مستقلاً."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-39-contre-1",
+          "fr": "La solitude peut devenir pesante en cas de maladie ou de tristesse.",
+          "ar": "قد تصبح الوحدة ثقيلة في حالة المرض أو الحزن."
+        },
+        {
+          "id": "eo3-39-contre-2",
+          "fr": "Le loyer et les factures sont plus chers pour une seule personne.",
+          "ar": "الإيجار والفواتير أغلى على شخص واحد."
+        },
+        {
+          "id": "eo3-39-contre-3",
+          "fr": "L'être humain a besoin d'échanges affectifs réguliers.",
+          "ar": "الإنسان بحاجة إلى تفاعل عاطفي منتظم."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, beaucoup de jeunes actifs apprécient leur premier studio pour décorer et vivre à leur rythme.",
+        "ar": "على سبيل المثال، يستمتع كثير من الشباب العاملين بأول شقة صغيرة لهم لتزيينها والعيش على إيقاعهم الخاص."
+      }
+    },
+    {
+      "id": "eo3-40",
+      "number": 40,
+      "title": {
+        "fr": "Pour être en bonne santé, le plus important c'est de manger équilibré. Qu'en pensez-vous ?",
+        "ar": "لكي تكون بصحة جيدة، أهم شيء هو الأكل المتوازن. ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-40-pour-1",
+          "fr": "Une bonne alimentation apporte l'énergie et les vitamines nécessaires.",
+          "ar": "التغذية الجيدة توفر الطاقة والفيتامينات اللازمة."
+        },
+        {
+          "id": "eo3-40-pour-2",
+          "fr": "Elle prévient de nombreuses maladies comme le diabète et l'obésité.",
+          "ar": "تقي من أمراض عديدة مثل السكري والسمنة."
+        },
+        {
+          "id": "eo3-40-pour-3",
+          "fr": "Elle améliore la digestion et la qualité de la peau.",
+          "ar": "تحسن الهضم ونضارة البشرة."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-40-contre-1",
+          "fr": "Manger équilibré ne suffit pas sans activité physique régulière.",
+          "ar": "الأكل المتوازن لا يكفي بدون نشاط بدني منتظم."
+        },
+        {
+          "id": "eo3-40-contre-2",
+          "fr": "Le sommeil et la gestion du stress sont tout aussi importants.",
+          "ar": "النوم وإدارة التوتر لهما نفس القدر من الأهمية."
+        },
+        {
+          "id": "eo3-40-contre-3",
+          "fr": "Les produits frais et sains coûtent souvent plus cher.",
+          "ar": "المنتجات الطازجة والصحية أغلى ثمناً في الغالب."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, remplacer les sodas et les fast-foods par des légumes et de l'eau réduit rapidement la fatigue.",
+        "ar": "على سبيل المثال، استبدال المشروبات الغازية والوجبات السريعة بالخضروات والماء يقلل الإرهاق بسرعة."
+      }
+    },
+    {
+      "id": "eo3-41",
+      "number": 41,
+      "title": {
+        "fr": "Dans le futur, avec les nouvelles technologies, nous n'aurons plus besoin de travailler. Qu'en pensez-vous ?",
+        "ar": "في المستقبل، مع التقنيات الجديدة، لن نحتاج إلى العمل. ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-41-pour-1",
+          "fr": "Les robots feront les tâches dangereuses et répétitives à notre place.",
+          "ar": "ستقوم الروبوتات بالمهام الخطيرة والمتكررة بدلاً منا."
+        },
+        {
+          "id": "eo3-41-pour-2",
+          "fr": "Les humains auront plus de temps libre pour la famille et les loisirs.",
+          "ar": "سيحصل البشر على وقت فراغ أكبر للعائلة والهوايات."
+        },
+        {
+          "id": "eo3-41-pour-3",
+          "fr": "La productivité des usines augmentera considérablement.",
+          "ar": "ستزداد إنتاجية المصانع بشكل كبير."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-41-contre-1",
+          "fr": "Le chômage risque d'exploser et de créer de la pauvreté.",
+          "ar": "قد ترتفع البطالة بشكل هائل وتسبب الفقر."
+        },
+        {
+          "id": "eo3-41-contre-2",
+          "fr": "Le travail donne un rôle social et une utilité aux gens.",
+          "ar": "العمل يمنح الناس دوراً اجتماعياً وشعوراً بالفائدة."
+        },
+        {
+          "id": "eo3-41-contre-3",
+          "fr": "Les métiers humains comme médecin ou enseignant resteront nécessaires.",
+          "ar": "المهن الإنسانية مثل الطبيب أو المعلم ستظل ضرورية."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, dans les usines automobiles modernes, les robots assemblent déjà les voitures mais des ingénieurs les supervisent.",
+        "ar": "على سبيل المثال، في مصانع السيارات الحديثة، تقوم الروبوتات بتجميع السيارات لكن المهندسين يشرفون عليها."
+      }
+    },
+    {
+      "id": "eo3-42",
+      "number": 42,
+      "title": {
+        "fr": "Il est normal que les jeunes travaillent pour financer leurs études. Qu'en pensez-vous ?",
+        "ar": "من الطبيعي أن يعمل الشباب لتمويل دراستهم. ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-42-pour-1",
+          "fr": "Cela permet de devenir indépendant financièrement de ses parents.",
+          "ar": "يتيح الاستقلال المادي عن الوالدين."
+        },
+        {
+          "id": "eo3-42-pour-2",
+          "fr": "On acquiert une première expérience professionnelle utile sur le CV.",
+          "ar": "يكتسب الشاب خبرة مهنية أولى مفيدة في السيرة الذاتية."
+        },
+        {
+          "id": "eo3-42-pour-3",
+          "fr": "On apprend la valeur de l'argent et la gestion du temps.",
+          "ar": "يتعلم قيمة المال وإدارة الوقت."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-42-contre-1",
+          "fr": "Le travail fatigue l'étudiant et laisse moins de temps pour réviser.",
+          "ar": "العمل يرهق الطالب ويترك وقتاً أقل للمراجعة."
+        },
+        {
+          "id": "eo3-42-contre-2",
+          "fr": "Cela augmente le risque d'échec aux examens.",
+          "ar": "يزيد من خطر الرسوب في الامتحانات."
+        },
+        {
+          "id": "eo3-42-contre-3",
+          "fr": "Tous les étudiants n'ont pas la même chance selon leur milieu social.",
+          "ar": "لا يحظى جميع الطلاب بنفس الفرص حسب وضعهم الاجتماعي."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, travailler le week-end dans un café permet à un étudiant de payer son loyer sans s'endetter.",
+        "ar": "على سبيل المثال، العمل في عطلة نهاية الأسبوع بمقهى يتيح للطالب دفع إيجاره دون الاستدانة."
+      }
+    },
+    {
+      "id": "eo3-43",
+      "number": 43,
+      "title": {
+        "fr": "Il est nécessaire d'apprendre la langue du pays où l'on vit pour s'intégrer. Êtes-vous d'accord ?",
+        "ar": "من الضروري تعلم لغة البلد الذي نعيش فيه للاندماج. هل توافق؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-43-pour-1",
+          "fr": "La langue est la clé pour communiquer avec les voisins et collègues.",
+          "ar": "اللغة هي المفتاح للتواصل مع الجيران والزملاء."
+        },
+        {
+          "id": "eo3-43-pour-2",
+          "fr": "Elle permet de comprendre les lois, la culture et l'humour local.",
+          "ar": "تتيح فهم القوانين والثقافة وروح الدعابة المحلية."
+        },
+        {
+          "id": "eo3-43-pour-3",
+          "fr": "Elle offre de meilleures opportunités de carrière.",
+          "ar": "توفر فرصاً مهنية أفضل."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-43-contre-1",
+          "fr": "Certains étrangers travaillent dans des entreprises internationales en anglais.",
+          "ar": "يعمل بعض الأجانب في شركات دولية باللغة الإنجليزية."
+        },
+        {
+          "id": "eo3-43-contre-2",
+          "fr": "Apprendre une langue difficile prend plusieurs années.",
+          "ar": "تعلم لغة صعبة يستغرق عدة سنوات."
+        },
+        {
+          "id": "eo3-43-contre-3",
+          "fr": "Les personnes âgées ont parfois beaucoup de mal à mémoriser une langue.",
+          "ar": "يواجه كبار السن أحياناً صعوبة كبيرة في حفظ لغة جديدة."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, un expatrié qui parle la langue locale peut participer aux réunions de l'école de ses enfants.",
+        "ar": "على سبيل المثال، المغترب الذي يتحدث اللغة المحلية يمكنه المشاركة في اجتماعات مدرسة أطفاله."
+      }
+    },
+    {
+      "id": "eo3-44",
+      "number": 44,
+      "title": {
+        "fr": "Pour protéger la planète, les transports publics devraient être gratuits. Qu'en pensez-vous ?",
+        "ar": "لحماية الكوكب، يجب أن تكون وسائل النقل العام مجانية. ما رأيك؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-44-pour-1",
+          "fr": "Beaucoup d'automobilistes laisseraient leur voiture au garage.",
+          "ar": "سيترك كثير من السائقين سياراتهم في المرآب."
+        },
+        {
+          "id": "eo3-44-pour-2",
+          "fr": "Cela réduirait les embouteillages et la pollution en ville.",
+          "ar": "سيقلل ذلك من الازدحام المروري والتلوث في المدينة."
+        },
+        {
+          "id": "eo3-44-pour-3",
+          "fr": "Cela aiderait financièrement les familles modestes et les étudiants.",
+          "ar": "سيساعد مالياً الأسر ذات الدخل المحدود والطلاب."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-44-contre-1",
+          "fr": "La gratuité coûte très cher aux municipalités et augmente les impôts.",
+          "ar": "المجانية تكلف البلديات أموالاً طائلة وتزيد الضرائب."
+        },
+        {
+          "id": "eo3-44-contre-2",
+          "fr": "Les bus et métros risquent d'être surchargés et moins propres.",
+          "ar": "قد تصبح الحافلات والمترو مزدحمة جداً وأقل نظافة."
+        },
+        {
+          "id": "eo3-44-contre-3",
+          "fr": "Si le réseau est mauvais, les gens garderont quand même leur voiture.",
+          "ar": "إذا كانت الشبكة سيئة، فسيحتفظ الناس بسياراتهم على أي حال."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, le Luxembourg a rendu tous ses transports publics gratuits pour encourager une mobilité plus écologique.",
+        "ar": "على سبيل المثال، جعلت لوكسمبورغ جميع وسائل النقل العام مجانية لتشجيع تنقل أكثر صداقة للبيئة."
+      }
+    },
+    {
+      "id": "eo3-45",
+      "number": 45,
+      "title": {
+        "fr": "Que pensez-vous des mesures mises en place dans votre pays pour réduire la pollution ?",
+        "ar": "ما رأيك في الإجراءات المتخذة في بلدك للحد من التلوث؟"
+      },
+      "pour": [
+        {
+          "id": "eo3-45-pour-1",
+          "fr": "Le développement des transports propres et des pistes cyclables est positif.",
+          "ar": "تطوير وسائل النقل النظيفة ومسارات الدراجات أمر إيجابي."
+        },
+        {
+          "id": "eo3-45-pour-2",
+          "fr": "Les campagnes de sensibilisation encouragent le tri des déchets.",
+          "ar": "حملات التوعية تشجع على فرز النفايات."
+        },
+        {
+          "id": "eo3-45-pour-3",
+          "fr": "Les investissements dans l'énergie solaire préparent l'avenir.",
+          "ar": "الاستثمارات في الطاقة الشمسية تهيئ للمستقبل."
+        }
+      ],
+      "contre": [
+        {
+          "id": "eo3-45-contre-1",
+          "fr": "Ces mesures ne sont pas toujours appliquées assez strictement.",
+          "ar": "هذه الإجراءات لا تُطبق دائماً بصرامة كافية."
+        },
+        {
+          "id": "eo3-45-contre-2",
+          "fr": "Les alternatives écologiques restent parfois trop chères pour les citoyens.",
+          "ar": "البدائل البيئية تظل أحياناً باهظة الثمن للمواطنين."
+        },
+        {
+          "id": "eo3-45-contre-3",
+          "fr": "Les grandes usines continuent encore de polluer.",
+          "ar": "المصانع الكبرى لا تزال مستمرة في التلوث."
+        }
+      ],
+      "example": {
+        "fr": "Par exemple, l'installation de grandes centrales solaires et l'interdiction des sacs en plastique sont des pas encourageants.",
+        "ar": "على سبيل المثال، إنشاء محطات طاقة شمسية كبيرة وحظر الأكياس البلاستيكية خطوات مشجعة."
+      }
+    }
+  ]
+}

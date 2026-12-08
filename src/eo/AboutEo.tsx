@@ -3,13 +3,15 @@ import { ExternalLink } from 'lucide-react'
 import rawOutils from '../data/eo-outils.json'
 import rawQuestions from '../data/eo-questions.json'
 import rawSubjects from '../data/eo-tache2.json'
+import rawT3 from '../data/eo-tache3.json'
 import { eo2Href } from '../lib'
 import { PriorityBadge, sourceCredit } from '../shared'
-import type { EoOutilsData, EoQuestionsData, EoTache2Data } from '../types'
+import type { EoOutilsData, EoQuestionsData, EoTache2Data, EoTache3Data } from '../types'
 
 const t2 = rawSubjects as unknown as EoTache2Data
 const qs = rawQuestions as unknown as EoQuestionsData
 const ot = rawOutils as unknown as EoOutilsData
+const t3 = rawT3 as unknown as EoTache3Data
 
 export default function AboutEo() {
   const count = (type: string) => t2.subjects.filter((s) => s.priority?.type === type).length
@@ -18,6 +20,7 @@ export default function AboutEo() {
       <h2>Speaking sections: sources</h2>
       <ul className="plain">
         {[t2, qs, ot].map((d) => <li key={d.meta.source.work}><cite>{d.meta.source.work}</cite> — {sourceCredit(d.meta.source)}. {d.meta.source.note}</li>)}
+        <li><cite>{t3.meta.source.work}</cite> — Oral Tâche 3 subjects. {t3.meta.source.note}</li>
       </ul>
 
       <h2>Speaking subjects: priority badges</h2>

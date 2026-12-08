@@ -1,12 +1,13 @@
 # TCF Canada — Tâche 3
 
-A static study site for TCF Canada, with six sections:
+A static study site for TCF Canada, with seven sections:
 
 | Section | Address | Data file in `src/data/` |
 | --- | --- | --- |
 | Écrit T3: 78 writing topics | `#/`, `#/topic/<id>` | `topics.json` |
 | Oral T2 — Sujets: 35 role-play subjects | `#/eo-tache2`, `#/eo-tache2/<id or number>` | `eo-tache2.json` |
 | Oral T2 — Questions: 93 all-purpose questions | `#/eo-questions`, `#/eo-questions/<category>` | `eo-questions.json` |
+| Oral T3 — Sujets: 45 opinion subjects with advantages, disadvantages and an example | `#/eo-tache3`, `#/eo-tache3/<id or number>` | `eo-tache3.json` |
 | Oral T3 — Outils: 69 sentence templates and an answer builder | `#/eo-outils`, `#/eo-outils/<topic id>` | `eo-outils.json` |
 | Lecture: reading answers, 47 tests | `#/exam-lecture`, `#/exam-lecture/<test id>` | `exam-reading.json` |
 | Écoute: listening answers, 47 tests | `#/exam-ecoute`, `#/exam-ecoute/<test id>` | `exam-listening.json` |
@@ -125,6 +126,8 @@ Each category also has an `icon` (a lucide icon listed in `src/eo/Tache2.tsx`) a
 **`eo-questions.json`**: `categories` and `questions`, each with `id`, `category`, `sourcePage`, `fr`, `ar` (both from the PDF), `en` (added), and an optional `review`.
 
 **`eo-outils.json`**: `sections` in speech order, each with `id`, `fr`, `hint`, `hintAr`, `ar`, `en`, `sourcePage`, `review` and `templates` (`id`, `sourcePage`, `fr`, its Arabic translation in `translation.ar`, plus `ar`/`en` explanations of when to use it).
+
+**`eo-tache3.json`**: built by `node scripts/import-eo3.mjs` from `sources/Sujets_Expression_Orale_B1_FR_AR.xlsx` (columns: N°, subject, 3 advantages, 3 disadvantages and an example, each in French then Arabic). The script reads the spreadsheet without any dependency and stops if a column is missing or a cell does not hold exactly three numbered items. Each subject has `id` (`eo3-01`…), `number`, `title`, `pour`, `contre` (three `{ id, fr, ar }` each) and `example`. The page shares the Arabic switch and the 4:30 timer with Outils T3. Run the script again after editing the spreadsheet.
 
 **`eo-counts.json`**: totals for the home page. The validator tells you when to change them.
 
