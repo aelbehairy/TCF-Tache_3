@@ -20,6 +20,7 @@ export type Route =
   | { name: 'eo-outils'; id?: string }
   | { name: 'exam-lecture'; id?: string }
   | { name: 'exam-ecoute'; id?: string }
+  | { name: 'exam-prep'; id?: string }
   | { name: 'notfound' }
 
 export function parseHash(hash: string): Route {
@@ -27,8 +28,8 @@ export function parseHash(hash: string): Route {
   if (path === '' || path === '/') return { name: 'home' }
   if (path === '/about') return { name: 'about' }
   // These sections load their data lazily, so the page itself checks the id.
-  const lazy = path.match(/^\/(eo-tache2|eo-tache3|eo-questions|eo-outils|exam-lecture|exam-ecoute)(?:\/([\w-]+))?$/)
-  if (lazy) return { name: lazy[1] as 'eo-tache2' | 'eo-tache3' | 'eo-questions' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute', id: lazy[2] }
+  const lazy = path.match(/^\/(eo-tache2|eo-tache3|eo-questions|eo-outils|exam-lecture|exam-ecoute|exam-prep)(?:\/([\w-]+))?$/)
+  if (lazy) return { name: lazy[1] as 'eo-tache2' | 'eo-tache3' | 'eo-questions' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute' | 'exam-prep', id: lazy[2] }
   const m = path.match(/^\/topic\/([\w-]+)$/)
   if (m) {
     // Accept the full id ("t07-cuisine-...") or just the number ("7").
@@ -85,6 +86,10 @@ export interface Prefs {
   eo3Bookmarks: string[]
   eo3Studied: string[]
   eoqStarred: string[]
+  /** Préparation TCF: questions the visitor answered right; Arabic explanations shown. */
+  prepKnown: string[]
+  prepShowAr: boolean
+  prepShowTr: boolean
   eoqShowAr: boolean
   eoqShowEn: boolean
   eotShowAr: boolean
@@ -93,13 +98,14 @@ export interface Prefs {
   eoBuilder: BuilderDraft
 }
 
-export type ListKey = 'bookmarks' | 'studied' | 'eo2Bookmarks' | 'eo2Studied' | 'eo3Bookmarks' | 'eo3Studied' | 'eoqStarred'
+export type ListKey = 'bookmarks' | 'studied' | 'eo2Bookmarks' | 'eo2Studied' | 'eo3Bookmarks' | 'eo3Studied' | 'eoqStarred' | 'prepKnown'
 
 const DEFAULT_PREFS: Prefs = {
   version: 2,
   showAr: false, showEn: false, studyMode: false, bookmarks: [], studied: [],
   eo2Bookmarks: [], eo2Studied: [], eo2ShowAr: true, eo2ShowEn: false, eo2TimerSec: 210,
   eo3Bookmarks: [], eo3Studied: [],
+  prepKnown: [], prepShowAr: true, prepShowTr: true,
   eoqStarred: [], eoqShowAr: true, eoqShowEn: false,
   eotShowAr: true, eotShowEn: false, eotTimerSec: 270,
   eoBuilder: { topic: null, picks: {}, args: {} },
@@ -142,6 +148,9 @@ function readPrefs(): Prefs {
       eo3Bookmarks: strings(parsed.eo3Bookmarks, /^eo3-\d+$/),
       eo3Studied: strings(parsed.eo3Studied, /^eo3-\d+$/),
       eoqStarred: strings(parsed.eoqStarred, /^eoq-/),
+      prepKnown: strings(parsed.prepKnown, /^prep-\d-\d+$/),
+      prepShowAr: parsed.prepShowAr !== false,
+      prepShowTr: parsed.prepShowTr !== false,
       eoqShowAr: parsed.eoqShowAr !== false,
       eoqShowEn: parsed.eoqShowEn === true,
       eotShowAr: shown(parsed.eotShowAr),

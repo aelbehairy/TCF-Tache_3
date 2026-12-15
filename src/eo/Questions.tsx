@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Flag, GraduationCap, Search, Shuffle, Star, X } from 'lucide-react'
+import { Flag, GraduationCap, Shuffle, Star } from 'lucide-react'
+import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from '../filters'
 import raw from '../data/eo-questions.json'
 import { eoQuestionsHref, normalize, searchIndex } from '../lib'
 import { CopyButton, LangToggles, LevelBadge, LevelNote, sourceCredit, Translations, type PrefsApi } from '../shared'
@@ -22,6 +23,10 @@ export default function EoQuestions({ category, api }: { category?: string; api:
   const [starredOnly, setStarredOnly] = useState(false)
   const [practice, setPractice] = useState(false)
   const [cardCategory, setCardCategory] = useState(category && categoryById.has(category) ? category : 'all')
+  const active: ActiveFilter[] = [
+    ...(starredOnly ? [{ key: 'list', label: 'My list', clear: () => setStarredOnly(false) }] : []),
+    ...(focus ? [{ key: 'cat', label: focus.fr, clear: () => { window.location.hash = '#/eo-questions' } }] : []),
+  ]
   const results = useMemo(() => {
     let list = searchIndex(index, query)
     if (focus) list = list.filter((q) => q.category === focus.id)
@@ -49,15 +54,20 @@ export default function EoQuestions({ category, api }: { category?: string; api:
       </section>
 
       <div className="toolbar">
-        <label className="search">
-          <Search size={18} aria-hidden="true" />
-          <span className="sr-only">Search questions in French, Arabic or English</span>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher · ابحث · Search" autoComplete="off" spellCheck={false} />
-          {query && <button className="icon-btn" onClick={() => setQuery('')} aria-label="Clear search"><X size={16} /></button>}
-        </label>
+        <SearchAndFilters query={query} setQuery={setQuery} label="Search questions in French, Arabic or English" active={active}>
+          <FilterGroup legend="Show" ar="عرض">
+            <Choice name="eoq-list" checked={!starredOnly} onChange={() => setStarredOnly(false)} count={data.questions.length}>All questions</Choice>
+            <Choice name="eoq-list" checked={starredOnly} onChange={() => setStarredOnly(true)} count={prefs.eoqStarred.length}><Star size={15} aria-hidden="true" /> My list</Choice>
+          </FilterGroup>
+          <FilterGroup legend="Category" ar="الفئة">
+            <Choice name="eoq-cat" lang="fr" checked={!focus} onChange={() => { window.location.hash = '#/eo-questions' }} count={data.questions.length}>Toutes les catégories</Choice>
+            {data.categories.map((c) => (
+              <Choice key={c.id} name="eoq-cat" lang="fr" checked={c === focus} onChange={() => { window.location.hash = eoQuestionsHref(c.id) }} count={data.questions.filter((q) => q.category === c.id).length}>{c.fr}</Choice>
+            ))}
+          </FilterGroup>
+        </SearchAndFilters>
         <div className="chip-row">
-          <button className="chip" aria-pressed={starredOnly} onClick={() => setStarredOnly(!starredOnly)}><Star size={15} aria-hidden="true" /> My list ({prefs.eoqStarred.length})</button>
-          <button className="chip" aria-pressed={practice} onClick={() => setPractice(!practice)}><GraduationCap size={16} aria-hidden="true" /> Practice</button>
+          <button className={`btn ${practice ? '' : 'ghost'}`} aria-pressed={practice} onClick={() => setPractice(!practice)}><GraduationCap size={18} aria-hidden="true" /> Practice</button>
         </div>
         <LangToggles ar={prefs.eoqShowAr} en={prefs.eoqShowEn} label="Show Arabic and English" onChange={({ ar, en }) => update({ eoqShowAr: ar, eoqShowEn: en })} />
         {prefs.eoqShowEn && <p className="site-tag">English: translation added by this site, not part of the PDF.</p>}
@@ -65,15 +75,6 @@ export default function EoQuestions({ category, api }: { category?: string; api:
       </div>
 
       {practice && <Flashcards category={cardCategory} setCategory={setCardCategory} showEn={prefs.eoqShowEn} />}
-
-      <nav className="chip-row jump" aria-label="Jump to a category">
-        {focus && <a className="chip small" href="#/eo-questions">Show all categories</a>}
-        {data.categories.map((c) => focus ? (
-          <a key={c.id} className="chip small" lang="fr" title={`${c.en} · ${c.ar}`} aria-current={c === focus ? 'page' : undefined} href={eoQuestionsHref(c.id)}>{c.fr}</a>
-        ) : (
-          <button key={c.id} className="chip small" lang="fr" title={`${c.en} · ${c.ar}`} disabled={!results.some((q) => q.category === c.id)} onClick={() => jumpTo(c.id)}>{c.fr}</button>
-        ))}
-      </nav>
 
       <p className="result-count" aria-live="polite">
         {results.length} {results.length === 1 ? 'question' : 'questions'}

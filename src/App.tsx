@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
-  ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, ChevronDown, Circle, Eye, EyeOff,
-  ExternalLink, FileText, Flag, GraduationCap, Info, Languages, Lightbulb, Mic, Search, Star, ThumbsDown, ThumbsUp, X,
+  ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, Circle, Eye, EyeOff,
+  ExternalLink, FileText, Flag, GraduationCap, Info, Languages, Mic, Star, ThumbsDown, ThumbsUp,
 } from 'lucide-react'
 import type { Argument, Topic } from './types'
 import {
@@ -11,6 +11,7 @@ import {
 import { SectionFooter, SectionNav, SectionsSummary, sectionOf } from './sections'
 import { CopyButton, LangToggles, LoadBoundary, PriorityBadge, PriorityPanel, priorityRank, type PrefsApi } from './shared'
 import { PrintButton, PrintLine } from './print'
+import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from './filters'
 
 // Each section below ships in its own chunk together with its JSON.
 const EoTache2 = lazy(() => import('./eo/Tache2'))
@@ -19,6 +20,7 @@ const EoQuestions = lazy(() => import('./eo/Questions'))
 const EoOutils = lazy(() => import('./eo/Outils'))
 const Reading = lazy(() => import('./exams/Reading'))
 const Listening = lazy(() => import('./exams/Listening'))
+const Prep = lazy(() => import('./exams/Prep'))
 const AboutEo = lazy(() => import('./eo/AboutEo'))
 
 type ListFilter = 'all' | 'priority' | 'reported' | 'recommended' | 'bookmarked' | 'todo' | 'studied'
@@ -80,6 +82,7 @@ export default function App() {
               {route.name === 'eo-outils' && <EoOutils topicId={route.id} api={api} />}
               {route.name === 'exam-lecture' && <Reading id={route.id} />}
               {route.name === 'exam-ecoute' && <Listening id={route.id} />}
+              {route.name === 'exam-prep' && <Prep part={route.id} api={api} />}
             </Suspense>
           </LoadBoundary>
         )}
@@ -136,14 +139,20 @@ function Home(props: {
     return m
   }, [])
 
-  const filters: { id: ListFilter; label: string; icon?: ReactNode }[] = [
-    { id: 'all', label: 'All' },
-    { id: 'priority', label: 'Priority topics', icon: <Star size={15} aria-hidden="true" /> },
-    { id: 'bookmarked', label: `Bookmarked (${prefs.bookmarks.length})`, icon: <Bookmark size={15} aria-hidden="true" /> },
-    { id: 'todo', label: 'Not studied' },
-    { id: 'studied', label: `Studied (${studiedCount})`, icon: <CheckCircle2 size={15} aria-hidden="true" /> },
+  const filters: { id: ListFilter; label: string; icon?: ReactNode; count?: number; sub?: boolean }[] = [
+    { id: 'all', label: 'All topics', count: topics.length },
+    { id: 'priority', label: 'Priority topics', icon: <Star size={15} aria-hidden="true" />, count: topics.filter((t) => t.priority).length },
+    { id: 'reported', label: 'Frequently reported', sub: true, count: topics.filter((t) => t.priority?.type === 'reported').length },
+    { id: 'recommended', label: 'Recommended practice', sub: true, count: topics.filter((t) => t.priority?.type === 'recommended').length },
+    { id: 'bookmarked', label: 'Bookmarked', icon: <Bookmark size={15} aria-hidden="true" />, count: prefs.bookmarks.length },
+    { id: 'todo', label: 'Not studied', count: topics.length - studiedCount },
+    { id: 'studied', label: 'Studied', icon: <CheckCircle2 size={15} aria-hidden="true" />, count: studiedCount },
   ]
-  const priorityActive = filter === 'priority' || filter === 'reported' || filter === 'recommended'
+  const cat = data.categories.find((c) => c.id === category)
+  const active: ActiveFilter[] = [
+    ...(filter !== 'all' ? [{ key: 'filter', label: filters.find((f) => f.id === filter)!.label, clear: () => setFilter('all') }] : []),
+    ...(cat ? [{ key: 'cat', label: cat.fr, clear: () => setCategory('all') }] : []),
+  ]
 
   return (
     <div className="wrap">
@@ -161,65 +170,19 @@ function Home(props: {
       </section>
 
       <div className="toolbar">
-        <label className="search">
-          <Search size={18} aria-hidden="true" />
-          <span className="sr-only">Search topics in French, Arabic or English</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Rechercher · ابحث · Search"
-            autoComplete="off"
-            spellCheck={false}
-          />
-          {query && (
-            <button className="icon-btn" onClick={() => setQuery('')} aria-label="Clear search"><X size={16} /></button>
-          )}
-        </label>
-
-        <div className="chip-row" role="group" aria-label="Filters">
-          {filters.map((f) => (
-            <button
-              key={f.id}
-              className={`chip ${f.id === 'priority' ? 'chip-star' : ''}`}
-              aria-pressed={f.id === 'priority' ? priorityActive : filter === f.id}
-              onClick={() => setFilter(f.id)}
-            >
-              {f.icon}{f.label}
-            </button>
-          ))}
-        </div>
-        {priorityActive && (
-          <div className="chip-row sub" role="group" aria-label="Priority type">
-            <button className="chip small" aria-pressed={filter === 'priority'} onClick={() => setFilter('priority')}>Both</button>
-            <button className="chip small" aria-pressed={filter === 'reported'} onClick={() => setFilter('reported')}>
-              <Star size={14} aria-hidden="true" /> Frequently reported
-            </button>
-            <button className="chip small" aria-pressed={filter === 'recommended'} onClick={() => setFilter('recommended')}>
-              <Lightbulb size={14} aria-hidden="true" /> Recommended practice
-            </button>
-            <a className="chip-link" href="#/about">How priority is decided</a>
-          </div>
-        )}
-
-        <label className="select">
-          <span className="sr-only">Category</span>
-          <select value={category} onChange={(e) => setCategory(e.target.value)}>
-            <option value="all">Toutes les catégories (78)</option>
-            {data.categories.map((c) => (
-              <option key={c.id} value={c.id}>{c.fr} — {c.en} ({counts.get(c.id)})</option>
+        <SearchAndFilters query={query} setQuery={setQuery} label="Search topics in French, Arabic or English" active={active}>
+          <FilterGroup legend="Show" ar="عرض" note={<a href="#/about">How priority is decided</a>}>
+            {filters.map((f) => (
+              <Choice key={f.id} name="ecrit-filter" checked={filter === f.id} onChange={() => setFilter(f.id)} count={f.count} sub={f.sub}>{f.icon}{f.label}</Choice>
             ))}
-          </select>
-          <ChevronDown size={18} aria-hidden="true" />
-        </label>
-        <div className="chip-row cats" role="group" aria-label="Categories">
-          <button className="chip small" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>Toutes</button>
-          {data.categories.map((c) => (
-            <button key={c.id} className="chip small" aria-pressed={category === c.id} onClick={() => setCategory(c.id)} title={`${c.en} · ${c.ar}`}>
-              {c.fr}
-            </button>
-          ))}
-        </div>
+          </FilterGroup>
+          <FilterGroup legend="Category" ar="الفئة">
+            <Choice name="ecrit-cat" lang="fr" checked={category === 'all'} onChange={() => setCategory('all')} count={topics.length}>Toutes les catégories</Choice>
+            {data.categories.map((c) => (
+              <Choice key={c.id} name="ecrit-cat" lang="fr" checked={category === c.id} onChange={() => setCategory(c.id)} count={counts.get(c.id)}>{c.fr}</Choice>
+            ))}
+          </FilterGroup>
+        </SearchAndFilters>
       </div>
 
       <p className="result-count" aria-live="polite">

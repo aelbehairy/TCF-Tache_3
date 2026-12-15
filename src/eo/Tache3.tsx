@@ -1,11 +1,12 @@
 // Oral Tâche 3: opinion subjects, each with three advantages, three disadvantages and a concrete example,
 // in French with an Arabic translation. Imported from the user's spreadsheet by scripts/import-eo3.mjs.
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, Circle, FileText, Lightbulb, Mic, Search, ThumbsDown, ThumbsUp, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, Circle, FileText, Lightbulb, Mic, ThumbsDown, ThumbsUp } from 'lucide-react'
 import raw from '../data/eo-tache3.json'
 import { eo3Href, normalize, searchIndex } from '../lib'
 import { CopyButton, CountdownTimer, Translations, type PrefsApi } from '../shared'
 import { PrintButton, PrintLine } from '../print'
+import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from '../filters'
 import type { EoT3Subject, EoTache3Data } from '../types'
 
 const data = raw as unknown as EoTache3Data
@@ -63,12 +64,13 @@ function Overview({ api, query, setQuery, filter, setFilter }: {
     return query.trim() ? list : list.sort((a, b) => a.number - b.number)
   }, [query, filter, prefs.eo3Bookmarks, prefs.eo3Studied])
   const studied = prefs.eo3Studied.length
-  const filters: { id: ListFilter; label: string }[] = [
-    { id: 'all', label: 'All' },
-    { id: 'bookmarked', label: `Bookmarked (${prefs.eo3Bookmarks.length})` },
-    { id: 'todo', label: 'Not studied' },
-    { id: 'studied', label: `Studied (${studied})` },
+  const filters: { id: ListFilter; label: string; count: number }[] = [
+    { id: 'all', label: 'All subjects', count: subjects.length },
+    { id: 'bookmarked', label: 'Bookmarked', count: prefs.eo3Bookmarks.length },
+    { id: 'todo', label: 'Not studied', count: subjects.length - studied },
+    { id: 'studied', label: 'Studied', count: studied },
   ]
+  const active: ActiveFilter[] = filter !== 'all' ? [{ key: 'filter', label: filters.find((f) => f.id === filter)!.label, clear: () => setFilter('all') }] : []
 
   return (
     <div className="wrap">
@@ -86,15 +88,11 @@ function Overview({ api, query, setQuery, filter, setFilter }: {
       </section>
 
       <div className="toolbar">
-        <label className="search">
-          <Search size={18} aria-hidden="true" />
-          <span className="sr-only">Search subjects in French or Arabic</span>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher · ابحث · Search" autoComplete="off" spellCheck={false} />
-          {query && <button className="icon-btn" onClick={() => setQuery('')} aria-label="Clear search"><X size={16} /></button>}
-        </label>
-        <div className="chip-row" role="group" aria-label="Filters">
-          {filters.map((f) => <button key={f.id} className="chip" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>{f.label}</button>)}
-        </div>
+        <SearchAndFilters query={query} setQuery={setQuery} label="Search subjects in French or Arabic" active={active}>
+          <FilterGroup legend="Show" ar="عرض">
+            {filters.map((f) => <Choice key={f.id} name="eo3-filter" checked={filter === f.id} onChange={() => setFilter(f.id)} count={f.count}>{f.label}</Choice>)}
+          </FilterGroup>
+        </SearchAndFilters>
       </div>
 
       <p className="result-count" aria-live="polite">

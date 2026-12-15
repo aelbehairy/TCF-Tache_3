@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "Test d’admission – Préparation TCF Canada",
+    "titleAr": "حل الاختبار وشرح الإجابات بالعربي",
+    "intro": "٤٦ سؤالًا موزعة على ٦ أقسام، بإجمالي ١٠٠ نقطة.",
+    "source": {
+      "work": "TCF Canada Test Corrige",
+      "note": "Word document provided by the user: an admission test with the corrected answers and explanations in Arabic."
+    }
+  },
+  "parts": [
+    {
+      "id": "grammaire",
+      "number": 1,
+      "title": {
+        "fr": "Grammaire fondamentale",
+        "ar": "القواعد الأساسية"
+      },
+      "points": 20,
+      "groups": [
+        {
+          "questions": [
+            {
+              "id": "prep-1-01",
+              "n": 1,
+              "question": "Je travaille dans cette entreprise ______ trois ans.",
+              "answer": "Je travaille dans cette entreprise depuis trois ans.",
+              "explanation": "بنستخدم depuis مع مدة بدأت في الماضي ولسه مستمرة، عشان كده الفعل في المضارع.",
+              "mark": [
+                35,
+                41
+              ]
+            },
+            {
+              "id": "prep-1-02",
+              "n": 2,
+              "question": "Elle a décidé ______ poursuivre ses études au Canada.",
+              "answer": "Elle a décidé de poursuivre ses études au Canada.",
+              "explanation": "التركيب هو décider de وبعده الفعل في المصدر.",
+              "mark": [
+                14,
+                16
+              ]
+            },
+            {
+              "id": "prep-1-03",
+              "n": 3,
+              "question": "Nous avons besoin ______ plus de temps.",
+              "answer": "Nous avons besoin de plus de temps.",
+              "explanation": "التركيب avoir besoin de معناه يحتاج إلى. أما plus de temps فمعناها وقت أكتر.",
+              "mark": [
+                18,
+                20
+              ]
+            },
+            {
+              "id": "prep-1-04",
+              "n": 4,
+              "question": "Il s’intéresse ______ nouvelles technologies.",
+              "answer": "Il s’intéresse aux nouvelles technologies.",
+              "explanation": "الفعل s’intéresser بيتبعه à. وبما إن الاسم جمع ومعاه les، بنكتب aux بدل à les.",
+              "mark": [
+                15,
+                18
+              ]
+            },
+            {
+              "id": "prep-1-05",
+              "n": 5,
+              "question": "C’est une décision ______ je suis très fier.",
+              "answer": "C’est une décision dont je suis très fier.",
+              "explanation": "الأصل Je suis fier de cette décision. كلمة dont بتحل محل de cette décision.",
+              "mark": [
+                19,
+                23
+              ]
+            },
+            {
+              "id": "prep-1-06",
+              "n": 6,
+              "question": "Elle est partie ______ prévenir ses collègues.",
+              "answer": "Elle est partie sans prévenir ses collègues.",
+              "explanation": "التركيب sans وبعده فعل في المصدر معناه «من غير ما».",
+              "mark": [
+                16,
+                20
+              ]
+            },
+            {
+              "id": "prep-1-07",
+              "n": 7,
+              "question": "Il y a beaucoup ______ personnes dans cette salle.",
+              "answer": "Il y a beaucoup de personnes dans cette salle.",
+              "explanation": "لما نحدد الكمية باسم، التركيب هو beaucoup de وبعده الاسم.",
+              "mark": [
+                16,
+                18
+              ]
+            },
+            {
+              "id": "prep-1-08",
+              "n": 8,
+              "question": "C’est un sujet ______ on parle souvent.",
+              "answer": "C’est un sujet dont on parle souvent.",
+              "explanation": "الأصل On parle souvent de ce sujet، فاستخدمنا dont مع parler de.",
+              "mark": [
+                15,
+                19
+              ]
+            },
+            {
+              "id": "prep-1-09",
+              "n": 9,
+              "question": "J’ai rencontré une personne ______ les conseils m’ont beaucoup aidé.",
+              "answer": "J’ai rencontré une personne dont les conseils m’ont beaucoup aidé.",
+              "explanation": "كلمة dont هنا بتربط النصائح بصاحبتها. الأصل les conseils de cette personne.",
+              "mark": [
+                28,
+                32
+              ]
+            },
+            {
+              "id": "prep-1-10",
+              "n": 10,
+              "question": "Je n’ai pas ______ difficultés particulières.",
+              "answer": "Je n’ai pas de difficultés particulières.",
+              "explanation": "في الإثبات بنقول des difficultés. بعد النفي بـ pas في الجملة دي، des بتتحول إلى de.",
+              "mark": [
+                12,
+                14
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conjugaison",
+      "number": 2,
+      "title": {
+        "fr": "Conjugaison et temps verbaux",
+        "ar": "تصريف الأفعال والأزمنة"
+      },
+      "points": 20,
+      "groups": [
+        {
+          "questions": [
+            {
+              "id": "prep-2-01",
+              "n": 1,
+              "question": "Hier, pendant que je (préparer) ______ le dîner, mon téléphone a sonné.",
+              "answer": "Hier, pendant que je préparais le dîner, mon téléphone a sonné.",
+              "explanation": "الـ imparfait بيوصف حدث كان مستمر، وهو تحضير العشاء. أما رنّة التليفون فحدث محدد في الـ passé composé.",
+              "mark": [
+                21,
+                30
+              ]
+            },
+            {
+              "id": "prep-2-02",
+              "n": 2,
+              "question": "Si j’avais plus de temps, je (suivre) ______ une formation supplémentaire.",
+              "answer": "Si j’avais plus de temps, je suivrais une formation supplémentaire.",
+              "explanation": "مع الافتراض في الحاضر، بنستخدم imparfait بعد si وconditionnel présent في النتيجة.",
+              "mark": [
+                29,
+                37
+              ]
+            },
+            {
+              "id": "prep-2-03",
+              "n": 3,
+              "question": "Quand j’étais petit, je (passer) ______ mes vacances chez mes grands-parents.",
+              "answer": "Quand j’étais petit, je passais mes vacances chez mes grands-parents.",
+              "explanation": "قضاء الإجازات عند الجد والجدة كان عادة متكررة في الطفولة، عشان كده بنستخدم imparfait.",
+              "mark": [
+                24,
+                31
+              ]
+            },
+            {
+              "id": "prep-2-04",
+              "n": 4,
+              "question": "Il faut que les étudiants (être) ______ capables de s’exprimer clairement.",
+              "answer": "Il faut que les étudiants soient capables de s’exprimer clairement.",
+              "explanation": "بعد il faut que نستخدم subjonctif. تصريف être مع ils هو soient.",
+              "mark": [
+                26,
+                32
+              ]
+            },
+            {
+              "id": "prep-2-05",
+              "n": 5,
+              "question": "Si j’avais su que le cours était annulé, je ne (venir) ______ pas.",
+              "answer": "Si j’avais su que le cours était annulé, je ne serais pas venu.",
+              "explanation": "ده افتراض عن الماضي. بعد si جاء plus-que-parfait، وفي النتيجة استخدمنا conditionnel passé. فعل venir بياخد être، والنفي ne … pas بيحيط بـ serais. لو المتكلمة مؤنث نكتب venue. الجملة الكاملة بتوضح مكان pas لأن صياغة الفراغ في الاختبار مربكة هنا.",
+              "mark": [
+                47,
+                62
+              ]
+            },
+            {
+              "id": "prep-2-06",
+              "n": 6,
+              "question": "Avant de déménager à Paris en 2020, elle (travailler) ______ pendant cinq ans à Lyon.",
+              "answer": "Avant de déménager à Paris en 2020, elle avait travaillé pendant cinq ans à Lyon.",
+              "explanation": "الـ plus-que-parfait بيبين إن فترة الشغل سبقت الانتقال. والـ passé composé ممكن كمان في سرد عادي لأن avant de بتوضح ترتيب الحدثين.",
+              "mark": [
+                41,
+                56
+              ]
+            },
+            {
+              "id": "prep-2-07",
+              "n": 7,
+              "question": "Je souhaite que mon fils (réussir) ______ ses examens.",
+              "answer": "Je souhaite que mon fils réussisse ses examens.",
+              "explanation": "بعد souhaiter que نستخدم subjonctif للتعبير عن التمني. تصريف réussir مع mon fils هو réussisse.",
+              "mark": [
+                25,
+                34
+              ]
+            },
+            {
+              "id": "prep-2-08",
+              "n": 8,
+              "question": "Dès que j’aurai terminé mon travail, je (sortir) ______.",
+              "answer": "Dès que j’aurai terminé mon travail, je sortirai.",
+              "explanation": "انتهاء الشغل يحصل أولًا، فبنستخدم futur antérieur. الخروج يحصل بعده، فبنستخدم futur simple.",
+              "mark": [
+                40,
+                48
+              ]
+            },
+            {
+              "id": "prep-2-09",
+              "n": 9,
+              "question": "Si les transports publics étaient gratuits, davantage de personnes les (utiliser) ______.",
+              "answer": "Si les transports publics étaient gratuits, davantage de personnes les utiliseraient.",
+              "explanation": "ده افتراض في الحاضر، فنستخدم imparfait بعد si وconditionnel présent في النتيجة. الفاعل جمع، عشان كده النهاية -aient.",
+              "mark": [
+                71,
+                84
+              ]
+            },
+            {
+              "id": "prep-2-10",
+              "n": 10,
+              "question": "Hier, nous (prendre) ______ le train pour aller à Montréal.",
+              "answer": "Hier, nous avons pris le train pour aller à Montréal.",
+              "explanation": "حدث محدد حصل امبارح، فبنستخدم passé composé. فعل prendre بياخد avoir واسم المفعول pris.",
+              "mark": [
+                11,
+                21
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "number": 3,
+      "title": {
+        "fr": "Construction des questions",
+        "ar": "تكوين الأسئلة"
+      },
+      "points": 15,
+      "groups": [
+        {
+          "questions": [
+            {
+              "id": "prep-3-01",
+              "n": 1,
+              "question": "Vous voulez connaître le prix mensuel d’un abonnement.",
+              "answer": "Combien coûte l’abonnement par mois ?",
+              "explanation": "«الاشتراك بكام في الشهر؟» بنستخدم combien للسعر وpar mois لتحديد إن السعر شهري."
+            },
+            {
+              "id": "prep-3-02",
+              "n": 2,
+              "question": "Vous voulez savoir si une activité est accessible aux débutants.",
+              "answer": "Est-ce que cette activité est accessible aux débutants ?",
+              "explanation": "«هل النشاط مناسب للمبتدئين؟» صيغة Est-ce que مناسبة لسؤال إجابته نعم أو لا."
+            },
+            {
+              "id": "prep-3-03",
+              "n": 3,
+              "question": "Vous souhaitez connaître les documents nécessaires pour une inscription.",
+              "answer": "Quels documents dois-je fournir pour m’inscrire ?",
+              "explanation": "«إيه المستندات اللي لازم أقدمها للتسجيل؟» اخترنا quels لأنها بتطابق documents في المذكر الجمع."
+            },
+            {
+              "id": "prep-3-04",
+              "n": 4,
+              "question": "Vous voulez savoir depuis combien de temps une personne exerce son métier.",
+              "answer": "Depuis combien de temps exercez-vous ce métier ?",
+              "explanation": "«بقالك قد إيه بتشتغل في المهنة دي؟» الصيغة بتسأل عن مدة مستمرة، عشان كده الفعل في المضارع."
+            },
+            {
+              "id": "prep-3-05",
+              "n": 5,
+              "question": "Vous souhaitez connaître les conditions d’annulation d’une réservation.",
+              "answer": "Quelles sont les conditions d’annulation de la réservation ?",
+              "explanation": "«إيه شروط إلغاء الحجز؟» اخترنا quelles لأنها بتطابق conditions في المؤنث الجمع."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocabulaire",
+      "number": 4,
+      "title": {
+        "fr": "Vocabulaire et connecteurs logiques",
+        "ar": "المفردات وأدوات الربط"
+      },
+      "points": 15,
+      "groups": [
+        {
+          "title": "A. Connecteurs logiques",
+          "questions": [
+            {
+              "id": "prep-4-01",
+              "n": 1,
+              "question": "Les transports publics sont économiques. ______, ils permettent de réduire la pollution. (Addition)",
+              "answer": "Les transports publics sont économiques. De plus, ils permettent de réduire la pollution.",
+              "explanation": "De plus بتضيف ميزة تانية للمواصلات العامة بعد التوفير.",
+              "mark": [
+                41,
+                48
+              ]
+            },
+            {
+              "id": "prep-4-02",
+              "n": 2,
+              "question": "Le télétravail offre de la flexibilité. ______, il peut provoquer un sentiment d’isolement. (Opposition)",
+              "answer": "Le télétravail offre de la flexibilité. Cependant, il peut provoquer un sentiment d’isolement.",
+              "explanation": "Cependant معناها «ومع ذلك»، وبتربط بين ميزة المرونة وعيب العزلة.",
+              "mark": [
+                40,
+                49
+              ]
+            },
+            {
+              "id": "prep-4-03",
+              "n": 3,
+              "question": "Il n’a pas réussi son examen ______ il n’avait pas suffisamment révisé. (Cause)",
+              "answer": "Il n’a pas réussi son examen parce qu’il n’avait pas suffisamment révisé.",
+              "explanation": "Parce que بتوضح السبب. قبل il بنكتب parce qu’il.",
+              "mark": [
+                29,
+                40
+              ]
+            },
+            {
+              "id": "prep-4-04",
+              "n": 4,
+              "question": "Le coût de la vie a augmenté. ______, certaines familles ont réduit leurs dépenses. (Conséquence)",
+              "answer": "Le coût de la vie a augmenté. Par conséquent, certaines familles ont réduit leurs dépenses.",
+              "explanation": "Par conséquent معناها «ونتيجة لذلك». تقليل المصروفات نتيجة ارتفاع تكلفة المعيشة.",
+              "mark": [
+                30,
+                44
+              ]
+            },
+            {
+              "id": "prep-4-05",
+              "n": 5,
+              "question": "______ les cours en ligne soient pratiques, ils ne conviennent pas à tous les étudiants. (Concession)",
+              "answer": "Bien que les cours en ligne soient pratiques, ils ne conviennent pas à tous les étudiants.",
+              "explanation": "Bien que معناها «رغم أن» وبعدها subjonctif، عشان كده كتبنا soient.",
+              "mark": [
+                0,
+                8
+              ]
+            }
+          ]
+        },
+        {
+          "title": "B. Reformulation",
+          "questions": [
+            {
+              "id": "prep-4-06",
+              "n": 6,
+              "question": "Remplacez « très bien » par une expression plus précise : Cette formation est très bien pour les étudiants.",
+              "answer": "Cette formation est bénéfique pour les étudiants.",
+              "explanation": "Bénéfique معناها «مفيدة»، وبتبيّن فائدة التدريب للطلاب.",
+              "mark": [
+                20,
+                29
+              ]
+            },
+            {
+              "id": "prep-4-07",
+              "n": 7,
+              "question": "Remplacez « faire des choses » par une expression plus précise : Le gouvernement doit faire des choses pour protéger l’environnement.",
+              "answer": "Le gouvernement doit prendre des mesures concrètes pour protéger l’environnement.",
+              "explanation": "Prendre des mesures concrètes معناها «يتخذ إجراءات ملموسة»، وبتحدد نوع العمل المطلوب من الحكومة.",
+              "mark": [
+                21,
+                50
+              ]
+            },
+            {
+              "id": "prep-4-08",
+              "n": 8,
+              "question": "Remplacez « donné beaucoup de choses » par une expression plus précise : Cette expérience m’a donné beaucoup de choses.",
+              "answer": "Cette expérience m’a permis d’acquérir de nouvelles compétences.",
+              "explanation": "Acquérir de nouvelles compétences معناها «اكتساب مهارات جديدة»، ودي استفادة محددة من التجربة.",
+              "mark": [
+                21,
+                63
+              ]
+            },
+            {
+              "id": "prep-4-09",
+              "n": 9,
+              "question": "Remplacez « se sentir mieux » par une expression plus précise : Le sport permet de se sentir mieux.",
+              "answer": "Le sport permet d’améliorer son bien-être physique et mental.",
+              "explanation": "الصياغة بتحدد جانبين من التحسن، الصحة الجسدية والنفسية.",
+              "mark": [
+                16,
+                60
+              ]
+            },
+            {
+              "id": "prep-4-10",
+              "n": 10,
+              "question": "Remplacez « changé beaucoup de choses » par une expression plus précise : Les nouvelles technologies ont changé beaucoup de choses dans notre vie.",
+              "answer": "Les nouvelles technologies ont transformé notre manière de travailler et de communiquer.",
+              "explanation": "الصياغة بتحدد أثر التكنولوجيا على طريقة الشغل والتواصل.",
+              "mark": [
+                31,
+                87
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "erreurs",
+      "number": 5,
+      "title": {
+        "fr": "Correction des erreurs",
+        "ar": "تصحيح الأخطاء"
+      },
+      "points": 15,
+      "groups": [
+        {
+          "questions": [
+            {
+              "id": "prep-5-01",
+              "n": 1,
+              "question": "Corrigez : Je suis intéressé de participer à cette formation.",
+              "answer": "Je suis intéressé par cette formation et j’aimerais y participer.",
+              "explanation": "بنقول être intéressé par. والضمير y هنا بيمثل à cette formation لأن التركيب participer à.",
+              "mark": [
+                18,
+                64
+              ]
+            },
+            {
+              "id": "prep-5-02",
+              "n": 2,
+              "question": "Corrigez : Il y a beaucoup des avantages dans le travail à distance.",
+              "answer": "Il y a beaucoup d’avantages dans le travail à distance.",
+              "explanation": "بنستخدم beaucoup de. وقبل avantages، بنكتب d’avantages.",
+              "mark": [
+                16,
+                27
+              ]
+            },
+            {
+              "id": "prep-5-03",
+              "n": 3,
+              "question": "Corrigez : Les personnes qui travaille à domicile peut gagner du temps.",
+              "answer": "Les personnes qui travaillent à domicile peuvent gagner du temps.",
+              "explanation": "Qui بترجع لـ les personnes الجمع، فكتبنا travaillent. وكمان الفعل الرئيسي مع نفس الفاعل في الجمع، peuvent.",
+              "mark": [
+                18,
+                48
+              ]
+            },
+            {
+              "id": "prep-5-04",
+              "n": 4,
+              "question": "Corrigez : Je suis d’accord avec cette idée parce qu’elle permet aux gens de faire une meilleure vie.",
+              "answer": "Je suis d’accord avec cette idée parce qu’elle permet aux gens d’avoir une meilleure qualité de vie.",
+              "explanation": "التعبير الطبيعي هو avoir une meilleure qualité de vie. وتركيب permettre à quelqu’un de محفوظ في الجملة.",
+              "mark": [
+                63,
+                95
+              ]
+            },
+            {
+              "id": "prep-5-05",
+              "n": 5,
+              "question": "Corrigez : À mon avis, les enfants doivent de pratiquer le sport.",
+              "answer": "À mon avis, les enfants doivent pratiquer le sport.",
+              "explanation": "بعد devoir بنضع الفعل في المصدر مباشرةً، doivent pratiquer."
+            },
+            {
+              "id": "prep-5-06",
+              "n": 6,
+              "question": "Corrigez : Si j’aurai l’occasion, je vais voyager au Canada.",
+              "answer": "Si j’ai l’occasion, je voyagerai au Canada.",
+              "explanation": "في الشرط الممكن مستقبلًا نستخدم présent بعد si. النتيجة ممكن تيجي في futur simple زي je voyagerai أو futur proche زي je vais voyager.",
+              "mark": [
+                3,
+                32
+              ]
+            },
+            {
+              "id": "prep-5-07",
+              "n": 7,
+              "question": "Corrigez : Cette expérience m’a permis d’améliorer mon niveau et apprendre beaucoup des choses.",
+              "answer": "Cette expérience m’a permis d’améliorer mon niveau et d’apprendre beaucoup de choses.",
+              "explanation": "بنكرر de مع المصدرين بعد permettre. وبعد beaucoup نكتب de choses.",
+              "mark": [
+                54,
+                77
+              ]
+            },
+            {
+              "id": "prep-5-08",
+              "n": 8,
+              "question": "Corrigez : Je pense que les réseaux sociaux sont une bonne moyen pour communiquer.",
+              "answer": "Je pense que les réseaux sociaux sont un bon moyen de communiquer.",
+              "explanation": "كلمة moyen مذكر، فنكتب un bon moyen. والتركيب المعتاد moyen de وبعده فعل في المصدر.",
+              "mark": [
+                38,
+                53
+              ]
+            },
+            {
+              "id": "prep-5-09",
+              "n": 9,
+              "question": "Corrigez : Il faut que chacun fait attention à sa consommation.",
+              "answer": "Il faut que chacun fasse attention à sa consommation.",
+              "explanation": "بعد il faut que بنستخدم subjonctif. تصريف faire مع chacun المفرد هو fasse.",
+              "mark": [
+                19,
+                24
+              ]
+            },
+            {
+              "id": "prep-5-10",
+              "n": 10,
+              "question": "Corrigez : Malgré que cette solution est intéressante, elle reste coûteuse.",
+              "answer": "Bien que cette solution soit intéressante, elle reste coûteuse.",
+              "explanation": "بعد bien que بنستخدم subjonctif، فكتبنا soit. ممكن كمان نستخدم malgré مع اسم، زي Malgré l’intérêt de cette solution.",
+              "mark": [
+                0,
+                28
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ecrit",
+      "number": 6,
+      "title": {
+        "fr": "Production écrite",
+        "ar": "التعبير الكتابي"
+      },
+      "points": 15,
+      "groups": [
+        {
+          "questions": [
+            {
+              "id": "prep-6-01",
+              "n": 1,
+              "question": "Vous allez bientôt fêter votre anniversaire. Vous souhaitez inviter un(e) ami(e) à cette occasion. Écrivez-lui un message pour l’inviter. Précisez la date, l’heure et le lieu de la fête, expliquez ce que vous avez prévu et demandez-lui de confirmer sa présence. (60 à 90 mots)",
+              "answer": "Salut Karim,\nJe fête mon anniversaire le samedi 22 août à 19 h chez moi, à Djeddah, et j’aimerais beaucoup que tu viennes. J’ai prévu un dîner avec quelques amis. Ensuite, on jouera à des jeux de société et on partagera le gâteau. Si tu peux venir, pourrais-tu me le confirmer avant jeudi pour que je puisse prévoir assez de places à table ?\nÀ bientôt,\nAhmed",
+              "explanation": "الرسالة فيها التاريخ والساعة والمكان، وبرنامج الحفلة، وطلب تأكيد الحضور قبل الخميس. أسلوب Salut وtu مناسب لصديق. استخدمنا subjonctif بعد j’aimerais que وpour que. طول الرسالة حوالي 70 كلمة، ضمن المطلوب من 60 إلى 90 كلمة."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 // B2–C2 question banks for reading and listening: every question with its options, the correct answer
 // marked, key words highlighted, and a practice mode that hides all answers until you pick one.
 import { useEffect, useMemo, useState } from 'react'
-import { Check, Eye, EyeOff, Repeat, RotateCcw, Search, X } from 'lucide-react'
+import { Check, Eye, EyeOff, Repeat, RotateCcw, X } from 'lucide-react'
+import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from '../filters'
 import { normalize } from '../lib'
 import { LevelBadge } from '../shared'
 import type { QcmData, QcmQuestion } from '../types'
@@ -72,6 +73,10 @@ export default function Qcm({ skill, data }: { skill: Skill; data: QcmData }) {
 
   const answered = results.filter((q) => picks[q.id] !== undefined)
   const right = answered.filter((q) => picks[q.id] === q.answer).length
+  const active: ActiveFilter[] = [
+    ...(level !== 'all' ? [{ key: 'level', label: `Level ${level}`, clear: () => setLevel('all') }] : []),
+    ...(repeated ? [{ key: 'rep', label: 'Repeated 2+ times', clear: () => setRepeated(false) }] : []),
+  ]
   const repeatedCount = sorted.filter((q) => (level === 'all' || q.level === level) && q.tests.length > 1).length
 
   return (
@@ -86,21 +91,17 @@ export default function Qcm({ skill, data }: { skill: Skill; data: QcmData }) {
       </section>
 
       <div className="toolbar">
-        <label className="search">
-          <Search size={18} aria-hidden="true" />
-          <span className="sr-only">Search the questions</span>
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher · ابحث · Search" autoComplete="off" spellCheck={false} />
-          {query && <button className="icon-btn" onClick={() => setQuery('')} aria-label="Clear search"><X size={16} /></button>}
-        </label>
-        <div className="chip-row" role="group" aria-label="Level">
-          <button className="chip small" aria-pressed={level === 'all'} onClick={() => setLevel('all')}>All ({sorted.length})</button>
-          {LEVELS.map((l) => (
-            <button key={l} className="chip small" aria-pressed={level === l} onClick={() => setLevel(l)}>{l} ({data.meta.levels[l]})</button>
-          ))}
-          <button className="chip small" aria-pressed={repeated} onClick={() => setRepeated(!repeated)}>
-            <Repeat size={14} aria-hidden="true" /> Repeated 2+ times ({repeatedCount})
-          </button>
-        </div>
+        <SearchAndFilters query={query} setQuery={setQuery} label="Search the questions" active={active}>
+          <FilterGroup legend="Level" ar="المستوى">
+            <Choice name={`${skill}-level`} checked={level === 'all'} onChange={() => setLevel('all')} count={sorted.length}>All levels</Choice>
+            {LEVELS.map((l) => (
+              <Choice key={l} name={`${skill}-level`} checked={level === l} onChange={() => setLevel(l)} count={data.meta.levels[l]}>{l}</Choice>
+            ))}
+          </FilterGroup>
+          <FilterGroup legend="Show" ar="عرض">
+            <Choice type="checkbox" checked={repeated} onChange={() => setRepeated(!repeated)} count={repeatedCount}><Repeat size={15} aria-hidden="true" /> Repeated 2+ times only</Choice>
+          </FilterGroup>
+        </SearchAndFilters>
         <div className="chip-row qcm-mode" role="group" aria-label="Answers">
           {practice ? (
             <>

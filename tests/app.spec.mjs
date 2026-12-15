@@ -48,16 +48,98 @@ const saved = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k))
 const relatedQs = (s) => qs.questions.filter((q) => q.category === (s.relatedQuestions ?? t2.categories.find((c) => c.id === s.category).relatedQuestions))
 const easyFirst = (v) => [...v.questions.filter((q) => q.easy), ...v.questions.filter((q) => !q.easy)]
 const dir = (loc) => loc.evaluate((el) => getComputedStyle(el).direction)
+const starts = (s) => new RegExp('^' + s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'))
+/** Opens the Filter panel, picks the choice whose label starts with `name`, and closes the panel. */
+async function filterBy(page, name, role = 'radio') {
+  const button = page.getByRole('button', { name: /^Filter/ })
+  if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click()
+  await page.getByRole('group', { name: 'Filters' }).getByRole(role, { name: typeof name === 'string' ? starts(name) : name }).click()
+  await page.keyboard.press('Escape')
+}
 
-test('navigation reaches all seven sections and the tab shows where you are', async ({ page, go }) => {
+test('navigation reaches all eight sections and the tab shows where you are', async ({ page, go }) => {
   await go()
-  for (const [name, h1] of [['Oral T2 — Sujets', /35 sujets/], ['Oral T2 — Questions', /Questions pass-partout/], ['Oral T3 — Sujets', /Tâche 3 : 45 sujets/], ['Oral T3 — Outils', /outils/], ['Lecture — Compréhension écrite', /écrite/], ['Écoute — Compréhension orale', /orale/], ['Écrit T3', /78 sujets/]]) {
+  for (const [name, h1] of [['Oral T2 — Sujets', /35 sujets/], ['Oral T2 — Questions', /Questions pass-partout/], ['Oral T3 — Sujets', /Tâche 3 : 45 sujets/], ['Oral T3 — Outils', /outils/], ['Lecture — Compréhension écrite', /écrite/], ['Écoute — Compréhension orale', /orale/], ['Préparation TCF', /test corrigé/], ['Écrit T3', /78 sujets/]]) {
     const tab = page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name, exact: true })
     await tab.click()
     await expect(page.locator('h1')).toHaveText(h1)
     await expect(tab).toHaveAttribute('aria-current', 'page')
   }
-  await expect(page.locator('.section-card')).toHaveCount(7)
+  await expect(page.locator('.section-card')).toHaveCount(8)
+})
+
+test('Préparation TCF: corrected test by part, highlighted answers, practice, progress and printing', async ({ page, go }) => {
+  const prep = load('prep')
+  const all = prep.parts.flatMap((p) => p.groups.flatMap((g) => g.questions))
+  await page.addInitScript(() => { window.print = () => {} })
+  await go('#/exam-prep')
+  await expect(page.locator('.prep-card')).toHaveCount(all.length)
+  await expect(page.locator('.prep-part')).toHaveCount(6)
+  const first = page.locator('#prep-1-01')
+  await expect(first.locator('.blank')).toHaveCount(1)
+  await expect(first.locator('.prep-answer mark')).toHaveText('depuis')
+  await expect(first.locator('.prep-expl')).toContainText(all[0].explanation)
+  // Arabic translation of the answer, and of the instruction where there is one; it can be hidden.
+  const ar = load('prep-ar')
+  await expect(first.locator('.prep-tr')).toHaveText(ar['prep-1-01'].a)
+  await expect(page.locator('#prep-3-01 .prep-tr').first()).toHaveText(ar['prep-3-01'].q)
+  // The choices sit behind one Filter button; each active one shows as a removable chip.
+  const filterBtn = page.getByRole('button', { name: /^Filter/ })
+  const panel = page.getByRole('group', { name: 'Filters' })
+  await filterBtn.click()
+  await expect(filterBtn).toHaveAttribute('aria-expanded', 'true')
+  await panel.getByRole('checkbox', { name: /الترجمة/ }).click()
+  await expect(page.locator('.prep-tr')).toHaveCount(0)
+  await expect(filterBtn).toContainText('1')
+  await page.keyboard.press('Escape')
+  await expect(panel).toHaveCount(0)
+  await page.getByRole('button', { name: 'Remove filter: Translation hidden' }).click()
+  await expect(page.locator('.prep-tr')).toHaveCount(all.length + 6)
+  await first.getByRole('button', { name: /Copy the answer/ }).click()
+  expect(await copied(page)).toBe(all[0].answer)
+  // Arabic explanations can be hidden.
+  await filterBtn.click()
+  await panel.getByRole('checkbox', { name: /الشرح بالعربي/ }).click()
+  await expect(page.locator('.prep-expl')).toHaveCount(0)
+  await panel.getByRole('checkbox', { name: /الشرح بالعربي/ }).click()
+  // One part: it has its own address.
+  await panel.getByRole('radio', { name: /Conjugaison/ }).click()
+  await expect(page).toHaveURL(/exam-prep\/conjugaison$/)
+  await expect(page.locator('.prep-card')).toHaveCount(10)
+  await page.getByRole('button', { name: 'Done' }).click()
+  await expect(page.getByRole('button', { name: /Remove filter: 2\. Conjugaison/ })).toBeVisible()
+  // Practice: answers hidden until shown one by one.
+  await page.getByRole('button', { name: /Hide all answers/ }).click()
+  await expect(page.locator('.prep-answer')).toHaveCount(0)
+  const q5 = page.locator('#prep-2-05')
+  await q5.getByRole('button', { name: /Show the answer/ }).click()
+  await expect(q5.locator('.prep-answer')).toContainText('je ne serais pas venu')
+  await expect(page.locator('.qcm-score')).toHaveText('1 of 10 checked')
+  // Progress is saved and counted on the home page.
+  await q5.getByRole('button', { name: 'I got it right' }).click()
+  await expect(q5.getByRole('button', { name: 'Answered right' })).toHaveAttribute('aria-pressed', 'true')
+  expect((await saved(page)).prepKnown).toEqual(['prep-2-05'])
+  await filterBtn.click()
+  await panel.getByRole('radio', { name: 'To review (45)' }).click()
+  await expect(page.locator('.prep-card')).toHaveCount(9)
+  await panel.getByRole('radio', { name: 'Answered right (1)' }).click()
+  await expect(page.locator('.prep-card')).toHaveCount(1)
+  await page.locator('h1').click() // a click outside closes the panel
+  await expect(panel).toHaveCount(0)
+  await page.getByRole('button', { name: 'Clear all' }).click()
+  await expect(page).toHaveURL(/exam-prep$/)
+  await expect(page.locator('.prep-card')).toHaveCount(all.length)
+  await page.getByRole('searchbox').fill('zzzz')
+  await expect(page.locator('.empty')).toBeVisible()
+  await go('#/')
+  await expect(page.locator('.sec-exam-prep')).toContainText('1 / 46 answered right')
+  // Printing: with answers, or the blank test.
+  await go('#/exam-prep/ecrit')
+  await page.getByRole('button', { name: 'Print with answers' }).click()
+  await expect(page.locator('.print-sheet')).toContainText('Salut Karim')
+  await page.getByRole('button', { name: 'Print the test only' }).click()
+  await expect(page.locator('.print-sheet')).not.toContainText('Salut Karim')
+  await expect(page.locator('.print-sheet .ps-lines.tall')).toHaveCount(1)
 })
 
 test('Oral T3 subjects: list, search, page with advantages, disadvantages and example, progress', async ({ page, go }) => {
@@ -119,7 +201,7 @@ test('print: all, filtered or one, with the chosen languages', async ({ page, go
     // Any action removes the sheet; without Arabic nothing Arabic is printed.
     await ar.click()
     await expect(items).toHaveCount(0)
-    await page.getByRole('button', { name: 'Priority' }).first().click()
+    await filterBy(page, 'Priority')
     await page.getByRole('button', { name: some }).click()
     await expect(items).toHaveCount(list.filter((s) => s.priority).length)
     await expect(page.locator('.print-sheet [lang=ar]')).toHaveCount(0)
@@ -264,13 +346,14 @@ test('subjects: category filter, priority filter and search in three languages',
   const badges = await cards.evaluateAll((els) => els.map((e) => (e.querySelector('.badge-reported') ? 0 : e.querySelector('.badge-recommended') ? 1 : 2)))
   expect(badges).toEqual([...badges].sort())
   for (const c of t2.categories) {
-    await page.locator('.chip-row.cats').getByRole('button', { name: c.fr, exact: true }).click()
+    await filterBy(page, c.fr)
     await expect(cards).toHaveCount(t2.subjects.filter((s) => s.category === c.id || s.alsoIn.includes(c.id)).length)
   }
   await page.getByRole('button', { name: 'Reset' }).click()
-  await page.getByRole('button', { name: 'Priority subjects' }).click()
+  await filterBy(page, 'Priority subjects')
   await expect(cards).toHaveCount(t2.subjects.filter((s) => s.priority).length)
-  await page.getByRole('button', { name: 'Frequently reported' }).click()
+  await expect(page.getByRole('button', { name: 'Remove filter: Priority subjects' })).toBeVisible()
+  await filterBy(page, 'Frequently reported')
   await expect(cards).toHaveCount(22)
   await page.getByRole('button', { name: 'Reset' }).click()
   for (const q of ['vélo électrique', 'دراجة كهربائية', 'used electric bike']) {
@@ -402,7 +485,7 @@ test('questions: defaults, toggles, direction, search, copy and star', async ({ 
   expect(await copied(page)).toBe('Quel est le loyer total (charges incluses) ?')
   await page.getByRole('button', { name: /^Star:/ }).click()
   await page.reload()
-  await page.getByRole('button', { name: 'My list (1)' }).click()
+  await filterBy(page, 'My list')
   await expect(page.locator('.arg')).toHaveCount(1)
 })
 
@@ -415,9 +498,10 @@ test('a subject opens only its matching question category, highlighted', async (
   await expect(page.locator('#cat-logement')).toHaveClass(/is-focus/)
   await expect(page.locator('#cat-logement h2')).toBeInViewport()
   await expect(page.locator('.arg')).toHaveCount(count('logement'))
-  const nav = page.getByRole('navigation', { name: 'Jump to a category' })
-  await expect(nav.locator('[aria-current=page]')).toHaveText('Logement')
-  await nav.getByRole('link', { name: 'Éducation / Formation' }).click()
+  await expect(page.getByRole('button', { name: 'Remove filter: Logement' })).toBeVisible()
+  await page.getByRole('button', { name: /^Filter/ }).click()
+  await expect(page.getByRole('radio', { name: /^Logement/ })).toBeChecked()
+  await filterBy(page, 'Éducation / Formation')
   await expect(page.locator('.arg')).toHaveCount(count('education-formation'))
   await page.getByRole('link', { name: 'Show all 93 questions' }).click()
   await expect(page.locator('.arg')).toHaveCount(93)
@@ -426,7 +510,8 @@ test('a subject opens only its matching question category, highlighted', async (
 
 test('questions: category jump and flashcards', async ({ page, go }) => {
   await go('#/eo-questions')
-  await page.getByRole('navigation', { name: 'Jump to a category' }).getByRole('button', { name: 'Éducation / Formation' }).click()
+  await filterBy(page, 'Éducation / Formation')
+  await expect(page).toHaveURL(/eo-questions\/education-formation$/)
   await expect(page.locator('#cat-education-formation h2')).toBeInViewport()
   await page.getByRole('button', { name: 'Practice' }).click()
   await page.getByLabel('Practice category').selectOption('logement')
@@ -504,7 +589,7 @@ test('old saved data survives the migration and new marks survive a reload', asy
   await expect(page.getByRole('button', { name: 'Studied', exact: true })).toBeVisible()
   expect(await saved(page)).toMatchObject({ ...old, eo2Bookmarks: ['eo2-02-transports-voisin'], eo2Studied: ['eo2-02-transports-voisin'] })
   await go('#/eo-tache2')
-  await page.getByRole('button', { name: 'Studied (1)' }).click()
+  await filterBy(page, 'Studied')
   await expect(page.locator('.card')).toHaveCount(1)
   await go('#/')
   await expect(page.locator('.section-card').nth(1)).toContainText('1 / 35')
@@ -578,7 +663,7 @@ test('exams: next, arrow keys, chooser and last test', async ({ page, go }) => {
 test('exams: wrong marks, filter, sync both ways and only on these tabs', async ({ page, go, cloud }) => {
   cloud.data['listening-1-5'] = [1, 1000]
   await go()
-  await expect(page.locator('.section-card')).toHaveCount(7)
+  await expect(page.locator('.section-card')).toHaveCount(8)
   expect(cloud.requests).toBe(0)
   await go('#/exam-lecture/1')
   await page.getByLabel('Question 7 wrong').check()
@@ -650,13 +735,12 @@ test('question banks: most repeated first, filters, answers shown or hidden for 
     await page.getByRole('button', { name: /^Show 20 more/ }).click()
     await expect(cards).toHaveCount(40)
     // Filters.
-    const levels = page.getByRole('group', { name: 'Level' })
-    await levels.getByRole('button', { name: /^C2/ }).click()
+    await filterBy(page, 'C2')
     await expect(page.locator('.result-count')).toHaveText(`${qs.filter((q) => q.level === 'C2').length} questions`)
-    await levels.getByRole('button', { name: /Repeated 2\+/ }).click()
+    await filterBy(page, 'Repeated 2+', 'checkbox')
     await expect(page.locator('.result-count')).toHaveText(`${qs.filter((q) => q.level === 'C2' && q.tests.length > 1).length} questions`)
-    await levels.getByRole('button', { name: /Repeated 2\+/ }).click()
-    await levels.getByRole('button', { name: /^All/ }).click()
+    await page.getByRole('button', { name: 'Remove filter: Repeated 2+ times' }).click()
+    await filterBy(page, 'All levels')
     await page.getByRole('searchbox').fill('zzzz')
     await expect(page.locator('.empty')).toBeVisible()
     await page.getByRole('searchbox').fill('')
@@ -688,7 +772,7 @@ test('question banks: most repeated first, filters, answers shown or hidden for 
 for (const width of [320, 360, 390, 768, 1024, 1280]) {
   test(`no horizontal overflow and one-line tabs at ${width}px`, async ({ page, go }) => {
     await page.setViewportSize({ width, height: 800 })
-    for (const hash of ['#/', '#/eo-tache2', '#/eo-tache2/3', '#/eo-tache3', '#/eo-tache3/eo3-32', '#/eo-questions', '#/eo-outils/t71-sieste-au-travail', '#/exam-lecture/27', '#/exam-ecoute/11', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/topic/71', '#/about']) {
+    for (const hash of ['#/', '#/eo-tache2', '#/eo-tache2/3', '#/eo-tache3', '#/eo-tache3/eo3-32', '#/eo-questions', '#/eo-outils/t71-sieste-au-travail', '#/exam-lecture/27', '#/exam-ecoute/11', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/exam-prep', '#/exam-prep/ecrit', '#/topic/71', '#/about']) {
       await go(hash)
       await expect(page.locator('h1')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), hash).toBeLessThanOrEqual(0)
@@ -700,7 +784,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280]) {
 }
 
 test('every Arabic text node is right to left and every French or English one left to right', async ({ page, go }) => {
-  for (const hash of ['#/eo-tache2', '#/eo-tache2/8', '#/eo-tache3', '#/eo-tache3/eo3-09', '#/eo-questions', '#/eo-outils', '#/exam-lecture/1', '#/exam-ecoute/1', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/about']) {
+  for (const hash of ['#/eo-tache2', '#/eo-tache2/8', '#/eo-tache3', '#/eo-tache3/eo3-09', '#/eo-questions', '#/eo-outils', '#/exam-lecture/1', '#/exam-ecoute/1', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/exam-prep', '#/about']) {
     await go(hash)
     await expect(page.locator('h1')).toBeVisible()
     for (const g of await page.getByRole('button', { name: 'English' }).all()) if ((await g.getAttribute('aria-pressed')) === 'false') await g.click()

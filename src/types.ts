@@ -134,6 +134,30 @@ export interface EoT3Subject {
   example: { fr: string; ar: string }
 }
 
+/** One question of the corrected preparation test; `mark` is the changed part of the answer. */
+export interface PrepQuestion {
+  id: string
+  n: number
+  question: string
+  answer: string
+  mark?: [number, number]
+  explanation: string
+}
+
+export interface PrepPart {
+  id: string
+  number: number
+  title: { fr: string; ar: string }
+  points: number
+  groups: { title?: string; questions: PrepQuestion[] }[]
+}
+
+export interface PrepData {
+  schemaVersion: 1
+  meta: { title: string; titleAr: string; intro: string; source: { work: string; note: string } }
+  parts: PrepPart[]
+}
+
 export interface EoTache3Data {
   schemaVersion: number
   meta: { source: { work: string; note: string } }

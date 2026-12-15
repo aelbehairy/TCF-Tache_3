@@ -21,6 +21,7 @@ export default function AboutEo() {
       <ul className="plain">
         {[t2, qs, ot].map((d) => <li key={d.meta.source.work}><cite>{d.meta.source.work}</cite> — {sourceCredit(d.meta.source)}. {d.meta.source.note}</li>)}
         <li><cite>{t3.meta.source.work}</cite> — Oral Tâche 3 subjects. {t3.meta.source.note}</li>
+        <li><cite>TCF Canada Test Corrigé</cite> — Préparation TCF. Word document provided by the user: an admission test with the corrected answers and explanations in Arabic.</li>
       </ul>
 
       <h2>Speaking subjects: priority badges</h2>

@@ -1,6 +1,6 @@
 # TCF Canada — Tâche 3
 
-A static study site for TCF Canada, with seven sections:
+A static study site for TCF Canada, with eight sections:
 
 | Section | Address | Data file in `src/data/` |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ A static study site for TCF Canada, with seven sections:
 | Écoute: listening answers, 47 tests | `#/exam-ecoute`, `#/exam-ecoute/<test id>` | `exam-listening.json` |
 | Lecture: 420 B2–C2 reading questions | `#/exam-lecture/qcm` | `qcm-reading.json` |
 | Écoute: 456 B2–C2 listening questions | `#/exam-ecoute/qcm` | `qcm-listening.json` |
+| Préparation TCF: a corrected test, 46 questions in 6 parts, with explanations in Arabic | `#/exam-prep`, `#/exam-prep/<part id>` | `prep.json` |
 
 The speaking, reading and listening sections load on demand, each with its own data.
 
@@ -126,6 +127,8 @@ Each category also has an `icon` (a lucide icon listed in `src/eo/Tache2.tsx`) a
 **`eo-questions.json`**: `categories` and `questions`, each with `id`, `category`, `sourcePage`, `fr`, `ar` (both from the PDF), `en` (added), and an optional `review`.
 
 **`eo-outils.json`**: `sections` in speech order, each with `id`, `fr`, `hint`, `hintAr`, `ar`, `en`, `sourcePage`, `review` and `templates` (`id`, `sourcePage`, `fr`, its Arabic translation in `translation.ar`, plus `ar`/`en` explanations of when to use it).
+
+**`prep.json`**: built by `node scripts/import-prep.mjs` from `sources/TCF_Canada_Test_Corrige.docx`. Each question is followed by a `Réponse` paragraph and a `الشرح` paragraph; parts are `Heading 1` lines such as `1. Grammaire fondamentale (20 points)` followed by their Arabic title, and `Heading 2` lines start a sub-group. The script stops if a question has no answer or explanation, if there are not 6 parts, or if the points do not add up to 100. It also stores `mark`, the words of the answer that fill the blank or correct the sentence, which the page highlights. "I got it right" ticks are saved in the browser (`prepKnown`).
 
 **`eo-tache3.json`**: built by `node scripts/import-eo3.mjs` from `sources/Sujets_Expression_Orale_B1_FR_AR.xlsx` (columns: N°, subject, 3 advantages, 3 disadvantages and an example, each in French then Arabic). The script reads the spreadsheet without any dependency and stops if a column is missing or a cell does not hold exactly three numbered items. Each subject has `id` (`eo3-01`…), `number`, `title`, `pour`, `contre` (three `{ id, fr, ar }` each) and `example`. The page shares the Arabic switch and the 4:30 timer with Outils T3. Run the script again after editing the spreadsheet.
 

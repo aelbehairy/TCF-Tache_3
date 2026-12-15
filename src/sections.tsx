@@ -1,12 +1,12 @@
-// The seven sections: navigation, footer credit and progress summary.
+// The eight sections: navigation, footer credit and progress summary.
 // Counts come from a tiny file so that the home page does not load the speaking data.
-import { BookOpenCheck, Headphones, MessageCircleQuestion, Mic, PenLine, Presentation, Users, type LucideIcon } from 'lucide-react'
+import { BookOpenCheck, ClipboardCheck, Headphones, MessageCircleQuestion, Mic, PenLine, Presentation, Users, type LucideIcon } from 'lucide-react'
 import counts from './data/eo-counts.json'
 import examCounts from './data/exam-counts.json'
 import { useMarks } from './exams/marks'
 import { data, topics, type Prefs, type Route } from './lib'
 
-export type SectionId = 'ecrit' | 'eo-tache2' | 'eo-questions' | 'eo-tache3' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute'
+export type SectionId = 'ecrit' | 'eo-tache2' | 'eo-questions' | 'eo-tache3' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute' | 'exam-prep'
 
 /** `long` names the section, `short` is its tab, `tiny` its tab on a phone. */
 const SECTIONS: { id: SectionId; href: string; long: string; short: string; tiny: string; icon: LucideIcon }[] = [
@@ -15,8 +15,9 @@ const SECTIONS: { id: SectionId; href: string; long: string; short: string; tiny
   { id: 'eo-questions', href: '#/eo-questions', long: 'Oral T2 — Questions', short: 'Questions', tiny: 'Quest.', icon: MessageCircleQuestion },
   { id: 'eo-tache3', href: '#/eo-tache3', long: 'Oral T3 — Sujets', short: 'Sujets T3', tiny: 'T3', icon: Presentation },
   { id: 'eo-outils', href: '#/eo-outils', long: 'Oral T3 — Outils', short: 'Outils T3', tiny: 'Outils', icon: Mic },
-  { id: 'exam-lecture', href: '#/exam-lecture', long: 'Lecture — Compréhension écrite', short: 'Lecture', tiny: 'Lecture', icon: BookOpenCheck },
+  { id: 'exam-lecture', href: '#/exam-lecture', long: 'Lecture — Compréhension écrite', short: 'Lecture', tiny: 'Lect.', icon: BookOpenCheck },
   { id: 'exam-ecoute', href: '#/exam-ecoute', long: 'Écoute — Compréhension orale', short: 'Écoute', tiny: 'Écoute', icon: Headphones },
+  { id: 'exam-prep', href: '#/exam-prep', long: 'Préparation TCF', short: 'Préparation', tiny: 'Prép.', icon: ClipboardCheck },
 ]
 
 export function sectionOf(route: Route): SectionId | null {
@@ -53,6 +54,7 @@ export function SectionsSummary({ prefs }: { prefs: Prefs }) {
     'eo-outils': { done: Object.keys(prefs.eoBuilder.picks).length, total: counts.steps, text: 'steps in your draft' },
     'exam-lecture': { done: countWrong('reading'), total: examCounts.reading, text: 'marked wrong' },
     'exam-ecoute': { done: countWrong('listening'), total: examCounts.listening, text: 'marked wrong' },
+    'exam-prep': { done: prefs.prepKnown.length, total: counts.prepQuestions, text: 'answered right' },
   }
   return (
     <ul className="sections" aria-label="Progress by section">
@@ -75,6 +77,9 @@ export function SectionsSummary({ prefs }: { prefs: Prefs }) {
 export function SectionFooter({ section }: { section: SectionId | null }) {
   if (section === 'exam-lecture' || section === 'exam-ecoute') {
     return <p>Test answers and Arabic translations: imported from the user’s own study app. Wrong-answer marks are synced online. <a href="#/about">About your data</a></p>
+  }
+  if (section === 'exam-prep') {
+    return <p>Test, corrected answers and Arabic explanations: Word document provided by the user, <cite>TCF Canada Test Corrigé</cite>. <a href="#/about">All sources</a></p>
   }
   if (section === 'eo-tache2' || section === 'eo-questions' || section === 'eo-tache3' || section === 'eo-outils') {
     const what = {

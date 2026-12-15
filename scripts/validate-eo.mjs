@@ -146,7 +146,12 @@ ot.sections.forEach((s) => {
 const templates = ot.sections.reduce((n, s) => n + s.templates.length, 0)
 
 /* ------------------------------------------------------------ eo-counts */
-const real = { subjects: t2.subjects.length, t3Subjects: t3.subjects.length, questions: qs.questions.length, templates, steps: ot.sections.length }
+const prep = load('prep')
+const prepAr = load('prep-ar')
+const prepIds = prep.parts.flatMap((p) => p.groups.flatMap((g) => g.questions.map((q) => q.id)))
+for (const id of prepIds) if (!/[؀-ۿ]/.test(prepAr[id]?.a ?? '')) err(`prep-ar.json: ${id} has no Arabic translation`)
+for (const id of Object.keys(prepAr)) if (!prepIds.includes(id)) err(`prep-ar.json: unknown id ${id}`)
+const real = { prepQuestions: prep.parts.reduce((n, p) => n + p.groups.reduce((m, g) => m + g.questions.length, 0), 0), subjects: t2.subjects.length, t3Subjects: t3.subjects.length, questions: qs.questions.length, templates, steps: ot.sections.length }
 for (const [k, n] of Object.entries(real)) if (counts[k] !== n) err(`eo-counts.json: ${k} is ${counts[k]}, should be ${n}`)
 
 if (errors.length) {
