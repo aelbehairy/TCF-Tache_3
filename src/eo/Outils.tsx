@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Check, Flag, Hammer, Plus, Trash2 } from 'lucide-react'
 import raw from '../data/eo-outils.json'
 import { data as t3, topicById, topicHref, topics, type BuilderDraft } from '../lib'
-import { CopyButton, CountdownTimer, LangToggles, sourceCredit, Translations, type PrefsApi } from '../shared'
+import { CopyButton, CountdownTimer, SpeakButton, LangToggles, sourceCredit, Translations, type PrefsApi } from '../shared'
 import type { EoOutilsData, Topic } from '../types'
 
 const data = raw as unknown as EoOutilsData
@@ -90,6 +90,7 @@ export default function EoOutils({ topicId, api }: { topicId?: string; api: Pref
                       <button className="icon-btn" aria-pressed={chosen} aria-label={`Use in my answer: ${t.fr}`} title="Use in my answer" onClick={() => pickTemplate(s.id, t.id)}>
                         {chosen ? <Check size={17} aria-hidden="true" /> : <Plus size={17} aria-hidden="true" />}
                       </button>
+                      <SpeakButton text={t.fr} label={`Listen: ${t.fr}`} />
                       <CopyButton text={t.fr} label={`Copy: ${t.fr}`} />
                     </span>
                   </div>
@@ -132,6 +133,8 @@ function Builder({ draft, setDraft, pickTemplate }: {
     ...(topic ? [`Sujet : ${topic.title.fr}`] : []),
     ...filled.map((x) => [x.section.fr, ...(x.template ? [x.template.fr] : []), ...x.args.map((a) => `– ${a.fr}`)].join('\n')),
   ].join('\n\n')
+  // What is read aloud: the sentences only, without the step headings.
+  const spoken = [...(topic ? [topic.title.fr] : []), ...filled.flatMap((x) => [...(x.template ? [x.template.fr] : []), ...x.args.map((a) => a.fr)])].join('\n')
 
   return (
     <section className="builder" id="builder" aria-labelledby="builder-h">
@@ -179,6 +182,7 @@ function Builder({ draft, setDraft, pickTemplate }: {
               </div>
             ))}
             <div className="controls">
+              <SpeakButton text={spoken} label="Listen to my answer">Listen to my answer</SpeakButton>
               <CopyButton text={text} label="Copy the whole outline">Copy my answer</CopyButton>
               <button className="btn ghost" onClick={() => setDraft(EMPTY)}><Trash2 size={17} aria-hidden="true" /> Clear</button>
             </div>

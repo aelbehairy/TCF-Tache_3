@@ -3,7 +3,7 @@ import { Flag, GraduationCap, Shuffle, Star } from 'lucide-react'
 import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from '../filters'
 import raw from '../data/eo-questions.json'
 import { eoQuestionsHref, normalize, searchIndex } from '../lib'
-import { CopyButton, LangToggles, LevelBadge, LevelNote, sourceCredit, Translations, type PrefsApi } from '../shared'
+import { CopyButton, LangToggles, SpeakButton, LevelBadge, LevelNote, sourceCredit, Translations, type PrefsApi } from '../shared'
 import type { EoQuestion, EoQuestionsData } from '../types'
 
 const data = raw as unknown as EoQuestionsData
@@ -104,6 +104,7 @@ export default function EoQuestions({ category, api }: { category?: string; api:
                       <span className="row-actions">
                         <LevelBadge level={q.level} />
                         <button className="icon-btn" aria-pressed={starred} aria-label={`Star: ${q.fr}`} title="Add to my list" onClick={() => toggleIn('eoqStarred', q.id)}><Star size={17} aria-hidden="true" /></button>
+                        <SpeakButton text={q.fr} label={`Listen: ${q.fr}`} />
                         <CopyButton text={q.fr} label={`Copy: ${q.fr}`} />
                       </span>
                     </div>

@@ -39,7 +39,7 @@ const test = base.extend({
       const orig = navigator.clipboard?.writeText?.bind(navigator.clipboard)
       if (orig) navigator.clipboard.writeText = (t) => { window.__copied.push(t); return Promise.resolve() }
     })
-    await provide((hash = '#/') => page.goto(root + hash))
+    await provide((hash = '#/ecrit') => page.goto(root + hash))
     expect(problems).toEqual([])
   },
 })
@@ -65,13 +65,106 @@ test('navigation reaches all eight sections and the tab shows where you are', as
     await expect(page.locator('h1')).toHaveText(h1)
     await expect(tab).toHaveAttribute('aria-current', 'page')
   }
+  await go('#/')
   await expect(page.locator('.section-card')).toHaveCount(8)
+})
+
+test('the welcome page explains the TCF Canada and links to every section', async ({ page, go }) => {
+  await go('#/')
+  await expect(page.locator('h1')).toHaveText('Préparez le TCF Canada')
+  await expect(page).toHaveTitle(/Préparation complète/)
+  await expect(page.locator('.tab[aria-current]')).toHaveCount(0)
+  // The four tests, with the sections that prepare for each.
+  await expect(page.locator('.exam-parts li')).toHaveCount(4)
+  await expect(page.locator('.exam-parts li').nth(3)).toContainText('Expression orale')
+  // Every section card says what is inside, in English and Arabic, and opens its section.
+  const cards = page.locator('.section-card')
+  await expect(cards).toHaveCount(8)
+  for (let i = 0; i < 8; i++) {
+    await expect(cards.nth(i).locator('.section-en')).not.toBeEmpty()
+    await expect(cards.nth(i).locator('.section-ar')).not.toBeEmpty()
+  }
+  await expect(cards.first()).toContainText('78 opinion topics')
+  await page.getByRole('button', { name: 'See all sections' }).click()
+  await expect(page).toHaveURL(/#\/$/)
+  await cards.first().click()
+  await expect(page).toHaveURL(/#\/ecrit$/)
+  await expect(page.locator('h1')).toHaveText(/78 sujets/)
+  await expect(page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name: 'Écrit T3', exact: true })).toHaveAttribute('aria-current', 'page')
+  // The topic page goes back to the list; the brand goes home.
+  await page.locator('a.card').first().click()
+  await page.getByRole('link', { name: 'Tous les sujets' }).click()
+  await expect(page).toHaveURL(/#\/ecrit$/)
+  await page.locator('a.brand').click()
+  await expect(page.locator('h1')).toHaveText('Préparez le TCF Canada')
+  await page.locator('.plan').getByRole('link', { name: /Préparation/ }).click()
+  await expect(page).toHaveURL(/#\/exam-prep$/)
+})
+
+test('every section reads its French aloud', async ({ page, go }) => {
+  await page.addInitScript(() => {
+    window.__spoken = []
+    window.speechSynthesis.speak = (u) => { window.__spoken.push(u.text); window.__rate = u.rate }
+    window.speechSynthesis.cancel = () => {}
+  })
+  const t3 = load('eo-tache3').subjects[0]
+  const t2s = t2.subjects[0]
+  const cases = [
+    [`#/topic/${topics[0].id}`, 'Listen to argument 1', topics[0].pour[0].fr],
+    [`#/topic/${topics[0].id}`, 'Listen to the summary', topics[0].summary.fr],
+    [`#/eo-tache2/${t2s.id}`, 'Listen to the subject', t2s.scenario.fr],
+    [`#/eo-tache2/${t2s.id}`, 'Listen to the introduction', t2s.introduction.fr],
+    [`#/eo-tache3/${t3.id}`, 'Listen to advantage 1', t3.pour[0].fr],
+    [`#/eo-tache3/${t3.id}`, 'Listen to the example', t3.example.fr],
+    ['#/eo-questions', `Listen: ${qs.questions[0].fr}`, qs.questions[0].fr],
+    ['#/eo-outils', `Listen: ${ot.sections[0].templates[0].fr}`, ot.sections[0].templates[0].fr],
+  ]
+  for (const [hash, name, text] of cases) {
+    await go(hash)
+    await page.evaluate(() => { window.__spoken = [] })
+    await page.getByRole('button', { name, exact: true }).first().click()
+    await expect.poll(() => page.evaluate(() => window.__spoken.join(' '))).toBe(text.replace(/\s*\n+\s*/g, ' '))
+  }
+  // The question banks: the question, the text, and the correct answer.
+  await go('#/exam-lecture/qcm')
+  const card = page.locator('.qcm-card').first()
+  await page.evaluate(() => { window.__spoken = [] })
+  await card.getByRole('button', { name: 'Listen to the question' }).click()
+  const question = (await card.locator('.qcm-q').textContent()).trim()
+  await expect.poll(() => page.evaluate(() => window.__spoken.join(' '))).toBe(question.replace(/\s+/g, ' '))
+  await page.evaluate(() => { window.__spoken = [] })
+  await card.getByRole('button', { name: 'Listen to the text' }).click()
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBeGreaterThan(1)
+  await expect(card.getByRole('button', { name: 'Listen to the correct answer' })).toBeVisible()
+  // The reading speed is on the Settings page (linked in the header); it applies to every speaker and is remembered.
+  await page.getByRole('link', { name: 'Settings' }).click()
+  await expect(page.locator('h1')).toContainText('Settings')
+  await expect(page.getByRole('link', { name: 'Settings' })).toHaveAttribute('aria-current', 'page')
+  await expect(page.locator('.site-footer .speech-settings')).toHaveCount(0)
+  const speed = page.getByRole('combobox', { name: 'Reading speed' })
+  await expect(speed).toHaveValue('0.9')
+  await speed.selectOption('0.6')
+  await page.evaluate(() => { window.__spoken = [] })
+  await page.getByRole('button', { name: 'Try the voice and speed' }).click()
+  await expect.poll(() => page.evaluate(() => window.__spoken.join(' '))).toBe('Bonjour ! Voici la voix et la vitesse de lecture choisies.')
+  expect(await page.evaluate(() => window.__rate)).toBeCloseTo(0.6)
+  await page.reload()
+  await expect(speed).toHaveValue('0.6')
+  await go('#/eo-questions')
+  await page.getByRole('button', { name: `Listen: ${qs.questions[0].fr}`, exact: true }).click()
+  await expect.poll(() => page.evaluate(() => window.__rate)).toBeCloseTo(0.6)
 })
 
 test('Préparation TCF: corrected test by part, highlighted answers, practice, progress and printing', async ({ page, go }) => {
   const prep = load('prep')
   const all = prep.parts.flatMap((p) => p.groups.flatMap((g) => g.questions))
-  await page.addInitScript(() => { window.print = () => {} })
+  await page.addInitScript(() => {
+    window.print = () => {}
+    // A silent speech engine that records what it was asked to say.
+    window.__spoken = []
+    window.speechSynthesis.speak = (u) => { window.__spoken.push({ text: u.text, lang: u.lang }) }
+    window.speechSynthesis.cancel = () => {}
+  })
   await go('#/exam-prep')
   await expect(page.locator('.prep-card')).toHaveCount(all.length)
   await expect(page.locator('.prep-part')).toHaveCount(6)
@@ -97,6 +190,25 @@ test('Préparation TCF: corrected test by part, highlighted answers, practice, p
   await expect(page.locator('.prep-tr')).toHaveCount(all.length + 6)
   await first.getByRole('button', { name: /Copy the answer/ }).click()
   expect(await copied(page)).toBe(all[0].answer)
+  // The speaker reads the correct French answer; a second tap stops it.
+  const speak = first.getByRole('button', { name: 'Listen to the correct answer of question 1' })
+  await speak.click()
+  await expect.poll(() => page.evaluate(() => window.__spoken)).toEqual([{ text: all[0].answer, lang: 'fr-FR' }])
+  await expect(first.getByRole('button', { name: 'Stop reading' })).toHaveAttribute('aria-pressed', 'true')
+  await first.getByRole('button', { name: 'Stop reading' }).click()
+  await expect(speak).toHaveAttribute('aria-pressed', 'false')
+  // A long text is read sentence by sentence (Chrome cuts long ones off), and starting it resets the other button.
+  await speak.click()
+  await expect(first.getByRole('button', { name: 'Stop reading' })).toBeVisible()
+  await page.evaluate(() => { window.__spoken = [] })
+  const letter = all.at(-1)
+  await page.locator(`#${letter.id}`).getByRole('button', { name: /^Listen to the correct answer/ }).click()
+  await expect(speak).toHaveAttribute('aria-pressed', 'false')
+  await expect.poll(() => page.evaluate(() => window.__spoken.length)).toBeGreaterThan(3)
+  const chunks = await page.evaluate(() => window.__spoken.map((s) => s.text))
+  expect(chunks.every((c) => c.length <= 180)).toBe(true)
+  expect(chunks.join(' ').replace(/\s+/g, ' ')).toBe(letter.answer.replace(/\s+/g, ' '))
+  await page.locator(`#${letter.id}`).getByRole('button', { name: 'Stop reading' }).click()
   // Arabic explanations can be hidden.
   await filterBtn.click()
   await panel.getByRole('checkbox', { name: /الشرح بالعربي/ }).click()
@@ -179,7 +291,7 @@ test('print: all, filtered or one, with the chosen languages', async ({ page, go
   await page.addInitScript(() => { window.__prints = 0; window.print = () => { window.__prints++ } })
   const items = page.locator('.print-sheet .ps-item')
   for (const [hash, all, some, list, one] of [
-    ['#/', 'Print all 78 topics', /^Print these topics/, topics, '#/topic/71'],
+    ['#/ecrit', 'Print all 78 topics', /^Print these topics/, topics, '#/topic/71'],
     ['#/eo-tache2', 'Print all 35 subjects', /^Print these subjects/, t2.subjects, '#/eo-tache2/8'],
   ]) {
     await go(hash)
@@ -623,7 +735,7 @@ test('sources page lists all sections and footers credit the right source', asyn
   await go('#/about')
   await expect(page.locator('.about')).toContainText('outil orale')
   await expect(page.locator('.about')).toContainText('Sara Toumi')
-  for (const [hash, text] of [['#/', 'Sara Toumi'], ['#/eo-tache2', 'sujets tache 2 EO'], ['#/eo-questions', 'questions pass-partout'], ['#/eo-outils', 'outil orale'], ['#/eo-tache3', 'Sujets Expression Orale B1 FR AR']]) {
+  for (const [hash, text] of [['#/ecrit', 'Sara Toumi'], ['#/eo-tache2', 'sujets tache 2 EO'], ['#/eo-questions', 'questions pass-partout'], ['#/eo-outils', 'outil orale'], ['#/eo-tache3', 'Sujets Expression Orale B1 FR AR']]) {
     await go(hash)
     await expect(page.locator('.site-footer')).toContainText(text)
   }
@@ -662,7 +774,7 @@ test('exams: next, arrow keys, chooser and last test', async ({ page, go }) => {
 
 test('exams: wrong marks, filter, sync both ways and only on these tabs', async ({ page, go, cloud }) => {
   cloud.data['listening-1-5'] = [1, 1000]
-  await go()
+  await go('#/')
   await expect(page.locator('.section-card')).toHaveCount(8)
   expect(cloud.requests).toBe(0)
   await go('#/exam-lecture/1')
@@ -772,7 +884,7 @@ test('question banks: most repeated first, filters, answers shown or hidden for 
 for (const width of [320, 360, 390, 768, 1024, 1280]) {
   test(`no horizontal overflow and one-line tabs at ${width}px`, async ({ page, go }) => {
     await page.setViewportSize({ width, height: 800 })
-    for (const hash of ['#/', '#/eo-tache2', '#/eo-tache2/3', '#/eo-tache3', '#/eo-tache3/eo3-32', '#/eo-questions', '#/eo-outils/t71-sieste-au-travail', '#/exam-lecture/27', '#/exam-ecoute/11', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/exam-prep', '#/exam-prep/ecrit', '#/topic/71', '#/about']) {
+    for (const hash of ['#/', '#/ecrit', '#/eo-tache2', '#/eo-tache2/3', '#/eo-tache3', '#/eo-tache3/eo3-32', '#/eo-questions', '#/eo-outils/t71-sieste-au-travail', '#/exam-lecture/27', '#/exam-ecoute/11', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/exam-prep', '#/exam-prep/ecrit', '#/topic/71', '#/about', '#/settings']) {
       await go(hash)
       await expect(page.locator('h1')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), hash).toBeLessThanOrEqual(0)
@@ -784,7 +896,7 @@ for (const width of [320, 360, 390, 768, 1024, 1280]) {
 }
 
 test('every Arabic text node is right to left and every French or English one left to right', async ({ page, go }) => {
-  for (const hash of ['#/eo-tache2', '#/eo-tache2/8', '#/eo-tache3', '#/eo-tache3/eo3-09', '#/eo-questions', '#/eo-outils', '#/exam-lecture/1', '#/exam-ecoute/1', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/exam-prep', '#/about']) {
+  for (const hash of ['#/', '#/eo-tache2', '#/eo-tache2/8', '#/eo-tache3', '#/eo-tache3/eo3-09', '#/eo-questions', '#/eo-outils', '#/exam-lecture/1', '#/exam-ecoute/1', '#/exam-lecture/qcm', '#/exam-ecoute/qcm', '#/exam-prep', '#/about', '#/settings']) {
     await go(hash)
     await expect(page.locator('h1')).toBeVisible()
     for (const g of await page.getByRole('button', { name: 'English' }).all()) if ((await g.getAttribute('aria-pressed')) === 'false') await g.click()

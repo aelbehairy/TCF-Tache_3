@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, Circle, FileText, Lightbulb, Mic, ThumbsDown, ThumbsUp } from 'lucide-react'
 import raw from '../data/eo-tache3.json'
 import { eo3Href, normalize, searchIndex } from '../lib'
-import { CopyButton, CountdownTimer, Translations, type PrefsApi } from '../shared'
+import { CopyButton, CountdownTimer, SpeakButton, Translations, type PrefsApi } from '../shared'
 import { PrintButton, PrintLine } from '../print'
 import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from '../filters'
 import type { EoT3Subject, EoTache3Data } from '../types'
@@ -194,7 +194,7 @@ function SubjectPage({ subject: s, api }: { subject: EoT3Subject; api: PrefsApi 
     <article className="wrap narrow topic">
       <a className="back" href="#/eo-tache3"><ArrowLeft size={18} aria-hidden="true" /> Tous les sujets de la tâche 3</a>
       <div className="topic-meta"><span className="num big">{s.number}</span><span className="cat">Oral Tâche 3 · B1</span></div>
-      <h1 lang="fr">{s.title.fr}</h1>
+      <div className="title-row"><h1 lang="fr">{s.title.fr}</h1><SpeakButton text={s.title.fr} label="Listen to the title" /></div>
       <p className="title-ar" lang="ar" dir="rtl">{s.title.ar}</p>
       <p className="page-ref">
         <FileText size={15} aria-hidden="true" className="inline-icon" />{' '}
@@ -209,6 +209,7 @@ function SubjectPage({ subject: s, api }: { subject: EoT3Subject; api: PrefsApi 
         <button className={`btn ${studied ? 'done' : 'ghost'}`} aria-pressed={studied} onClick={() => toggleIn('eo3Studied', s.id)}>
           {studied ? <CheckCircle2 size={18} aria-hidden="true" /> : <Circle size={18} aria-hidden="true" />} {studied ? 'Studied' : 'Mark studied'}
         </button>
+        <SpeakButton text={subjectText(s)} label="Listen to the subject, advantages, disadvantages and example">Listen to all</SpeakButton>
         <CopyButton text={subjectText(s)} label="Copy the subject, advantages, disadvantages and example">Copy all</CopyButton>
         <PrintButton label="Print" sheet={() => <SubjectSheet subject={s} showAr={showAr} />} />
         <a className="btn ghost" href="#/eo-outils"><Mic size={18} aria-hidden="true" /> Sentence templates</a>
@@ -236,7 +237,10 @@ function SubjectPage({ subject: s, api }: { subject: EoT3Subject; api: PrefsApi 
                     <div className="arg-row">
                       <span className="arg-n" aria-hidden="true">{i + 1}</span>
                       <p className="arg-fr" lang="fr">{a.fr}</p>
-                      <CopyButton text={a.fr} label={`Copy ${kind === 'pour' ? 'advantage' : 'disadvantage'} ${i + 1} in French`} />
+                      <span className="line-tools">
+                        <SpeakButton text={a.fr} label={`Listen to ${kind === 'pour' ? 'advantage' : 'disadvantage'} ${i + 1}`} />
+                        <CopyButton text={a.fr} label={`Copy ${kind === 'pour' ? 'advantage' : 'disadvantage'} ${i + 1} in French`} />
+                      </span>
                     </div>
                     <Translations ar={a.ar} showAr={showAr} showEn={false} />
                   </li>
@@ -253,7 +257,7 @@ function SubjectPage({ subject: s, api }: { subject: EoT3Subject; api: PrefsApi 
           <span lang="fr">Exemple concret</span>
           <span className="group-sub" lang="ar" dir="rtl">مثال تطبيقي</span>
         </h2>
-        <div className="arg-row"><span /><p className="arg-fr" lang="fr">{s.example.fr}</p><CopyButton text={s.example.fr} label="Copy the example in French" /></div>
+        <div className="arg-row"><span /><p className="arg-fr" lang="fr">{s.example.fr}</p><span className="line-tools"><SpeakButton text={s.example.fr} label="Listen to the example" /><CopyButton text={s.example.fr} label="Copy the example in French" /></span></div>
         <Translations ar={s.example.ar} showAr={showAr} showEn={false} />
       </section>
 

@@ -12,8 +12,10 @@ export const sourceById = new Map(data.evidenceSources.map((s) => [s.id, s]))
 
 export type Route =
   | { name: 'home' }
+  | { name: 'ecrit' }
   | { name: 'topic'; id: string }
   | { name: 'about' }
+  | { name: 'settings' }
   | { name: 'eo-tache2'; id?: string }
   | { name: 'eo-tache3'; id?: string }
   | { name: 'eo-questions'; id?: string }
@@ -26,7 +28,9 @@ export type Route =
 export function parseHash(hash: string): Route {
   const path = decodeURIComponent(hash.replace(/^#/, '')).replace(/\/+$/, '')
   if (path === '' || path === '/') return { name: 'home' }
+  if (path === '/ecrit') return { name: 'ecrit' }
   if (path === '/about') return { name: 'about' }
+  if (path === '/settings') return { name: 'settings' }
   // These sections load their data lazily, so the page itself checks the id.
   const lazy = path.match(/^\/(eo-tache2|eo-tache3|eo-questions|eo-outils|exam-lecture|exam-ecoute|exam-prep)(?:\/([\w-]+))?$/)
   if (lazy) return { name: lazy[1] as 'eo-tache2' | 'eo-tache3' | 'eo-questions' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute' | 'exam-prep', id: lazy[2] }

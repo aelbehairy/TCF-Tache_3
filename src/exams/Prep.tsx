@@ -6,7 +6,7 @@ import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from '../fil
 import raw from '../data/prep.json'
 import rawAr from '../data/prep-ar.json'
 import { normalize } from '../lib'
-import { CopyButton, type PrefsApi } from '../shared'
+import { CopyButton, SpeakButton, type PrefsApi } from '../shared'
 import { PrintButton } from '../print'
 import type { PrepData, PrepPart, PrepQuestion } from '../types'
 
@@ -181,6 +181,7 @@ function PrepCard({ q, showAr, showTr, hidden, onReveal, known, onKnown }: {
 }) {
   return (
     <article className={`qcm-card prep-card ${known ? 'is-known' : ''}`} id={q.id} aria-labelledby={`${q.id}-q`}>
+      {!hidden && <SpeakButton className="card-speak" text={q.answer} label={`Listen to the correct answer of question ${q.n}`} />}
       <div className="prep-q">
         <span className="arg-n" aria-hidden="true">{q.n}</span>
         <p className="arg-fr" id={`${q.id}-q`} lang="fr"><Blanks text={q.question} /></p>

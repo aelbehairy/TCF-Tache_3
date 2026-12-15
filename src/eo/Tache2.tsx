@@ -7,7 +7,7 @@ import {
 import raw from '../data/eo-tache2.json'
 import qsRaw from '../data/eo-questions.json'
 import { eo2Href, eoQuestionsHref, normalize, searchIndex } from '../lib'
-import { CopyButton, CountdownTimer, LangToggles, LevelBadge, LevelNote, PriorityBadge, PriorityPanel, priorityRank, sourceCredit, Translations, type PrefsApi } from '../shared'
+import { CopyButton, CountdownTimer, SpeakButton, LangToggles, LevelBadge, LevelNote, PriorityBadge, PriorityPanel, priorityRank, sourceCredit, Translations, type PrefsApi } from '../shared'
 import { PrintButton, PrintLine } from '../print'
 import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from '../filters'
 import { setPicked, usePicks, usePicksStatus, usePicksSync } from './picks'
@@ -337,7 +337,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
         <span className="num big">{s.number}</span>
         <span className="cat"><span lang="fr">{cat.fr}</span> · <span lang="ar" dir="rtl">{cat.ar}</span> · {cat.en}</span>
       </div>
-      <h1 lang="fr">{s.title.fr}</h1>
+      <div className="title-row"><h1 lang="fr">{s.title.fr}</h1><SpeakButton text={s.title.fr} label="Listen to the title" /></div>
       <p className="page-ref">
         <FileText size={15} aria-hidden="true" className="inline-icon" />{' '}
         <span lang="fr">PDF « {data.meta.source.work} », p. {script.sourcePage}{script.sourceRef ? ` ${script.sourceRef}` : ''}</span>
@@ -348,7 +348,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
       {s.priority && <PriorityPanel priority={s.priority} sources={sourceById} checkedOn={data.meta.evidenceCheckedOn} noun="subject" />}
 
       <section className="summary" aria-label="Scenario">
-        <p lang="fr"><strong>Sujet :</strong> {s.scenario.fr}</p>
+        <div className="title-row"><p lang="fr"><strong>Sujet :</strong> {s.scenario.fr}</p><SpeakButton text={s.scenario.fr} label="Listen to the subject" /></div>
         {prefs.eo2ShowAr && <p lang="ar" dir="rtl" className="ar">{s.scenario.ar}</p>}
         {prefs.eo2ShowEn && <p lang="en" dir="ltr" className="en">{s.scenario.en}</p>}
       </section>
@@ -364,6 +364,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
         <button className={`btn ${studied ? 'done' : 'ghost'}`} aria-pressed={studied} onClick={() => toggleIn('eo2Studied', s.id)}>
           {studied ? <CheckCircle2 size={18} aria-hidden="true" /> : <Circle size={18} aria-hidden="true" />} {studied ? 'Studied' : 'Mark studied'}
         </button>
+        <SpeakButton text={scriptText(script)} label="Listen to the introduction, questions and conclusion">Listen to whole script</SpeakButton>
         <CopyButton text={scriptText(script)} label="Copy introduction, questions and conclusion">Copy whole script</CopyButton>
         <PrintButton label="Print" sheet={() => <SubjectSheet subject={s} api={api} />} />
         <PrintButton label={`Print selected (${selected.length})`} disabled={!selected.length} sheet={() => <SubjectSheet subject={s} api={api} selected={selected} />} />
@@ -402,7 +403,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
       <section className="group group-eo script" aria-label="Script">
         <div className="speech">
           <h3 lang="fr">Introduction</h3>
-          <div className="arg-row"><span /><p className="arg-fr" lang="fr">{script.introduction.fr}</p><CopyButton text={script.introduction.fr} label="Copy the introduction in French" /></div>
+          <div className="arg-row"><span /><p className="arg-fr" lang="fr">{script.introduction.fr}</p><span className="line-tools"><SpeakButton text={script.introduction.fr} label="Listen to the introduction" /><CopyButton text={script.introduction.fr} label="Copy the introduction in French" /></span></div>
           <Translations ar={script.introduction.ar} showAr={prefs.eo2ShowAr} showEn={prefs.eo2ShowEn} />
         </div>
         <p className="easy-note">
@@ -429,6 +430,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
                     <span className="row-actions">
                       <PickBox checked={selected.includes(q.id)} onChange={() => toggle(q.id)} label={`Select question ${i + 1} for printing`} />
                       <LevelBadge level={q.level} />
+                      <SpeakButton text={q.fr} label={`Listen to question ${i + 1}`} />
                       <CopyButton text={q.fr} label={`Copy question ${i + 1} in French`} />
                     </span>
                   )}
@@ -442,7 +444,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
         </ol>
         <div className="speech">
           <h3 lang="fr">Conclusion</h3>
-          <div className="arg-row"><span /><p className="arg-fr" lang="fr">{script.conclusion.fr}</p><CopyButton text={script.conclusion.fr} label="Copy the conclusion in French" /></div>
+          <div className="arg-row"><span /><p className="arg-fr" lang="fr">{script.conclusion.fr}</p><span className="line-tools"><SpeakButton text={script.conclusion.fr} label="Listen to the conclusion" /><CopyButton text={script.conclusion.fr} label="Copy the conclusion in French" /></span></div>
           <Translations ar={script.conclusion.ar} showAr={prefs.eo2ShowAr} showEn={prefs.eo2ShowEn} />
         </div>
       </section>
@@ -463,6 +465,7 @@ function SubjectPage({ subject: s, api }: { subject: EoSubject; api: PrefsApi })
                 <span className="row-actions">
                   <PickBox checked={selected.includes(q.id)} onChange={() => toggle(q.id)} label={`Select related question ${i + 1} for printing`} />
                   <LevelBadge level={q.level} />
+                  <SpeakButton text={q.fr} label={`Listen to related question ${i + 1}`} />
                   <CopyButton text={q.fr} label={`Copy related question ${i + 1} in French`} />
                 </span>
               </div>

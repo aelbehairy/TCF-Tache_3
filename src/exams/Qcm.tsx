@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Check, Eye, EyeOff, Repeat, RotateCcw, X } from 'lucide-react'
 import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from '../filters'
 import { normalize } from '../lib'
-import { LevelBadge } from '../shared'
+import { LevelBadge, SpeakButton } from '../shared'
 import type { QcmData, QcmQuestion } from '../types'
 import type { Skill } from './marks'
 import { highlight, keyStems, type Piece } from './keywords'
@@ -162,9 +162,12 @@ function QcmCard({ q, skill, practice, pick, onPick }: { q: QcmQuestion; skill: 
         <span className={`qcm-count ${q.tests.length > 1 ? 'is-repeated' : ''}`} title={`Appeared in ${q.tests.length} ${q.tests.length === 1 ? 'test' : 'tests'}`}>×{q.tests.length}</span>
         <span className="small muted">{q.tests.map((t) => testLabel(skill, t)).join(' · ')}</span>
       </div>
-      <h2 className="qcm-q" id={`${q.id}-q`} lang="fr">{q.question ? <Marked pieces={title} /> : <span className="muted">Question inside the transcript</span>}</h2>
+      <div className="title-row">
+        <h2 className="qcm-q" id={`${q.id}-q`} lang="fr">{q.question ? <Marked pieces={title} /> : <span className="muted">Question inside the transcript</span>}</h2>
+        {q.question && <SpeakButton text={q.question} label="Listen to the question" />}
+      </div>
       <div className="qcm-text" lang="fr">
-        <p className="qcm-label">{NAMES[skill].text}</p>
+        <div className="title-row"><p className="qcm-label">{NAMES[skill].text}</p><SpeakButton text={q.text} label={`Listen to the ${NAMES[skill].text.toLowerCase()}`} /></div>
         {paragraphs.map((p, i) => <p key={i}><Marked pieces={p} /></p>)}
       </div>
       <ol className="qcm-opts">
@@ -187,6 +190,7 @@ function QcmCard({ q, skill, practice, pick, onPick }: { q: QcmQuestion; skill: 
               {pick === q.answer ? 'Correct!' : `Not quite: the answer is ${LETTERS[q.answer]}.`}
             </p>
           )}
+          <p className="qcm-say"><SpeakButton text={q.options[q.answer]} label="Listen to the correct answer">Listen to answer {LETTERS[q.answer]}</SpeakButton></p>
           {q.answerAr && <p className="ar" lang="ar" dir="rtl">الإجابة: {q.answerAr}</p>}
         </div>
       )}

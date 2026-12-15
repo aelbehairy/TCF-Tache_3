@@ -1,15 +1,16 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
   ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, Circle, Eye, EyeOff,
-  ExternalLink, FileText, Flag, GraduationCap, Info, Languages, Mic, Star, ThumbsDown, ThumbsUp,
+  ExternalLink, FileText, Flag, GraduationCap, Info, Languages, Mic, Settings, Star, ThumbsDown, ThumbsUp, Volume2,
 } from 'lucide-react'
 import type { Argument, Topic } from './types'
 import {
   categoryById, data, eoBuilderHref, search, sourceById, topicById, topicHref, topics, usePrefs, useRoute,
   type Prefs,
 } from './lib'
-import { SectionFooter, SectionNav, SectionsSummary, sectionOf } from './sections'
-import { CopyButton, LangToggles, LoadBoundary, PriorityBadge, PriorityPanel, priorityRank, type PrefsApi } from './shared'
+import { SectionFooter, SectionNav, sectionOf } from './sections'
+import Welcome from './Welcome'
+import { CopyButton, LangToggles, SpeakButton, SpeechSettings, LoadBoundary, PriorityBadge, PriorityPanel, priorityRank, type PrefsApi } from './shared'
 import { PrintButton, PrintLine } from './print'
 import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from './filters'
 
@@ -42,7 +43,13 @@ export default function App() {
     } else if (route.name === 'about') {
       document.title = 'Sources & notes — TCF Canada Tâche 3'
       window.scrollTo(0, 0)
-    } else if (route.name === 'home' || route.name === 'notfound') {
+    } else if (route.name === 'settings') {
+      document.title = 'Settings — TCF Canada Tâche 3'
+      window.scrollTo(0, 0)
+    } else if (route.name === 'home') {
+      document.title = 'TCF Canada — Préparation complète'
+      window.scrollTo(0, 0)
+    } else if (route.name === 'ecrit' || route.name === 'notfound') {
       document.title = 'TCF Canada — Tâche 3'
     } // the speaking pages set their own title
   }, [route])
@@ -63,16 +70,19 @@ export default function App() {
           </a>
           <SectionNav current={sectionOf(route)} />
           <nav aria-label="About this site">
-            <a href="#/about" className="nav-link" aria-label="Sources and notes"><Info size={18} aria-hidden="true" /> <span>Sources</span></a>
+            <a href="#/settings" className="nav-link" aria-label="Settings" aria-current={route.name === 'settings' ? 'page' : undefined} title="Settings · الإعدادات"><Settings size={18} aria-hidden="true" /></a>
+            <a href="#/about" className="nav-link" aria-label="Sources and notes" title="Sources & notes"><Info size={18} aria-hidden="true" /> <span>Sources</span></a>
           </nav>
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        {route.name === 'home' && (
+        {route.name === 'home' && <Welcome prefs={api.prefs} />}
+        {route.name === 'ecrit' && (
           <Home api={api} query={query} setQuery={setQuery} category={category} setCategory={setCategory} filter={filter} setFilter={setFilter} />
         )}
         {route.name === 'topic' && <TopicPage key={route.id} topic={topicById.get(route.id)!} api={api} />}
         {route.name === 'about' && <About api={api} />}
+        {route.name === 'settings' && <SettingsPage />}
         {/^(eo|exam)-/.test(route.name) && (
           <LoadBoundary key={route.name}>
             <Suspense fallback={<p className="wrap loading" role="status">Loading…</p>}>
@@ -90,7 +100,7 @@ export default function App() {
           <div className="wrap narrow empty">
             <h1>Topic not found</h1>
             <p>This link does not match any of the 78 topics.</p>
-            <a className="btn" href="#/"><ArrowLeft size={18} aria-hidden="true" /> All topics</a>
+            <a className="btn" href="#/ecrit"><ArrowLeft size={18} aria-hidden="true" /> All topics</a>
           </div>
         )}
       </main>
@@ -101,6 +111,28 @@ export default function App() {
         </div>
       </footer>
     </>
+  )
+}
+
+/* =========================================================== Settings */
+
+function SettingsPage() {
+  return (
+    <div className="wrap narrow settings">
+      <section className="hero">
+        <h1>Settings · <span lang="ar" dir="rtl">الإعدادات</span></h1>
+        <p className="lead">Saved on this device only.</p>
+      </section>
+      <section className="settings-card" aria-labelledby="set-speech-h">
+        <h2 id="set-speech-h"><Volume2 size={20} aria-hidden="true" /> Read aloud · <span lang="ar" dir="rtl">القراءة بصوت عالٍ</span></h2>
+        <p className="muted small">The speed and voice of every 🔊 button on the site.</p>
+        <SpeechSettings />
+        <p className="muted small">
+          For the most natural voice: on a Mac or iPhone, download a French “Premium” voice (Thomas or Amélie) in
+          Settings › Accessibility › Spoken Content, then reload this page. On Windows, use Microsoft Edge.
+        </p>
+      </section>
+    </div>
   )
 }
 
@@ -166,7 +198,6 @@ function Home(props: {
           <div className="progress-bar"><span style={{ width: `${pct}%` }} /></div>
           <span className="progress-text">{studiedCount} / {topics.length} studied</span>
         </div>
-        <SectionsSummary prefs={prefs} />
       </section>
 
       <div className="toolbar">
@@ -295,13 +326,13 @@ function TopicPage({ topic: t, api }: { topic: Topic; api: PrefsApi }) {
 
   return (
     <article className="wrap narrow topic">
-      <a className="back" href="#/"><ArrowLeft size={18} aria-hidden="true" /> Tous les sujets</a>
+      <a className="back" href="#/ecrit"><ArrowLeft size={18} aria-hidden="true" /> Tous les sujets</a>
 
       <div className="topic-meta">
         <span className="num big">{t.number}</span>
         <span className="cat">{cat.fr} · <span lang="ar" dir="rtl">{cat.ar}</span> · {cat.en}</span>
       </div>
-      <h1 lang="fr">{t.title.fr}</h1>
+      <div className="title-row"><h1 lang="fr">{t.title.fr}</h1><SpeakButton text={t.title.fr} label="Listen to the title" /></div>
       <p className="title-ar" lang="ar" dir="rtl">{t.title.ar}</p>
       <p className="title-en">{t.title.en}</p>
 
@@ -314,7 +345,7 @@ function TopicPage({ topic: t, api }: { topic: Topic; api: PrefsApi }) {
       {t.priority && <PriorityPanel priority={t.priority} sources={sourceById} checkedOn={data.meta.evidenceCheckedOn} noun="topic" />}
 
       <section className="summary" aria-label="About this topic">
-        <p lang="fr">{t.summary.fr}</p>
+        <div className="title-row"><p lang="fr">{t.summary.fr}</p><SpeakButton text={t.summary.fr} label="Listen to the summary" /></div>
         {prefs.showAr && <p lang="ar" dir="rtl" className="ar">{t.summary.ar}</p>}
         {prefs.showEn && <p lang="en" className="en">{t.summary.en}</p>}
       </section>
@@ -449,7 +480,10 @@ function ArgItem({ arg, n, prefs, shown, onReveal }: { arg: Argument; n: number;
       <div className="arg-row">
         <span className="arg-n" aria-hidden="true">{n}</span>
         <p className="arg-fr" lang="fr">{arg.fr}</p>
-        <CopyButton text={arg.fr} label={`Copy argument ${n} in French`} />
+        <span className="line-tools">
+          <SpeakButton text={arg.fr} label={`Listen to argument ${n}`} />
+          <CopyButton text={arg.fr} label={`Copy argument ${n} in French`} />
+        </span>
       </div>
       {anyLang && (
         prefs.studyMode && !shown ? (
@@ -482,7 +516,7 @@ function About({ api }: { api: PrefsApi }) {
   const [confirmReset, setConfirmReset] = useState(false)
   return (
     <div className="wrap narrow about">
-      <a className="back" href="#/"><ArrowLeft size={18} aria-hidden="true" /> Tous les sujets</a>
+      <a className="back" href="#/"><ArrowLeft size={18} aria-hidden="true" /> Home</a>
       <h1>Sources & notes</h1>
 
       <h2>Source guide</h2>
