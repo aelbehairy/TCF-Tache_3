@@ -1,14 +1,14 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
   ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCircle2, Circle, Eye, EyeOff,
-  ExternalLink, FileText, Flag, GraduationCap, Info, Languages, Mic, Settings, Star, ThumbsDown, ThumbsUp, Volume2,
+  ExternalLink, FileText, Flag, GraduationCap, Info, Languages, Mic, Settings, SpellCheck, Star, ThumbsDown, ThumbsUp, Volume2,
 } from 'lucide-react'
 import type { Argument, Topic } from './types'
 import {
   categoryById, data, eoBuilderHref, search, sourceById, topicById, topicHref, topics, usePrefs, useRoute,
   type Prefs,
 } from './lib'
-import { SectionFooter, SectionNav, sectionOf } from './sections'
+import { GRAMMAR_URL, SectionFooter, SectionNav, sectionOf } from './sections'
 import Welcome from './Welcome'
 import { CopyButton, LangToggles, SpeakButton, SpeechSettings, LoadBoundary, PriorityBadge, PriorityPanel, priorityRank, type PrefsApi } from './shared'
 import { PrintButton, PrintLine } from './print'
@@ -70,6 +70,7 @@ export default function App() {
           </a>
           <SectionNav current={sectionOf(route)} />
           <nav aria-label="About this site">
+            <a href={GRAMMAR_URL} className="nav-link" target="_blank" rel="noopener noreferrer" aria-label="TCF Grammar (opens a new tab)" title="TCF Grammar · القواعد"><SpellCheck size={18} aria-hidden="true" /> <span>TCF Grammar</span></a>
             <a href="#/settings" className="nav-link" aria-label="Settings" aria-current={route.name === 'settings' ? 'page' : undefined} title="Settings · الإعدادات"><Settings size={18} aria-hidden="true" /></a>
             <a href="#/about" className="nav-link" aria-label="Sources and notes" title="Sources & notes"><Info size={18} aria-hidden="true" /> <span>Sources</span></a>
           </nav>

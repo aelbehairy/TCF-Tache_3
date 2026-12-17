@@ -6,6 +6,9 @@ import examCounts from './data/exam-counts.json'
 import { useMarks } from './exams/marks'
 import { data, topics, type Prefs, type Route } from './lib'
 
+/** A separate grammar practice site, linked from the header and the welcome page. */
+export const GRAMMAR_URL = 'https://francais-production.up.railway.app'
+
 export type SectionId = 'ecrit' | 'eo-tache2' | 'eo-questions' | 'eo-tache3' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute' | 'exam-prep'
 
 /**

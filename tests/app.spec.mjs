@@ -75,6 +75,11 @@ test('the welcome page explains the TCF Canada and links to every section', asyn
   await expect(page).toHaveTitle(/Préparation complète/)
   await expect(page.locator('.tab[aria-current]')).toHaveCount(0)
   // The four tests, with the sections that prepare for each.
+  // The grammar site: in the header of every page and on the welcome page, in a new tab.
+  for (const link of [page.getByRole('link', { name: 'TCF Grammar (opens a new tab)' }), page.locator('.welcome-cta').getByRole('link', { name: /TCF Grammar/ })]) {
+    await expect(link).toHaveAttribute('href', 'https://francais-production.up.railway.app')
+    await expect(link).toHaveAttribute('target', '_blank')
+  }
   await expect(page.locator('.exam-parts li')).toHaveCount(4)
   await expect(page.locator('.exam-parts li').nth(3)).toContainText('Expression orale')
   // Every section card says what is inside, in English and Arabic, and opens its section.

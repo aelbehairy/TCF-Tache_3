@@ -1,7 +1,7 @@
 // The home page: what the TCF Canada is, what each section of this site is for, a study plan, and the
 // tools every section shares.
-import { ArrowRight, Filter, GraduationCap, Languages, Printer, Save, Settings, Volume2, type LucideIcon } from 'lucide-react'
-import { SectionsSummary } from './sections'
+import { ArrowRight, ExternalLink, Filter, GraduationCap, Languages, Printer, Save, Settings, Volume2, type LucideIcon } from 'lucide-react'
+import { GRAMMAR_URL, SectionsSummary } from './sections'
 import type { Prefs } from './lib'
 
 /** The four tests of the TCF Canada, and the sections of this site that prepare for each. */
@@ -45,6 +45,7 @@ export default function Welcome({ prefs }: { prefs: Prefs }) {
         <div className="welcome-cta">
           <a className="btn" href="#/exam-prep">Check your level <ArrowRight size={18} aria-hidden="true" /></a>
           <button className="btn ghost" onClick={() => document.getElementById('sections-h')?.scrollIntoView({ behavior: 'smooth' })}>See all sections</button>
+          <a className="btn ghost" href={GRAMMAR_URL} target="_blank" rel="noopener noreferrer">TCF Grammar <ExternalLink size={16} aria-label="opens a new tab" /></a>
           <a className="btn ghost" href="#/settings"><Settings size={18} aria-hidden="true" /> Settings</a>
         </div>
       </section>

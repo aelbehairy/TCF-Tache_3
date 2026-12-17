@@ -102,7 +102,7 @@ main:focus { outline: none; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
 .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--ink); }
 .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--brand); color: var(--brand-ink); font-family: var(--font-latin); font-weight: 700; }
-.brand-title { display: block; font-weight: 700; }
+.brand-title { display: block; font-weight: 700; white-space: nowrap; }
 .brand-sub { display: block; font-size: .75rem; color: var(--ink-2); letter-spacing: .04em; }
 .nav-link { display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; font-weight: 600; padding: .45rem .7rem; border-radius: 10px; }
 .nav-link:hover { background: var(--surface-2); }
