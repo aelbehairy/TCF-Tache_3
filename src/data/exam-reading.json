@@ -3842,9 +3842,9 @@
    },
    {
     "no": 31,
-    "letter": "B",
-    "fr": "Amélie a invité Florence.",
-    "ar": "دعت أميلي فلورنس.",
+    "letter": "C",
+    "fr": "Florence a beaucoup de travail.",
+    "ar": "فلورنس لديها الكثير من العمل.",
     "dup": ""
    },
    {
@@ -4163,9 +4163,9 @@
    },
    {
     "no": 37,
-    "letter": "D",
-    "fr": "Le manque d’inventivité des promoteurs.",
-    "ar": "افتقار المطورين إلى الإبداع.",
+    "letter": "A",
+    "fr": "La démesure du complexe imaginé.",
+    "ar": "الإفراط في حجم المجمع المقترح.",
     "dup": ""
    },
    {
@@ -6011,10 +6011,10 @@
    },
    {
     "no": 22,
-    "letter": "C",
-    "fr": "Être amateur de viande et militer pour le bien-être animal.",
-    "ar": "أن تكون من محبي اللحوم وتناضل من أجل رفاهية الحيوانات.",
-    "dup": "30-22>C,32-21>C"
+    "letter": "B",
+    "fr": "Avoir la garantie de la qualité du produit et ignorer d’où il vient",
+    "ar": "الحصول على ضمان بجودة المنتج مع تجاهل مصدره",
+    "dup": "32-21>B"
    },
    {
     "no": 23,
@@ -6130,10 +6130,10 @@
    },
    {
     "no": 39,
-    "letter": "B",
-    "fr": "Elle résulterait de l’observation de normes.",
-    "ar": "وستكون نتيجة الالتزام بالمعايير.",
-    "dup": "25-30>B"
+    "letter": "D",
+    "fr": "Elle révèlerait la part de l’acquis due au groupe.",
+    "ar": "إنها تكشف عن دور ما نكتسبه من المجموعة.",
+    "dup": "25-30>D"
    }
   ]
  },
@@ -6904,10 +6904,10 @@
    },
    {
     "no": 30,
-    "letter": "B",
-    "fr": "Elle résulterait de l’observation de normes.",
-    "ar": "وستكون نتيجة الالتزام بالمعايير.",
-    "dup": "22-39>B"
+    "letter": "D",
+    "fr": "Elle révèlerait la part de l’acquis due au groupe.",
+    "ar": "إنها تكشف عن دور ما نكتسبه من المجموعة.",
+    "dup": "22-39>D"
    },
    {
     "no": 31,
@@ -7455,9 +7455,9 @@
    },
    {
     "no": 29,
-    "letter": "B",
-    "fr": "Elle demande trop d’entretien aux petites villes.",
-    "ar": "إنها تتطلب صيانة كبيرة بالنسبة للمدن الصغيرة.",
+    "letter": "D",
+    "fr": "Elle est incompatible avec les objectifs politiques.",
+    "ar": "هذا الأمر يتعارض مع الأهداف السياسية.",
     "dup": ""
    },
    {
@@ -7804,10 +7804,10 @@
    },
    {
     "no": 39,
-    "letter": "B",
-    "fr": "Elles résultent du fonctionnement d’une société.",
-    "ar": "وهي تنجم عن طريقة عمل المجتمع.",
-    "dup": "35-39>B"
+    "letter": "D",
+    "fr": "Elles se justifient par des arguments fallacieux.",
+    "ar": "إنها تبرر نفسها بحجج خادعة.",
+    "dup": "35-39>D"
    }
   ]
  },
@@ -8246,7 +8246,7 @@
     "letter": "C",
     "fr": "etre amateur de viande et limiter pour bien etre animal",
     "ar": "أن تكون من محبي اللحوم وأن تحد من استهلاكها حرصًا على رفاهية الحيوانات",
-    "dup": "22-22>C,32-21>C"
+    "dup": ""
    },
    {
     "no": 23,
@@ -8794,10 +8794,10 @@
    },
    {
     "no": 21,
-    "letter": "C",
-    "fr": "etre amateur de viande et milite pour le bien etre animal",
-    "ar": "أن تكون من محبي اللحوم وتناضل من أجل رفاهية الحيوانات",
-    "dup": "22-22>C,30-22>C"
+    "letter": "B",
+    "fr": "Avoir la garantie de la qualité du produit et ignorer d’où il vient",
+    "ar": "الحصول على ضمان بجودة المنتج مع تجاهل مصدره",
+    "dup": "22-22>B"
    },
    {
     "no": 22,
@@ -8920,9 +8920,9 @@
    },
    {
     "no": 39,
-    "letter": "D",
-    "fr": "De soutenir les entreprises responsables.",
-    "ar": "دعم الشركات المسؤولة.",
+    "letter": "A",
+    "fr": "D’arrêter les présentations de collections.",
+    "ar": "إيقاف عروض المجموعات.",
     "dup": ""
    }
   ]
@@ -9757,10 +9757,10 @@
    },
    {
     "no": 39,
-    "letter": "B",
-    "fr": "Elles résultent du fonctionnement d’une société",
-    "ar": "وهي ناتجة عن طريقة عمل المجتمع",
-    "dup": "28-39>B"
+    "letter": "D",
+    "fr": "Elles se justifient par des arguments fallacieux.",
+    "ar": "إنها تبرر نفسها بحجج خادعة.",
+    "dup": "28-39>D"
    }
   ]
  },

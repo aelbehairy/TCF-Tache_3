@@ -539,7 +539,7 @@
     "letter": "B",
     "fr": "D’attendre que le temps ait fait son œuvre.",
     "ar": "الانتظار حتى يؤدي الزمن دوره.",
-    "dup": "25-37>B"
+    "dup": "15-37>B,25-37>B"
    },
    {
     "no": 38,
@@ -1338,16 +1338,16 @@
    },
    {
     "no": 32,
-    "letter": "D",
-    "fr": "Les jeux de mots récurrents dans les titres.",
-    "ar": "التلاعب اللفظي المتكرر في العناوين.",
+    "letter": "B",
+    "fr": "La mise en relief des formules figées de la langue.",
+    "ar": "إبراز العبارات الجامدة في اللغة.",
     "dup": ""
    },
    {
     "no": 33,
-    "letter": "A",
-    "fr": "Augmenter la fréquentation des théâtres.",
-    "ar": "زيادة عدد زوار المسارح.",
+    "letter": "C",
+    "fr": "Déterminer les nouveaux enjeux du théâtre.",
+    "ar": "تحديد التحديات الجديدة التي يواجهها المسرح.",
     "dup": ""
    },
    {
@@ -1613,7 +1613,7 @@
     "letter": "C",
     "fr": "D’une histoire familiale.",
     "ar": "عن قصة عائلية.",
-    "dup": "25-31>C,41-31>—"
+    "dup": "25-31>C,32-31>C,41-31>—"
    },
    {
     "no": 32,
@@ -1638,9 +1638,9 @@
    },
    {
     "no": 35,
-    "letter": "B",
-    "fr": "Il conteste les méthodes de collecte des données.",
-    "ar": "وهو يعترض على أساليب جمع البيانات.",
+    "letter": "A",
+    "fr": "Il considère que le phénomène doit être analysé.",
+    "ar": "يرى أن هذه الظاهرة يجب تحليلها.",
     "dup": ""
    },
    {
@@ -2218,9 +2218,9 @@
    {
     "no": 38,
     "letter": "B",
-    "fr": "Ils sont publiés par des organismes liés aux entreprises.",
-    "ar": "يتم نشرها من قبل مؤسسات مرتبطة بالشركات.",
-    "dup": "11-38>B"
+    "fr": "Ils répondent à des critères insuffisamment exigeants.",
+    "ar": "إنها تستوفي معايير غير صارمة بما يكفي.",
+    "dup": "11-38>B,35-38>B"
    },
    {
     "no": 39,
@@ -3055,9 +3055,9 @@
    {
     "no": 38,
     "letter": "B",
-    "fr": "Ils sont publiés par des organismes liés aux entreprises.",
-    "ar": "يتم نشرها من قبل مؤسسات مرتبطة بالشركات.",
-    "dup": "8-38>B"
+    "fr": "Ils répondent à des critères insuffisamment exigeants.",
+    "ar": "إنها تستوفي معايير غير صارمة بما يكفي.",
+    "dup": "8-38>B,35-38>B"
    },
    {
     "no": 39,
@@ -3308,7 +3308,7 @@
     "letter": "C",
     "fr": "la filiere aquacole fragilise l'equilibre alimentaire mondial",
     "ar": "قطاع تربية الأحياء المائية يهدد التوازن الغذائي العالمي",
-    "dup": "36-35>C"
+    "dup": "16-34>C,36-35>C"
    },
    {
     "no": 35,
@@ -3542,10 +3542,10 @@
    },
    {
     "no": 28,
-    "letter": "A",
-    "fr": "les eleves manquent de temps pour prendre leurs repas",
-    "ar": "لا يتوفر للطلاب الوقت الكافي لتناول وجباتهم",
-    "dup": "27-28>A"
+    "letter": "B",
+    "fr": "Les habitudes alimentaires des élèves sont difficiles à modifier.",
+    "ar": "من الصعب تغيير العادات الغذائية للطلاب.",
+    "dup": "27-28>B"
    },
    {
     "no": 29,
@@ -3605,10 +3605,10 @@
    },
    {
     "no": 37,
-    "letter": "D",
-    "fr": "de perfectionner la technique du violoniste",
-    "ar": "صقل مهارات عازف الكمان",
-    "dup": "31-37>D,36-37>D"
+    "letter": "A",
+    "fr": "D’affiner l’écoute entre musiciens.",
+    "ar": "تحسين الاستماع المتبادل بين الموسيقيين.",
+    "dup": "31-37>A,36-37>A"
    },
    {
     "no": 38,
@@ -4159,14 +4159,14 @@
     "letter": "D",
     "fr": "Sa mise en page est comparable à celle du livret d’un disque.",
     "ar": "تصميمه يشبه تصميم كتيب الألبوم.",
-    "dup": ""
+    "dup": "31-36>D"
    },
    {
     "no": 37,
     "letter": "B",
-    "fr": "D’informer les utilisateurs sur leurs dangers.",
-    "ar": "توعية المستخدمين بمخاطرها.",
-    "dup": ""
+    "fr": "D’attendre que le temps ait fait son œuvre.",
+    "ar": "الانتظار حتى يؤدي الزمن دوره.",
+    "dup": "2-37>B,25-37>B"
    },
    {
     "no": 38,
@@ -4422,9 +4422,9 @@
    {
     "no": 34,
     "letter": "C",
-    "fr": "L’existence d’industries piscicoles nuit à la variété des espèces.",
-    "ar": "إن وجود صناعات تربية الأسماك يضر بتنوع الأنواع.",
-    "dup": ""
+    "fr": "La filière aquacole fragilise l’équilibre alimentaire mondial.",
+    "ar": "قطاع تربية الأحياء المائية يهدد التوازن الغذائي العالمي",
+    "dup": "12-34>C,36-35>C"
    },
    {
     "no": 35,
@@ -4693,9 +4693,9 @@
    },
    {
     "no": 33,
-    "letter": "D",
-    "fr": "Un partenariat inédit entre hôtel et restaurant a été mis en place.",
-    "ar": "تم إبرام شراكة غير مسبوقة بين فندق ومطعم.",
+    "letter": "A",
+    "fr": "Des recettes ont été baptisées en l’honneur de clients réputés.",
+    "ar": "تم تسمية بعض الوصفات تكريماً لعملاء مشهورين.",
     "dup": ""
    },
    {
@@ -4958,9 +4958,9 @@
    },
    {
     "no": 31,
-    "letter": "D",
-    "fr": "Aux problèmes relationnels rencontrés par les enfants.",
-    "ar": "المشاكل العاطفية التي يواجهها الأطفال.",
+    "letter": "B",
+    "fr": "À la difficulté de se retrouver dans un même lieu.",
+    "ar": "صعوبة التجمع في مكان واحد.",
     "dup": ""
    },
    {
@@ -4995,7 +4995,7 @@
     "no": 36,
     "letter": "A",
     "fr": "Il privilégie des partenaires impliqués dans la vie de leur région.",
-    "ar": "وهو يفضل الشركاء الذين يشاركون بنشاط في الحياة الاجتماعية لمنطقتهم.",
+    "ar": "إنه يفضل الشركاء المشاركين في حياة منطقتهم.",
     "dup": ""
    },
    {
@@ -5272,9 +5272,9 @@
    },
    {
     "no": 36,
-    "letter": "B",
-    "fr": "D’éviter les rivalités entre collègues.",
-    "ar": "تجنب الخلافات بين الزملاء.",
+    "letter": "D",
+    "fr": "D’enrichir leurs échanges internes.",
+    "ar": "لتعزيز تواصلهم الداخلي.",
     "dup": ""
    },
    {
@@ -6914,7 +6914,7 @@
     "letter": "C",
     "fr": "D’une histoire familiale.",
     "ar": "عن قصة عائلية.",
-    "dup": "6-31>C,41-31>—"
+    "dup": "6-31>C,32-31>C,41-31>—"
    },
    {
     "no": 32,
@@ -6932,10 +6932,10 @@
    },
    {
     "no": 34,
-    "letter": "D",
-    "fr": "Travailler avec ses collègues et développer ses projets.",
-    "ar": "العمل مع الزملاء وتطوير المشاريع.",
-    "dup": "31-34>D"
+    "letter": "B",
+    "fr": "Exercer une activité intellectuellement enrichissante.",
+    "ar": "ممارسة نشاط يُثري الذهن.",
+    "dup": "31-34>B"
    },
    {
     "no": 35,
@@ -6956,7 +6956,7 @@
     "letter": "B",
     "fr": "D’attendre que le temps ait fait son œuvre.",
     "ar": "الانتظار حتى يؤدي الزمن دوره.",
-    "dup": "2-37>B"
+    "dup": "2-37>B,15-37>B"
    },
    {
     "no": 38,
@@ -7218,9 +7218,9 @@
    },
    {
     "no": 35,
-    "letter": "A",
-    "fr": "Les contrôles systématiques imposés aux banques",
-    "ar": "الإجراءات الرقابية المنتظمة المفروضة على البنوك",
+    "letter": "B",
+    "fr": "Les interventions nécessaires des États dans l’économie",
+    "ar": "التدخلات الضرورية للدول في الاقتصاد",
     "dup": ""
    },
    {
@@ -7427,10 +7427,10 @@
    },
    {
     "no": 25,
-    "letter": "A",
-    "fr": "Il cherche à éviter toute forme de violence.",
-    "ar": "وهو يسعى إلى تجنب أي شكل من أشكال العنف.",
-    "dup": ""
+    "letter": "B",
+    "fr": "Il dénonce la stérilité des affrontements.",
+    "ar": "إنه يندد بعدم جدوى المواجهات.",
+    "dup": "41-25>—"
    },
    {
     "no": 26,
@@ -7448,10 +7448,10 @@
    },
    {
     "no": 28,
-    "letter": "A",
-    "fr": "Les élèves manquent de temps pour prendre leur repas.",
-    "ar": "لا يتوفر للطلاب الوقت الكافي لتناول وجباتهم.",
-    "dup": "13-28>A"
+    "letter": "B",
+    "fr": "Les habitudes alimentaires des élèves sont difficiles à modifier.",
+    "ar": "من الصعب تغيير العادات الغذائية للطلاب.",
+    "dup": "13-28>B"
    },
    {
     "no": 29,
@@ -7491,16 +7491,16 @@
    {
     "no": 34,
     "letter": "B",
-    "fr": "C’est la solution actuellement la plus adaptée à ce problème scolaire",
-    "ar": "هذا هو الحل الأنسب حالياً لهذه المشكلة المدرسية",
+    "fr": "Elle permet de faire évoluer le regard des jeunes sur l’école.",
+    "ar": "إنها تساعد على تغيير نظرة الشباب إلى المدرسة.",
     "dup": ""
    },
    {
     "no": 35,
-    "letter": "D",
-    "fr": "L’expansion urbaine contrariel’exploitation industrielle du bois.",
-    "ar": "التوسع الحضري يعوق الاستغلال الصناعي للأخشاب.",
-    "dup": "35-35>D"
+    "letter": "C",
+    "fr": "Les habitants sont indifférents à l’une des richesses du Québec.",
+    "ar": "السكان غير مهتمين بإحدى ثروات كيبيك.",
+    "dup": ""
    },
    {
     "no": 36,
@@ -7783,9 +7783,9 @@
    },
    {
     "no": 36,
-    "letter": "B",
-    "fr": "Ils influent sur les motivations des élèves.",
-    "ar": "إنها تؤثر على دوافع الطلاب.",
+    "letter": "C",
+    "fr": "Ils s’appuient sur des théories éducatives.",
+    "ar": "إنها تستند إلى نظريات تربوية.",
     "dup": ""
    },
    {
@@ -7804,9 +7804,9 @@
    },
    {
     "no": 39,
-    "letter": "D",
-    "fr": "L’utilisation systématique d’emballage.",
-    "ar": "الاستخدام المنتظم للمواد التغليف.",
+    "letter": "A",
+    "fr": "L’absence d’éthique de certains produits.",
+    "ar": "غياب الأخلاق في بعض المنتجات.",
     "dup": ""
    }
   ]
@@ -7964,9 +7964,9 @@
    },
    {
     "no": 22,
-    "letter": "D",
-    "fr": "Elles sont à la pointe des tendances de la mode",
-    "ar": "إنهن في طليعة اتجاهات الموضة",
+    "letter": "A",
+    "fr": "Elles assument leurs désirs malgré leur âge",
+    "ar": "إنهن يتقبلن رغباتهن رغم سنهن",
     "dup": ""
    },
    {
@@ -8606,10 +8606,10 @@
    },
    {
     "no": 34,
-    "letter": "D",
-    "fr": "Travailler avec ses collègues et développer ses projets.",
-    "ar": "العمل مع الزملاء وتطوير المشاريع.",
-    "dup": "25-34>D"
+    "letter": "B",
+    "fr": "Exercer une activité intellectuellement enrichissante.",
+    "ar": "ممارسة نشاط يُثري الذهن.",
+    "dup": "25-34>B"
    },
    {
     "no": 35,
@@ -8621,16 +8621,16 @@
    {
     "no": 36,
     "letter": "D",
-    "fr": "L’éditeur a choisi d’accompagner le livre d’un DVD.",
-    "ar": "اختار الناشر أن يرفق الكتاب بقرص DVD.",
-    "dup": ""
+    "fr": "Sa mise en page est comparable à celle du livret d’un disque.",
+    "ar": "تصميمه يشبه تصميم كتيب الألبوم.",
+    "dup": "15-36>D"
    },
    {
     "no": 37,
-    "letter": "D",
-    "fr": "De perfectionner la technique du violoniste.",
-    "ar": "صقل مهارات عازف الكمان.",
-    "dup": "13-37>D,36-37>D"
+    "letter": "A",
+    "fr": "D’affiner l’écoute entre musiciens.",
+    "ar": "تحسين الاستماع المتبادل بين الموسيقيين.",
+    "dup": "13-37>A,36-37>A"
    },
    {
     "no": 38,
@@ -8865,9 +8865,9 @@
    {
     "no": 31,
     "letter": "C",
-    "fr": "D’une croisière maritime.",
-    "ar": "رحلة بحرية.",
-    "dup": ""
+    "fr": "D’une histoire familiale.",
+    "ar": "عن قصة عائلية.",
+    "dup": "6-31>C,25-31>C,41-31>—"
    },
    {
     "no": 32,
@@ -8892,23 +8892,23 @@
    },
    {
     "no": 35,
-    "letter": "C",
-    "fr": "Son exportation à l’étranger est fortement contrôlée.",
-    "ar": "يخضع تصديره إلى الخارج لرقابة صارمة.",
+    "letter": "A",
+    "fr": "Il a été découvert en Amérique avant d’être introduit en France.",
+    "ar": "لقد اكتُشف هذا النوع في أمريكا قبل أن يتم إدخاله إلى فرنسا.",
     "dup": ""
    },
    {
     "no": 36,
     "letter": "D",
-    "fr": "Par l’originalité dont est marquée sa personnalité.",
-    "ar": "بفضل الطابع الفريد الذي يميز شخصيته.",
+    "fr": "Par le côté imprévisible des mélodies qu’il invente.",
+    "ar": "بسبب الجانب غير المتوقع في الألحان التي يبتكرها.",
     "dup": ""
    },
    {
     "no": 37,
     "letter": "B",
-    "fr": "L’évolution de l’espèce humaine.",
-    "ar": "تطور الجنس البشري.",
+    "fr": "La place de l’être humain dans la nature.",
+    "ar": "مكانة الإنسان في الطبيعة.",
     "dup": ""
    },
    {
@@ -9732,7 +9732,7 @@
     "letter": "D",
     "fr": "L’expansion urbaine contrarie l’exploitation industrielle du bois.",
     "ar": "التوسع الحضري يعوق الاستغلال الصناعي للأخشاب.",
-    "dup": "27-35>D"
+    "dup": ""
    },
    {
     "no": 36,
@@ -9752,8 +9752,8 @@
     "no": 38,
     "letter": "B",
     "fr": "Ils répondent à des critères insuffisamment exigeants.",
-    "ar": "فهي لا تستوفي معايير صارمة بما فيه الكفاية.",
-    "dup": ""
+    "ar": "إنها تستوفي معايير غير صارمة بما يكفي.",
+    "dup": "8-38>B,11-38>B"
    },
    {
     "no": 39,
@@ -10011,7 +10011,7 @@
     "letter": "C",
     "fr": "La filière aquacole fragilise l’équilibre alimentaire mondial.",
     "ar": "تؤدي صناعة تربية الأحياء المائية إلى زعزعة التوازن الغذائي العالمي.",
-    "dup": "12-34>C"
+    "dup": "12-34>C,16-34>C"
    },
    {
     "no": 36,
@@ -10022,10 +10022,10 @@
    },
    {
     "no": 37,
-    "letter": "D",
-    "fr": "De perfectionner la technique du violoniste.",
-    "ar": "صقل مهارات عازف الكمان.",
-    "dup": "13-37>D,31-37>D"
+    "letter": "A",
+    "fr": "D’affiner l’écoute entre musiciens.",
+    "ar": "تحسين الاستماع المتبادل بين الموسيقيين.",
+    "dup": "13-37>A,31-37>A"
    },
    {
     "no": 38,
@@ -10287,9 +10287,9 @@
    },
    {
     "no": 35,
-    "letter": "B",
-    "fr": "Contribuer à l’évasion du quotidien.",
-    "ar": "المساهمة في الهروب من روتين الحياة اليومية.",
+    "letter": "A",
+    "fr": "Aider à une réflexion sur l’existence.",
+    "ar": "المساعدة في التفكير في الوجود.",
     "dup": ""
    },
    {
@@ -11338,7 +11338,7 @@
     "letter": "—",
     "fr": "Il dénonce la stérilité des affrontements.",
     "ar": "وهو ينتقد عدم جدوى هذه المواجهات.",
-    "dup": ""
+    "dup": "27-25>B"
    },
    {
     "no": 26,
@@ -11380,7 +11380,7 @@
     "letter": "—",
     "fr": "D’une histoire familiale.",
     "ar": "عن قصة عائلية.",
-    "dup": "6-31>C,25-31>C"
+    "dup": "6-31>C,25-31>C,32-31>C"
    },
    {
     "no": 32,

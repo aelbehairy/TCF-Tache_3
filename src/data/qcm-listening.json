@@ -257,8 +257,8 @@
     "Elle fait ressurgir des rivalités ou des antagonismes oubliés.",
     "Elle remet en cause la domination de fait de certains pays."
    ],
-   "answer": 2,
-   "answerAr": "إنه يعيد إحياء منافسات أو عداوات منسية."
+   "answer": 0,
+   "answerAr": "إنها بعيدة جدًا عن التوجهات السياسية الحالية."
   },
   {
    "id": "co-c2-013",
@@ -358,7 +358,7 @@
     "Ils sont publiés par des organismes liés aux entreprises."
    ],
    "answer": 1,
-   "answerAr": "إنهم يستوفون معايير غير صارمة بما فيه الكفاية."
+   "answerAr": "إنها تستوفي معايير غير صارمة بما يكفي."
   },
   {
    "id": "co-c2-018",
@@ -1162,8 +1162,8 @@
     "Il préfère les conseils des populations autochtones à ceux des fournisseurs.",
     "II propose des prestations qui contribuent au développement humanitaire."
    ],
-   "answer": 3,
-   "answerAr": "إنها تقدم خدمات تساهم في التنمية الإنسانية."
+   "answer": 0,
+   "answerAr": "إنه يفضل الشركاء المشاركين في حياة منطقتهم."
   },
   {
    "id": "co-c2-061",
@@ -3469,7 +3469,7 @@
     "Aux problèmes relationnels rencontrés par les enfants."
    ],
    "answer": 1,
-   "answerAr": "إلى جانب صعوبة التجمع في مكان واحد."
+   "answerAr": "صعوبة التجمع في مكان واحد."
   },
   {
    "id": "co-c1-097",

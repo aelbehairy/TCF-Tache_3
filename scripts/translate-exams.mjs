@@ -68,6 +68,10 @@ const FIXED = {
   "Les habitants sont indifférents à l'une des richesses du Québec": "السكان غير مهتمين بإحدى ثروات كيبيك.",
   "Elle est encadrée par des normes strictes": "إنها تخضع لمعايير صارمة.",
   "La mise en relief des formules figées de la langue": "إبراز العبارات الجامدة في اللغة.",
+  "Ils répondent à des critères insuffisamment exigeants": "إنها تستوفي معايير غير صارمة بما يكفي.",
+  "À la difficulté de se retrouver dans un même lieu": "صعوبة التجمع في مكان واحد.",
+  "Elle révèlerait la part de l'acquis due au groupe": "إنها تكشف عن دور ما نكتسبه من المجموعة.",
+  "Il privilégie des partenaires impliqués dans la vie de leur région": "إنه يفضل الشركاء المشاركين في حياة منطقتهم.",
   // DeepL turns these infinitives into orders.
   'Écrire un message': 'كتابة رسالة',
   'Ecrire un message': 'كتابة رسالة',
