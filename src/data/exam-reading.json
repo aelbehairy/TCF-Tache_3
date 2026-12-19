@@ -36,7 +36,7 @@
     "letter": "B",
     "fr": "Espagnole",
     "ar": "إسبانية",
-    "dup": "9-5>B,31-5>B"
+    "dup": "9-5>B,29-5>B,31-5>B"
    },
    {
     "no": 6,
@@ -134,7 +134,7 @@
     "letter": "B",
     "fr": "Elle peut perdre son statut de langue dominante",
     "ar": "قد تفقد مكانتها كلغة سائدة",
-    "dup": ""
+    "dup": "30-20>B"
    },
    {
     "no": 20,
@@ -176,7 +176,7 @@
     "letter": "A",
     "fr": "Les producteurs évitent de prendre des risques",
     "ar": "يتجنب المنتجون المخاطرة",
-    "dup": "25-26>A"
+    "dup": "25-26>A,30-18>A"
    },
    {
     "no": 26,
@@ -204,14 +204,14 @@
     "letter": "C",
     "fr": "Ils paraissent manipulés par une force supérieure",
     "ar": "يبدو أنهم خاضعون لتأثير قوة أعلى",
-    "dup": "19-29>C"
+    "dup": "19-29>C,30-29>C"
    },
    {
     "no": 30,
     "letter": "D",
     "fr": "Le système génétique est affecté",
     "ar": "يتأثر النظام الجيني",
-    "dup": ""
+    "dup": "29-30>D"
    },
    {
     "no": 31,
@@ -246,14 +246,14 @@
     "letter": "B",
     "fr": "Il existerait un ordre universel de la pensée, indépendant de l’ordre linguistique",
     "ar": "يُقال إن هناك نظامًا عالميًا للفكر، مستقلًا عن النظام اللغوي",
-    "dup": "23-34>B"
+    "dup": "8-34>B,23-34>B"
    },
    {
     "no": 36,
     "letter": "A",
     "fr": "La quasi-absence d’héroïnes",
     "ar": "الغياب شبه التام للبطلات",
-    "dup": "13-36>A,15-35>A,23-36>A,27-36>A"
+    "dup": "13-36>A,15-35>A,23-36>A,27-36>A,37-36>A"
    },
    {
     "no": 37,
@@ -315,7 +315,7 @@
     "letter": "C",
     "fr": "Elle souhaite parler à François",
     "ar": "إنها ترغب في التحدث إلى فرانسوا",
-    "dup": ""
+    "dup": "12-5>C,19-5>C,32-5>C"
    },
    {
     "no": 6,
@@ -343,7 +343,7 @@
     "letter": "D",
     "fr": "De prévenir les collègues",
     "ar": "إبلاغ الزملاء",
-    "dup": "33-9>D"
+    "dup": "4-9>D,33-9>D"
    },
    {
     "no": 10,
@@ -371,7 +371,7 @@
     "letter": "B",
     "fr": "De poser leurs jours de vacances",
     "ar": "تحديد أيام إجازاتهم",
-    "dup": ""
+    "dup": "40-13>B"
    },
    {
     "no": 14,
@@ -427,7 +427,7 @@
     "letter": "D",
     "fr": "Imite à la perfection la voix d’un enfant",
     "ar": "يحاكي صوت الطفل بإتقان تام",
-    "dup": ""
+    "dup": "29-21>D"
    },
    {
     "no": 22,
@@ -448,7 +448,7 @@
     "letter": "C",
     "fr": "À financer les travaux au château par un don",
     "ar": "تمويل أعمال الترميم في القصر من خلال تبرع",
-    "dup": ""
+    "dup": "20-24>C"
    },
    {
     "no": 25,
@@ -469,7 +469,7 @@
     "letter": "C",
     "fr": "Pour faire naitre l’envie de s’invertir dans un métier",
     "ar": "لإثارة الرغبة في الانخراط في مهنة ما",
-    "dup": ""
+    "dup": "6-27>C"
    },
    {
     "no": 28,
@@ -525,7 +525,7 @@
     "letter": "D",
     "fr": "Il doute de l’intérêt des médias traditionnels",
     "ar": "إنه يشك في جدوى وسائل الإعلام التقليدية",
-    "dup": "24-35>D,27-35>D"
+    "dup": "24-35>D,27-35>D,33-35>D"
    },
    {
     "no": 36,
@@ -636,7 +636,7 @@
     "letter": "A",
     "fr": "Dialoguer avec le personnel enseignant",
     "ar": "التحاور مع أعضاء هيئة التدريس",
-    "dup": "15-10>A"
+    "dup": "15-10>A,29-10>A"
    },
    {
     "no": 12,
@@ -811,7 +811,7 @@
     "letter": "B",
     "fr": "Il insiste sur le point de vue matériel.",
     "ar": "وهو يركز على الجانب المادي.",
-    "dup": "9-35>B,11-35>B,16-35>B"
+    "dup": "9-35>B,11-35>B,16-35>B,21-35>B"
    },
    {
     "no": 37,
@@ -901,7 +901,7 @@
     "letter": "D",
     "fr": "De prévenir ses collègues",
     "ar": "إبلاغ زملائه",
-    "dup": ""
+    "dup": "2-9>D,33-9>D"
    },
    {
     "no": 10,
@@ -915,7 +915,7 @@
     "letter": "B",
     "fr": "S’informer sut le monde professionnel",
     "ar": "التعرف على عالم العمل",
-    "dup": ""
+    "dup": "26-10>B"
    },
    {
     "no": 12,
@@ -929,7 +929,7 @@
     "letter": "A",
     "fr": "Elles ont besoin d’accompagnante",
     "ar": "إنهن بحاجة إلى مرافقة",
-    "dup": ""
+    "dup": "25-8>A"
    },
    {
     "no": 14,
@@ -964,14 +964,14 @@
     "letter": "A",
     "fr": "En achetant les billets en avance",
     "ar": "عند شراء التذاكر مسبقًا",
-    "dup": ""
+    "dup": "10-20>A,33-20>A"
    },
    {
     "no": 19,
     "letter": "D",
     "fr": "Tenter une nouvelle aventure",
     "ar": "الانطلاق في مغامرة جديدة",
-    "dup": "8-21>D,11-21>D,12-19>D"
+    "dup": "8-21>D,11-21>D,12-19>D,30-21>D,40-21>D"
    },
    {
     "no": 20,
@@ -1013,7 +1013,7 @@
     "letter": "D",
     "fr": "Les professeurs avec les compétences nécessaires sont rares",
     "ar": "الأساتذة الذين يتمتعون بالمهارات اللازمة نادرون",
-    "dup": ""
+    "dup": "8-25>D"
    },
    {
     "no": 26,
@@ -1215,7 +1215,7 @@
     "letter": "A",
     "fr": "Assister à des spectacles",
     "ar": "حضور العروض",
-    "dup": "17-14>A,31-14>A"
+    "dup": "17-14>A,31-14>A,38-14>A"
    },
    {
     "no": 15,
@@ -1257,7 +1257,7 @@
     "letter": "B",
     "fr": "Il a trouvé quelque chose dans son fromage",
     "ar": "لقد وجد شيئًا في الجبن الذي كان يتناوله",
-    "dup": "11-20>B,16-19>B,28-20>B"
+    "dup": "11-20>B,16-19>B,28-20>B,40-20>B"
    },
    {
     "no": 21,
@@ -1327,14 +1327,14 @@
     "letter": "B",
     "fr": "Permet de découvrir les saveurs antillaises",
     "ar": "يتيح لك اكتشاف نكهات جزر الأنتيل",
-    "dup": ""
+    "dup": "34-30>B"
    },
    {
     "no": 31,
     "letter": "C",
     "fr": "De solliciter davantage la raison",
     "ar": "الاعتماد بشكل أكبر على العقل.",
-    "dup": "18-31>C,23-31>C"
+    "dup": "18-31>C,23-31>C,37-31>C"
    },
    {
     "no": 32,
@@ -1348,7 +1348,7 @@
     "letter": "C",
     "fr": "Son existence doit être officialisée",
     "ar": "يجب إضفاء الطابع الرسمي على وجوده",
-    "dup": "17-33>C,23-33>C"
+    "dup": "17-33>C,23-33>C,34-33>C"
    },
    {
     "no": 34,
@@ -1362,14 +1362,14 @@
     "letter": "B",
     "fr": "La singularité de ses portraits",
     "ar": "تميز لوحاته الشخصية",
-    "dup": "9-36>B,14-36>B,16-36>B,17-36>B"
+    "dup": "9-36>B,14-36>B,16-36>B,17-36>B,39-36>B"
    },
    {
     "no": 36,
     "letter": "D",
     "fr": "Les preoccupations echologique des industrielles",
     "ar": "الاهتمامات البيئية للشركات الصناعية",
-    "dup": ""
+    "dup": "9-37>D,22-37>D,23-37>D"
    },
    {
     "no": 37,
@@ -1585,7 +1585,7 @@
     "letter": "C",
     "fr": "Pour faire naître l’envie de s’investir dans un métier",
     "ar": "لإثارة الرغبة في الانخراط في مهنة ما",
-    "dup": ""
+    "dup": "2-27>C"
    },
    {
     "no": 28,
@@ -1599,7 +1599,7 @@
     "letter": "B",
     "fr": "L’ambiguïté du néologisme « chat » àl’écrire",
     "ar": "الغموض الذي يكتنف المصطلح الجديد «chat» عند كتابته",
-    "dup": ""
+    "dup": "23-29>B"
    },
    {
     "no": 30,
@@ -1641,7 +1641,7 @@
     "letter": "A",
     "fr": "Il se sentait trop vieux pour les tournées",
     "ar": "كان يشعر أنه أصبح كبيرًا جدًّا على الجولات الفنية",
-    "dup": "12-36>A"
+    "dup": "12-36>A,40-35>A"
    },
    {
     "no": 36,
@@ -1738,7 +1738,7 @@
     "letter": "C",
     "fr": "De tester des activités",
     "ar": "تجربة الأنشطة",
-    "dup": "22-9>C"
+    "dup": "22-9>C,38-9>C,39-9>C,40-9>C"
    },
    {
     "no": 10,
@@ -1843,7 +1843,7 @@
     "letter": "D",
     "fr": "Les produits utilisés dans les cultures",
     "ar": "المنتجات المستخدمة في الزراعة",
-    "dup": ""
+    "dup": "39-25>D"
    },
    {
     "no": 25,
@@ -1920,7 +1920,7 @@
     "letter": "C",
     "fr": "De satisfaire avant tous les adultes",
     "ar": "إرضاء البالغين قبل أي شيء آخر",
-    "dup": ""
+    "dup": "8-35>C,36-34>C"
    },
    {
     "no": 36,
@@ -1934,7 +1934,7 @@
     "letter": "C",
     "fr": "Ouvrir ses cours à un public élargi",
     "ar": "فتح الدورات الدراسية أمام جمهور أوسع",
-    "dup": "19-37>C,28-37>C,29-37>C"
+    "dup": "19-37>C,28-37>C,29-37>C,37-37>C"
    },
    {
     "no": 38,
@@ -1989,7 +1989,7 @@
     "letter": "A",
     "fr": "Acheter un cadeau",
     "ar": "شراء هدية",
-    "dup": ""
+    "dup": "29-4>A,F2-4>A"
    },
    {
     "no": 6,
@@ -2038,7 +2038,7 @@
     "letter": "B",
     "fr": "Leur forme",
     "ar": "شكلها",
-    "dup": "10-13>B,34-12>B"
+    "dup": "10-13>B,29-13>B,34-12>B"
    },
    {
     "no": 13,
@@ -2073,7 +2073,7 @@
     "letter": "A",
     "fr": "Des enregistrements sonores d’article de journal",
     "ar": "تسجيلات صوتية لمقالات صحفية",
-    "dup": ""
+    "dup": "29-17>A"
    },
    {
     "no": 18,
@@ -2101,14 +2101,14 @@
     "letter": "D",
     "fr": "Tenter une nouvelle aventure",
     "ar": "الانطلاق في مغامرة جديدة",
-    "dup": "4-19>D,11-21>D,12-19>D"
+    "dup": "4-19>D,11-21>D,12-19>D,30-21>D,40-21>D"
    },
    {
     "no": 22,
     "letter": "C",
     "fr": "Le besoin d’interaction social",
     "ar": "الحاجة إلى التفاعل الاجتماعي",
-    "dup": "37-23>C"
+    "dup": "10-22>C,37-23>C"
    },
    {
     "no": 23,
@@ -2129,7 +2129,7 @@
     "letter": "D",
     "fr": "Les professeurs avec des compétences nécessaires sont rares",
     "ar": "الأساتذة الذين يتمتعون بالمهارات اللازمة نادرون",
-    "dup": ""
+    "dup": "4-25>D"
    },
    {
     "no": 26,
@@ -2150,7 +2150,7 @@
     "letter": "C",
     "fr": "La generosite quelle manifester dans ta vie",
     "ar": "الكرم الذي يجب أن تتحلى به في حياتك",
-    "dup": ""
+    "dup": "10-28>C"
    },
    {
     "no": 29,
@@ -2185,28 +2185,28 @@
     "letter": "B",
     "fr": "La société actuelle accepte mal qu’un enfant soit élevé uniquement par son père",
     "ar": "المجتمع الحالي لا يتقبل فكرة أن يُربى الطفل على يد والده وحده",
-    "dup": ""
+    "dup": "10-34>B"
    },
    {
     "no": 34,
     "letter": "B",
     "fr": "Il existerait un ordre universel de la pensée indépendamment de l’ordre linguistique",
     "ar": "يُقال إن هناك نظامًا عالميًا للفكر مستقلًا عن النظام اللغوي",
-    "dup": ""
+    "dup": "1-35>B,23-34>B"
    },
    {
     "no": 35,
     "letter": "C",
     "fr": "De satisfaire avant tout les adultes",
     "ar": "إرضاء البالغين قبل كل شيء",
-    "dup": "36-34>C"
+    "dup": "7-35>C,36-34>C"
    },
    {
     "no": 36,
     "letter": "A",
     "fr": "Il revit les souvenirs lointains dans le bureau de la maison familiale",
     "ar": "يعيد استحضار الذكريات البعيدة في مكتب منزل العائلة",
-    "dup": ""
+    "dup": "10-36>A,29-36>A"
    },
    {
     "no": 37,
@@ -2220,7 +2220,7 @@
     "letter": "A",
     "fr": "Améliorer la cohabitation entre les habitants et les noctambules",
     "ar": "تحسين التعايش بين السكان ومحبي السهر",
-    "dup": ""
+    "dup": "38-38>A"
    },
    {
     "no": 39,
@@ -2268,14 +2268,14 @@
     "letter": "B",
     "fr": "Espagnole",
     "ar": "إسبانية",
-    "dup": "1-5>B,31-5>B"
+    "dup": "1-5>B,29-5>B,31-5>B"
    },
    {
     "no": 6,
     "letter": "B",
     "fr": "Aux étudiants",
     "ar": "إلى الطلاب",
-    "dup": ""
+    "dup": "30-6>B"
    },
    {
     "no": 7,
@@ -2317,7 +2317,7 @@
     "letter": "A",
     "fr": "Pour éviter de tomber malades",
     "ar": "لتجنب الإصابة بالمرض",
-    "dup": "26-13>A"
+    "dup": "26-13>A,38-12>A"
    },
    {
     "no": 13,
@@ -2457,7 +2457,7 @@
     "letter": "A",
     "fr": "De participer à l’exploration du monde numérique",
     "ar": "المشاركة في استكشاف العالم الرقمي",
-    "dup": "17-32>A,29-32>A"
+    "dup": "17-32>A,29-32>A,37-32>A"
    },
    {
     "no": 33,
@@ -2478,21 +2478,21 @@
     "letter": "B",
     "fr": "Il insiste sur le point de vue matériel",
     "ar": "وهو يركز على الجانب المادي",
-    "dup": "3-36>B,11-35>B,16-35>B"
+    "dup": "3-36>B,11-35>B,16-35>B,21-35>B"
    },
    {
     "no": 36,
     "letter": "B",
     "fr": "La singularité de ses portraits",
     "ar": "تميز لوحاته الشخصية",
-    "dup": "5-35>B,14-36>B,16-36>B,17-36>B"
+    "dup": "5-35>B,14-36>B,16-36>B,17-36>B,39-36>B"
    },
    {
     "no": 37,
     "letter": "D",
     "fr": "Les preoccupation echologiste des industrielles",
     "ar": "الاهتمامات البيئية للشركات الصناعية",
-    "dup": ""
+    "dup": "5-36>D,22-37>D,23-37>D"
    },
    {
     "no": 38,
@@ -2575,7 +2575,7 @@
     "letter": "B",
     "fr": "Des voyages en Europe",
     "ar": "رحلات إلى أوروبا",
-    "dup": "34-10>B"
+    "dup": "34-10>B,38-10>B"
    },
    {
     "no": 10,
@@ -2603,7 +2603,7 @@
     "letter": "B",
     "fr": "Leur forme",
     "ar": "شكلها",
-    "dup": "8-12>B,34-12>B"
+    "dup": "8-12>B,29-13>B,34-12>B"
    },
    {
     "no": 14,
@@ -2652,7 +2652,7 @@
     "letter": "A",
     "fr": "En achetant les billets à l’avance",
     "ar": "عند شراء التذاكر مسبقًا",
-    "dup": "33-20>A"
+    "dup": "4-18>A,33-20>A"
    },
    {
     "no": 21,
@@ -2666,7 +2666,7 @@
     "letter": "C",
     "fr": "Le besoin d’interaction sociale",
     "ar": "الحاجة إلى التفاعل الاجتماعي",
-    "dup": ""
+    "dup": "8-22>C,37-23>C"
    },
    {
     "no": 23,
@@ -2687,7 +2687,7 @@
     "letter": "D",
     "fr": "Le désir d’évolution durant la vie active",
     "ar": "الرغبة في التطور خلال الحياة المهنية",
-    "dup": ""
+    "dup": "40-26>D"
    },
    {
     "no": 26,
@@ -2708,7 +2708,7 @@
     "letter": "C",
     "fr": "La generosite quelle manifestait dans sa vie",
     "ar": "الكرم الذي أظهره في حياته",
-    "dup": ""
+    "dup": "8-28>C"
    },
    {
     "no": 29,
@@ -2722,7 +2722,7 @@
     "letter": "A",
     "fr": "Demande à une cliente de payerl’intégralité de sa commande",
     "ar": "يطلب من إحدى العميلات دفع المبلغ الكامل لطلبها",
-    "dup": ""
+    "dup": "33-29>A,39-30>A"
    },
    {
     "no": 31,
@@ -2750,7 +2750,7 @@
     "letter": "B",
     "fr": "La société actuelle accepte mal qu’un enfant élevé uniquement par son père",
     "ar": "المجتمع الحالي لا يتقبل فكرة أن يُربى الطفل على يد والده وحده",
-    "dup": ""
+    "dup": "8-33>B"
    },
    {
     "no": 35,
@@ -2764,7 +2764,7 @@
     "letter": "A",
     "fr": "Il revit des souvenirs lointains dans le bureau de la maison familiale",
     "ar": "يستعيد ذكريات بعيدة في مكتب منزل العائلة",
-    "dup": "29-36>A"
+    "dup": "8-36>A,29-36>A"
    },
    {
     "no": 37,
@@ -2875,7 +2875,7 @@
     "letter": "B",
     "fr": "Faciliter la recherche d’emploi.",
     "ar": "تسهيل البحث عن عمل.",
-    "dup": "16-12>B,19-12>B,41-11>—"
+    "dup": "16-12>B,19-12>B,29-12>B,41-11>—"
    },
    {
     "no": 13,
@@ -2931,21 +2931,21 @@
     "letter": "B",
     "fr": "Il a trouvé quelque chose dans son fromage.",
     "ar": "لقد وجد شيئًا في الجبن الذي كان يتناوله.",
-    "dup": "5-20>B,16-19>B,28-20>B"
+    "dup": "5-20>B,16-19>B,28-20>B,40-20>B"
    },
    {
     "no": 21,
     "letter": "D",
     "fr": "Tenter une nouvelle aventure.",
     "ar": "الانطلاق في مغامرة جديدة.",
-    "dup": "4-19>D,8-21>D,12-19>D"
+    "dup": "4-19>D,8-21>D,12-19>D,30-21>D,40-21>D"
    },
    {
     "no": 22,
     "letter": "C",
     "fr": "Parce que les larves ont beaucoup mangé.",
     "ar": "لأن اليرقات أكلت كثيرًا.",
-    "dup": "20-23>C"
+    "dup": "20-23>C,30-23>C,40-22>C"
    },
    {
     "no": 23,
@@ -3029,14 +3029,14 @@
     "letter": "C",
     "fr": "La mise en place de la démocratie résulte d’un long processus.",
     "ar": "إن إرساء الديمقراطية هو نتيجة لعملية طويلة.",
-    "dup": "33-34>C,41-34>—"
+    "dup": "33-34>C,39-34>C,41-34>—"
    },
    {
     "no": 35,
     "letter": "B",
     "fr": "Il insiste sur le point de vue matériel.",
     "ar": "وهو يركز على الجانب المادي.",
-    "dup": "3-36>B,9-35>B,16-35>B"
+    "dup": "3-36>B,9-35>B,16-35>B,21-35>B"
    },
    {
     "no": 36,
@@ -3105,7 +3105,7 @@
     "letter": "C",
     "fr": "Elle souhaite parler à Françoise.",
     "ar": "إنها ترغب في التحدث إلى فرانسواز.",
-    "dup": "19-5>C,32-5>C"
+    "dup": "2-5>C,19-5>C,32-5>C"
    },
    {
     "no": 6,
@@ -3196,14 +3196,14 @@
     "letter": "C",
     "fr": "Présenter les relations familiales avec humour.",
     "ar": "تقديم العلاقات الأسرية بروح الدعابة.",
-    "dup": "19-20>C"
+    "dup": "19-20>C,39-21>C"
    },
    {
     "no": 19,
     "letter": "D",
     "fr": "Tenter une nouvelle aventure.",
     "ar": "الانطلاق في مغامرة جديدة.",
-    "dup": "4-19>D,8-21>D,11-21>D"
+    "dup": "4-19>D,8-21>D,11-21>D,30-21>D,40-21>D"
    },
    {
     "no": 20,
@@ -3280,14 +3280,14 @@
     "letter": "D",
     "fr": "Ils se fixent des objectifs élevés dans ces matières.",
     "ar": "وهم يضعون لأنفسهم أهدافًا طموحة في هذه المجالات.",
-    "dup": "15-30>D,17-30>D"
+    "dup": "15-30>D,17-30>D,37-30>D"
    },
    {
     "no": 31,
     "letter": "A",
     "fr": "C’est la photographie qui est la formed’art la moins valorisée.",
     "ar": "التصوير الفوتوغرافي هو الشكل الفني الأقل تقديرًا.",
-    "dup": "17-31>A,34-31>A"
+    "dup": "17-31>A,29-31>A,34-31>A"
    },
    {
     "no": 32,
@@ -3322,7 +3322,7 @@
     "letter": "A",
     "fr": "Il se sentait trop vieux pour les tournées.",
     "ar": "كان يشعر أنه أصبح كبيرًا جدًّا على الجولات الفنية.",
-    "dup": "6-35>A"
+    "dup": "6-35>A,40-35>A"
    },
    {
     "no": 37,
@@ -3363,7 +3363,7 @@
     "letter": "D",
     "fr": "Pour voir un événement sportif.",
     "ar": "لمشاهدة حدث رياضي.",
-    "dup": "37-2>D"
+    "dup": "37-2>D,39-2>D"
    },
    {
     "no": 3,
@@ -3419,7 +3419,7 @@
     "letter": "C",
     "fr": "Une fête entre voisins.",
     "ar": "حفلة بين الجيران.",
-    "dup": "23-9>C"
+    "dup": "23-9>C,30-10>C"
    },
    {
     "no": 11,
@@ -3482,7 +3482,7 @@
     "letter": "A",
     "fr": "Créer un site collaboratif de données.",
     "ar": "إنشاء موقع تعاوني للبيانات.",
-    "dup": ""
+    "dup": "37-20>A"
    },
    {
     "no": 20,
@@ -3594,14 +3594,14 @@
     "letter": "A",
     "fr": "Aborder des œuvres réputées difficiles avec leur élevés.",
     "ar": "التعامل مع الأعمال المعروفة بصعوبتها مع أبنائهم في سن المراهقة.",
-    "dup": ""
+    "dup": "17-35>A,26-35>A"
    },
    {
     "no": 36,
     "letter": "A",
     "fr": "La quasi-absence d’héroïnes.",
     "ar": "الغياب شبه التام للبطلات.",
-    "dup": "1-36>A,15-35>A,23-36>A,27-36>A"
+    "dup": "1-36>A,15-35>A,23-36>A,27-36>A,37-36>A"
    },
    {
     "no": 37,
@@ -3873,14 +3873,14 @@
     "letter": "B",
     "fr": "Ses œuvres se fondent dans leur environnement.",
     "ar": "تندمج أعماله مع محيطها.",
-    "dup": "22-35>B"
+    "dup": "22-35>B,38-35>B"
    },
    {
     "no": 36,
     "letter": "B",
     "fr": "La singularité de ses portraits.",
     "ar": "تميز لوحاته الشخصية.",
-    "dup": "5-35>B,9-36>B,16-36>B,17-36>B"
+    "dup": "5-35>B,9-36>B,16-36>B,17-36>B,39-36>B"
    },
    {
     "no": 37,
@@ -3935,7 +3935,7 @@
     "letter": "A",
     "fr": "Aux clients de l’hôtel.",
     "ar": "إلى نزلاء الفندق.",
-    "dup": "24-4>A"
+    "dup": "24-4>A,37-4>A"
    },
    {
     "no": 5,
@@ -3977,7 +3977,7 @@
     "letter": "A",
     "fr": "Dialoguer avec le personnel enseignant.",
     "ar": "التحاور مع أعضاء هيئة التدريس.",
-    "dup": "3-11>A"
+    "dup": "3-11>A,29-10>A"
    },
    {
     "no": 11,
@@ -4005,7 +4005,7 @@
     "letter": "D",
     "fr": "Transporter des personnes.",
     "ar": "نقل الأشخاص.",
-    "dup": ""
+    "dup": "40-15>D"
    },
    {
     "no": 15,
@@ -4117,7 +4117,7 @@
     "letter": "D",
     "fr": "Ils se fixent des objectifs élevés dans ces matières.",
     "ar": "وهم يضعون لأنفسهم أهدافًا طموحة في هذه المجالات.",
-    "dup": "12-30>D,17-30>D"
+    "dup": "12-30>D,17-30>D,37-30>D"
    },
    {
     "no": 31,
@@ -4152,7 +4152,7 @@
     "letter": "A",
     "fr": "La quasi-absence d’héroïnes.",
     "ar": "الغياب شبه التام للبطلات.",
-    "dup": "1-36>A,13-36>A,23-36>A,27-36>A"
+    "dup": "1-36>A,13-36>A,23-36>A,27-36>A,37-36>A"
    },
    {
     "no": 36,
@@ -4270,7 +4270,7 @@
     "letter": "B",
     "fr": "Faciliter la recherche d’emploi.",
     "ar": "تسهيل البحث عن عمل.",
-    "dup": "11-12>B,19-12>B,41-11>—"
+    "dup": "11-12>B,19-12>B,29-12>B,41-11>—"
    },
    {
     "no": 13,
@@ -4319,7 +4319,7 @@
     "letter": "B",
     "fr": "Il a trouvé quelque chose dans son fromage.",
     "ar": "لقد وجد شيئًا في الجبن الذي كان يتناوله.",
-    "dup": "5-20>B,11-20>B,28-20>B"
+    "dup": "5-20>B,11-20>B,28-20>B,40-20>B"
    },
    {
     "no": 20,
@@ -4382,7 +4382,7 @@
     "letter": "C",
     "fr": "Le message véhiculé par la publicité était inacceptable.",
     "ar": "كانت الرسالة التي نقلتها الإعلانات غير مقبولة.",
-    "dup": ""
+    "dup": "39-27>C"
    },
    {
     "no": 29,
@@ -4431,14 +4431,14 @@
     "letter": "B",
     "fr": "Il insiste sur le point de vue matériel.",
     "ar": "وهو يركز على الجانب المادي.",
-    "dup": "3-36>B,9-35>B,11-35>B"
+    "dup": "3-36>B,9-35>B,11-35>B,21-35>B"
    },
    {
     "no": 36,
     "letter": "B",
     "fr": "La singularité de ses portraits.",
     "ar": "تميز لوحاته الشخصية.",
-    "dup": "5-35>B,9-36>B,14-36>B,17-36>B"
+    "dup": "5-35>B,9-36>B,14-36>B,17-36>B,39-36>B"
    },
    {
     "no": 37,
@@ -4472,7 +4472,7 @@
     "letter": "C",
     "fr": "À une fête d’anniversaire.",
     "ar": "في حفلة عيد ميلاد.",
-    "dup": "39-1>C"
+    "dup": "29-1>C,39-1>C"
    },
    {
     "no": 2,
@@ -4500,7 +4500,7 @@
     "letter": "A",
     "fr": "Découvrir la nourriture locale.",
     "ar": "اكتشاف المأكولات المحلية.",
-    "dup": "21-5>A"
+    "dup": "21-5>A,30-5>A,37-5>A,39-5>A"
    },
    {
     "no": 6,
@@ -4563,7 +4563,7 @@
     "letter": "A",
     "fr": "Assister à des spectacles.",
     "ar": "حضور العروض.",
-    "dup": "5-14>A,31-14>A"
+    "dup": "5-14>A,31-14>A,38-14>A"
    },
    {
     "no": 15,
@@ -4584,7 +4584,7 @@
     "letter": "D",
     "fr": "De traiter seul des affectations bénignes.",
     "ar": "التعامل بمفرده مع الحالات البسيطة.",
-    "dup": ""
+    "dup": "40-17>D"
    },
    {
     "no": 18,
@@ -4675,49 +4675,49 @@
     "letter": "D",
     "fr": "Ils se fixent des objectifs élevés dans ces matières.",
     "ar": "وهم يضعون لأنفسهم أهدافًا طموحة في هذه المجالات.",
-    "dup": "12-30>D,15-30>D"
+    "dup": "12-30>D,15-30>D,37-30>D"
    },
    {
     "no": 31,
     "letter": "A",
     "fr": "C’est la photographie qui est la formed’art la moins valorisée.",
     "ar": "التصوير الفوتوغرافي هو الشكل الفني الأقل تقديرًا.",
-    "dup": "12-31>A,34-31>A"
+    "dup": "12-31>A,29-31>A,34-31>A"
    },
    {
     "no": 32,
     "letter": "A",
     "fr": "De participer à l’exploration du monde numérique.",
     "ar": "المشاركة في استكشاف العالم الرقمي.",
-    "dup": "9-32>A,29-32>A"
+    "dup": "9-32>A,29-32>A,37-32>A"
    },
    {
     "no": 33,
     "letter": "C",
     "fr": "Son existence doit être officialisée.",
     "ar": "يجب إضفاء الطابع الرسمي على وجوده.",
-    "dup": "5-33>C,23-33>C"
+    "dup": "5-33>C,23-33>C,34-33>C"
    },
    {
     "no": 34,
     "letter": "D",
     "fr": "Lutter contre elles peut nuire à certaines libertés.",
     "ar": "قد تؤدي مكافحتها إلى المساس ببعض الحريات.",
-    "dup": "21-34>D,25-33>D"
+    "dup": "20-34>D,21-34>D,25-33>D"
    },
    {
     "no": 35,
     "letter": "A",
     "fr": "Aborder des œuvres réputées difficiles avec leurs élèves.",
     "ar": "مناقشة الأعمال المعروفة بصعوبتها مع طلابهم.",
-    "dup": "26-35>A"
+    "dup": "13-35>A,26-35>A"
    },
    {
     "no": 36,
     "letter": "B",
     "fr": "La singularité de ses portraits.",
     "ar": "تميز لوحاته الشخصية.",
-    "dup": "5-35>B,9-36>B,14-36>B,16-36>B"
+    "dup": "5-35>B,9-36>B,14-36>B,16-36>B,39-36>B"
    },
    {
     "no": 37,
@@ -4738,7 +4738,7 @@
     "letter": "D",
     "fr": "Se donner bonne conscience.",
     "ar": "إراحة الضمير.",
-    "dup": ""
+    "dup": "34-39>D"
    }
   ]
  },
@@ -4961,7 +4961,7 @@
     "letter": "C",
     "fr": "De solliciter davantage la raison.",
     "ar": "الاعتماد بشكل أكبر على العقل.",
-    "dup": "5-31>C,23-31>C"
+    "dup": "5-31>C,23-31>C,37-31>C"
    },
    {
     "no": 32,
@@ -5058,7 +5058,7 @@
     "letter": "C",
     "fr": "Elle souhaite parler à Françoise.",
     "ar": "إنها ترغب في التحدث إلى فرانسواز.",
-    "dup": "12-5>C,32-5>C"
+    "dup": "2-5>C,12-5>C,32-5>C"
    },
    {
     "no": 6,
@@ -5107,7 +5107,7 @@
     "letter": "B",
     "fr": "Faciliter la recherche d’emploi.",
     "ar": "تسهيل البحث عن عمل.",
-    "dup": "11-12>B,16-12>B,41-11>—"
+    "dup": "11-12>B,16-12>B,29-12>B,41-11>—"
    },
    {
     "no": 13,
@@ -5142,7 +5142,7 @@
     "letter": "A",
     "fr": "La pression de la société,",
     "ar": "الضغط الاجتماعي،",
-    "dup": "22-18>A"
+    "dup": "22-18>A,39-17>A"
    },
    {
     "no": 18,
@@ -5163,7 +5163,7 @@
     "letter": "C",
     "fr": "Présenter les relations familiales avec humour.",
     "ar": "تقديم العلاقات الأسرية بروح الدعابة.",
-    "dup": "12-18>C"
+    "dup": "12-18>C,39-21>C"
    },
    {
     "no": 21,
@@ -5226,7 +5226,7 @@
     "letter": "C",
     "fr": "Ils paraissent manipulés par une force supérieure.",
     "ar": "يبدو أنهم يتحركون تحت تأثير قوة أعلى.",
-    "dup": "1-29>C"
+    "dup": "1-29>C,30-29>C"
    },
    {
     "no": 30,
@@ -5247,7 +5247,7 @@
     "letter": "A",
     "fr": "Développer leur esprit critique.",
     "ar": "تنمية روح التفكير النقدي لديهم.",
-    "dup": "27-32>A,34-32>A"
+    "dup": "27-32>A,34-32>A,38-32>A,40-32>A"
    },
    {
     "no": 33,
@@ -5268,7 +5268,7 @@
     "letter": "D",
     "fr": "Si c’est le fruit d’une décision personnelle.",
     "ar": "إذا كان ذلك نتيجة قرار شخصي.",
-    "dup": "20-35>D,25-19>D"
+    "dup": "20-35>D,25-19>D,30-35>C"
    },
    {
     "no": 36,
@@ -5282,7 +5282,7 @@
     "letter": "C",
     "fr": "Ouvrir ses cours à un public élargi.",
     "ar": "فتح الدورات الدراسية أمام جمهور أوسع.",
-    "dup": "7-37>C,28-37>C,29-37>C"
+    "dup": "7-37>C,28-37>C,29-37>C,37-37>C"
    },
    {
     "no": 38,
@@ -5442,7 +5442,7 @@
     "letter": "D",
     "fr": "Des séjours alliant détente et découvertes.",
     "ar": "إجازات تجمع بين الاسترخاء والاستكشاف.",
-    "dup": ""
+    "dup": "38-20>D"
    },
    {
     "no": 21,
@@ -5463,14 +5463,14 @@
     "letter": "C",
     "fr": "Parce que les larves ont beaucoup mangé.",
     "ar": "لأن اليرقات أكلت كثيرًا.",
-    "dup": "11-22>C"
+    "dup": "11-22>C,30-23>C,40-22>C"
    },
    {
     "no": 24,
     "letter": "C",
     "fr": "À financer les travaux du château par un don.",
     "ar": "المساهمة في تمويل أعمال القصر من خلال التبرع.",
-    "dup": ""
+    "dup": "2-24>C"
    },
    {
     "no": 25,
@@ -5512,14 +5512,14 @@
     "letter": "B",
     "fr": "La population est insuffisamment formée aux médias.",
     "ar": "السكان يفتقرون إلى التثقيف الكافي في مجال وسائل الإعلام.",
-    "dup": ""
+    "dup": "40-30>D"
    },
    {
     "no": 31,
     "letter": "A",
     "fr": "Ils bouleversent les rapports d’autorité.",
     "ar": "إنها تقلب توازن العلاقات بين السلطات رأساً على عقب.",
-    "dup": "35-31>A,41-31>—"
+    "dup": "30-31>A,35-31>A,38-31>A,41-31>—"
    },
    {
     "no": 32,
@@ -5540,14 +5540,14 @@
     "letter": "D",
     "fr": "Lutter contre elle peut nuire à certaines libertés.",
     "ar": "قد يؤدي محاربتها إلى المساس ببعض الحريات.",
-    "dup": ""
+    "dup": "17-34>D,21-34>D,25-33>D"
    },
    {
     "no": 35,
     "letter": "D",
     "fr": "Si c’est le fruit d’une décision personnelle.",
     "ar": "إذا كان ذلك نتيجة قرار شخصي.",
-    "dup": "19-35>D,25-19>D"
+    "dup": "19-35>D,25-19>D,30-35>C"
    },
    {
     "no": 36,
@@ -5616,7 +5616,7 @@
     "letter": "A",
     "fr": "Découvrir la nourriture locale.",
     "ar": "اكتشاف المأكولات المحلية.",
-    "dup": "17-5>A"
+    "dup": "17-5>A,30-5>A,37-5>A,39-5>A"
    },
    {
     "no": 6,
@@ -5784,7 +5784,7 @@
     "letter": "D",
     "fr": "Travailler sur soi-même.",
     "ar": "العمل على تطوير الذات.",
-    "dup": "36-28>D"
+    "dup": "36-28>D,40-28>D"
    },
    {
     "no": 30,
@@ -5819,14 +5819,14 @@
     "letter": "D",
     "fr": "Lutter contre elles peut nuire à certaines libertés.",
     "ar": "قد تؤدي مكافحتها إلى المساس ببعض الحريات.",
-    "dup": "17-34>D,25-33>D"
+    "dup": "17-34>D,20-34>D,25-33>D"
    },
    {
     "no": 35,
     "letter": "B",
     "fr": "Il insiste sur le pont de vue matériel.",
     "ar": "وهو يركز على الجانب المادي.",
-    "dup": ""
+    "dup": "3-36>B,9-35>B,11-35>B,16-35>B"
    },
    {
     "no": 36,
@@ -5923,14 +5923,14 @@
     "letter": "C",
     "fr": "De tester des activités.",
     "ar": "تجربة الأنشطة.",
-    "dup": "7-9>C"
+    "dup": "7-9>C,38-9>C,39-9>C,40-9>C"
    },
    {
     "no": 10,
     "letter": "C",
     "fr": "Inventer une ville facile à vivre pour tous.",
     "ar": "ابتكار مدينة يسهل العيش فيها للجميع.",
-    "dup": "31-10>C"
+    "dup": "31-10>C,40-10>C"
    },
    {
     "no": 11,
@@ -5986,7 +5986,7 @@
     "letter": "A",
     "fr": "La pression de la société.",
     "ar": "الضغط الاجتماعي.",
-    "dup": "19-17>A"
+    "dup": "19-17>A,39-17>A"
    },
    {
     "no": 19,
@@ -6014,7 +6014,7 @@
     "letter": "C",
     "fr": "Être amateur de viande et militer pour le bien-être animal.",
     "ar": "أن تكون من محبي اللحوم وتناضل من أجل رفاهية الحيوانات.",
-    "dup": ""
+    "dup": "30-22>C,32-21>C"
    },
    {
     "no": 23,
@@ -6077,7 +6077,7 @@
     "letter": "C",
     "fr": "Elle peine à se répandre en milieu professionnel.",
     "ar": "وهي تواجه صعوبة في الانتشار في الوسط المهني.",
-    "dup": "25-36>C"
+    "dup": "25-36>C,40-31>C"
    },
    {
     "no": 32,
@@ -6091,7 +6091,7 @@
     "letter": "B",
     "fr": "Leur permettre d’inventer des activités.",
     "ar": "تمكينهم من ابتكار أنشطة.",
-    "dup": ""
+    "dup": "37-33>B"
    },
    {
     "no": 34,
@@ -6105,21 +6105,21 @@
     "letter": "B",
     "fr": "Ses œuvres se fondent dans leur environnement.",
     "ar": "تندمج أعماله مع محيطها.",
-    "dup": "14-35>B"
+    "dup": "14-35>B,38-35>B"
    },
    {
     "no": 36,
     "letter": "D",
     "fr": "Les principes acutelles d'organisation du travail",
     "ar": "المبادئ الحالية لتنظيم العمل",
-    "dup": ""
+    "dup": "38-36>D"
    },
    {
     "no": 37,
     "letter": "D",
     "fr": "Les preoccupation echologiste des industriels",
     "ar": "الاهتمامات البيئية لدى رجال الصناعة",
-    "dup": ""
+    "dup": "5-36>D,9-37>D,23-37>D"
    },
    {
     "no": 38,
@@ -6202,7 +6202,7 @@
     "letter": "C",
     "fr": "Une fête entre voisins.",
     "ar": "حفلة بين الجيران.",
-    "dup": "13-10>C"
+    "dup": "13-10>C,30-10>C"
    },
    {
     "no": 10,
@@ -6230,7 +6230,7 @@
     "letter": "C",
     "fr": "De libérer les lieux pendant les travaux.",
     "ar": "إخلاء المكان أثناء أعمال البناء.",
-    "dup": ""
+    "dup": "39-13>C"
    },
    {
     "no": 14,
@@ -6293,7 +6293,7 @@
     "letter": "A",
     "fr": "D’analyser les moyens de séduire les jeunes.",
     "ar": "تحليل السبل التي يمكن من خلالها جذب الشباب.",
-    "dup": ""
+    "dup": "40-23>A"
    },
    {
     "no": 23,
@@ -6342,7 +6342,7 @@
     "letter": "B",
     "fr": "L’ambiguïté du néologisme « chat » àl’écrit.",
     "ar": "الغموض الذي يكتنف المصطلح الجديد «chat» في النصوص المكتوبة.",
-    "dup": ""
+    "dup": "6-29>B"
    },
    {
     "no": 30,
@@ -6356,28 +6356,28 @@
     "letter": "C",
     "fr": "De solliciter davantage la raison.",
     "ar": "الاعتماد بشكل أكبر على العقل.",
-    "dup": "5-31>C,18-31>C"
+    "dup": "5-31>C,18-31>C,37-31>C"
    },
    {
     "no": 32,
     "letter": "C",
     "fr": "Les arguments hypocrites avancés par les fabricants.",
     "ar": "الحجج المنافقة التي يسوقها المصنعون.",
-    "dup": "32-32>C"
+    "dup": "32-32>C,39-32>C"
    },
    {
     "no": 33,
     "letter": "C",
     "fr": "Son existence doit être officialisée.",
     "ar": "يجب إضفاء الطابع الرسمي على وجوده.",
-    "dup": "5-33>C,17-33>C"
+    "dup": "5-33>C,17-33>C,34-33>C"
    },
    {
     "no": 34,
     "letter": "B",
     "fr": "Il existerait un ordre universel de la pensée, indépendant de l’ordre linguistique.",
     "ar": "يُقال إن هناك نظامًا عالميًا للفكر، مستقلًا عن النظام اللغوي.",
-    "dup": "1-35>B"
+    "dup": "1-35>B,8-34>B"
    },
    {
     "no": 35,
@@ -6391,14 +6391,14 @@
     "letter": "A",
     "fr": "La quasi-absence d’héroïnes.",
     "ar": "الغياب شبه التام للبطلات.",
-    "dup": "1-36>A,13-36>A,15-35>A,27-36>A"
+    "dup": "1-36>A,13-36>A,15-35>A,27-36>A,37-36>A"
    },
    {
     "no": 37,
     "letter": "D",
     "fr": "Les preoccupations echologistes des industriels",
     "ar": "الاهتمامات البيئية لدى رجال الصناعة",
-    "dup": ""
+    "dup": "5-36>D,9-37>D,22-37>D"
    },
    {
     "no": 38,
@@ -6446,7 +6446,7 @@
     "letter": "A",
     "fr": "Aux clients de l’hôtel.",
     "ar": "إلى نزلاء الفندق.",
-    "dup": "15-4>A"
+    "dup": "15-4>A,37-4>A"
    },
    {
     "no": 5,
@@ -6663,7 +6663,7 @@
     "letter": "D",
     "fr": "Il doute de l’intérêt des médias traditionnels.",
     "ar": "إنه يشك في جدوى وسائل الإعلام التقليدية.",
-    "dup": "2-35>D,27-35>D"
+    "dup": "2-35>D,27-35>D,33-35>D"
    },
    {
     "no": 36,
@@ -6753,7 +6753,7 @@
     "letter": "A",
     "fr": "Elles ont besoin d’accompagnement.",
     "ar": "إنهن بحاجة إلى الدعم.",
-    "dup": ""
+    "dup": "4-13>A"
    },
    {
     "no": 9,
@@ -6830,7 +6830,7 @@
     "letter": "D",
     "fr": "Si c’est le fruit d’une décision personnelle.",
     "ar": "إذا كان ذلك نتيجة قرار شخصي.",
-    "dup": "19-35>D,20-35>D"
+    "dup": "19-35>D,20-35>D,30-35>C"
    },
    {
     "no": 20,
@@ -6851,7 +6851,7 @@
     "letter": "D",
     "fr": "À une simulation de mission spatiale.",
     "ar": "في محاكاة لمهمة فضائية.",
-    "dup": ""
+    "dup": "30-25>D"
    },
    {
     "no": 23,
@@ -6879,14 +6879,14 @@
     "letter": "A",
     "fr": "Les producteurs évitent de prendre des risques.",
     "ar": "يتجنب المنتجون المخاطرة.",
-    "dup": "1-25>A"
+    "dup": "1-25>A,30-18>A"
    },
    {
     "no": 27,
     "letter": "A",
     "fr": "Elle abrite une vie animée.",
     "ar": "تتميز بحياة مفعمة بالحيوية.",
-    "dup": ""
+    "dup": "30-17>A"
    },
    {
     "no": 28,
@@ -6928,7 +6928,7 @@
     "letter": "D",
     "fr": "Lutter contre elles peut nuire à certaines libertés.",
     "ar": "قد تؤدي مكافحتها إلى المساس ببعض الحريات.",
-    "dup": "17-34>D,21-34>D"
+    "dup": "17-34>D,20-34>D,21-34>D"
    },
    {
     "no": 34,
@@ -6949,7 +6949,7 @@
     "letter": "C",
     "fr": "Elle peine à se répandre en milieu professionnel.",
     "ar": "وهي تواجه صعوبة في الانتشار في الوسط المهني.",
-    "dup": "22-31>C"
+    "dup": "22-31>C,40-31>C"
    },
    {
     "no": 37,
@@ -7046,7 +7046,7 @@
     "letter": "B",
     "fr": "S’informer sur le monde professionnel.",
     "ar": "التعرف على عالم العمل.",
-    "dup": ""
+    "dup": "4-11>B"
    },
    {
     "no": 11,
@@ -7067,7 +7067,7 @@
     "letter": "A",
     "fr": "Pour éviter de tomber malades.",
     "ar": "لتجنب الإصابة بالمرض.",
-    "dup": "9-12>A"
+    "dup": "9-12>A,38-12>A"
    },
    {
     "no": 14,
@@ -7158,7 +7158,7 @@
     "letter": "C",
     "fr": "De la volanté d’émancipation.",
     "ar": "إرادة التحرر.",
-    "dup": ""
+    "dup": "38-26>C"
    },
    {
     "no": 27,
@@ -7221,7 +7221,7 @@
     "letter": "A",
     "fr": "Aborder des œuvres réputées difficiles avec leurs élèves.",
     "ar": "مناقشة الأعمال المعروفة بصعوبتها مع طلابهم.",
-    "dup": "17-35>A"
+    "dup": "13-35>A,17-35>A"
    },
    {
     "no": 36,
@@ -7311,7 +7311,7 @@
     "letter": "A",
     "fr": "De la nourriture.",
     "ar": "طعام.",
-    "dup": ""
+    "dup": "37-8>A"
    },
    {
     "no": 9,
@@ -7451,7 +7451,7 @@
     "letter": "A",
     "fr": "Démontrer les dégâts des méthodes de culture intensive.",
     "ar": "إثبات الأضرار الناجمة عن أساليب الزراعة المكثفة.",
-    "dup": ""
+    "dup": "30-28>A"
    },
    {
     "no": 29,
@@ -7479,7 +7479,7 @@
     "letter": "A",
     "fr": "Développer leur esprit critique.",
     "ar": "تنمية روح التفكير النقدي لديهم.",
-    "dup": "19-32>A,34-32>A"
+    "dup": "19-32>A,34-32>A,38-32>A,40-32>A"
    },
    {
     "no": 33,
@@ -7500,14 +7500,14 @@
     "letter": "D",
     "fr": "Il doute de l’intérêt des médias traditionnels.",
     "ar": "إنه يشك في جدوى وسائل الإعلام التقليدية.",
-    "dup": "2-35>D,24-35>D"
+    "dup": "2-35>D,24-35>D,33-35>D"
    },
    {
     "no": 36,
     "letter": "A",
     "fr": "La quasi-absence d’héroïnes.",
     "ar": "الغياب شبه التام للبطلات.",
-    "dup": "1-36>A,13-36>A,15-35>A,23-36>A"
+    "dup": "1-36>A,13-36>A,15-35>A,23-36>A,37-36>A"
    },
    {
     "no": 37,
@@ -7618,7 +7618,7 @@
     "letter": "B",
     "fr": "De devenir membre de l’orchestre municipal.",
     "ar": "أن يصبح عضوًا في الأوركسترا البلدية.",
-    "dup": "35-12>B"
+    "dup": "35-12>B,38-13>B"
    },
    {
     "no": 13,
@@ -7639,7 +7639,7 @@
     "letter": "B",
     "fr": "Les dangers des aliments mal conservés.",
     "ar": "مخاطر الأطعمة التي لم يتم تخزينها بشكل صحيح.",
-    "dup": ""
+    "dup": "37-14>B"
    },
    {
     "no": 16,
@@ -7674,7 +7674,7 @@
     "letter": "B",
     "fr": "Il a trouvé quelque chose dans son fromage.",
     "ar": "لقد وجد شيئًا في الجبن الذي كان يتناوله.",
-    "dup": "5-20>B,11-20>B,16-19>B"
+    "dup": "5-20>B,11-20>B,16-19>B,40-20>B"
    },
    {
     "no": 21,
@@ -7744,7 +7744,7 @@
     "letter": "B",
     "fr": "À chaque activité correspond une région précise.",
     "ar": "كل نشاط يرتبط بمنطقة محددة.",
-    "dup": ""
+    "dup": "40-29>B"
    },
    {
     "no": 31,
@@ -7793,7 +7793,7 @@
     "letter": "C",
     "fr": "Ouvrir ses cours à un public élargi.",
     "ar": "فتح الدورات الدراسية أمام جمهور أوسع.",
-    "dup": "7-37>C,19-37>C,29-37>C"
+    "dup": "7-37>C,19-37>C,29-37>C,37-37>C"
    },
    {
     "no": 38,
@@ -7820,7 +7820,7 @@
     "letter": "C",
     "fr": "Une fete d'anniverssaire",
     "ar": "حفلة عيد ميلاد",
-    "dup": ""
+    "dup": "17-1>C,39-1>C"
    },
    {
     "no": 2,
@@ -7841,14 +7841,14 @@
     "letter": "A",
     "fr": "d'acheter un cadeau",
     "ar": "شراء هدية",
-    "dup": "F2-4>A"
+    "dup": "8-5>A,F2-4>A"
    },
    {
     "no": 5,
     "letter": "B",
     "fr": "espagnol",
     "ar": "الإسبانية",
-    "dup": ""
+    "dup": "1-5>B,9-5>B,31-5>B"
    },
    {
     "no": 6,
@@ -7883,7 +7883,7 @@
     "letter": "A",
     "fr": "dialoguer avec le personnel enseingnant",
     "ar": "التحاور مع أعضاء هيئة التدريس",
-    "dup": ""
+    "dup": "3-11>A,15-10>A"
    },
    {
     "no": 11,
@@ -7897,14 +7897,14 @@
     "letter": "B",
     "fr": "faciliter la recherche d'emploie",
     "ar": "تسهيل البحث عن عمل",
-    "dup": ""
+    "dup": "11-12>B,16-12>B,19-12>B,41-11>—"
    },
    {
     "no": 13,
     "letter": "B",
     "fr": "leur formes",
     "ar": "أشكالها",
-    "dup": ""
+    "dup": "8-12>B,10-13>B,34-12>B"
    },
    {
     "no": 14,
@@ -7918,7 +7918,7 @@
     "letter": "C",
     "fr": "de se reposer et de decouverire le milieu marin",
     "ar": "الاسترخاء واستكشاف البيئة البحرية",
-    "dup": ""
+    "dup": "36-15>C"
    },
    {
     "no": 16,
@@ -7932,7 +7932,7 @@
     "letter": "A",
     "fr": "des enregistrement sonore d'article de journal",
     "ar": "تسجيلات صوتية لمقالات صحفية",
-    "dup": ""
+    "dup": "8-17>A"
    },
    {
     "no": 18,
@@ -7946,7 +7946,7 @@
     "letter": "B",
     "fr": "realiser une etude d'observation desastre",
     "ar": "إجراء دراسة رصدية كارثية",
-    "dup": ""
+    "dup": "34-19>B"
    },
    {
     "no": 20,
@@ -7960,7 +7960,7 @@
     "letter": "D",
     "fr": "emite a la perfection la voix d'un enfant",
     "ar": "يحاكي صوت الطفل بإتقان",
-    "dup": ""
+    "dup": "2-21>D"
    },
    {
     "no": 22,
@@ -8023,21 +8023,21 @@
     "letter": "D",
     "fr": "le systeme genetique est affectee",
     "ar": "يتأثر النظام الجيني",
-    "dup": ""
+    "dup": "1-30>D"
    },
    {
     "no": 31,
     "letter": "A",
     "fr": "la photographie qui est la forme d'art la moins valorisee",
     "ar": "التصوير الفوتوغرافي، وهو الشكل الفني الأقل تقديرًا",
-    "dup": ""
+    "dup": "12-31>A,17-31>A,34-31>A"
    },
    {
     "no": 32,
     "letter": "A",
     "fr": "de participer a l'exploration du monde numerique",
     "ar": "المشاركة في استكشاف العالم الرقمي",
-    "dup": "9-32>A,17-32>A"
+    "dup": "9-32>A,17-32>A,37-32>A"
    },
    {
     "no": 33,
@@ -8065,14 +8065,14 @@
     "letter": "A",
     "fr": "il revit des souvenirs lointains dans le bureau de la maison familiale",
     "ar": "يعيد استحضار ذكريات بعيدة في مكتب منزل العائلة",
-    "dup": "10-36>A"
+    "dup": "8-36>A,10-36>A"
    },
    {
     "no": 37,
     "letter": "C",
     "fr": "Ouvrir ses cours à un public élargi.",
     "ar": "فتح الدورات الدراسية أمام جمهور أوسع.",
-    "dup": "7-37>C,19-37>C,28-37>C"
+    "dup": "7-37>C,19-37>C,28-37>C,37-37>C"
    },
    {
     "no": 38,
@@ -8127,14 +8127,14 @@
     "letter": "A",
     "fr": "decouverir la nourriture locale",
     "ar": "اكتشاف المأكولات المحلية",
-    "dup": ""
+    "dup": "17-5>A,21-5>A,37-5>A,39-5>A"
    },
    {
     "no": 6,
     "letter": "B",
     "fr": "au etudiants",
     "ar": "إلى الطلاب",
-    "dup": ""
+    "dup": "9-6>B"
    },
    {
     "no": 7,
@@ -8162,7 +8162,7 @@
     "letter": "C",
     "fr": "une fetes entre voisins",
     "ar": "حفلة بين الجيران",
-    "dup": ""
+    "dup": "13-10>C,23-9>C"
    },
    {
     "no": 11,
@@ -8211,14 +8211,14 @@
     "letter": "A",
     "fr": "a l'abrit une vie animer",
     "ar": "تتمتع بحياة مفعمة بالحيوية",
-    "dup": ""
+    "dup": "25-27>A"
    },
    {
     "no": 18,
     "letter": "A",
     "fr": "les producteurs evites de prendre des risques",
     "ar": "يتجنب المنتجون المخاطرة",
-    "dup": ""
+    "dup": "1-25>A,25-26>A"
    },
    {
     "no": 19,
@@ -8232,28 +8232,28 @@
     "letter": "B",
     "fr": "elle peut perdre son status de langue dominante",
     "ar": "قد تفقد مكانتها كلغة سائدة",
-    "dup": ""
+    "dup": "1-19>B"
    },
    {
     "no": 21,
     "letter": "D",
     "fr": "tenter une nouvelle avanture",
     "ar": "الانطلاق في مغامرة جديدة",
-    "dup": "40-21>D"
+    "dup": "4-19>D,8-21>D,11-21>D,12-19>D,40-21>D"
    },
    {
     "no": 22,
     "letter": "C",
     "fr": "etre amateur de viande et limiter pour bien etre animal",
     "ar": "أن تكون من محبي اللحوم وأن تحد من استهلاكها حرصًا على رفاهية الحيوانات",
-    "dup": ""
+    "dup": "22-22>C,32-21>C"
    },
    {
     "no": 23,
     "letter": "C",
     "fr": "parceque les larves en beaucoup manger",
     "ar": "لأن اليرقات تأكل الكثير منها",
-    "dup": ""
+    "dup": "11-22>C,20-23>C,40-22>C"
    },
    {
     "no": 24,
@@ -8267,7 +8267,7 @@
     "letter": "D",
     "fr": "a une simulation de mission spacial",
     "ar": "تحتوي على محاكاة لمهمة فضائية",
-    "dup": ""
+    "dup": "25-22>D"
    },
    {
     "no": 26,
@@ -8288,14 +8288,14 @@
     "letter": "A",
     "fr": "demonter les degas des methodes de cultures intensive",
     "ar": "تفكيك الأساطير المتعلقة بأساليب الزراعة المكثفة",
-    "dup": ""
+    "dup": "27-28>A"
    },
    {
     "no": 29,
     "letter": "C",
     "fr": "ils paresent manipuler par une force superieur",
     "ar": "يبدو أنهم يتأثرون بقوة أعلى منهم",
-    "dup": ""
+    "dup": "1-29>C,19-29>C"
    },
    {
     "no": 30,
@@ -8309,7 +8309,7 @@
     "letter": "A",
     "fr": "il boulversent les rapports d'autoritee",
     "ar": "إنها تقلب التوازن في العلاقات بين السلطات رأساً على عقب",
-    "dup": ""
+    "dup": "20-31>A,35-31>A,38-31>A,41-31>—"
    },
    {
     "no": 32,
@@ -8323,28 +8323,28 @@
     "letter": "B",
     "fr": "il sont capable de communiquer entre eux",
     "ar": "إنهم قادرون على التواصل فيما بينهم",
-    "dup": ""
+    "dup": "36-33>B"
    },
    {
     "no": 34,
     "letter": "B",
     "fr": "former les specialites des secteurs",
     "ar": "تحديد التخصصات في القطاعات",
-    "dup": ""
+    "dup": "37-34>B,38-34>B"
    },
    {
     "no": 35,
     "letter": "C",
     "fr": "si c'est le fruits d'une decisions personnelle",
     "ar": "إذا كان ذلك نتيجة قرار شخصي",
-    "dup": ""
+    "dup": "19-35>D,20-35>D,25-19>D"
    },
    {
     "no": 36,
     "letter": "D",
     "fr": "elle a modifiee l'organisation du travail",
     "ar": "لقد قامت بتعديل تنظيم العمل",
-    "dup": "38-37>D"
+    "dup": "36-36>D,38-37>D,39-37>D"
    },
    {
     "no": 37,
@@ -8406,7 +8406,7 @@
     "letter": "B",
     "fr": "Espagnole.",
     "ar": "إسبانية.",
-    "dup": "1-5>B,9-5>B"
+    "dup": "1-5>B,9-5>B,29-5>B"
    },
    {
     "no": 6,
@@ -8441,7 +8441,7 @@
     "letter": "C",
     "fr": "Inventer une ville facile à vivre pour tous.",
     "ar": "ابتكار مدينة يسهل العيش فيها للجميع.",
-    "dup": "22-10>C"
+    "dup": "22-10>C,40-10>C"
    },
    {
     "no": 11,
@@ -8469,7 +8469,7 @@
     "letter": "A",
     "fr": "Assister à des spectacles.",
     "ar": "حضور العروض.",
-    "dup": "5-14>A,17-14>A"
+    "dup": "5-14>A,17-14>A,38-14>A"
    },
    {
     "no": 15,
@@ -8685,7 +8685,7 @@
     "letter": "C",
     "fr": "Elle souhaite parler à Françoise.",
     "ar": "إنها ترغب في التحدث إلى فرانسواز.",
-    "dup": "12-5>C,19-5>C"
+    "dup": "2-5>C,12-5>C,19-5>C"
    },
    {
     "no": 6,
@@ -8797,7 +8797,7 @@
     "letter": "C",
     "fr": "etre amateur de viande et milite pour le bien etre animal",
     "ar": "أن تكون من محبي اللحوم وتناضل من أجل رفاهية الحيوانات",
-    "dup": ""
+    "dup": "22-22>C,30-22>C"
    },
    {
     "no": 22,
@@ -8839,7 +8839,7 @@
     "letter": "D",
     "fr": "De l’organisation d’une animation clandestine",
     "ar": "حول تنظيم فعالية سرية",
-    "dup": ""
+    "dup": "40-27>D"
    },
    {
     "no": 28,
@@ -8874,7 +8874,7 @@
     "letter": "C",
     "fr": "Les arguments hypocrites avancés par les fabricants",
     "ar": "الحجج المنافقة التي يسوقها المصنعون",
-    "dup": "23-32>C"
+    "dup": "23-32>C,39-32>C"
    },
    {
     "no": 33,
@@ -8992,7 +8992,7 @@
     "letter": "D",
     "fr": "De prévenir les collègues.",
     "ar": "إبلاغ الزملاء.",
-    "dup": "2-9>D"
+    "dup": "2-9>D,4-9>D"
    },
    {
     "no": 10,
@@ -9069,7 +9069,7 @@
     "letter": "A",
     "fr": "En achetant les billets à l’avance.",
     "ar": "عن طريق شراء التذاكر مسبقًا.",
-    "dup": "10-20>A"
+    "dup": "4-18>A,10-20>A"
    },
    {
     "no": 21,
@@ -9132,7 +9132,7 @@
     "letter": "A",
     "fr": "Demander à une cliente de payerl’intégralité de sa commande.",
     "ar": "مطالبة إحدى العميلات بدفع المبلغ الكامل لطلبها.",
-    "dup": "39-30>A"
+    "dup": "10-30>A,39-30>A"
    },
    {
     "no": 30,
@@ -9167,14 +9167,14 @@
     "letter": "C",
     "fr": "La mise en place de la démocratie résulte d’un long processus.",
     "ar": "إن إرساء الديمقراطية هو نتيجة لعملية طويلة.",
-    "dup": "11-34>C,41-34>—"
+    "dup": "11-34>C,39-34>C,41-34>—"
    },
    {
     "no": 35,
     "letter": "D",
     "fr": "II doute de l’intérêt des médias traditionnels.",
     "ar": "إنه يشك في جدوى وسائل الإعلام التقليدية.",
-    "dup": ""
+    "dup": "2-35>D,24-35>D,27-35>D"
    },
    {
     "no": 36,
@@ -9278,7 +9278,7 @@
     "letter": "B",
     "fr": "Des voyages en Europe.",
     "ar": "رحلات إلى أوروبا.",
-    "dup": "10-9>B"
+    "dup": "10-9>B,38-10>B"
    },
    {
     "no": 11,
@@ -9292,7 +9292,7 @@
     "letter": "B",
     "fr": "Leur forme.",
     "ar": "شكلها.",
-    "dup": "8-12>B,10-13>B"
+    "dup": "8-12>B,10-13>B,29-13>B"
    },
    {
     "no": 13,
@@ -9341,7 +9341,7 @@
     "letter": "B",
     "fr": "Réaliser une étude d’observation des astres.",
     "ar": "إجراء دراسة رصدية للأجرام السماوية.",
-    "dup": ""
+    "dup": "29-19>B"
    },
    {
     "no": 20,
@@ -9418,28 +9418,28 @@
     "letter": "B",
     "fr": "Permet de découvre les saveurs antillaises.",
     "ar": "يتيح لك اكتشاف نكهات جزر الأنتيل.",
-    "dup": ""
+    "dup": "5-30>B"
    },
    {
     "no": 31,
     "letter": "A",
     "fr": "C’est la photographie qui est la formed’art la moins valorisée.",
     "ar": "التصوير الفوتوغرافي هو الشكل الفني الأقل تقديرًا.",
-    "dup": "12-31>A,17-31>A"
+    "dup": "12-31>A,17-31>A,29-31>A"
    },
    {
     "no": 32,
     "letter": "A",
     "fr": "Développer leur esprit critique.",
     "ar": "تنمية روح التفكير النقدي لديهم.",
-    "dup": "19-32>A,27-32>A"
+    "dup": "19-32>A,27-32>A,38-32>A,40-32>A"
    },
    {
     "no": 33,
     "letter": "C",
     "fr": "Son existence dot être officialisée.",
     "ar": "يجب إقرار وجوده رسميًا.",
-    "dup": ""
+    "dup": "5-33>C,17-33>C,23-33>C"
    },
    {
     "no": 34,
@@ -9481,7 +9481,7 @@
     "letter": "D",
     "fr": "se donner bonne consiance",
     "ar": "إرضاء الضمير",
-    "dup": ""
+    "dup": "17-39>D"
    }
   ]
  },
@@ -9571,7 +9571,7 @@
     "letter": "B",
     "fr": "De devenir membre de l’orchestre municipal",
     "ar": "أن تصبح عضوًا في الأوركسترا البلدية",
-    "dup": "28-12>B"
+    "dup": "28-12>B,38-13>B"
    },
    {
     "no": 13,
@@ -9704,7 +9704,7 @@
     "letter": "A",
     "fr": "Ils bouleversent les rapports d’autorité",
     "ar": "إنهم يقلبون توازن العلاقات بين السلطات رأساً على عقب",
-    "dup": "20-31>A,41-31>—"
+    "dup": "20-31>A,30-31>A,38-31>A,41-31>—"
    },
    {
     "no": 32,
@@ -9836,7 +9836,7 @@
     "letter": "C",
     "fr": "Comment faire à manger à bon marché.",
     "ar": "كيفية إعداد وجبات طعام بتكلفة منخفضة.",
-    "dup": ""
+    "dup": "39-10>C"
    },
    {
     "no": 11,
@@ -9871,7 +9871,7 @@
     "letter": "C",
     "fr": "De se reposer et de découvrir le milieu marin.",
     "ar": "الاسترخاء واستكشاف البيئة البحرية.",
-    "dup": ""
+    "dup": "29-15>C"
    },
    {
     "no": 16,
@@ -9962,7 +9962,7 @@
     "letter": "D",
     "fr": "Travailler sur soi-même.",
     "ar": "العمل على تطوير الذات.",
-    "dup": "21-29>D"
+    "dup": "21-29>D,40-28>D"
    },
    {
     "no": 29,
@@ -9997,14 +9997,14 @@
     "letter": "B",
     "fr": "Ils sont capables de communiquer entre eux.",
     "ar": "إنهم قادرون على التواصل فيما بينهم.",
-    "dup": ""
+    "dup": "30-33>B"
    },
    {
     "no": 34,
     "letter": "C",
     "fr": "De satisfaire avant tout les adultes.",
     "ar": "إرضاء البالغين قبل كل شيء.",
-    "dup": "8-35>C"
+    "dup": "7-35>C,8-35>C"
    },
    {
     "no": 35,
@@ -10018,7 +10018,7 @@
     "letter": "D",
     "fr": "Elle a modifié l’organisation du travail.",
     "ar": "لقد غيرت طريقة تنظيم العمل.",
-    "dup": "39-37>D"
+    "dup": "30-36>D,38-37>D,39-37>D"
    },
    {
     "no": 37,
@@ -10059,7 +10059,7 @@
     "letter": "D",
     "fr": "pour voir un evenement sportif",
     "ar": "لمشاهدة حدث رياضي",
-    "dup": "13-2>D"
+    "dup": "13-2>D,39-2>D"
    },
    {
     "no": 3,
@@ -10073,14 +10073,14 @@
     "letter": "A",
     "fr": "au client de l'hotel",
     "ar": "إلى نزيل الفندق",
-    "dup": ""
+    "dup": "15-4>A,24-4>A"
    },
    {
     "no": 5,
     "letter": "A",
     "fr": "decouvrir la nouriture local",
     "ar": "اكتشاف المأكولات المحلية",
-    "dup": "39-5>A"
+    "dup": "17-5>A,21-5>A,30-5>A,39-5>A"
    },
    {
     "no": 6,
@@ -10101,7 +10101,7 @@
     "letter": "A",
     "fr": "de la nouriture",
     "ar": "من الطعام",
-    "dup": ""
+    "dup": "27-8>A"
    },
    {
     "no": 9,
@@ -10143,7 +10143,7 @@
     "letter": "B",
     "fr": "les dangers des aliments mal conserver",
     "ar": "مخاطر الأطعمة التي يتم تخزينها بطريقة غير سليمة",
-    "dup": ""
+    "dup": "28-15>B"
    },
    {
     "no": 15,
@@ -10185,7 +10185,7 @@
     "letter": "A",
     "fr": "creer un site coolaboratif de donnees",
     "ar": "إنشاء موقع تعاوني للبيانات",
-    "dup": ""
+    "dup": "13-19>A"
    },
    {
     "no": 21,
@@ -10206,7 +10206,7 @@
     "letter": "C",
     "fr": "le besoin d'interaction social",
     "ar": "الحاجة إلى التفاعل الاجتماعي",
-    "dup": "8-22>C"
+    "dup": "8-22>C,10-22>C"
    },
    {
     "no": 24,
@@ -10255,35 +10255,35 @@
     "letter": "D",
     "fr": "ils se fixent des objectifs elevees dans ces matiers",
     "ar": "يضعون لأنفسهم أهدافًا عالية في هذه المواد",
-    "dup": ""
+    "dup": "12-30>D,15-30>D,17-30>D"
    },
    {
     "no": 31,
     "letter": "C",
     "fr": "de soliciter d'avantage la raison",
     "ar": "الاستعانة بالعقل بشكل أكبر",
-    "dup": ""
+    "dup": "5-31>C,18-31>C,23-31>C"
    },
    {
     "no": 32,
     "letter": "A",
     "fr": "de participer a l'exploratin du monde numerique",
     "ar": "المشاركة في استكشاف العالم الرقمي",
-    "dup": ""
+    "dup": "9-32>A,17-32>A,29-32>A"
    },
    {
     "no": 33,
     "letter": "B",
     "fr": "leurs permettre d'inventer des activites",
     "ar": "تمكينهم من ابتكار أنشطة",
-    "dup": ""
+    "dup": "22-33>B"
    },
    {
     "no": 34,
     "letter": "B",
     "fr": "former des specialistes du secteur",
     "ar": "تدريب المتخصصين في هذا القطاع",
-    "dup": "38-34>B"
+    "dup": "30-34>B,38-34>B"
    },
    {
     "no": 35,
@@ -10297,14 +10297,14 @@
     "letter": "A",
     "fr": "la casi-absences d'heroines",
     "ar": "غياب شبه تام للبطلات",
-    "dup": ""
+    "dup": "1-36>A,13-36>A,15-35>A,23-36>A,27-36>A"
    },
    {
     "no": 37,
     "letter": "C",
     "fr": "ouvrir ses cours a un public elargie",
     "ar": "فتح أبواب الدورات الدراسية أمام جمهور أوسع",
-    "dup": ""
+    "dup": "7-37>C,19-37>C,28-37>C,29-37>C"
    },
    {
     "no": 38,
@@ -10387,14 +10387,14 @@
     "letter": "C",
     "fr": "de tester des activitees",
     "ar": "تجربة الأنشطة",
-    "dup": "39-9>C,40-9>C"
+    "dup": "7-9>C,22-9>C,39-9>C,40-9>C"
    },
    {
     "no": 10,
     "letter": "B",
     "fr": "des voyages en europes",
     "ar": "رحلات إلى أوروبا",
-    "dup": ""
+    "dup": "10-9>B,34-10>B"
    },
    {
     "no": 11,
@@ -10408,21 +10408,21 @@
     "letter": "A",
     "fr": "pour eviter de tomber malade",
     "ar": "لتجنب الإصابة بالمرض",
-    "dup": ""
+    "dup": "9-12>A,26-13>A"
    },
    {
     "no": 13,
     "letter": "B",
     "fr": "de devenir membre de l'orchectre municipale",
     "ar": "أن تصبح عضوًا في الأوركسترا البلدية",
-    "dup": ""
+    "dup": "28-12>B,35-12>B"
    },
    {
     "no": 14,
     "letter": "A",
     "fr": "assister a des spectacle",
     "ar": "حضور العروض",
-    "dup": ""
+    "dup": "5-14>A,17-14>A,31-14>A"
    },
    {
     "no": 15,
@@ -10464,7 +10464,7 @@
     "letter": "D",
     "fr": "des sejous alliant détente et decouvertes",
     "ar": "إقامات تجمع بين الاسترخاء والاستكشاف",
-    "dup": ""
+    "dup": "20-20>D"
    },
    {
     "no": 21,
@@ -10506,7 +10506,7 @@
     "letter": "C",
     "fr": "de la volonte d'emancipation",
     "ar": "من الرغبة في التحرر",
-    "dup": ""
+    "dup": "26-26>C"
    },
    {
     "no": 27,
@@ -10541,14 +10541,14 @@
     "letter": "A",
     "fr": "il boulverse les rapports d'authoritees",
     "ar": "إنه يقلب التوازن في العلاقات بين السلطات رأساً على عقب",
-    "dup": ""
+    "dup": "20-31>A,30-31>A,35-31>A,41-31>—"
    },
    {
     "no": 32,
     "letter": "A",
     "fr": "developper leurs esprits critiques",
     "ar": "تنمية حسهم النقدي",
-    "dup": ""
+    "dup": "19-32>A,27-32>A,34-32>A,40-32>A"
    },
    {
     "no": 33,
@@ -10562,35 +10562,35 @@
     "letter": "B",
     "fr": "former des specialistes du secteur",
     "ar": "تدريب المتخصصين في هذا القطاع",
-    "dup": "37-34>B"
+    "dup": "30-34>B,37-34>B"
    },
    {
     "no": 35,
     "letter": "B",
     "fr": "ses oeuvres se fondent dans leurs environnement",
     "ar": "تندمج أعماله مع محيطها",
-    "dup": ""
+    "dup": "14-35>B,22-35>B"
    },
    {
     "no": 36,
     "letter": "D",
     "fr": "les principes actuelle d'organisation du travail",
     "ar": "المبادئ الحالية لتنظيم العمل",
-    "dup": ""
+    "dup": "22-36>D"
    },
    {
     "no": 37,
     "letter": "D",
     "fr": "elle a modifiee l'organisation du travail",
     "ar": "لقد قامت بتعديل تنظيم العمل",
-    "dup": "30-36>D"
+    "dup": "30-36>D,36-36>D,39-37>D"
    },
    {
     "no": 38,
     "letter": "A",
     "fr": "a ameliorer la coabitations entre les habitations les les noctambules",
     "ar": "تحسين التعايش بين السكان ومحبي السهر",
-    "dup": ""
+    "dup": "8-38>A"
    },
    {
     "no": 39,
@@ -10610,14 +10610,14 @@
     "letter": "C",
     "fr": "a une fete d'anniversaire",
     "ar": "يحتفل بعيد ميلاده",
-    "dup": "17-1>C"
+    "dup": "17-1>C,29-1>C"
    },
    {
     "no": 2,
     "letter": "D",
     "fr": "pour voir un evenement sportive",
     "ar": "لمشاهدة حدث رياضي",
-    "dup": ""
+    "dup": "13-2>D,37-2>D"
    },
    {
     "no": 3,
@@ -10638,7 +10638,7 @@
     "letter": "A",
     "fr": "decouvrir la nouriture local",
     "ar": "اكتشاف المأكولات المحلية",
-    "dup": "37-5>A"
+    "dup": "17-5>A,21-5>A,30-5>A,37-5>A"
    },
    {
     "no": 6,
@@ -10666,14 +10666,14 @@
     "letter": "C",
     "fr": "de tester des activitees",
     "ar": "تجربة الأنشطة",
-    "dup": "38-9>C,40-9>C"
+    "dup": "7-9>C,22-9>C,38-9>C,40-9>C"
    },
    {
     "no": 10,
     "letter": "C",
     "fr": "comment faire a manger a bon marchee",
     "ar": "كيف يمكن إعداد وجبات طعام بتكلفة منخفضة",
-    "dup": ""
+    "dup": "36-10>C"
    },
    {
     "no": 11,
@@ -10694,7 +10694,7 @@
     "letter": "C",
     "fr": "de liberer les lieu pendant les travaux",
     "ar": "إخلاء المكان أثناء أعمال البناء",
-    "dup": ""
+    "dup": "23-13>C"
    },
    {
     "no": 14,
@@ -10722,7 +10722,7 @@
     "letter": "A",
     "fr": "la passion de la societe",
     "ar": "ضغط المجتمع",
-    "dup": ""
+    "dup": "19-17>A,22-18>A"
    },
    {
     "no": 18,
@@ -10750,7 +10750,7 @@
     "letter": "C",
     "fr": "presenter les relations familiale avec humour",
     "ar": "عرض العلاقات الأسرية بروح الدعابة",
-    "dup": ""
+    "dup": "12-18>C,19-20>C"
    },
    {
     "no": 22,
@@ -10778,7 +10778,7 @@
     "letter": "D",
     "fr": "les produits utiliser dans les cultures",
     "ar": "المنتجات المستخدمة في الزراعة",
-    "dup": ""
+    "dup": "7-24>D"
    },
    {
     "no": 26,
@@ -10792,7 +10792,7 @@
     "letter": "C",
     "fr": "le message vehiculee par la publicite etait inacceptable",
     "ar": "كانت الرسالة التي تنقلها الإعلان غير مقبولة",
-    "dup": ""
+    "dup": "16-28>C"
    },
    {
     "no": 28,
@@ -10813,7 +10813,7 @@
     "letter": "A",
     "fr": "demander a une cliente de payer l'integralite de sa commande",
     "ar": "مطالبة إحدى العميلات بدفع المبلغ الكامل لطلبها",
-    "dup": "33-29>A"
+    "dup": "10-30>A,33-29>A"
    },
    {
     "no": 31,
@@ -10827,7 +10827,7 @@
     "letter": "C",
     "fr": "les arguments hypocrites avancee par les fabricants",
     "ar": "الحجج المنافقة التي يسوقها المصنعون",
-    "dup": ""
+    "dup": "23-32>C,32-32>C"
    },
    {
     "no": 33,
@@ -10841,7 +10841,7 @@
     "letter": "C",
     "fr": "la mise en place de la democracie resulte d'un long precessus",
     "ar": "إن إرساء الديمقراطية هو نتيجة لعملية طويلة",
-    "dup": ""
+    "dup": "11-34>C,33-34>C,41-34>—"
    },
    {
     "no": 35,
@@ -10855,14 +10855,14 @@
     "letter": "B",
     "fr": "la singularite de ses protratis",
     "ar": "الطابع الفريد لشخصياته",
-    "dup": ""
+    "dup": "5-35>B,9-36>B,14-36>B,16-36>B,17-36>B"
    },
    {
     "no": 37,
     "letter": "D",
     "fr": "elle a modifie l'organisation du travail",
     "ar": "لقد قامت بتعديل تنظيم العمل",
-    "dup": "36-36>D"
+    "dup": "30-36>D,36-36>D,38-37>D"
    },
    {
     "no": 38,
@@ -10945,14 +10945,14 @@
     "letter": "C",
     "fr": "de tester des activitees",
     "ar": "تجربة الأنشطة",
-    "dup": "38-9>C,39-9>C"
+    "dup": "7-9>C,22-9>C,38-9>C,39-9>C"
    },
    {
     "no": 10,
     "letter": "C",
     "fr": "inventer une vie facile a vivre pour tous",
     "ar": "ابتكار حياة مريحة للجميع",
-    "dup": ""
+    "dup": "22-10>C,31-10>C"
    },
    {
     "no": 11,
@@ -10973,7 +10973,7 @@
     "letter": "B",
     "fr": "de poser leur jours de vacance",
     "ar": "تحديد أيام إجازاتهم",
-    "dup": ""
+    "dup": "2-13>B"
    },
    {
     "no": 14,
@@ -10987,7 +10987,7 @@
     "letter": "D",
     "fr": "transporter des personne",
     "ar": "نقل الأشخاص",
-    "dup": ""
+    "dup": "15-14>D"
    },
    {
     "no": 16,
@@ -11001,7 +11001,7 @@
     "letter": "D",
     "fr": "de traiter seul des affection benignes",
     "ar": "معالجة الحالات الحميدة بمفرده",
-    "dup": ""
+    "dup": "17-17>D"
    },
    {
     "no": 18,
@@ -11022,28 +11022,28 @@
     "letter": "B",
     "fr": "il a trouver quelquechose dans son fromage",
     "ar": "لقد وجد شيئًا في الجبن الذي كان يتناوله",
-    "dup": ""
+    "dup": "5-20>B,11-20>B,16-19>B,28-20>B"
    },
    {
     "no": 21,
     "letter": "D",
     "fr": "tenter une nouvelle avanture",
     "ar": "الانطلاق في مغامرة جديدة",
-    "dup": "30-21>D"
+    "dup": "4-19>D,8-21>D,11-21>D,12-19>D,30-21>D"
    },
    {
     "no": 22,
     "letter": "C",
     "fr": "parceque les larves ont beaucoup manger",
     "ar": "لأن اليرقات تأكل كثيرًا",
-    "dup": ""
+    "dup": "11-22>C,20-23>C,30-23>C"
    },
    {
     "no": 23,
     "letter": "A",
     "fr": "d'analyser les moyens pour seduire les jeune",
     "ar": "تحليل السبل التي يمكن من خلالها جذب الشباب",
-    "dup": ""
+    "dup": "23-22>A"
    },
    {
     "no": 24,
@@ -11064,49 +11064,49 @@
     "letter": "D",
     "fr": "le desire d'evolution durant la vie actif",
     "ar": "الرغبة في التطور خلال الحياة العملية",
-    "dup": ""
+    "dup": "10-25>D"
    },
    {
     "no": 27,
     "letter": "D",
     "fr": "de l'organisation d'une animation clandistin",
     "ar": "تنظيم فعالية سرية",
-    "dup": ""
+    "dup": "32-27>D"
    },
    {
     "no": 28,
     "letter": "D",
     "fr": "travailler sur sois-meme",
     "ar": "العمل على تطوير الذات",
-    "dup": ""
+    "dup": "21-29>D,36-28>D"
    },
    {
     "no": 29,
     "letter": "B",
     "fr": "a chaque activite corespond a une region precise",
     "ar": "كل نشاط يرتبط بمنطقة محددة",
-    "dup": ""
+    "dup": "28-30>B"
    },
    {
     "no": 30,
     "letter": "D",
     "fr": "la population et insufisamment former au medias",
     "ar": "السكان، ولا يتم تدريبهم بشكل كافٍ على التعامل مع وسائل الإعلام",
-    "dup": ""
+    "dup": "20-30>B"
    },
    {
     "no": 31,
     "letter": "C",
     "fr": "elle peine a ce repondre au milieu professionnel",
     "ar": "إنها تجد صعوبة في الرد على هذا السؤال في الوسط المهني",
-    "dup": ""
+    "dup": "22-31>C,25-36>C"
    },
    {
     "no": 32,
     "letter": "A",
     "fr": "developper leurs esprit critique",
     "ar": "تنمية روح النقد لديهم",
-    "dup": ""
+    "dup": "19-32>A,27-32>A,34-32>A,38-32>A"
    },
    {
     "no": 33,
@@ -11127,7 +11127,7 @@
     "letter": "A",
     "fr": "il se sentait trop vieux pour les tourner",
     "ar": "كان يشعر أنه أكبر من أن يصورها",
-    "dup": ""
+    "dup": "6-35>A,12-36>A"
    },
    {
     "no": 36,
@@ -11238,7 +11238,7 @@
     "letter": "—",
     "fr": "Faciliter la recherche d'emploi",
     "ar": "تسهيل البحث عن عمل",
-    "dup": "11-12>B,16-12>B,19-12>B"
+    "dup": "11-12>B,16-12>B,19-12>B,29-12>B"
    },
    {
     "no": 12,
@@ -11378,7 +11378,7 @@
     "letter": "—",
     "fr": "Ils bouleversent les rapports d'autorité",
     "ar": "إنهم يقلبون توازن العلاقات بين السلطات رأساً على عقب",
-    "dup": "20-31>A,35-31>A"
+    "dup": "20-31>A,30-31>A,35-31>A,38-31>A"
    },
    {
     "no": 32,
@@ -11399,7 +11399,7 @@
     "letter": "—",
     "fr": "La mise en place de la démocratie résulte d'un long processus",
     "ar": "إن إرساء الديمقراطية هو نتيجة لعملية طويلة",
-    "dup": "11-34>C,33-34>C"
+    "dup": "11-34>C,33-34>C,39-34>C"
    },
    {
     "no": 35,
@@ -12876,7 +12876,7 @@
     "letter": "A",
     "fr": "D’acheter un cadeau.",
     "ar": "شراء هدية.",
-    "dup": "29-4>A"
+    "dup": "8-5>A,29-4>A"
    },
    {
     "no": 5,
