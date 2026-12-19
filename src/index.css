@@ -359,7 +359,7 @@ button.opt:hover { border-color: var(--brand); }
 .qcm-answer p { margin: .2rem 0; }
 .qcm-answer .ok { color: var(--pour); font-weight: 700; }
 .qcm-answer .bad { color: var(--contre); font-weight: 700; }
-.exam-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: .65rem; align-items: start; }
+.exam-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: .65rem; align-items: start; }
 .exam-row .ar { margin: .25rem 0 0; }
 .exam-letter { min-width: 1.2rem; text-align: center; color: var(--star); margin-top: .15rem; }
 .exam-row input { width: 26px; height: 26px; margin: 0; accent-color: var(--contre); cursor: pointer; }

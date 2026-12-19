@@ -7,6 +7,7 @@ import {
   type Skill, type SyncStatus,
 } from './marks'
 import ExamTabs from './ExamTabs'
+import { SpeakButton } from '../shared'
 
 const LEVELS = [
   { level: 'A1', from: 1, to: 4 },
@@ -28,12 +29,13 @@ const STATUS: Record<SyncStatus, string> = {
   offline: 'بدون إنترنت، ستتم المزامنة لاحقًا',
 }
 const examName = (e: Exam) => e.opt ?? `Compréhension ${e.id}`
+const hasSelection = () => (window.getSelection()?.toString().trim() ?? '') !== ''
 
 export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[]; id?: string }) {
   const { isWrong, countWrong } = useMarks()
   const status = useCloudSync()
   const [onlyWrong, setOnlyWrong] = useState(false)
-  const touch = useRef<{ x: number; y: number } | null>(null)
+  const touch = useRef<{ x: number; y: number; t: number } | null>(null)
 
   const found = id === undefined ? lastPosition(skill) : exams.findIndex((e) => String(e.id) === id)
   const at = exams[found] ? found : 0
@@ -72,12 +74,22 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
   return (
     <div
       className="wrap narrow exam"
-      onTouchStart={(e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }}
+      onTouchStart={(e) => {
+        // One finger on a page with no text selected; otherwise the finger may be dragging a selection handle.
+        touch.current = e.touches.length === 1 && !hasSelection()
+          ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }
+          : null
+      }}
+      onTouchMove={(e) => { if (e.touches.length > 1) touch.current = null }}
+      onTouchCancel={() => { touch.current = null }}
       onTouchEnd={(e) => {
         if (!touch.current) return
         const dx = e.changedTouches[0].clientX - touch.current.x
         const dy = e.changedTouches[0].clientY - touch.current.y
+        const quick = Date.now() - touch.current.t < 600
         touch.current = null
+        // A long press, or a drag that ends with text selected, is selecting text: not a swipe.
+        if (!quick || hasSelection()) return
         if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) open(dx < 0 ? next : prev)
       }}
     >
@@ -120,6 +132,7 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
                       <p className="ar" lang="ar" dir="rtl">{r.ar}</p>
                       {r.dup && <p className="exam-dup"><Repeat size={13} aria-label="Also in" /> {r.dup.replaceAll(',', ', ')}</p>}
                     </div>
+                    <SpeakButton text={r.fr} label={`Listen to question ${r.no}`} />
                     <input type="checkbox" aria-label={`Question ${r.no} wrong`} checked={wrong} onChange={(e) => setWrong(key(r.no), e.target.checked)} />
                   </li>
                 )
