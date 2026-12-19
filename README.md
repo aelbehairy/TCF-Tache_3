@@ -35,6 +35,7 @@ npm run dev        # http://localhost:5173
 npm run build      # checks the data, type-checks, and outputs dist/
 npm run preview    # serves dist/ locally
 npm run offline    # writes dist-offline/tcf-canada.html, one file that works without a server
+node --env-file=.env.local scripts/translate-exams.mjs   # Arabic of the exam answers, from DeepL; add --qcm for the question banks
 npm run test:e2e   # browser tests; needs @playwright/test and Google Chrome (see below)
 ```
 

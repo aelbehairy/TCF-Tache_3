@@ -30,7 +30,8 @@
     "Elles mettent en doute la viabilité du projet",
     "Elles veulent que les terres restent intactes"
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهم يطالبون بضمانات حقيقية وملموسة"
   },
   {
    "id": "co-c2-002",
@@ -50,7 +51,8 @@
     "Multiplier les points de vente",
     "Maintenir des tarifs compétitifs."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "الحفاظ على أسعار تنافسية."
   },
   {
    "id": "co-c2-003",
@@ -70,7 +72,8 @@
     "Les demandeurs trouvent que la procédure est trop longue et compliquée.",
     "Quelle que soit la nature du litige, le médiateur n’a qu’un pouvoir consultatif."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "بغض النظر عن طبيعة النزاع، فإن الوسيط لا يتمتع إلا بسلطة استشارية."
   },
   {
    "id": "co-c2-004",
@@ -90,7 +93,8 @@
     "La pollution des nappes phréatiques.",
     "La raréfaction des énergies fossiles."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "تدهور موقع طبيعي نادر."
   },
   {
    "id": "co-c2-005",
@@ -110,7 +114,8 @@
     "La constitution de certains organismes aquatiques.",
     "L’influence de la météorologie sur leur fécondation."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "عملية جذب الخلايا الأنثوية."
   },
   {
    "id": "co-c2-006",
@@ -130,7 +135,8 @@
     "C’est une hypothèse vérifiée.",
     "C’est une invention de science-fiction."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنه موضوع مثير للجدل."
   },
   {
    "id": "co-c2-007",
@@ -150,7 +156,8 @@
     "Il déconseille l’utilisation de certains médicaments.",
     "Il est convaincu de l’efficacité des remèdes naturelle."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنه يرى أن الطب يواجه صعوبة في تفسير كل شيء."
   },
   {
    "id": "co-c2-008",
@@ -170,7 +177,8 @@
     "Elle estime insuffisantes les tentatives des cinémas de mélanger les publics.",
     "Elle regrette le désintérêt des publics pour les espaces et les échanges culturels."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنها تستنكر الافتقار إلى الهياكل اللازمة لاستقبال الشباب وجمعهم."
   },
   {
    "id": "co-c2-009",
@@ -189,7 +197,8 @@
     "Les difficultés rencontrées par Rodin.",
     "Les sources d’inspiration de Rodin."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "العلاقة التي تربط كاميل كلوديل ورودان."
   },
   {
    "id": "co-c2-010",
@@ -208,7 +217,8 @@
     "De prescrire un traitement médicamenteux.",
     "D’informer les utilisateurs sur leurs dangers."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "أن ننتظر حتى يؤدي الزمن دوره."
   },
   {
    "id": "co-c2-011",
@@ -227,7 +237,8 @@
     "L’insuffisance de repos.",
     "Le manque d’action."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "عدم وجود فترات راحة."
   },
   {
    "id": "co-c2-012",
@@ -246,7 +257,8 @@
     "Elle fait ressurgir des rivalités ou des antagonismes oubliés.",
     "Elle remet en cause la domination de fait de certains pays."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنه يعيد إحياء منافسات أو عداوات منسية."
   },
   {
    "id": "co-c2-013",
@@ -265,7 +277,8 @@
     "Des cours de bonheur s’imposent dès l’enfance.",
     "L’accès au bonheur nécessite du travail."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "الوصول إلى السعادة يتطلب جهدًا."
   },
   {
    "id": "co-c2-014",
@@ -284,7 +297,8 @@
     "Les municipalités privilégient les projets coûteux.",
     "Les réhabilitations ont une portée limitée."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إن عمليات إعادة التأهيل لها نطاق محدود."
   },
   {
    "id": "co-c2-015",
@@ -303,7 +317,8 @@
     "Comme un moyen de sensibiliser le public aux problèmes des individus.",
     "Comme une façon de distraire les individus de leurs petits soucis quotidiens."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "كذريعة لتجنب معالجة القضايا الجوهرية."
   },
   {
    "id": "co-c2-016",
@@ -322,7 +337,8 @@
     "En regroupant les toiles autour d’un même sujet.",
     "En regroupant ses créations avec celles d’autres artistes."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "من خلال تجميع اللوحات حول موضوع واحد."
   },
   {
    "id": "co-c2-017",
@@ -341,7 +357,8 @@
     "Ils sont destinés à justifier les politiques économiques.",
     "Ils sont publiés par des organismes liés aux entreprises."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهم يستوفون معايير غير صارمة بما فيه الكفاية."
   },
   {
    "id": "co-c2-018",
@@ -360,7 +377,8 @@
     "Une plus grande équité entre les candidats.",
     "Une protection accrue des données personnelles."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "مزيد من الإنصاف بين المرشحين."
   },
   {
    "id": "co-c2-019",
@@ -379,7 +397,8 @@
     "Réussir l’intégration de la main-d’œuvre étrangère.",
     "Susciter l’adhésion de tous les habitants concernés."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنشاء جميع البنى التحتية اللازمة لاستيعاب السكان."
   },
   {
    "id": "co-c2-020",
@@ -398,7 +417,8 @@
     "Il minimise l’angoisse.",
     "Il stimule la créativité"
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنه يحفز الإبداع"
   },
   {
    "id": "co-c2-021",
@@ -417,7 +437,8 @@
     "De faire varier le répertoire des concerts.",
     "De perfectionner la technique du violoniste."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تحسين الاستماع المتبادل بين الموسيقيين."
   },
   {
    "id": "co-c2-022",
@@ -436,7 +457,8 @@
     "Pour s’informer sur la concurrence.",
     "Pour vendre leurs produits en ligne."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "للبحث عن موظفين."
   },
   {
    "id": "co-c2-023",
@@ -455,7 +477,8 @@
     "Se montrer chaleureux.",
     "Se retirer régulièrement au calme."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إظهار الود."
   },
   {
    "id": "co-c2-024",
@@ -474,7 +497,8 @@
     "Grâce à des relations amicales.",
     "Lors d’une émission de radio."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "خلال مقابلة."
   },
   {
    "id": "co-c2-025",
@@ -493,7 +517,8 @@
     "D’un historien passionné.",
     "D’un homme préhistorique."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "عن مواطن حضري غير تقليدي."
   },
   {
    "id": "co-c2-026",
@@ -511,7 +536,8 @@
     "Un contrat privilégié avec son hôte.",
     "Un tarif intéressant toute l’année."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "الهدوء والخصوصية."
   },
   {
    "id": "co-c2-027",
@@ -529,7 +555,8 @@
     "De l’intérêt croissant suscité par les jouets tout au long de l’année.",
     "Du niveau de toxicité maximal toléré dans la fabrication des jouets."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "طرح الألعاب للبيع بحرية دون رقابة صحية."
   },
   {
    "id": "co-c2-028",
@@ -547,7 +574,8 @@
     "La pauvreté des échanges.",
     "L’absence du face-à-face."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "هشاشة الالتزام."
   },
   {
    "id": "co-c2-029",
@@ -565,7 +593,8 @@
     "Sur des certitudes économiques.",
     "Sur des prescriptions diététiques."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "من منطلق الاعتبارات الأخلاقية."
   },
   {
    "id": "co-c2-030",
@@ -583,7 +612,8 @@
     "Elles se réintègrent à la communauté.",
     "Elles stimulent leurs facultés cérébrales."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها تحفز قدراتهم العقلية."
   },
   {
    "id": "co-c2-031",
@@ -601,7 +631,8 @@
     "Les entreprises.",
     "Les pouvoirs publics."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "المشترون."
   },
   {
    "id": "co-c2-032",
@@ -619,7 +650,8 @@
     "Pour pouvoir rembourser son emprunt.",
     "Pour vivre quelques années à l’étranger."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "حتى يتمكن من سداد قرضه."
   },
   {
    "id": "co-c2-033",
@@ -637,7 +669,8 @@
     "Les études existantes doivent être révisées.",
     "Les thèses avancées varient selon les pays."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "يبدو التوصل إلى إجماع حول هذا الموضوع مستحيلاً."
   },
   {
    "id": "co-c2-034",
@@ -655,7 +688,8 @@
     "Elles perturbent la perception de la réalité.",
     "Elles provoquent un isolement dangereux."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنها تؤدي إلى إدمان مرضي."
   },
   {
    "id": "co-c2-035",
@@ -673,7 +707,8 @@
     "Sur la prédominance de bénévoles dans chaque pays.",
     "Sur le montant élevé des bénéfices réalisés."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "بشأن التعاون الوثيق مع الفرق المحلية."
   },
   {
    "id": "co-c2-036",
@@ -691,7 +726,8 @@
     "L’éditeur a choisi d’accompagner le livre d’un DVD.",
     "Sa mise en page est comparable à celle du livret d’un disque."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تصميمها يشبه تصميم كتيب الألبوم الموسيقي."
   },
   {
    "id": "co-c2-037",
@@ -709,7 +745,8 @@
     "Une homogénéisation des règlementations internationales.",
     "Une législation dans le respect de la singularité des États."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تشريع يحترم خصوصية كل دولة."
   },
   {
    "id": "co-c2-038",
@@ -727,7 +764,8 @@
     "Présenter un nouveau système d’avancement.",
     "Remercier l’équipe pour son investissement."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "شرح أهمية ملء المستند."
   },
   {
    "id": "co-c2-039",
@@ -745,7 +783,8 @@
     "Un mode de consommation durable.",
     "Un type inédit de magasin associatif."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "طريقة استهلاك مستدامة."
   },
   {
    "id": "co-c2-040",
@@ -763,7 +802,8 @@
     "Ses effets sur l’environnement.",
     "Ses répercussions sur la santé."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "آثارها على البيئة."
   },
   {
    "id": "co-c2-041",
@@ -780,7 +820,8 @@
     "Le dispositif fonctionne bien tel qu’il est.",
     "L’État doit l’imposer à la population."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "هذا النظام يعمل بشكل جيد كما هو."
   },
   {
    "id": "co-c2-042",
@@ -797,7 +838,8 @@
     "Les inconvénients qu’elle présente sont manifestes.",
     "Les sociétés de production en exagèrent la rentabilité."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "شركات الإنتاج تبالغ في تقدير ربحيتها."
   },
   {
    "id": "co-c2-043",
@@ -814,7 +856,8 @@
     "Ses membres sont d’origines variées.",
     "Ses spectacles sont donnés dans des sites insolites."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تُقدَّم عروضه في مواقع غير مألوفة."
   },
   {
    "id": "co-c2-044",
@@ -831,7 +874,8 @@
     "Un emploi de professeur vacataire.",
     "Un stage de gymnastiques rythmiques."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "مدرسة رقص متعددة التخصصات."
   },
   {
    "id": "co-c2-045",
@@ -848,7 +892,8 @@
     "D’une action humanitaire.",
     "D’une période de sa vie."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "شخصيتها هي نفسها."
   },
   {
    "id": "co-c2-046",
@@ -865,7 +910,8 @@
     "Qu’ils deviennent des espaces désuets.",
     "Qu’ils soient détournés de leur objectif."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "أن تنحرف عن هدفها."
   },
   {
    "id": "co-c2-047",
@@ -882,7 +928,8 @@
     "Elle réunit plusieurs générations au sein d’un même lectorat.",
     "Elle soutient la popularité du français auprès des enfants."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنها تتجه لتصبح شكلاً من أشكال التعبير المتميزة."
   },
   {
    "id": "co-c2-048",
@@ -899,7 +946,8 @@
     "Le taux de réussite des candidats est en baisse.",
     "Le nombre de fraudes constatées augmente."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "لقد اختفى الهدف الرئيسي من إنشائه."
   },
   {
    "id": "co-c2-049",
@@ -916,7 +964,8 @@
     "Les responsabilités au travail sont considérées comme des priorités absolues.",
     "Le travail est systématiquement opposé à l’épanouissement personnel."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "أصبح تحقيق الذات من خلال العمل واجباً."
   },
   {
    "id": "co-c2-050",
@@ -933,7 +982,8 @@
     "Ils assurent les travaux fastidieux.",
     "Ils diminuent les aptitudes cognitives."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها تتولى الأعمال الشاقة."
   },
   {
    "id": "co-c2-051",
@@ -950,7 +1000,8 @@
     "Les reproduire avec des matériaux identiques.",
     "Leur substituer des créations contemporaines."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "استبدالها بإبداعات معاصرة."
   },
   {
    "id": "co-c2-052",
@@ -967,7 +1018,8 @@
     "Leur développement est une menace pour l’environnement.",
     "Leur expansion est loin d’être un phénomène inéluctable."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "يجب أن يتحرر تصميمها من أنماط الماضي."
   },
   {
    "id": "co-c2-053",
@@ -984,7 +1036,8 @@
     "Modifier notre regard sur les livres « grand public ».",
     "Soutenir les petits éditeurs et leurs parutions."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تعزيز ظهور الأعمال التي يصعب الوصول إليها."
   },
   {
    "id": "co-c2-054",
@@ -1001,7 +1054,8 @@
     "Le montage manque de cohérence.",
     "Le scénario manque de singularité."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "السيناريو يفتقر إلى التميز."
   },
   {
    "id": "co-c2-055",
@@ -1018,7 +1072,8 @@
     "Un souhait de ses parents qu’il a assumé.",
     "Une passion née du hasard de rencontres."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "رغبة والديه التي تبنّاها."
   },
   {
    "id": "co-c2-056",
@@ -1035,7 +1090,8 @@
     "Recenser les plaintes pour violation d’intimité.",
     "Surveiller les maisons pour stopper les vols."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنشاء أطلس إلكتروني عالمي."
   },
   {
    "id": "co-c2-057",
@@ -1052,7 +1108,8 @@
     "Il hésite sur la définition de son projet.",
     "II souhaite l’avis de consultants extérieurs."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنه يشك في فائدة إجراء تقييم مسبق."
   },
   {
    "id": "co-c2-058",
@@ -1069,7 +1126,8 @@
     "Il récupérait des albums d’occasion.",
     "Il s’amusait à illustrer ses cours."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "كان يبتكر قصصًا أصلية."
   },
   {
    "id": "co-c2-059",
@@ -1086,7 +1144,8 @@
     "Elles sont animées par le personnel hospitalier.",
     "Elles tiennent compte de l’avis des médecins."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "يأخذون في الاعتبار رأي الأطباء."
   },
   {
    "id": "co-c2-060",
@@ -1103,7 +1162,8 @@
     "Il préfère les conseils des populations autochtones à ceux des fournisseurs.",
     "II propose des prestations qui contribuent au développement humanitaire."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها تقدم خدمات تساهم في التنمية الإنسانية."
   },
   {
    "id": "co-c2-061",
@@ -1120,7 +1180,8 @@
     "Le chômage a reculé pour tous, sans distinction d’âge ou de sexe.",
     "L’action engagée par le gouvernement permettra une amélioration."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "فرنسا ليست الدولة الأوروبية الأكثر تضررًا من البطالة."
   },
   {
    "id": "co-c2-062",
@@ -1137,7 +1198,8 @@
     "De perfectionner leur savoir-faire.",
     "D’enrichir leurs échanges internes."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لتعزيز تواصلهم الداخلي."
   },
   {
    "id": "co-c2-063",
@@ -1154,7 +1216,8 @@
     "Ils peuvent compenser les absences des parents.",
     "Ils sont utiles pour l’accompagnement scolaire."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنها تتيح التعلم بطريقة مرحة."
   },
   {
    "id": "co-c2-064",
@@ -1171,7 +1234,8 @@
     "Il s’efforce de moderniser sa profession.",
     "Il valorise les méthodes traditionnelles."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنه يقدّر الأساليب التقليدية."
   },
   {
    "id": "co-c2-065",
@@ -1188,7 +1252,8 @@
     "De paquebots adaptés au tourisme de masse.",
     "De bateaux de pêche traditionnels."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "قوارب شراعية مخصصة للأفراد."
   },
   {
    "id": "co-c2-066",
@@ -1205,7 +1270,8 @@
     "Diversifier les nationalités au sein de chaque cursus",
     "Intégrer de préférence des étudiants anglophones."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "أن تصبح أكثر جاذبية في أعين الأجانب."
   },
   {
    "id": "co-c2-067",
@@ -1222,7 +1288,8 @@
     "Ils pratiquent majoritairement l’automédication.",
     "Ils s’en remettent trop à l’autorité du praticien."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنهم يعتمدون بشكل مفرط على سلطة الطبيب الممارس."
   },
   {
    "id": "co-c2-068",
@@ -1239,7 +1306,8 @@
     "Les médicaments de référence parce qu’ils financent les nouveaux médicaments.",
     "Les génériques parce qu’ils sont plus innovants que les médicaments de référence."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "الأدوية الجنيسة لأنها تعوض التكلفة المرتفعة للأدوية الجديدة."
   },
   {
    "id": "co-c2-069",
@@ -1256,7 +1324,8 @@
     "Elle a déjà montré ses limites dans le passé.",
     "Il faudrait la tester avant sa mise en place."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "أما إذا طُبقت بمفردها، فإنها تؤدي إلى نتائج عكسية."
   },
   {
    "id": "co-c2-070",
@@ -1273,7 +1342,8 @@
     "Elle met en danger le marché du travail.",
     "Elle se concentre sur des objets précieux."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها تشكل خطراً على سوق العمل."
   },
   {
    "id": "co-c2-071",
@@ -1290,7 +1360,8 @@
     "Il est lié à une grande intelligence.",
     "Il est reproductible artificiellement."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنه سمة مميزة للبشر."
   },
   {
    "id": "co-c2-072",
@@ -1307,7 +1378,8 @@
     "Il est lié à une grande intelligence.",
     "Il est reproductible artificiellement."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنه سمة مميزة للبشر."
   },
   {
    "id": "co-c2-073",
@@ -1324,7 +1396,8 @@
     "Le manque d’audace des projets architecturaux.",
     "Les retards systématiques pris par les chantiers."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "عدم استشارة المستخدمين المستقبليين."
   },
   {
    "id": "co-c2-074",
@@ -1341,7 +1414,8 @@
     "Ils s’appuient sur des théories éducatives.",
     "Ils sont adoptés par les enseignants."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها تستند إلى نظريات تربوية."
   },
   {
    "id": "co-c2-075",
@@ -1358,7 +1432,8 @@
     "L’influence de la publicité sur le choix du client.",
     "L’utilisation systématique d’emballage."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "غياب الأخلاق في بعض المنتجات."
   },
   {
    "id": "co-c2-076",
@@ -1375,7 +1450,8 @@
     "Ils peuvent compenser les absences des parents",
     "Ils sont utiles pour l’accompagnement scolaire"
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنها تتيح التعلم بطريقة مرحة"
   },
   {
    "id": "co-c2-077",
@@ -1392,7 +1468,8 @@
     "Le coté désuet des livres",
     "Le manque de temps"
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "النشاط المستمر"
   },
   {
    "id": "co-c2-078",
@@ -1409,7 +1486,8 @@
     "Augmentation de la pénibilité physique et psychique.",
     "Le malaise vient de plus de travail dans le privé."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "انخفاض العمل البدني وزيادة التوتر هما ما يفسران هذا الشعور بالانزعاج."
   },
   {
    "id": "co-c2-079",
@@ -1426,7 +1504,8 @@
     "Une convention écologique internationale.",
     "Une volonté d’aider les citoyens démunis."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "رغبة في التغيير في مواجهة جمود المنتخبين."
   },
   {
    "id": "co-c2-080",
@@ -1443,7 +1522,8 @@
     "Par la place que la musique occupe dans son quotidien.",
     "Par le côté imprévisible des mélodies qu’il invente."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "بسبب الجانب غير المتوقع في الألحان التي يبتكرها."
   },
   {
    "id": "co-c2-081",
@@ -1460,7 +1540,8 @@
     "Le progrès des sciences naturelles.",
     "L’évolution de l’espèce humaine."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "مكانة الإنسان في الطبيعة."
   },
   {
    "id": "co-c2-082",
@@ -1477,7 +1558,8 @@
     "Distribuer gratuitement de l’eau potable.",
     "Construire des infrastructures de santé."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "تقديم الدعم للمشاريع المحلية من أجل خلق أنشطة اقتصادية."
   },
   {
    "id": "co-c2-083",
@@ -1494,7 +1576,8 @@
     "Elle est encadrée par des normes strictes.",
     "Elle s’adresse à un public averti."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها تخضع لمعايير صارمة."
   },
   {
    "id": "co-c2-084",
@@ -1511,7 +1594,8 @@
     "La production rapide d’un nombre important de logements.",
     "La rénovation de vieux logements par la municipalité."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "تصميم المساكن في مبنى قائم مسبقًا."
   },
   {
    "id": "co-c2-085",
@@ -1528,7 +1612,8 @@
     "Les marchandises sont stockées en extérieur.",
     "Les produits sont acheminés de manière optimale."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "يتم نقل المنتجات بطريقة مثلى."
   },
   {
    "id": "co-c2-086",
@@ -1545,7 +1630,8 @@
     "Ils doivent se montrer dégourdis.",
     "Ils sont mieux acceptés qu’autrefois."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "يجب أن يظهروا براعة."
   },
   {
    "id": "co-c2-087",
@@ -1562,7 +1648,8 @@
     "Il requiert un aménagement des salles.",
     "Il se pratique complètement à distance."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "هذا النهج يشجع مشاركة المتعلمين."
   },
   {
    "id": "co-c1-001",
@@ -1584,7 +1671,8 @@
     "Elle illustre les progrès du matériel scientifique.",
     "Elle permet la poursuite des travaux d’Einstein."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنها تؤكد صحة نظرية قديمة."
   },
   {
    "id": "co-c1-002",
@@ -1604,7 +1692,8 @@
     "Ils profitent peu des effets de la croissance.",
     "Ils sont à l’origine de créations d’emplois."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها مصدر لخلق فرص العمل."
   },
   {
    "id": "co-c1-003",
@@ -1624,7 +1713,8 @@
     "Une analyse comparative entre les modes de vie citadins et ruraux.",
     "Une proposition de prévention renforcée des grands cataclysmes."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تنظيم إقليمي يستند إلى البيانات الجوية."
   },
   {
    "id": "co-c1-004",
@@ -1644,7 +1734,8 @@
     "L’expérience de ses collègues.",
     "L’importation de pieds de vigne."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تحسن مستمر في جودة النتائج."
   },
   {
    "id": "co-c1-005",
@@ -1664,7 +1755,8 @@
     "D’un nouveau plan d’urbanisme.",
     "D’une rénovation d’un monument."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "من دعوة لتقديم مشاريع خيالية."
   },
   {
    "id": "co-c1-006",
@@ -1684,7 +1776,8 @@
     "Les discussions s’annoncent longues et difficiles.",
     "Tous les points de l’accord ont déjà été traités sans succès."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "يبدو أن المناقشات ستكون طويلة وصعبة."
   },
   {
    "id": "co-c1-007",
@@ -1704,7 +1797,8 @@
     "Il montre les progrès dans l’apprentissage des émotions.",
     "Il permet d’entrer en relation avec les autres."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها تتيح لنا التواصل مع الآخرين."
   },
   {
    "id": "co-c1-008",
@@ -1724,7 +1818,8 @@
     "La superficialité des relations.",
     "Le manque d’estime de soi."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "نقص احترام الذات."
   },
   {
    "id": "co-c1-009",
@@ -1743,7 +1838,8 @@
     "C’est à la fois un restaurant et une galerie d’art.",
     "Il y organise un festival de musique électronique."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنه مطعم ومعرض فني في آن واحد."
   },
   {
    "id": "co-c1-010",
@@ -1762,7 +1858,8 @@
     "Du bon vouloir du client.",
     "Du type d’établissement."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "حسب رغبة العميل."
   },
   {
    "id": "co-c1-011",
@@ -1781,7 +1878,8 @@
     "Du besoin qu’ont les mathématiciens d’avoir une culture générale.",
     "Du refus des valeurs humanistes par les milieux scientifiques."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "من السخف أن نُثني على افتقارهم للثقافة العلمية."
   },
   {
    "id": "co-c1-012",
@@ -1800,7 +1898,8 @@
     "Ils s’investissent dans des associations.",
     "Ils sont tentés par les dépenses."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنهم يميلون إلى الإنفاق."
   },
   {
    "id": "co-c1-013",
@@ -1819,7 +1918,8 @@
     "La société actuelle donne trop de place à l’apparence.",
     "La tenue vestimentaire influence l’état psychologique."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تؤثر الملابس التي نرتديها على حالتنا النفسية."
   },
   {
    "id": "co-c1-014",
@@ -1838,7 +1938,8 @@
     "Le manque de cours d’économie à l’université.",
     "Le peu d’informations des banques sur les crédits."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "غياب التدريب على إعداد الميزانية."
   },
   {
    "id": "co-c1-015",
@@ -1857,7 +1958,8 @@
     "C’est un symbole fort de cette province.",
     "C’est une référence pour son style de jeu."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنه رمز قوي لهذه المقاطعة."
   },
   {
    "id": "co-c1-016",
@@ -1876,7 +1978,8 @@
     "D’une histoire familiale.",
     "D’une rencontre amoureuse."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "من قصة عائلية."
   },
   {
    "id": "co-c1-017",
@@ -1895,7 +1998,8 @@
     "Ils se retrouvent à la piscine municipale.",
     "Ils sont en vacances au bord de la mer."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنهم يسبحون في الهواء الطلق في قلب العاصمة."
   },
   {
    "id": "co-c1-018",
@@ -1914,7 +2018,8 @@
     "Il peut adapter la ponctuation.",
     "Il sert aux spécialistes du métier."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنه بحاجة إلى مزيد من التحسين."
   },
   {
    "id": "co-c1-019",
@@ -1933,7 +2038,8 @@
     "Elle fait la part belle à la tradition.",
     "Elle nécessite un service très rapide."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنها تتميز بالابتكار المستمر."
   },
   {
    "id": "co-c1-020",
@@ -1952,7 +2058,8 @@
     "Pour conserver la trace du patrimoine architectural.",
     "Pour dénoncer la dégradation des logements urbains."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "للحفاظ على آثار التراث المعماري."
   },
   {
    "id": "co-c1-021",
@@ -1971,7 +2078,8 @@
     "Il est prévu de tester celui des futurs salariés.",
     "La question est préoccupante pour les plus jeunes."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "هذه المسألة تثير القلق بالنسبة للفئة الأصغر سنًّا."
   },
   {
    "id": "co-c1-022",
@@ -1990,7 +2098,8 @@
     "La filière aquacole fragilise l’équilibre alimentaire mondial.",
     "Les pêcheurs pillent les fonds marins pour soutenir la concurrence."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "يؤدي قطاع تربية الأحياء المائية إلى زعزعة التوازن الغذائي العالمي."
   },
   {
    "id": "co-c1-023",
@@ -2009,7 +2118,8 @@
     "Le manque de fonctionnalité des locaux.",
     "Les interventions des collègues."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "الوفرة المفرطة في المطالب."
   },
   {
    "id": "co-c1-024",
@@ -2028,7 +2138,8 @@
     "Un manque de reconnaissance.",
     "Une rémunération insuffisante."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "فقدان حريته الفكرية."
   },
   {
    "id": "co-c1-025",
@@ -2047,7 +2158,8 @@
     "Les soins aux animaux de ferme demandent une spécialisation.",
     "Les vétérinaires en activité refusent de former les nouveaux."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "يفضل الخريجون الجدد العمل في المناطق الحضرية."
   },
   {
    "id": "co-c1-026",
@@ -2066,7 +2178,8 @@
     "Sur l’acquittement de la dette par la vente du patrimoine de l’Etat.",
     "Sur le montant de la dette contractée par la province québécoise."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "بشأن استخدام الإيرادات الضريبية لسداد الديون."
   },
   {
    "id": "co-c1-027",
@@ -2085,7 +2198,8 @@
     "Prévenir les risques de chute de météorites.",
     "S’entrainer pour des voyages interplanétaires."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "دراسة مسارات الحطام الفضائي."
   },
   {
    "id": "co-c1-028",
@@ -2103,7 +2217,8 @@
     "Les autorités restaurent actuellement les vestiges.",
     "L’intérêt pour l’architecture des lieux est en déclin."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "موقف السياح هذا يسرع من وتيرة تدهور الموقع."
   },
   {
    "id": "co-c1-029",
@@ -2121,7 +2236,8 @@
     "C’est une opportunité d’apprécier la solitude.",
     "C’est une possibilité quotidienne d’évasion."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنها لحظة من الاكتشاف والإنسانية."
   },
   {
    "id": "co-c1-030",
@@ -2139,7 +2255,8 @@
     "À créer une échelle lisible de classification des élèves.",
     "À susciter chez l’élève l’envie de devenir le meilleur de la classe."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لإنشاء مقياس واضح لتصنيف الطلاب."
   },
   {
    "id": "co-c1-031",
@@ -2157,7 +2274,8 @@
     "Faire connaître des aliments oubliés.",
     "Respecter le goût des consommateurs."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تقديم نصائح حول طرق التحضير."
   },
   {
    "id": "co-c1-032",
@@ -2175,7 +2293,8 @@
     "Elles sont stockées à l’étranger.",
     "Elles vont être falsifiées."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "لقد تم بيعها بالفعل."
   },
   {
    "id": "co-c1-033",
@@ -2193,7 +2312,8 @@
     "En interrogeant des personnes cultivées.",
     "En observant divers types d’interlocuteurs."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "من خلال مراقبة أنواع مختلفة من المحاورين."
   },
   {
    "id": "co-c1-034",
@@ -2211,7 +2331,8 @@
     "De sa nouvelle tournée.",
     "De son dernier rôle au cinéma."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "عن إعادة أداء عمل فني."
   },
   {
    "id": "co-c1-035",
@@ -2229,7 +2350,8 @@
     "Il propose une première révision gratuite des véhicules.",
     "Il vérifie systématiquement l’identité de chacun de ses clients."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنه يتحقق بدقة من جميع إجراءات الضمان."
   },
   {
    "id": "co-c1-036",
@@ -2247,7 +2369,8 @@
     "Elle fait des profits grâce à la vente de traitements périmés.",
     "Elle limite la recherche consacrée aux pathologies rares."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "هذا يخلق حاجة لإعادة استخدام الأدوية القديمة."
   },
   {
    "id": "co-c1-037",
@@ -2265,7 +2388,8 @@
     "Un spécialiste de la création de sites internet.",
     "Un fournisseur pour la restauration à domicile."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "خدمة توصيل البريد السريع."
   },
   {
    "id": "co-c1-038",
@@ -2283,7 +2407,8 @@
     "Comme le moyen d’être le centre de l’attention.",
     "Comme le reflet d’un caractère authentique."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "كأنها انعكاس لشخصية أصيلة."
   },
   {
    "id": "co-c1-039",
@@ -2301,7 +2426,8 @@
     "Ils offrent des opportunités de bénéfices élevés.",
     "Ils prennent en considération le facteur social."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنهم يأخذون العامل الاجتماعي في الاعتبار."
   },
   {
    "id": "co-c1-040",
@@ -2319,7 +2445,8 @@
     "La croissance urbaine est un danger pour l’écologie.",
     "La violence est indépendante de la densité humaine."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "العنف لا علاقة له بالكثافة السكانية."
   },
   {
    "id": "co-c1-041",
@@ -2337,7 +2464,8 @@
     "Promouvoir de nouveaux événements musicaux.",
     "Faire le tour du monde des festivals francophones."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إبراز تنوع اللغة الفرنسية."
   },
   {
    "id": "co-c1-042",
@@ -2355,7 +2483,8 @@
     "En représentant les électeurs.",
     "En s’engageant comme citoyenne."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "من خلال المشاركة كمواطنة."
   },
   {
    "id": "co-c1-043",
@@ -2373,7 +2502,8 @@
     "Un modèle réduit de bateau.",
     "Un album de souvenirs personnels."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "ألبوم من الذكريات الشخصية."
   },
   {
    "id": "co-c1-044",
@@ -2391,7 +2521,8 @@
     "Les modes de consommation.",
     "L’essor du travail féminin."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "ازدهار العمل النسائي."
   },
   {
    "id": "co-c1-045",
@@ -2409,7 +2540,8 @@
     "De partager une aventure avec les siens.",
     "De participer à l’essor économique d’un endroit."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "التعايش مع عادات وتقاليد مختلفة."
   },
   {
    "id": "co-c1-046",
@@ -2427,7 +2559,8 @@
     "Il n’y a pas de limite à la quantité d’informations traites.",
     "La communication en ligne est addictive."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "يصبح تحديد الأولويات أمراً صعباً للغاية."
   },
   {
    "id": "co-c1-047",
@@ -2445,7 +2578,8 @@
     "Photographe.",
     "Journaliste."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "صحفي."
   },
   {
    "id": "co-c1-048",
@@ -2463,7 +2597,8 @@
     "Il garantit l’équilibre psychologique.",
     "Il procure des bienfaits physiques."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنه يثري العلاقات الإنسانية."
   },
   {
    "id": "co-c1-049",
@@ -2481,7 +2616,8 @@
     "Rencontrer des célébrités et travailler avec elles.",
     "Travailler avec ses collègues et développer ses projets."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "ممارسة نشاط يُثري الذهن."
   },
   {
    "id": "co-c1-050",
@@ -2499,7 +2635,8 @@
     "Elle peut surchager les branches.",
     "Elle peut empêcher la lumière du soleil."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "قد تؤدي إلى كسر الأغصان."
   },
   {
    "id": "co-c1-051",
@@ -2517,7 +2654,8 @@
     "À chaque pause de jeu.",
     "Exclusivement à la mi-temps."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهم يفضلون التدخل بعد انتهاء المباراة."
   },
   {
    "id": "co-c1-052",
@@ -2535,7 +2673,8 @@
     "La diffusion non autorisée en radio.",
     "Le partage de CD entre particuliers."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "النسخ المجانية على الإنترنت."
   },
   {
    "id": "co-c1-053",
@@ -2553,7 +2692,8 @@
     "Il est un phénomène lointain sans impact direct.",
     "Il peut être complètement évité si on agit maintenant."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنه يغير حياتنا اليومية ويهدد مواسم بأكملها."
   },
   {
    "id": "co-c1-054",
@@ -2571,7 +2711,8 @@
     "Ils regrettent le manque de culture à Montpellier.",
     "Ils se plaignent du climat."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهم يهتمون بمسألة الاندماج."
   },
   {
    "id": "co-c1-055",
@@ -2589,7 +2730,8 @@
     "Les associations forestières sont suffisamment réparties pour couvrir les besoins de sensibilisation.",
     "La population urbaine est totalement engagée avec l’industrie forestière."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "مشكلة في التواصل، ولا توجد أي وسيلة لتوعية دعاة حماية البيئة."
   },
   {
    "id": "co-c1-056",
@@ -2606,7 +2748,8 @@
     "À orienter la recherche en prenant la nature comme modèle.",
     "À sensibiliser les hommes à respecter leur milieu naturel."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لتوجيه البحث باتخاذ الطبيعة نموذجًا."
   },
   {
    "id": "co-c1-057",
@@ -2623,7 +2766,8 @@
     "Ils ont l’avantage d’être peu chers.",
     "Ils répondent à ses convictions."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها تتوافق مع قناعاتها."
   },
   {
    "id": "co-c1-058",
@@ -2640,7 +2784,8 @@
     "Elle met en danger le marché du travail.",
     "Elle se concentre sur des objets précieux."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها تشكل خطراً على سوق العمل."
   },
   {
    "id": "co-c1-059",
@@ -2657,7 +2802,8 @@
     "Les fédérations sont souvent impliquées dans des scandales.",
     "Les grandes équipes concentrent la majorité des financements."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "لا تزال السلوكيات الذكورية سائدة في عالم الرياضة."
   },
   {
    "id": "co-c1-060",
@@ -2674,7 +2820,8 @@
     "Le désintérêt pour les métiers soi-disant intellectuels.",
     "Une rémunération à la hauteur du talent de chacun."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "الجانب السحري لتحوّل المادة."
   },
   {
    "id": "co-c1-061",
@@ -2691,7 +2838,8 @@
     "Le besoin de ressembler aux autres.",
     "L’imitation des attitudes des adultes."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "الحاجة إلى التشبه بالآخرين."
   },
   {
    "id": "co-c1-062",
@@ -2708,7 +2856,8 @@
     "La répétition : elle montre des toiles absolument identiques.",
     "Le paradoxe : elle expose une absence d’œuvres."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "المفارقة: المعرض يعرض غيابًا للأعمال الفنية."
   },
   {
    "id": "co-c1-063",
@@ -2725,7 +2874,8 @@
     "Il conteste le professionnalisme des sondeurs.",
     "Il met en doute l’interprétation des résultats."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنه يشكك في تفسير النتائج."
   },
   {
    "id": "co-c1-064",
@@ -2742,7 +2892,8 @@
     "Manger plus léger sans changer ses habitudes.",
     "Se garder de consommer des aliments sucrés."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "تناول وجبات أخف دون تغيير العادات."
   },
   {
    "id": "co-c1-065",
@@ -2759,7 +2910,8 @@
     "Le recours constant au registre familier.",
     "Les jeux de mots récurrents dans les titres."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إبراز العبارات الجامدة في اللغة."
   },
   {
    "id": "co-c1-066",
@@ -2776,7 +2928,8 @@
     "Déterminer les nouveaux enjeux du théâtre.",
     "Jouer dans des pièces de théâtre inédites."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "تحديد التحديات الجديدة التي يواجهها المسرح."
   },
   {
    "id": "co-c1-067",
@@ -2793,7 +2946,8 @@
     "De trop faire valoir ses compétences pour montrer sa supériorité.",
     "De vouloir participer à tous les projets sans vraiment s’investir."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "من اتخاذ موقف علني في الخلافات الداخلية."
   },
   {
    "id": "co-c1-068",
@@ -2810,7 +2964,8 @@
     "Des contrôles sanitaires plus rapides.",
     "Des systèmes de production innovants."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "قنوات توزيع قصيرة."
   },
   {
    "id": "co-c1-069",
@@ -2827,7 +2982,8 @@
     "Il partage la vision catastrophiste des écologistes.",
     "Il s’oppose aux décisions du gouvernement."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "يرى أن هذه الظاهرة يجب تحليلها."
   },
   {
    "id": "co-c1-070",
@@ -2844,7 +3000,8 @@
     "Elle permet de jouer sur scène avec son enfant.",
     "Elle présente la même pièce en différentes langues."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنها توفر تجربة للجمهور من جميع الأعمار."
   },
   {
    "id": "co-c1-071",
@@ -2861,7 +3018,8 @@
     "La fatigue occasionnée chez les enfants.",
     "Le manque d’intérêt éducatif de l’activité."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "الاستعباد الخفي للقُصّر."
   },
   {
    "id": "co-c1-072",
@@ -2878,7 +3036,8 @@
     "Un contrôle renforcé de l’identité des usagers des services de la ville.",
     "Une modernisation des procédures d’emprunt des documents."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تحديث إجراءات استعارة الوثائق."
   },
   {
    "id": "co-c1-073",
@@ -2895,7 +3054,8 @@
     "Elles œuvrent dans des secteurs traditionnels.",
     "Elles s’engagent dans des projets audacieux."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تستند إدارتها إلى التشاور."
   },
   {
    "id": "co-c1-074",
@@ -2912,7 +3072,8 @@
     "Pousser les industriels à employer des technologies innovantes.",
     "Rendre obligatoire l’utilisation de carburants propres."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "تشجيع المستخدمين على اللجوء إلى وسائل تنقل أخرى."
   },
   {
    "id": "co-c1-075",
@@ -2929,7 +3090,8 @@
     "Organiser des lecteurs pendant les repas de midi.",
     "Trouver des solutions aux difficultés quotidiennes."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إيجاد حلول للمصاعب اليومية."
   },
   {
    "id": "co-c1-076",
@@ -2946,7 +3108,8 @@
     "Les directeurs d’entreprises publiques.",
     "Les sociétés des secteurs tertiaires."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "مديرو الشركات الصغيرة."
   },
   {
    "id": "co-c1-077",
@@ -2963,7 +3126,8 @@
     "Pour s’acheter une maison.",
     "Pour rendre visite à un ami."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لشراء منزل."
   },
   {
    "id": "co-c1-078",
@@ -2980,7 +3144,8 @@
     "Laisser l’élève progresser à son rythme en l’accompagnant patiemment.",
     "S’appuyer sur ce que l’élève a appris durant son parcours scolaire."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "السماح للطالب بالتقدم وفقًا لوتيرته الخاصة مع مرافقته بصبر."
   },
   {
    "id": "co-c1-079",
@@ -2997,7 +3162,8 @@
     "Réduire la vitesse réglementaire pour les automobilistes séniors.",
     "Simplifier les panneaux de signalisation les plus complexes."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "التحقق من أهلية فئة معينة من المستخدمين للقيادة."
   },
   {
    "id": "co-c1-080",
@@ -3014,7 +3180,8 @@
     "Exploiter différemment les terres endommagées.",
     "Rendre productifs les terrains vagues urbains."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "استغلال الأراضي المتضررة بطريقة مختلفة."
   },
   {
    "id": "co-c1-081",
@@ -3031,7 +3198,8 @@
     "Elle est soutenue par les grandes surfaces.",
     "Elle représente une solution d’avenir."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها تمثل حلاً للمستقبل."
   },
   {
    "id": "co-c1-082",
@@ -3048,7 +3216,8 @@
     "Ils programment les mêmes musiciens.",
     "Ils sont tous organisés pendant l’été."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنهم يبرمجون نفس الموسيقيين."
   },
   {
    "id": "co-c1-083",
@@ -3065,7 +3234,8 @@
     "Ses nouvelles fonctions.",
     "Un dispositif gouvernemental."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "فقدان الوظيفة."
   },
   {
    "id": "co-c1-084",
@@ -3082,7 +3252,8 @@
     "Parce qu’elle connait la discipline dont il faut faire preuve pour bien jouer.",
     "Parce qu’elle est elle-même migrante et sait combien peut lui être utile."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لأنها تعرف مدى الانضباط المطلوب لتقديم أداء جيد."
   },
   {
    "id": "co-c1-085",
@@ -3099,7 +3270,8 @@
     "Il y a eu une panne d’électricité dans le métro.",
     "Le personnel du métro a fait grève."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "حدث انقطاع في التيار الكهربائي في المترو."
   },
   {
    "id": "co-c1-086",
@@ -3116,7 +3288,8 @@
     "Il négocie des délais de livraison.",
     "II rappelle à l’ordre un employé."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "يُذكّر أحد الموظفين بضرورة الالتزام بالنظام."
   },
   {
    "id": "co-c1-087",
@@ -3133,7 +3306,8 @@
     "Promouvoir la campagne comme destination touristique.",
     "Sensibiliser le public à la protection de l’environnement."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "الترويج للريف كوجهة سياحية."
   },
   {
    "id": "co-c1-088",
@@ -3150,7 +3324,8 @@
     "Des professionnels de santé et des utilisateurs vérifient les notices.",
     "Des programmes informatiques garantissent la lisibilité des textes."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "يقوم أخصائيو الرعاية الصحية والمستخدمون بالتحقق من النشرات."
   },
   {
    "id": "co-c1-089",
@@ -3167,7 +3342,8 @@
     "Une littérature interprétée par les comédiens.",
     "Une littérature portée sur l’interdisciplinarité."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "أدب يركز على التداخل بين التخصصات."
   },
   {
    "id": "co-c1-090",
@@ -3184,7 +3360,8 @@
     "Gérer le temps de connexion à internet.",
     "Optimiser l’utilisation des appareils."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تحسين استخدام الأجهزة."
   },
   {
    "id": "co-c1-091",
@@ -3201,7 +3378,8 @@
     "De pistes cyclables.",
     "De sorties originales."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "رحلات مبتكرة."
   },
   {
    "id": "co-c1-092",
@@ -3218,7 +3396,8 @@
     "Il a distribué des journaux aux établissements scolaires.",
     "Il a intégré l’étude de la presse à ses programmes."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لقد أدرج المركز دراسة الصحافة في مناهجه الدراسية."
   },
   {
    "id": "co-c1-093",
@@ -3235,7 +3414,8 @@
     "Un accueil chaleureux et généreux était réservé aux habitués.",
     "Un partenariat inédit entre hôtel et restaurant a été mis en place."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تم تسمية بعض الوصفات تكريماً لعملاء مشهورين."
   },
   {
    "id": "co-c1-094",
@@ -3252,7 +3432,8 @@
     "Elle répond à un besoin des employés.",
     "Elle s’applique très rarement au travail."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "هذا الأمر نادرًا ما يُطبق في العمل."
   },
   {
    "id": "co-c1-095",
@@ -3269,7 +3450,8 @@
     "Ils sont dotés d’un esprit plus scientifique.",
     "Ils sont encouragés lors de leur apprentissage."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "يتم تشجيعهم أثناء تعلمهم."
   },
   {
    "id": "co-c1-096",
@@ -3286,7 +3468,8 @@
     "À l’augmentation des tarifs des transports aériens.",
     "Aux problèmes relationnels rencontrés par les enfants."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إلى جانب صعوبة التجمع في مكان واحد."
   },
   {
    "id": "co-c1-097",
@@ -3303,7 +3486,8 @@
     "ll a distribué des journaux aux établissements scolaires.",
     "Il a intégré l’étude de la presse à ses programmes."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لقد أدرج المركز دراسة الصحافة في مناهجه الدراسية."
   },
   {
    "id": "co-c1-098",
@@ -3320,7 +3504,8 @@
     "Elle s’apprête à signer un nouveau contrat avec un atelier de dentellerie.",
     "Elle souhaite modifier ses commandes avec les usines partenaires."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنها تسعى إلى إعطاء الأولوية للعمل مع الشركات الفرنسية."
   },
   {
    "id": "co-c1-099",
@@ -3337,7 +3522,8 @@
     "Elle doute de la qualité de l’interprétation des données collectées.",
     "Elle met en question la représentativité des échantillons."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنها تنتقد موثوقية أساليب التحقيق المستخدمة."
   },
   {
    "id": "co-c1-100",
@@ -3354,7 +3540,8 @@
     "Le tourisme religieux au cours des siècles.",
     "Une visite lors des journées du patrimoine."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "بناء صرحٍ رمزي."
   },
   {
    "id": "co-c1-101",
@@ -3371,7 +3558,8 @@
     "Modifier le fonctionnement des marchés aux puces.",
     "Obtenir un statut professionnel officiel pour les biffins."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "الحصول على وضع مهني رسمي لجامعي الخردة."
   },
   {
    "id": "co-c1-102",
@@ -3388,7 +3576,8 @@
     "Les pièges de braconniers.",
     "Les pratiques de pêcheurs."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "ممارسات الصيادين."
   },
   {
    "id": "co-c1-103",
@@ -3405,7 +3594,8 @@
     "Les élèves manquent de la maturité nécessaire pour cet apprentissage.",
     "Les professeurs sont opposés au concept d’une jeunesse plurilingue."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "الهدف الوحيد من هذا التعليم هو تعريف الأطفال باللغة."
   },
   {
    "id": "co-c1-104",
@@ -3422,7 +3612,8 @@
     "Elle est encadrée par des normes strictes.",
     "Elle s’adresse à un public averti."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها تخضع لمعايير صارمة."
   },
   {
    "id": "co-c1-105",
@@ -3439,7 +3630,8 @@
     "Faire la promotion de logements écologiques.",
     "Mener une politique d’aménagement des villes."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تبني أسلوب حياة جماعي مسؤول."
   },
   {
    "id": "co-c1-106",
@@ -3456,7 +3648,8 @@
     "Elle est utile pour le droit.",
     "Elle varie selon les contextes."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "هذا يثري العلاقات."
   },
   {
    "id": "co-c1-107",
@@ -3473,7 +3666,8 @@
     "Examiner une radiographie.",
     "Traiter un problème de poids."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إصدار شهادة طبية."
   },
   {
    "id": "co-c1-108",
@@ -3490,7 +3684,8 @@
     "Elles profitent du système qui les soutient.",
     "Elles représentent une charge pour leur famille."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهن اللواتي يتيحن للمجتمع أن يعمل."
   },
   {
    "id": "co-c1-109",
@@ -3507,7 +3702,8 @@
     "Le temps nécessaire pour découvrir la cachette.",
     "Les distances à parcourir pour trouver des indices."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "الوقت اللازم لاكتشاف المخبأ."
   },
   {
    "id": "co-c1-110",
@@ -3524,7 +3720,8 @@
     "Leur nombre restreint dans les zones urbaines réputées difficiles.",
     "Leur réticence à travailler en collaboration avec le système éducatif."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "يعزى ذلك إلى قلة استثمارها في الأنشطة ذات الطابع الاجتماعي."
   },
   {
    "id": "co-c1-111",
@@ -3541,7 +3738,8 @@
     "Le taux de réussite des candidats est en baisse.",
     "Le nombre de fraudes constatées augmente."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "لقد اختفى الهدف الرئيسي من إنشائه."
   },
   {
    "id": "co-c1-112",
@@ -3558,7 +3756,8 @@
     "Les articles s’adressent à un public éclairé.",
     "Ses lecteurs sont encouragés à réfléchir."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "يُشجَّع قراؤه على التفكير."
   },
   {
    "id": "co-c1-113",
@@ -3575,7 +3774,8 @@
     "De placer les enfants dans une école internationale.",
     "D’expliquer le système scolaire français aux enfants."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إتاحة الفرصة للشباب للتحدث عن حزنهم."
   },
   {
    "id": "co-c1-114",
@@ -3592,7 +3792,8 @@
     "De rejeter les résultats des dernières recherches.",
     "De valoriser les qualités nutritionnelles du sucre."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "رفض نتائج الأبحاث الأخيرة."
   },
   {
    "id": "co-c1-115",
@@ -3609,7 +3810,8 @@
     "L’évolution des tarifs des transports.",
     "L’intérêt de partager des services."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "فائدة مشاركة الخدمات."
   },
   {
    "id": "co-c1-116",
@@ -3626,7 +3828,8 @@
     "Les règles strictes régulant les marche (…)",
     "Les taxes importantes appliquées aux entreprises"
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "التدخلات الضرورية للدول في الاقتصاد"
   },
   {
    "id": "co-c1-117",
@@ -3643,7 +3846,8 @@
     "Fournir un débouché aux agriculteurs en reconversion dans le bio.",
     "Obtenir des engagements politiques en matière d’écologie."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "مرافقة العملاء في مسيرة الشراء المسؤول"
   },
   {
    "id": "co-c1-118",
@@ -3660,7 +3864,8 @@
     "Elle offre des postes épanouissants quoique peu rémunérateurs.",
     "Elle permet à ses salariés de s’exprimer mais sans résultat concret."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها توفر وظائف مرضية وإن كانت الأجور فيها متواضعة."
   },
   {
    "id": "co-c1-119",
@@ -3677,7 +3882,8 @@
     "Il faut éviter de mélanger aspects éducatif et ludique à l’école.",
     "Les nouvelles technologies à l’école sont mal perçues par les familles."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنها تساعد على تغيير نظرة الشباب إلى المدرسة."
   },
   {
    "id": "co-c1-120",
@@ -3694,7 +3900,8 @@
     "Les habitants sont indifférents à l’une des richesses du Québec.",
     "L’expansion urbaine contrarie l’exploitation industrielle du bois."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "السكان غير مهتمين بإحدى ثروات كيبيك."
   },
   {
    "id": "co-c1-121",
@@ -3711,7 +3918,8 @@
     "Son cham d’action est restreint.",
     "Son développement est imprévisible."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "لقد أُطلق عليها اسم غير ملائم."
   },
   {
    "id": "co-c1-122",
@@ -3728,7 +3936,8 @@
     "Son estimation s’est complexifiée.",
     "Son prix en dollar c’est effondré."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "لقد تنوعت قاعدة عملائها."
   },
   {
    "id": "co-c1-123",
@@ -3745,7 +3954,8 @@
     "De proposer aux cheminots de participer à une manifestation culturelle",
     "D’organiser des repas collectifs dans un lieu inhabituel"
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تنظيم وجبات جماعية في مكان غير مألوف"
   },
   {
    "id": "co-c1-124",
@@ -3762,7 +3972,8 @@
     "La francophonie doit s’élargir à de nouvelles nations pour perdurer",
     "Le français a trouvé sa place au carrefour du pluralisme linguistique"
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لقد وجدت اللغة الفرنسية مكانها عند مفترق طرق التعددية اللغوية"
   },
   {
    "id": "co-c1-125",
@@ -3779,7 +3990,8 @@
     "Il y’a un réel manque d’originalité chez les chefs actuels",
     "On multiplie l’utilisation de parfums artificiels"
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "يتزايد استخدام العطور الاصطناعية"
   },
   {
    "id": "co-c1-126",
@@ -3796,7 +4008,8 @@
     "Ils se retrouvent à la piscine municipale.",
     "Ils sont en vacances au bord de la mer."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنهم يسبحون في الهواء الطلق في قلب العاصمة."
   },
   {
    "id": "co-c1-127",
@@ -3813,7 +4026,8 @@
     "Il va souvent au café avec un groupe d’amis anglais.",
     "Il fait beaucoup d’exercices avec un ami anglais."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنه يتحدث بانتظام مع جاره الإنجليزي."
   },
   {
    "id": "co-c1-128",
@@ -3830,7 +4044,8 @@
     "De concevoir des équipements technologiques.",
     "De prendre part à des expéditions scientifiques."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "للمشاركة في البعثات العلمية."
   },
   {
    "id": "co-c1-129",
@@ -3847,7 +4062,8 @@
     "Pour s’occuper pendant la durée des trajets.",
     "Pour repérer des itinéraires de promenade."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "للاستمتاع بتجارب اللقاءات التي تمت."
   },
   {
    "id": "co-c1-130",
@@ -3864,7 +4080,8 @@
     "Une interprétation sincère.",
     "Une performance impeccable."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "أداء صادق."
   },
   {
    "id": "co-c1-131",
@@ -3881,7 +4098,8 @@
     "Elle l’a laissé complètement indifférent.",
     "Elle l’a mis en danger pendant sa carrière."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لم تثر فيه أي اهتمام على الإطلاق."
   },
   {
    "id": "co-c1-132",
@@ -3898,7 +4116,8 @@
     "L’emballage était défectueux.",
     "Les céréales étaient périmées."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "كانت الترجمة جزئية."
   },
   {
    "id": "co-c1-133",
@@ -3915,7 +4134,8 @@
     "Il est utilisé dans de nombreux plats de la cuisine basque.",
     "Son exportation à l’étranger est fortement contrôlée."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "لقد اكتُشف هذا النوع في أمريكا قبل أن يتم إدخاله إلى فرنسا."
   },
   {
    "id": "co-c1-134",
@@ -3932,7 +4152,8 @@
     "Les auditeurs ont participé à l’émission.",
     "Il y a eu un vote des auditeurs sur les sujets."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "شارك المستمعون في البرنامج."
   },
   {
    "id": "co-c1-135",
@@ -3949,7 +4170,8 @@
     "La capacité à révéler une certaine vérité.",
     "Le fait d’être un romancier raté."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "القدرة على الكشف عن حقيقة معينة."
   },
   {
    "id": "co-c1-136",
@@ -3966,7 +4188,8 @@
     "Plus de divertissement pour les familles.",
     "Des émissions sur la rénovation de maison."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "برنامج تثقيفي للشباب."
   },
   {
    "id": "co-c1-137",
@@ -3983,7 +4206,8 @@
     "De s’entraîner moins souvent.",
     "De vivre plus longtemps."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنقاص الوزن بشكل أسرع."
   },
   {
    "id": "co-c1-138",
@@ -4000,7 +4224,8 @@
     "La solide formation des salariés.",
     "Le poids des retombées économiques."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "الأثر الاجتماعي والبيئي."
   },
   {
    "id": "co-c1-139",
@@ -4017,7 +4242,8 @@
     "Raconter un épisode sentimental de sa propre vie.",
     "Se faire rapidement connaître auprès du grand public."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "سرد حلقة عاطفية من حياته الشخصية."
   },
   {
    "id": "co-c1-140",
@@ -4034,7 +4260,8 @@
     "Informer sur leur dangerosité et leur accroissement.",
     "Soutenir financièrement les pays les plus touchés."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "وضع سياسات لمحاولة وقفها."
   },
   {
    "id": "co-c1-141",
@@ -4051,7 +4278,8 @@
     "Dévoiler les sentiments d’un auteur.",
     "Solliciter l’imagination du public."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "المساعدة في التفكير في الوجود."
   },
   {
    "id": "co-c1-142",
@@ -4068,7 +4296,8 @@
     "La découverte de sa fragilité en tant qu’être humain.",
     "La révélation que les succès d’acteur sont éphémères."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "اكتشافه لضعفه كإنسان."
   },
   {
    "id": "co-c1-143",
@@ -4085,7 +4314,8 @@
     "La relation d’un père avec son enfant s’enrichit dans le partage du risque.",
     "Le père doit construire la relation au plus tôt sans se cantonner à un seul rôle."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "يجب على الأب أن يبني العلاقة في أقرب وقت ممكن دون أن يقتصر على دور واحد."
   },
   {
    "id": "co-c1-144",
@@ -4102,7 +4332,8 @@
     "Un terrible drame.",
     "Une grosse dispute."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "مجرد مزحة."
   },
   {
    "id": "co-c1-145",
@@ -4119,7 +4350,8 @@
     "Les pièces de qualité.",
     "Les records d’affluence."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "مسرحيات عالية الجودة."
   },
   {
    "id": "co-c1-146",
@@ -4136,7 +4368,8 @@
     "Elle s’organise en sociétés complexes.",
     "Elle s’interroge sur le développement durable."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنها تتكيف مع التقلبات المناخية."
   },
   {
    "id": "co-c1-147",
@@ -4153,7 +4386,8 @@
     "Il rencontrait des difficultés avec les enseignants.",
     "Il trouvait le programme d’enseignement trop compliqué."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "كان يواجه صعوبات مع المعلمين."
   },
   {
    "id": "co-c1-148",
@@ -4170,7 +4404,8 @@
     "Elles les incitent à venir butiner.",
     "Elles se protègent de leurs attaques."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "هذا يحفزها على القدوم لجمع الرحيق."
   },
   {
    "id": "co-b2-001",
@@ -4193,7 +4428,8 @@
     "D’un futur déménagement.",
     "D’une sortie au cinéma."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "مشروع رحلة."
   },
   {
    "id": "co-b2-002",
@@ -4215,7 +4451,8 @@
     "De limiter la lecture d’histoires illustrées.",
     "De sélectionner des lectures classiques."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "اعتبار القراءة مجرد نشاط ترفيهي."
   },
   {
    "id": "co-b2-003",
@@ -4236,7 +4473,8 @@
     "Tourner un film.",
     "Visiter des studios de cinéma."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "تصوير فيلم."
   },
   {
    "id": "co-b2-004",
@@ -4257,7 +4495,8 @@
     "Elle travaille la nuit.",
     "Elle voyage souvent."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها تسافر كثيرًا."
   },
   {
    "id": "co-b2-005",
@@ -4278,7 +4517,8 @@
     "La météo était très mauvaise.",
     "Le logement était mal situé."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "كان الطقس سيئًا جدًّا."
   },
   {
    "id": "co-b2-006",
@@ -4298,7 +4538,8 @@
     "Il pleut plus qu’hier.",
     "Il y a moins de soleil qu’hier."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "الطقس أجمل من أمس."
   },
   {
    "id": "co-b2-007",
@@ -4318,7 +4559,8 @@
     "Pour se réchauffer.",
     "Pour se reposer."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "للتدفئة."
   },
   {
    "id": "co-b2-008",
@@ -4338,7 +4580,8 @@
     "Les habitations proposées sont de qualité.",
     "Les logements sont bon marché en banlieue."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "البحث عن شقة يتم بسرعة."
   },
   {
    "id": "co-b2-009",
@@ -4358,7 +4601,8 @@
     "Regarder la télévision.",
     "Visiter la région."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "الذهاب في نزهة."
   },
   {
    "id": "co-b2-010",
@@ -4378,7 +4622,8 @@
     "De suivre une formation diplômante à l’université.",
     "D’élargir sa recherche d’emploi à d’autres domaines."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "أن يوسع نطاق بحثه عن عمل ليشمل مجالات أخرى."
   },
   {
    "id": "co-b2-011",
@@ -4398,7 +4643,8 @@
     "Mener un projet aux États-Unis.",
     "Mieux réussir que ses parents."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "التمتع بحرية أن يكون المرء رئيس نفسه."
   },
   {
    "id": "co-b2-012",
@@ -4418,7 +4664,8 @@
     "En leur offrant des formations personnalisées.",
     "En leur proposant de participer à des compétitions."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "من خلال تشجيعهم على العمل بشكل تعاوني."
   },
   {
    "id": "co-b2-013",
@@ -4438,7 +4685,8 @@
     "Leur savoir est peu transmis.",
     "Leur talent est dévalorisé."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "أجورهم غير كافية."
   },
   {
    "id": "co-b2-014",
@@ -4458,7 +4706,8 @@
     "Le retard pris dans la réalisation d’un projet.",
     "Les désaccords entre employeur et employés."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "توزيع المهام داخل القسم."
   },
   {
    "id": "co-b2-015",
@@ -4477,7 +4726,8 @@
     "La promotion d’un moyen d’échanges entre les différentes nationalités.",
     "La reconnaissance d’un patrimoine culturel unique par sa richesse"
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنه وسيلة لتعزيز التبادل بين الجنسيات المختلفة."
   },
   {
    "id": "co-b2-016",
@@ -4496,7 +4746,8 @@
     "Le transporteur est en grève.",
     "Les marchandises ont été volées."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "الطرق مغلقة."
   },
   {
    "id": "co-b2-017",
@@ -4515,7 +4766,8 @@
     "De s’entraîner moins souvent.",
     "De vivre plus longtemps."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "لإنقاص الوزن بشكل أسرع."
   },
   {
    "id": "co-b2-018",
@@ -4534,7 +4786,8 @@
     "Il s’est remis en question suite à un échec.",
     "Il veut éviter toute publicité personnelle."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنه يريد تجنب أي دعاية شخصية."
   },
   {
    "id": "co-b2-019",
@@ -4553,7 +4806,8 @@
     "Il était attentif à ses centres d’intérêt.",
     "Il lui interdisait les activités intellectuelles."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "كان يجد صعوبة في تقبل خياراته."
   },
   {
    "id": "co-b2-020",
@@ -4572,7 +4826,8 @@
     "Des comportements alimentaires.",
     "Des conseils de préparation culinaire."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "السلوكيات الغذائية."
   },
   {
    "id": "co-b2-021",
@@ -4591,7 +4846,8 @@
     "L’évolution professionnelle est très lente.",
     "L’obtention d’un premier emploi est aisée."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "يعتمد التوظيف على الخبرة."
   },
   {
    "id": "co-b2-022",
@@ -4610,7 +4866,8 @@
     "Pour se rapprocher de sa famille.",
     "Pour suivre son compagnon."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لمرافقة شريكها"
   },
   {
    "id": "co-b2-023",
@@ -4629,7 +4886,8 @@
     "De son emploi du temps professionnel.",
     "De son manque d’organisation habituel."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "من جدول أعمالها المهني."
   },
   {
    "id": "co-b2-024",
@@ -4648,7 +4906,8 @@
     "Elle est restée toute seule.",
     "Elle a vu un mauvais film."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لقد بقيت وحدها."
   },
   {
    "id": "co-b2-025",
@@ -4667,7 +4926,8 @@
     "Leurs programmes sont inadaptés.",
     "Leurs financements sont fragilisés."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تمويلها أصبح هشاً."
   },
   {
    "id": "co-b2-026",
@@ -4686,7 +4946,8 @@
     "Lui présenter son travail.",
     "Lui proposer une interview."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "أن يعرض عليه عمله."
   },
   {
    "id": "co-b2-027",
@@ -4705,7 +4966,8 @@
     "Ses origines sociales modestes.",
     "Son parcours d’apprentissage."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "مسيرته التعليمية."
   },
   {
    "id": "co-b2-028",
@@ -4724,7 +4986,8 @@
     "Elle a suivi des enseignements variés.",
     "Elle a trouvé le niveau des cours facile."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لقد درست مواد متنوعة."
   },
   {
    "id": "co-b2-029",
@@ -4743,7 +5006,8 @@
     "Parce que les commerces font des bénéfices sur les ventes en semaine.",
     "Parce que les Français ne sont pas habitués à consommer le dimanche."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "لأن الاستهلاك يعتمد قبل كل شيء على القوة الشرائية."
   },
   {
    "id": "co-b2-030",
@@ -4762,7 +5026,8 @@
     "Les contraintes liées aux pratiques sportives.",
     "L’insuffisance des résultats sportifs."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "القيود المرتبطة بممارسة الرياضة."
   },
   {
    "id": "co-b2-031",
@@ -4781,7 +5046,8 @@
     "D’un anniversaire surpris.",
     "D’un projet de visites culturelles."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "مراجعة لامتحان."
   },
   {
    "id": "co-b2-032",
@@ -4800,7 +5066,8 @@
     "Livrer des spécialités régionales à domicile.",
     "Proposer une émission de cuisine sur internet."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "تسهيل استهلاك المنتجات الصحية."
   },
   {
    "id": "co-b2-033",
@@ -4819,7 +5086,8 @@
     "Elle va revenir le lendemain.",
     "Elle va repartir sans sa voiture."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "ستغادر دون سيارتها."
   },
   {
    "id": "co-b2-034",
@@ -4838,7 +5106,8 @@
     "Il cherche à convaincre.",
     "Il donne des conseils."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنه يحاول إقناع الآخرين."
   },
   {
    "id": "co-b2-035",
@@ -4857,7 +5126,8 @@
     "Initier les élèves à des activités parascolaires.",
     "Responsabiliser les élèves encore immatures."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تشجيع الطالب على المشاركة في تعليمه."
   },
   {
    "id": "co-b2-036",
@@ -4876,7 +5146,8 @@
     "De la difficulté a rédigé des cours motivants pour les jeunes étudiants.",
     "Des limites de l’enseignement à distance pour certaines disciplines."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنها أداة تسهل التعلم، بغض النظر عن التخصص الذي تدرسه."
   },
   {
    "id": "co-b2-037",
@@ -4895,7 +5166,8 @@
     "À une place spéciale dans l’histoire.",
     "À une plus grosse part de nourriture."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "في منصب مسؤول القرية."
   },
   {
    "id": "co-b2-038",
@@ -4914,7 +5186,8 @@
     "Pour améliorer notre quotidien.",
     "Pour imiter notre entourage."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "لتأكيد شخصيتنا."
   },
   {
    "id": "co-b2-039",
@@ -4933,7 +5206,8 @@
     "Les conditions météorologiques.",
     "Les obstacles linguistiques."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "الأحوال الجوية."
   },
   {
    "id": "co-b2-040",
@@ -4952,7 +5226,8 @@
     "De procédés de recyclage.",
     "De techniques de culture."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "عمليات إعادة التدوير."
   },
   {
    "id": "co-b2-041",
@@ -4971,7 +5246,8 @@
     "De renforcer les relations.",
     "De transmettre des savoir-faire."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لتعزيز العلاقات."
   },
   {
    "id": "co-b2-042",
@@ -4990,7 +5266,8 @@
     "Il est plein d’espoir.",
     "Il est méprisant."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنه ساخر."
   },
   {
    "id": "co-b2-043",
@@ -5009,7 +5286,8 @@
     "D’avoir manqué quelques œuvres",
     "D’avoir suivi le conseil de son amie"
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "أنه اختار الذهاب إلى هناك بمفرده"
   },
   {
    "id": "co-b2-044",
@@ -5028,7 +5306,8 @@
     "Exercer un autre métier.",
     "Fonder un foyer."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تأسيس أسرة."
   },
   {
    "id": "co-b2-045",
@@ -5046,7 +5325,8 @@
     "Elles sont en désaccord avec leurs parents au sujet de leurs études.",
     "Elles sont mieux préparées aux tâches de tous les jours."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهن يثورن بسرعة كبيرة في مواجهة السلطة الأسرية في الحياة اليومية."
   },
   {
    "id": "co-b2-046",
@@ -5064,7 +5344,8 @@
     "Lui présenter son travail.",
     "Lui proposer une interview."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "أن يعرض عليه عمله."
   },
   {
    "id": "co-b2-047",
@@ -5082,7 +5363,8 @@
     "Ils s’inquiètent de la sécurité sanitaire.",
     "Ils souhaitent rencontrer des soignants."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "يشكو المتبرعون من نقص المعلومات."
   },
   {
    "id": "co-b2-048",
@@ -5100,7 +5382,8 @@
     "Le stationnement est devenu payant.",
     "Les embouteillages sont fréquents."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "أصبح وقوف السيارات مدفوع الأجر."
   },
   {
    "id": "co-b2-049",
@@ -5118,7 +5401,8 @@
     "La projection de documentaire.",
     "La variété de la programmation."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تنوع البرنامج."
   },
   {
    "id": "co-b2-050",
@@ -5136,7 +5420,8 @@
     "De découvrir des adresses d’hôpital à l’étranger.",
     "De participer à des actions de solidarité internationale."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "تجربة أسلوب مختلف للسفر."
   },
   {
    "id": "co-b2-051",
@@ -5154,7 +5439,8 @@
     "La mobilité.",
     "La persuasion."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "التنقل."
   },
   {
    "id": "co-b2-052",
@@ -5172,7 +5458,8 @@
     "Elle est issue d’une initiative régionale.",
     "Elle permet la réduction du gaspillage."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "لقد كانت في البداية مؤسسة خيرية."
   },
   {
    "id": "co-b2-053",
@@ -5190,7 +5477,8 @@
     "Il y a de nombreux documents à rassembler.",
     "Il y a des frais de procédure élevés."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "يجب إثبات ضرورة اتخاذ هذه الخطوة."
   },
   {
    "id": "co-b2-054",
@@ -5208,7 +5496,8 @@
     "Il trouve que l’augmentation est injustifiée.",
     "Il pense qu’il aurait dû être prévenu."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنه يعتقد أنه كان يجب إخطاره."
   },
   {
    "id": "co-b2-055",
@@ -5226,7 +5515,8 @@
     "Le ministère des Transports veut faire construire une autoroute.",
     "Un maire propose d’ouvrir une réserve naturelle."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "يرفض نشطاء حماية البيئة بناء الطريق السريع."
   },
   {
    "id": "co-b2-056",
@@ -5244,7 +5534,8 @@
     "Les travaux nécessaires ne sont pas encore achevés.",
     "La compagnie de téléphone manque de personnel pour le faire."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "الأعمال اللازمة لم تكتمل بعد."
   },
   {
    "id": "co-b2-057",
@@ -5262,7 +5553,8 @@
     "Des sorties équestres pour les écoliers de la région.",
     "Des stages à destination des animateurs jeunesse."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "أنشطة تدعم التنمية المستدامة."
   },
   {
    "id": "co-b2-058",
@@ -5280,7 +5572,8 @@
     "Comment replanter un arbre ?",
     "Comment scier une branche ?"
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "كيف يمكن إعادة تدوير شجرة عيد الميلاد؟"
   },
   {
    "id": "co-b2-059",
@@ -5298,7 +5591,8 @@
     "Ils payent plus d’impôts que les autres citoyens européens.",
     "Ils prennent des cours de langue pour améliorer leur niveau."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهم يجرؤون على السفر إلى الخارج أكثر من ذي قبل."
   },
   {
    "id": "co-b2-060",
@@ -5316,7 +5610,8 @@
     "Des tarifs plus bas que la concurrence.",
     "Des voyages à caractère humanitaire."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "برامج مخصصة لكل عميل."
   },
   {
    "id": "co-b2-061",
@@ -5334,7 +5629,8 @@
     "Privilégier une agriculture sans produit chimique.",
     "Utiliser des semences génétiquement modifiées."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إعطاء الأولوية للزراعة الخالية من المواد الكيميائية."
   },
   {
    "id": "co-b2-062",
@@ -5352,7 +5648,8 @@
     "Le plaisir de voir leur famille comme ils le souhaitent.",
     "L’obligation de soutenir financièrement leur famille."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "الراحة التي توفرها لهم بنية الأسرة."
   },
   {
    "id": "co-b2-063",
@@ -5370,7 +5667,8 @@
     "Ils comptent sur le soutien de leurs proches.",
     "Ils refusent d’habiter chez leurs parents."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهم ينظرون إلى مستقبلهم بنظرة إيجابية."
   },
   {
    "id": "co-b2-064",
@@ -5388,7 +5686,8 @@
     "La réalisation d’un rêve de jeunesse.",
     "La rencontre avec un passionné."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "الحاجة إلى إيجاد عمل."
   },
   {
    "id": "co-b2-065",
@@ -5406,7 +5705,8 @@
     "Parce qu’elle souhaite changer de destination estivale.",
     "Parce qu’elle trouve les chalets inconfortables."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لأنها ترغب في تغيير وجهتها الصيفية."
   },
   {
    "id": "co-b2-066",
@@ -5424,7 +5724,8 @@
     "Ils devront patienter à leur place jusqu’à l’arrêt complet du train.",
     "Ils devront présenter leur billet à leur descente du train."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "سيتعين عليهم طلب استرداد ثمن تذاكرهم كتابةً."
   },
   {
    "id": "co-b2-067",
@@ -5442,7 +5743,8 @@
     "L’Union européenne veut faire construire une autoroute.",
     "Un maire propose d’ouvrir une réserve naturelle."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "يرفض دعاة حماية البيئة بناء الطريق السريع."
   },
   {
    "id": "co-b2-068",
@@ -5460,7 +5762,8 @@
     "Une critique des conséquences de la mondialisation.",
     "Une réflexion sur les relations politiques mondiales."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "وجهة نظر حول الوضع العالمي اليوم."
   },
   {
    "id": "co-b2-069",
@@ -5478,7 +5781,8 @@
     "De payer un loyer excessif.",
     "De prendre ses repas seule."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "مشاركة الحمام."
   },
   {
    "id": "co-b2-070",
@@ -5496,7 +5800,8 @@
     "Le respect d’obligations légales.",
     "L’utilisation d’un matériau unique."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "استخدام مادة واحدة فقط."
   },
   {
    "id": "co-b2-071",
@@ -5514,7 +5819,8 @@
     "Il va commencer sa période d’essai.",
     "Il va être embauché définitivement."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "من المحتمل أن يتم فصله."
   },
   {
    "id": "co-b2-072",
@@ -5532,7 +5838,8 @@
     "Elles sont attirées par la lumière du soleil.",
     "Elles sont un cas à part chez les animaux."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنها تمتلك مفهوم الزمن الكرونولوجي."
   },
   {
    "id": "co-b2-073",
@@ -5550,7 +5857,8 @@
     "Expliquer pourquoi on attend de la musique au lieu des programmes habituels.",
     "Rappeler les changements de programme dus à la nouvelle grille horaire."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "شرح سبب بث الموسيقى بدلاً من البرامج المعتادة."
   },
   {
    "id": "co-b2-074",
@@ -5568,7 +5876,8 @@
     "Il accepte de travailler l’été.",
     "Il est très motivé par la formation."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "لقد عمل في مجال التجارة."
   },
   {
    "id": "co-b2-075",
@@ -5586,7 +5895,8 @@
     "Examiner une radiographie.",
     "Traiter un problème de poids."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إصدار شهادة طبية."
   },
   {
    "id": "co-b2-076",
@@ -5604,7 +5914,8 @@
     "Le recensement des malades par l’association.",
     "L’implication active de tous les habitants."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "المشاركة الفعالة لجميع السكان."
   },
   {
    "id": "co-b2-077",
@@ -5622,7 +5933,8 @@
     "L’efficacité de son équipe.",
     "Les opportunités de carrière."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "فرص التطور الوظيفي."
   },
   {
    "id": "co-b2-078",
@@ -5640,7 +5952,8 @@
     "Partager un repas en famille.",
     "Avoir une table bien décorée."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "التحدث عن الأطباق التي نتذوقها."
   },
   {
    "id": "co-b2-079",
@@ -5658,7 +5971,8 @@
     "La promotion des marques peu connues.",
     "L’achat en gros d’aliments labellisés bio."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "صناعة الأثاث من خلال إعادة التدوير."
   },
   {
    "id": "co-b2-080",
@@ -5676,7 +5990,8 @@
     "Il pratique son art depuis l’enfance.",
     "Il rédige des manuels de jardinage."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنه يمارس فنه منذ الطفولة."
   },
   {
    "id": "co-b2-081",
@@ -5694,7 +6009,8 @@
     "Faire la promotion de logements écologiques.",
     "Mener une politique d’aménagement des villes."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تبني أسلوب حياة جماعي مسؤول."
   },
   {
    "id": "co-b2-082",
@@ -5712,7 +6028,8 @@
     "Les menus des cantines scolaires sont très mal équilibrés.",
     "Les restaurants scolaires coutent cher aux familles."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "من الصعب تغيير العادات الغذائية للطلاب."
   },
   {
    "id": "co-b2-083",
@@ -5730,7 +6047,8 @@
     "Le manque de cours d’économie à l’université.",
     "Le peu d’information des banques sur les crédits."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "غياب التدريب على إعداد الميزانية."
   },
   {
    "id": "co-b2-084",
@@ -5748,7 +6066,8 @@
     "Ils soldaient des articles périmés.",
     "Ils vendaient des marchandises à perte."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "كانوا يعلنون عن عروض ترويجية مزيفة."
   },
   {
    "id": "co-b2-085",
@@ -5766,7 +6085,8 @@
     "Il n’y a plus de place pour quatre personnes.",
     "II n’y a plus de cabines pour quatre personnes."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "لم يعد هناك مكان للسيارة."
   },
   {
    "id": "co-b2-086",
@@ -5784,7 +6104,8 @@
     "Ils préfèrent sortir la nuit.",
     "Ils restent au frais à l’intérieur."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهم يتوجهون إلى الجبال."
   },
   {
    "id": "co-b2-087",
@@ -5802,7 +6123,8 @@
     "Elle aime prendre des risques.",
     "Elle sait diriger ses collègues."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "لقد تعلمت عملها بسرعة."
   },
   {
    "id": "co-b2-088",
@@ -5820,7 +6142,8 @@
     "Les enseignants font des carrières prestigieuses.",
     "Les formations sont devenues plus concrètes."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "لقد تضاعفت المناهج الدراسية المتعلقة بالبيئة."
   },
   {
    "id": "co-b2-089",
@@ -5838,7 +6161,8 @@
     "Elle permet à des jeunes d’habiter chez des personnes âgées.",
     "Elle valorise les professions d’assistance aux personnes âgées."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها تتيح للشباب الإقامة في منازل كبار السن."
   },
   {
    "id": "co-b2-090",
@@ -5856,7 +6180,8 @@
     "D’une formation professionnelle.",
     "D’une opération publicitaire."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "من حملة عمل اجتماعي."
   },
   {
    "id": "co-b2-091",
@@ -5874,7 +6199,8 @@
     "De réduire les frais de santé.",
     "De vérifier la qualité des soins."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "تجنب إضاعة الوقت."
   },
   {
    "id": "co-b2-092",
@@ -5892,7 +6218,8 @@
     "Pour lui demander des documents supplémentaires.",
     "Pour lui fixer un entretien d’embauche."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لتحديد موعد لمقابلة عمل."
   },
   {
    "id": "co-b2-093",
@@ -5910,7 +6237,8 @@
     "Une paire de lunettes.",
     "Une paire de skis."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "زوج من النظارات."
   },
   {
    "id": "co-b2-094",
@@ -5928,7 +6256,8 @@
     "Une visite guidée du Musée du Louvre.",
     "Une croisière-promenade sur la Seine."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "رحلة بحرية على نهر السين."
   },
   {
    "id": "co-b2-095",
@@ -5946,7 +6275,8 @@
     "Une promotion des produits bons pour la santé.",
     "Une suppression des emballages en plastique."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "معلومات كاملة للمستهلك."
   },
   {
    "id": "co-b2-096",
@@ -5964,7 +6294,8 @@
     "Pour éviter les sollicitations abusives",
     "Pour limiter les distractions au travail"
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لتجنب الطلبات المفرطة"
   },
   {
    "id": "co-b2-097",
@@ -5982,7 +6313,8 @@
     "Elle a mal rempli la fiche de douane.",
     "Elle a oublié l’adresse du destinataire."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "قررت تغيير طريقة التغليف."
   },
   {
    "id": "co-b2-098",
@@ -6000,7 +6332,8 @@
     "Elle perpétue des usages de la société médiévale.",
     "Elle reflète une vision sexiste de la société."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تعكس رؤية متحيزة جنسيًا للمجتمع."
   },
   {
    "id": "co-b2-099",
@@ -6018,7 +6351,8 @@
     "Elle trouve le vent trop fort.",
     "Elle se sent fatiguée."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "تجد أن الريح قوية جدًا."
   },
   {
    "id": "co-b2-100",
@@ -6036,7 +6370,8 @@
     "La sécurité.",
     "Les équipements."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "التجهيزات."
   },
   {
    "id": "co-b2-101",
@@ -6054,7 +6389,8 @@
     "Diffuser des procédés en accord avec la nature.",
     "Introduire la plantation de nouvelles espèces."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "نشر أساليب تتوافق مع الطبيعة."
   },
   {
    "id": "co-b2-102",
@@ -6072,7 +6408,8 @@
     "Une opportunité de multiplier les contrats dans différentes entreprises.",
     "Une reconnaissance rapide de leurs supérieurs sur les résultats obtenus."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "صعود مهني مصحوب بدخل مريح."
   },
   {
    "id": "co-b2-103",
@@ -6090,7 +6427,8 @@
     "Que l’homme lui ait envoyé une carte.",
     "Que l’homme se soit mis à faire du sport"
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "أن يبدأ الرجل بممارسة الرياضة"
   },
   {
    "id": "co-b2-104",
@@ -6108,7 +6446,8 @@
     "Parce que le personnel procède au nettoyage.",
     "Parce qu’il manque du personnel aujourd’hui."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لأن هناك نقصًا في الموظفين اليوم."
   },
   {
    "id": "co-b2-105",
@@ -6126,7 +6465,8 @@
     "Elle prépare une opération commerciale.",
     "Elle présente une nouveauté à des clients."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها تُعد عملية تجارية."
   },
   {
    "id": "co-b2-106",
@@ -6144,7 +6484,8 @@
     "Parce qu’elles sont en manque de main-d’œuvre.",
     "Parce qu’elles y sont contraintes par la mondialisation."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "لأن لديهم الكثير ليتعلموه منهم."
   },
   {
    "id": "co-b2-107",
@@ -6162,7 +6503,8 @@
     "Rester à la maison.",
     "Voir un spectacle."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تناول الطعام في مطعم."
   },
   {
    "id": "co-b2-108",
@@ -6180,7 +6522,8 @@
     "lls ignorent l’origine de leurs plats.",
     "Ils refusent de manger des légumes."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنهم يجهلون أصل الأطباق التي يتناولونها."
   },
   {
    "id": "co-b2-109",
@@ -6198,7 +6541,8 @@
     "Une naissance.",
     "Une promotion."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "ولادة طفل."
   },
   {
    "id": "co-b2-110",
@@ -6216,7 +6560,8 @@
     "De réviser les méthodes pédagogiques actuelles.",
     "De sélectionner les meilleurs élèves des écoles."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إعادة النظر في الأساليب التربوية الحالية."
   },
   {
    "id": "co-b2-111",
@@ -6234,7 +6579,8 @@
     "Il propose un produit pour protéger les cheveux des particuliers.",
     "Il récupère les cheveux de ses clients pour nettoyer les océans."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنه يجمع شعر عملائه لتنظيف المحيطات."
   },
   {
    "id": "co-b2-112",
@@ -6252,7 +6598,8 @@
     "Leur processus créatif pour développer des projets.",
     "Les avis qu’ils partagent au sujet de l’école."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "الآراء التي يتشاركونها حول المدرسة."
   },
   {
    "id": "co-b2-113",
@@ -6270,7 +6617,8 @@
     "Assister de façon discrète le client.",
     "Se concentrer sur l’arrangement des produits."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "مساعدة العميل بطريقة غير ملحوظة."
   },
   {
    "id": "co-b2-114",
@@ -6287,7 +6635,8 @@
     "De réserver un livre.",
     "De revenir le lendemain."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "حجز كتاب."
   },
   {
    "id": "co-b2-115",
@@ -6304,7 +6653,8 @@
     "Rejoindre son épouse dans le Sud.",
     "Rendre visite à un ami français."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "اكتشاف إحدى مناطق فرنسا."
   },
   {
    "id": "co-b2-116",
@@ -6321,7 +6671,8 @@
     "Elle a obtenu un congé de longue durée.",
     "Elle a réduit son nombre d’heures de travail."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "لقد توقفت عن ممارسة مهنتها."
   },
   {
    "id": "co-b2-117",
@@ -6338,7 +6689,8 @@
     "La musique.",
     "Le scénario."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "الموسيقى."
   },
   {
    "id": "co-b2-118",
@@ -6355,7 +6707,8 @@
     "Elle a suivi des études dans un lycée bilingue.",
     "Elle a travaillé avec une institutrice américaine."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لقد عملت مع معلمة أمريكية."
   },
   {
    "id": "co-b2-119",
@@ -6372,7 +6725,8 @@
     "D’un nouveau plan d’urbanisme.",
     "D’une rénovation d’un monument."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "من دعوة لتقديم مشاريع خيالية."
   },
   {
    "id": "co-b2-120",
@@ -6389,7 +6743,8 @@
     "Parce qu’elles avaient lieu tôt dans l’année scolaire.",
     "Parce qu’elles proposaient des exercices complexes."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لأنها كانت تُجرى في وقت مبكر من العام الدراسي."
   },
   {
    "id": "co-b2-121",
@@ -6406,7 +6761,8 @@
     "La découverte de nouvelles espèces menacées.",
     "Le rôle de l’ONU dans la préservation des espèces."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "الوضع الحالي للتنوع البيولوجي."
   },
   {
    "id": "co-b2-122",
@@ -6423,7 +6779,8 @@
     "Ses enfants jouent beaucoup et travaillent moins à l’école.",
     "Un de ses enfants a du mal à respecter les règles du jeu."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "يجد أحد أطفالها صعوبة في الالتزام بقواعد اللعبة."
   },
   {
    "id": "co-b2-123",
@@ -6440,7 +6797,8 @@
     "De se montrer prudent.",
     "De suivre une formation."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "توخي الحذر."
   },
   {
    "id": "co-b2-124",
@@ -6457,7 +6815,8 @@
     "La mutation de l’habitat des abeilles.",
     "Les menaces d’attaques d’essaims en ville."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "التغير في موطن النحل."
   },
   {
    "id": "co-b2-125",
@@ -6474,7 +6833,8 @@
     "Il permet le développement compagnes.",
     "Il souffre d’une augmentation des tarifs."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنها تقدم خدمات عالية الجودة."
   },
   {
    "id": "co-b2-126",
@@ -6491,7 +6851,8 @@
     "Les enseignants sont recrutés dans le monde entier.",
     "Les étudiants sont inscrits à des cours particuliers."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "معايير الاختيار صارمة للغاية."
   },
   {
    "id": "co-b2-127",
@@ -6508,7 +6869,8 @@
     "Il regroupe les personnes âgées.",
     "Il s’adresse aux acheteurs à Noël."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها موجهة للمتسوقين في موسم عيد الميلاد."
   },
   {
    "id": "co-b2-128",
@@ -6525,7 +6887,8 @@
     "Le recours systématique aux technologies.",
     "Les mensonges de certains collègues."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "عدم التحقق من المصادر."
   },
   {
    "id": "co-b2-129",
@@ -6542,7 +6905,8 @@
     "Parce qu’elle souffre et qu’elle est fatiguée.",
     "Parce qu’elle veut perdre du poids."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لأنها تعاني من الألم وتشعر بالتعب."
   },
   {
    "id": "co-b2-130",
@@ -6559,7 +6923,8 @@
     "D’une sélection de films.",
     "D’une tournée de chanteurs."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "من مجموعة مختارة من الأفلام."
   },
   {
    "id": "co-b2-131",
@@ -6576,7 +6941,8 @@
     "Pour faire un bon livre, l’auteur doit réaliser lui-même les illustrations.",
     "Un livre pour enfant doit comporter le moins de texte possible."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إن إنتاج كتاب أطفال عالي الجودة هو عمل جماعي."
   },
   {
    "id": "co-b2-132",
@@ -6593,7 +6959,8 @@
     "Un récit autobiographique ancré dans la vie intellectuelle du siècle dernier.",
     "Un roman sur l’impact des événements historiques sur le destin individuel."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "سرد ذاتي متجذر في الحياة الفكرية للقرن الماضي."
   },
   {
    "id": "co-b2-133",
@@ -6610,7 +6977,8 @@
     "Le choc du tout premier film qu’elle a vu dans sa vie.",
     "Sa fréquentation des salles dès son plus jeune âge."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تردده على دور السينما منذ صغره."
   },
   {
    "id": "co-b2-134",
@@ -6627,7 +6995,8 @@
     "L’introduction des animaux sauvages.",
     "L’ouverture de formations artistiques."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "انفتاح مجالات التدريب الفني."
   },
   {
    "id": "co-b2-135",
@@ -6644,7 +7013,8 @@
     "Elle rédige un certificat médical.",
     "Elle remplit une feuille de soins."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تنصح بممارسة نشاط بدني."
   },
   {
    "id": "co-b2-136",
@@ -6661,7 +7031,8 @@
     "En prenant part à des salons de recrutement.",
     "En suivant plusieurs formations spécifiques."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "من خلال المشاركة في الأنشطة التطوعية."
   },
   {
    "id": "co-b2-137",
@@ -6678,7 +7049,8 @@
     "Ils fournissent des légumes aux commerçants de la ville.",
     "Ils sont cultivés par des jardiniers professionnels."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "يتم زراعتها من قبل أشخاص عاطلين عن العمل."
   },
   {
    "id": "co-b2-138",
@@ -6695,7 +7067,8 @@
     "Pour être autonome face aux petits travaux de la maison.",
     "Pour rencontrer d’autres femmes ayant la même passion."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "للاستقلالية في القيام بالأعمال المنزلية الصغيرة."
   },
   {
    "id": "co-b2-139",
@@ -6712,7 +7085,8 @@
     "Elle se marie le lendemain.",
     "Elle travaille dans un restaurant."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها تعمل في مطعم."
   },
   {
    "id": "co-b2-140",
@@ -6729,7 +7103,8 @@
     "Elle est angoissée par le risque de se noyer.",
     "Elle est terrorisée par les animaux aquatiques."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها مرعوبة من الحيوانات المائية."
   },
   {
    "id": "co-b2-141",
@@ -6746,7 +7121,8 @@
     "Pour passer le temps.",
     "Pour plonger dans l’imaginaire."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "للانغماس في عالم الخيال."
   },
   {
    "id": "co-b2-142",
@@ -6763,7 +7139,8 @@
     "Elle a privilégié un instrument qu’elle pouvait transporter plus facilement qu’un piano.",
     "Elle a rencontré des amis musiciens de ses parents qui l’ont convaincue."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "أعجبها صوت الأوتار التي يمكن جعلها تهتز لفترة طويلة."
   },
   {
    "id": "co-b2-143",
@@ -6780,7 +7157,8 @@
     "Il guide ses congénères en cas de tempête.",
     "Il protège les plus faibles durant la migration."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "هذا يقلل من الجهد المبذول من قبل من يأتون بعده."
   },
   {
    "id": "co-b2-144",
@@ -6797,7 +7175,8 @@
     "Trouver une chambre.",
     "Visiter une ville."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "زيارة مدينة."
   },
   {
    "id": "co-b2-145",
@@ -6814,7 +7193,8 @@
     "Le secrétariat de son département.",
     "L’université étrangère qui l’intéresse."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "أمانة قسمه."
   },
   {
    "id": "co-b2-146",
@@ -6831,7 +7211,8 @@
     "Ils révisent leurs leçons.",
     "Ils préparent le repas."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهم يلعبون الورق."
   },
   {
    "id": "co-b2-147",
@@ -6848,7 +7229,8 @@
     "Il a engagé des mannequins pour présenter sa collection.",
     "Il s’est d’abord fait connaître auprès des étudiants."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لقد اشتهر في البداية بين الطلاب."
   },
   {
    "id": "co-b2-148",
@@ -6865,7 +7247,8 @@
     "Les jeunes étaient préparés plus sérieusement dans le passé.",
     "Les patrons actuels ont un degré d’exigence trop élevé."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "أصبحت شروط التوظيف أكثر صعوبة اليوم."
   },
   {
    "id": "co-b2-149",
@@ -6882,7 +7265,8 @@
     "Un séjour en Bretagne.",
     "Une visite à Anne Roman."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "رحلة إلى المسرح."
   },
   {
    "id": "co-b2-150",
@@ -6899,7 +7283,8 @@
     "De la relation entre fille et mère.",
     "Des premiers mois d’un bébé."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "الأشهر الأولى من عمر الطفل."
   },
   {
    "id": "co-b2-151",
@@ -6916,7 +7301,8 @@
     "Les gens se préoccupent moins de leur famille.",
     "Les gens sont peu demandeurs de sensations fortes."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "يسعى الناس بشكل متزايد إلى أن يكونوا سعداء."
   },
   {
    "id": "co-b2-152",
@@ -6933,7 +7319,8 @@
     "De sensibiliser l’opinion.",
     "D’explorer l’écosystème."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "توعية الرأي العام."
   },
   {
    "id": "co-b2-153",
@@ -6950,7 +7337,8 @@
     "La capacité d’adaptation du personnel médical.",
     "La prise en charge personnalisée en fonction de l’Age."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "الاهتمام برفاهية المرضى المقيمين في المستشفى."
   },
   {
    "id": "co-b2-154",
@@ -6967,7 +7355,8 @@
     "Hiérarchiser ses idées.",
     "S’exprimer avec précision."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "التعبير بدقة."
   },
   {
    "id": "co-b2-155",
@@ -6984,7 +7373,8 @@
     "On lui a demandé de décorer un bâtiment.",
     "Son œuvre est présentée en France."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "يُعرض عمله الفني حالياً في فرنسا."
   },
   {
    "id": "co-b2-156",
@@ -7001,7 +7391,8 @@
     "Parce qu’ils ont vécu dans de diverses zones de la France.",
     "Parce qu’ils parlent plusieurs langues à la maison."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "لأنهم تم تبنيهم في بلدان مختلفة."
   },
   {
    "id": "co-b2-157",
@@ -7018,7 +7409,8 @@
     "Il est protégé par les académiciens.",
     "Il est utilisé par une minorité de locuteurs."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنها محمية بفضل الإضافات المعجمية المتنوعة."
   },
   {
    "id": "co-b2-158",
@@ -7035,7 +7427,8 @@
     "La sociabilité a l’ère du numérique.",
     "Les échanges dans les transports."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "التواصل الاجتماعي في العصر الرقمي."
   },
   {
    "id": "co-b2-159",
@@ -7052,7 +7445,8 @@
     "C’est plus rapide.",
     "C’est trop tard."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنه أسهل."
   },
   {
    "id": "co-b2-160",
@@ -7069,7 +7463,8 @@
     "Ils sont confectionnés sur scène.",
     "Ils sont réalisés avec des objets recyclés."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها مصنوعة من أشياء معاد تدويرها."
   },
   {
    "id": "co-b2-161",
@@ -7086,7 +7481,8 @@
     "Pour faire une réclamation.",
     "Pour obtenir une information."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "للحصول على معلومة."
   },
   {
    "id": "co-b2-162",
@@ -7103,7 +7499,8 @@
     "Faire progresser la recherche scientifique en France.",
     "Recueillir des fonds pour les laboratoires français."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "توسيع نطاق المعرفة العلمية للمشاركين."
   },
   {
    "id": "co-b2-163",
@@ -7120,7 +7517,8 @@
     "De l’admiration.",
     "De l’intérêt."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "دهشة."
   },
   {
    "id": "co-b2-164",
@@ -7137,7 +7535,8 @@
     "Il permet le développement des campagnes.",
     "II souffre d’une augmentation des tarifs."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنها توفر خدمات عالية الجودة."
   },
   {
    "id": "co-b2-165",
@@ -7154,7 +7553,8 @@
     "Avoir obtenu la nationalité française.",
     "Avoir vécu dans le pays de la langue qu’ils enseignent."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "أن يكونوا قد عاشوا في البلد الذي تُدرَّس لغته."
   },
   {
    "id": "co-b2-166",
@@ -7171,7 +7571,8 @@
     "Du mode de calcul de la taxe locative.",
     "Du système français de taxe d’habitation."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "نبذة عن نظام ضريبة السكن الفرنسي."
   },
   {
    "id": "co-b2-167",
@@ -7188,7 +7589,8 @@
     "Le voyage est trop long.",
     "Il n’aime pas rester enfermé."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "الرحلة طويلة جدًا."
   },
   {
    "id": "co-b2-168",
@@ -7205,7 +7607,8 @@
     "Le développement de bateaux aménagés.",
     "L’installation de digues sur les côtes."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "بناء مدن على الماء."
   },
   {
    "id": "co-b2-169",
@@ -7222,7 +7625,8 @@
     "A son amour des langues.",
     "A un voyage aux Etats-Unis."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "في أيام شبابه."
   },
   {
    "id": "co-b2-170",
@@ -7239,7 +7643,8 @@
     "Le rattrapage d’une mauvaise note.",
     "Le programme de révision pour un examen."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "تأجيل موعد تسليم الواجب."
   },
   {
    "id": "co-b2-171",
@@ -7256,7 +7661,8 @@
     "Financer des projets de recherche innovants.",
     "Renforcer la formation numérique des jeunes."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "تعزيز التدريب الرقمي للشباب."
   },
   {
    "id": "co-b2-172",
@@ -7273,7 +7679,8 @@
     "Garantir l’origine de certains aliments.",
     "Identifier les emballages recyclables."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "مساعدة المستهلكين على اتخاذ خيارات شراء أفضل."
   },
   {
    "id": "co-b2-173",
@@ -7290,7 +7697,8 @@
     "Se rendre à une vente de livres universitaires d’occasion à la faculté.",
     "Aller acheter des livres pour réviser avec son ami avant leurs examens"
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "الذهاب إلى معرض لبيع الكتب الجامعية المستعملة في الكلية."
   },
   {
    "id": "co-b2-174",
@@ -7307,7 +7715,8 @@
     "Il travaille pour plusieurs entreprises.",
     "Il va souvent danser en discothèque."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنه يعمل لدى عدة شركات."
   },
   {
    "id": "co-b2-175",
@@ -7324,7 +7733,8 @@
     "L’implication des professionnels de la gastronomie.",
     "Une mise en valeur par les producteurs eux-mêmes."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "مشاركة المتخصصين في مجال الطهي."
   },
   {
    "id": "co-b2-176",
@@ -7341,7 +7751,8 @@
     "Quelqu’un qui joue avec les sonorités.",
     "Quelqu’un qui idéalise le monde."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "شخص يبتكر مصطلحات جديدة."
   },
   {
    "id": "co-b2-177",
@@ -7358,7 +7769,8 @@
     "Un mois.",
     "Cinq ans."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "شهر واحد."
   },
   {
    "id": "co-b2-178",
@@ -7375,7 +7787,8 @@
     "S’extraire du quotidien.",
     "Utiliser un support électronique."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "الانفصال عن روتين الحياة اليومية."
   },
   {
    "id": "co-b2-179",
@@ -7392,7 +7805,8 @@
     "Les billets.",
     "Les jouets."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "الملصق."
   },
   {
    "id": "co-b2-180",
@@ -7409,7 +7823,8 @@
     "Ils refusent de laisser leurs biens à des locataires sans emploi.",
     "Ils s’organisent pour faire valoir leur droit au logement."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنهم يختارون مشاركة مسكنهم مع الشباب."
   },
   {
    "id": "co-b2-181",
@@ -7426,7 +7841,8 @@
     "À acheter le cadeau pour leur amie.",
     "À s’occuper du gâteau d’anniversaire."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لتتولى أمر كعكة عيد الميلاد."
   },
   {
    "id": "co-b2-182",
@@ -7443,7 +7859,8 @@
     "Elle leur permet de se loger en toute sécurité.",
     "Elle propose une liste de numéros d’urgence."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها تتيح لهن الإقامة بأمان تام."
   },
   {
    "id": "co-b2-183",
@@ -7460,7 +7877,8 @@
     "Elle est harcelée par des plaisanteries sexistes",
     "Elle est respectée pour son professionnalisme."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنها تحظى بالاحترام بفضل احترافها."
   },
   {
    "id": "co-b2-184",
@@ -7477,7 +7895,8 @@
     "Ils s’ouvrent à d’autres cultures.",
     "Ils sont dynamiques en cours."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنهم يتعلمون كيفية التواصل."
   },
   {
    "id": "co-b2-185",
@@ -7494,7 +7913,8 @@
     "D’une fête scolaire traditionnelle.",
     "D’une sensibilisation aux injustices."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لتوعية الجمهور بالظلم."
   },
   {
    "id": "co-b2-186",
@@ -7511,7 +7931,8 @@
     "Parce que le théâtre a cessé de lui passer commande",
     "Parce que son mari a perdu son travail récemment."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "لأن دخل الأسرة غير منتظم."
   },
   {
    "id": "co-b2-187",
@@ -7528,7 +7949,8 @@
     "Il refuse de prendre parti pour une cause.",
     "Il voit la solitude comme un mal nécessaire."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنه يندد بعدم جدوى المواجهات."
   },
   {
    "id": "co-b2-188",
@@ -7545,7 +7967,8 @@
     "Obtenir des réductions sur les achats.",
     "Vérifier les caractéristiques des aliments."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "التحقق من خصائص الأطعمة."
   },
   {
    "id": "co-b2-189",
@@ -7562,7 +7985,8 @@
     "Il apaise les souffrances psychiques.",
     "Il s’apparente à un effort physique."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنه يشبه الجهد البدني."
   },
   {
    "id": "co-b2-190",
@@ -7579,7 +8003,8 @@
     "Les partenaires européens trouvent le projet hasardeux.",
     "Les ressources financières de l’entreprise sont en baisse."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "يرى الشركاء الأوروبيون أن المشروع محفوف بالمخاطر."
   },
   {
    "id": "co-b2-191",
@@ -7596,7 +8021,8 @@
     "Elles s’impliquent dans l’éducation des enfants",
     "Elles sont à la pointe des tendances de la mode"
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "إنهن يتقبلن رغباتهن رغم سنهن"
   },
   {
    "id": "co-b2-192",
@@ -7613,7 +8039,8 @@
     "Les passagers se sentent en insécurité",
     "Les profils économiques sont en baisse"
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "قد تكون الحوادث خطيرة للغاية"
   },
   {
    "id": "co-b2-193",
@@ -7630,7 +8057,8 @@
     "Ils préfèrent sortir la nuit.",
     "Ils restent au frais à l’intérieur."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهم يتوجهون إلى الجبال."
   },
   {
    "id": "co-b2-194",
@@ -7647,7 +8075,8 @@
     "Ils comptent sur le soutien de leurs proches.",
     "IIs refusent d’habiter chez leurs parents."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنهم ينظرون إلى مستقبلهم بنظرة إيجابية."
   },
   {
    "id": "co-b2-195",
@@ -7664,7 +8093,8 @@
     "Ils devront patienter à leur place jusqu’à l’arrêt complet du train.",
     "Ils devront présenter leur billet à leur descente du train."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "سيتعين عليهم طلب استرداد ثمن تذاكرهم كتابةً."
   },
   {
    "id": "co-b2-196",
@@ -7681,7 +8111,8 @@
     "Elle va passer la soirée à la maison.",
     "Elle va voir un ami malade à l’hôpital."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "ستقضي المساء في المنزل."
   },
   {
    "id": "co-b2-197",
@@ -7698,7 +8129,8 @@
     "Favoriser la création artistique en classe de langue.",
     "Utiliser la littérature comme un support pédagogique."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "استخدام الأدب كوسيلة تعليمية."
   },
   {
    "id": "co-b2-198",
@@ -7715,7 +8147,8 @@
     "Modifier le fonctionnement des marchés aux puces.",
     "Obtenir un statut professionnel officiel pour les biffins."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "الحصول على وضع مهني رسمي لجامعي الخردة."
   },
   {
    "id": "co-b2-199",
@@ -7732,7 +8165,8 @@
     "Mettre en relation des francophones.",
     "Offrir des emplois aux mères de famille."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "تشجيع اندماج الأجانب."
   },
   {
    "id": "co-b2-200",
@@ -7749,7 +8183,8 @@
     "De préparer des documents pour le comptable.",
     "De remplir la fiche de salaire du comptable."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لإعداد المستندات للمحاسب."
   },
   {
    "id": "co-b2-201",
@@ -7766,7 +8201,8 @@
     "Le conseil d’un professionnel.",
     "Le remboursement d’un produit."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "نصيحة من أحد المتخصصين."
   },
   {
    "id": "co-b2-202",
@@ -7783,7 +8219,8 @@
     "Ses absences répétées.",
     "Ses résultats insuffisants."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "نتائجه غير المرضية."
   },
   {
    "id": "co-b2-203",
@@ -7800,7 +8237,8 @@
     "Il fait naître un fort sentiment de confiance en soi.",
     "Il renforce les compétences professionnelles."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنه يمنح الطاقة لمواجهة التحديات."
   },
   {
    "id": "co-b2-204",
@@ -7817,7 +8255,8 @@
     "Elle propose de trouver une autre solution.",
     "Elle demande des excuses."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "إنها ترفض رعاية الكلب."
   },
   {
    "id": "co-b2-205",
@@ -7834,7 +8273,8 @@
     "Pour respecter les obligations légales de parentalité.",
     "Pour façonner la personnalité de l’enfant."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "من أجل تشكيل شخصية الطفل."
   },
   {
    "id": "co-b2-206",
@@ -7851,7 +8291,8 @@
     "Elle va refuser le paiement.",
     "Elle va revenir une autre fois."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "ستنتظر قليلاً."
   },
   {
    "id": "co-b2-207",
@@ -7868,7 +8309,8 @@
     "Il a décidé à étudier dans deux différents domaines.",
     "Il a décidé de changer d’université."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لقد قرر أن يدرس في مجالين مختلفين."
   },
   {
    "id": "co-b2-208",
@@ -7885,7 +8327,8 @@
     "Les discours discriminants stéréotypés.",
     "Les rares retransmissions des matchs."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "الخطابات التمييزية النمطية."
   },
   {
    "id": "co-b2-209",
@@ -7902,7 +8345,8 @@
     "Les élèves faisaient un exercice de conjugaison quand le réalisateur les a rencontrés.",
     "Le réalisateur a trouvé que ces verbes résumaient les multiples aspects de la vie."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "لقد وجد المخرج أن هذين الفعلين يلخصان الجوانب المتعددة للحياة."
   },
   {
    "id": "co-b2-210",
@@ -7919,7 +8363,8 @@
     "Aux conversations intimes avec les clients.",
     "Aux horaires de travail en décalé."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "من المحادثات الحميمة مع العملاء."
   },
   {
    "id": "co-b2-211",
@@ -7936,7 +8381,8 @@
     "Elle est indispensable à l’organisme.",
     "Elle est insuffisante à la campagne."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "الضوء يمنعنا من الاستمتاع بمشاهدة السماء."
   },
   {
    "id": "co-b2-212",
@@ -7953,7 +8399,8 @@
     "Parce que les centres de formation sont surchargés.",
     "Parce que les patrons préfèrent les jeunes diplômés."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "لأن العثور على مكان للتدريب قد يكون أمراً صعباً."
   },
   {
    "id": "co-b2-213",
@@ -7970,7 +8417,8 @@
     "Les stations veulent interdire la vente de certains produits.",
     "Les touristes doivent participer aux opérations de nettoyage."
    ],
-   "answer": 1
+   "answer": 1,
+   "answerAr": "يساهم المتزلجون جزئيًا في تلوث المحيطات."
   },
   {
    "id": "co-b2-214",
@@ -7987,7 +8435,8 @@
     "Un site pour conseiller les victimes de vol.",
     "Une invention pour identifier les voleurs."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "جهاز لاستعادة الأغراض المسروقة."
   },
   {
    "id": "co-b2-215",
@@ -8004,7 +8453,8 @@
     "Ils voyagent chaque année sur tous les continents.",
     "Ils voyagent plusieurs fois par an de façon brève."
    ],
-   "answer": 3
+   "answer": 3,
+   "answerAr": "إنهم يسافرون عدة مرات في السنة لفترات قصيرة."
   },
   {
    "id": "co-b2-216",
@@ -8021,7 +8471,8 @@
     "De surprendre par son attitude.",
     "D’évoquer le respect des règles."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "أن يفاجئ الآخرين بسلوكه."
   },
   {
    "id": "co-b2-217",
@@ -8038,7 +8489,8 @@
     "Il facilitera la recherche sur les virus dans le monde.",
     "Il s’accélérera à cause des forages dans l’Himalaya."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "سيجلب أمراضًا لم تكن معروفة حتى الآن."
   },
   {
    "id": "co-b2-218",
@@ -8055,7 +8507,8 @@
     "Ils préparent les repas de la cantine.",
     "Ils proposent une restauration bio."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنهما يقومان بإعداد وجبات المقصف."
   },
   {
    "id": "co-b2-219",
@@ -8072,7 +8525,8 @@
     "Elle est en perpétuelle transformation.",
     "Elle est protégée par l’État français."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "إنها في حالة تحول دائم."
   },
   {
    "id": "co-b2-220",
@@ -8089,7 +8543,8 @@
     "Un metteur en scène.",
     "Un écrivain célèbre."
    ],
-   "answer": 0
+   "answer": 0,
+   "answerAr": "ممثل سينمائي."
   },
   {
    "id": "co-b2-221",
@@ -8106,7 +8561,8 @@
     "Pour s’acheter une maison.",
     "Pour rendre visite à un ami."
    ],
-   "answer": 2
+   "answer": 2,
+   "answerAr": "لشراء منزل."
   }
  ]
 }

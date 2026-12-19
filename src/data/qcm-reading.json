@@ -30,7 +30,7 @@
     "Leurs établissements sont cotés en bourse."
    ],
    "answer": 2,
-   "answerAr": "اسمهم تحوّل إلى علامة للمكانة والفخامة."
+   "answerAr": "لقد تحولت أسماؤهم إلى علامة تجارية ترمز إلى المكانة المرموقة."
   },
   {
    "id": "ce-002",
@@ -49,7 +49,7 @@
     "Un ouvrage critique récemment paru."
    ],
    "answer": 0,
-   "answerAr": "اقتباسات (أعمال) تلفزيونية لموباسان."
+   "answerAr": "تكييفات تلفزيونية لأعمال موباسان."
   },
   {
    "id": "ce-003",
@@ -68,7 +68,7 @@
     "Réhabiliter les logements sociaux existants."
    ],
    "answer": 2,
-   "answerAr": "القيام بتجديد (ترميم) المكان."
+   "answerAr": "الشروع في تجديد المكان."
   },
   {
    "id": "ce-004",
@@ -86,7 +86,7 @@
     "Les citoyens exigent des garanties sanitaires"
    ],
    "answer": 0,
-   "answerAr": "إنها استجابة لاحتياجات غذائية متزايدة."
+   "answerAr": "هذا يمثل استجابة للاحتياجات الغذائية المتزايدة"
   },
   {
    "id": "ce-005",
@@ -106,7 +106,7 @@
     "Les spectateurs privilégient les créations classiques."
    ],
    "answer": 0,
-   "answerAr": "المنتجون يتجنبون المخاطرة."
+   "answerAr": "يحجم المنتجون عن المخاطرة."
   },
   {
    "id": "ce-006",
@@ -124,7 +124,7 @@
     "Pour rester maitre de sa vie privée"
    ],
    "answer": 3,
-   "answerAr": "لكي يظل الشخص متحكمًا في حياته الخاصة."
+   "answerAr": "للبقاء سيدًا على خصوصيته"
   },
   {
    "id": "ce-007",
@@ -144,7 +144,7 @@
     "Une diminution de la diversité de la faune océanique."
    ],
    "answer": 3,
-   "answerAr": "انخفاض في تنوع الحيوانات البحرية."
+   "answerAr": "انخفاض التنوع الحيواني في المحيطات."
   },
   {
    "id": "ce-008",
@@ -162,7 +162,7 @@
     "Soutenir le futur projet des élèves de terminale"
    ],
    "answer": 1,
-   "answerAr": "كسب المال لدفع تكاليف رحلتهم (إقامتهم)."
+   "answerAr": "جمع المال لتغطية تكاليف إقامتهم"
   },
   {
    "id": "ce-009",
@@ -182,7 +182,7 @@
     "Ils semblent perdus dans le labyrinthe des rayons."
    ],
    "answer": 2,
-   "answerAr": "يبدون وكأنهم مُسيرون بقوة أعلى."
+   "answerAr": "يبدو أنهم يتحركون تحت تأثير قوة أعلى."
   },
   {
    "id": "ce-010",
@@ -201,7 +201,7 @@
     "imite à la perfection la voix d’un enfant."
    ],
    "answer": 3,
-   "answerAr": "يقلّد صوت طفل بإتقان تام."
+   "answerAr": "يحاكي صوت الطفل بشكل مثالي."
   },
   {
    "id": "ce-011",
@@ -220,7 +220,7 @@
     "Son succès auprès des étudiants se dégrade."
    ],
    "answer": 3,
-   "answerAr": "نجاحه عند الطلاب يتراجع."
+   "answerAr": "نجاحه بين الطلاب يتراجع."
   },
   {
    "id": "ce-012",
@@ -239,7 +239,7 @@
     "Ménager ses efforts"
    ],
    "answer": 2,
-   "answerAr": "النوم بفعالية."
+   "answerAr": "النوم الفعال"
   },
   {
    "id": "ce-013",
@@ -258,7 +258,7 @@
     "À visiter le château, ses jardins et expositions."
    ],
    "answer": 2,
-   "answerAr": "تمويل أعمال (ترميم) القصر عن طريق تبرع."
+   "answerAr": "المساهمة في تمويل أعمال القصر من خلال التبرع."
   },
   {
    "id": "ce-014",
@@ -277,7 +277,7 @@
     "Les qualités littéraires des écrivains."
    ],
    "answer": 2,
-   "answerAr": "تنوع الشخصيات (البورتريهات) المعروضة."
+   "answerAr": "تنوع الصور الشخصية المعروضة."
   },
   {
    "id": "ce-015",
@@ -296,7 +296,7 @@
     "Leur culture augmente rapidement sur les côtes."
    ],
    "answer": 1,
-   "answerAr": "الناس يأكلون منه أكثر من الماضي."
+   "answerAr": "الناس يتناولونها الآن أكثر مما كانوا يفعلون في الماضي."
   },
   {
    "id": "ce-016",
@@ -315,7 +315,7 @@
     "Pour sensibiliser le grand public à la réalité de la vie carcérale"
    ],
    "answer": 2,
-   "answerAr": "لإثارة الرغبة في الانخراط في مهنة."
+   "answerAr": "لإثارة الرغبة في الانخراط في مهنة ما"
   },
   {
    "id": "ce-017",
@@ -334,7 +334,7 @@
     "L’impartialité doit être l’une des qualités principales d’un maitre"
    ],
    "answer": 3,
-   "answerAr": "الحياد يجب أن يكون من أهم صفات المعلم."
+   "answerAr": "يجب أن يكون الحياد إحدى الصفات الرئيسية للمعلم"
   },
   {
    "id": "ce-018",
@@ -354,7 +354,7 @@
     "Pour piéger les gens visés par les enquêtes."
    ],
    "answer": 1,
-   "answerAr": "لإخفاء فقر (ضعف) المحتوى."
+   "answerAr": "لإخفاء ضعف المحتوى."
   },
   {
    "id": "ce-019",
@@ -372,7 +372,7 @@
     "Organiser un voyage en Corse"
    ],
    "answer": 2,
-   "answerAr": "إرسال تهاني رأس السنة."
+   "answerAr": "إرسال تمنيات بمناسبة العام الجديد"
   },
   {
    "id": "ce-020",
@@ -393,7 +393,7 @@
     "Le choix des matériaux de fabrication."
    ],
    "answer": 1,
-   "answerAr": "أخذ الرأي العام في الاعتبار."
+   "answerAr": "مراعاة الرأي العام."
   },
   {
    "id": "ce-021",
@@ -414,7 +414,7 @@
     "Ils peuvent être utilisés comme outils de contrôle."
    ],
    "answer": 3,
-   "answerAr": "يمكن استخدامها كأدوات للمراقبة (السيطرة)."
+   "answerAr": "يمكن استخدامه كأداة للرقابة."
   },
   {
    "id": "ce-022",
@@ -433,7 +433,7 @@
     "la consécration des œuvres européennes jusqu’alors remisées dans les musées."
    ],
    "answer": 1,
-   "answerAr": "انتصار رأي قاله أبولينير، لكنه كان مرفوضًا في الماضي."
+   "answerAr": "إنه انتصار لرأي أبداه أبولينير، لكنه كان يُواجه بالمعارضة في الماضي."
   },
   {
    "id": "ce-023",
@@ -451,7 +451,7 @@
     "L’extermination des autres espèces."
    ],
    "answer": 0,
-   "answerAr": "كثرة تواجد أفراد من نفس نوعه."
+   "answerAr": "التواجد المتكرر لأقرانه."
   },
   {
    "id": "ce-024",
@@ -469,7 +469,7 @@
     "Elle va habiter près de chez ses parents."
    ],
    "answer": 0,
-   "answerAr": "سيكون لديها قدرة شرائية أفضل قريبًا."
+   "answerAr": "ستتمتع بقدرة شرائية أفضل قريبًا."
   },
   {
    "id": "ce-025",
@@ -488,7 +488,7 @@
     "Les ressources en gaz à l’échelle mondiale s’accroissent."
    ],
    "answer": 3,
-   "answerAr": "موارد الغاز على مستوى العالم تتزايد."
+   "answerAr": "تتزايد موارد الغاز على الصعيد العالمي."
   },
   {
    "id": "ce-026",
@@ -508,7 +508,7 @@
     "L’utilisation abusive des produits de synthèse."
    ],
    "answer": 0,
-   "answerAr": "تلاعب الشركات الصناعية بالعملاء."
+   "answerAr": "التلاعب بالعملاء من قبل الشركات الصناعية."
   },
   {
    "id": "ce-027",
@@ -526,7 +526,7 @@
     "Aux projets de loi votés."
    ],
    "answer": 0,
-   "answerAr": "لضيوف البرلمان."
+   "answerAr": "إلى ضيوف البرلمان."
   },
   {
    "id": "ce-028",
@@ -546,7 +546,7 @@
     "En présentant une carte de club de sport."
    ],
    "answer": 0,
-   "answerAr": "بشراء التذاكر مقدمًا."
+   "answerAr": "عند شراء التذاكر مسبقًا."
   },
   {
    "id": "ce-029",
@@ -569,7 +569,7 @@
     "Tenter une nouvelle aventure."
    ],
    "answer": 3,
-   "answerAr": "تجربة مغامرة جديدة."
+   "answerAr": "محاولة خوض مغامرة جديدة."
   },
   {
    "id": "ce-030",
@@ -587,7 +587,7 @@
     "Suivre une formation complémentaire"
    ],
    "answer": 0,
-   "answerAr": "بدء نشاط مهني."
+   "answerAr": "بدء نشاط مهني"
   },
   {
    "id": "ce-031",
@@ -605,7 +605,7 @@
     "Guérir les enfants par le rêve"
    ],
    "answer": 2,
-   "answerAr": "جعل المرضى الصغار يحلمون."
+   "answerAr": "إثارة أحلام المرضى الصغار"
   },
   {
    "id": "ce-032",
@@ -623,7 +623,7 @@
     "Les jeunes doivent consommer sur place les produits du commerce équitable."
    ],
    "answer": 0,
-   "answerAr": "موجّهة حصريًا لعملاء مهتمين بقضايا البيئة."
+   "answerAr": "إنها موجهة حصريًّا إلى عملاء مهتمين بقضايا البيئة."
   },
   {
    "id": "ce-033",
@@ -641,7 +641,7 @@
     "Multiplier les espaces publicitaires le long des avenues"
    ],
    "answer": 1,
-   "answerAr": "التوعية بالإفراط المرتبط باستخدامها."
+   "answerAr": "زيادة الوعي بالمخاطر المرتبطة بإفراط استخدامها"
   },
   {
    "id": "ce-034",
@@ -661,7 +661,7 @@
     "De créer des taxes sur les produits de la pêche."
    ],
    "answer": 0,
-   "answerAr": "إنشاء محميات تقيّد الصيد."
+   "answerAr": "إنشاء محميات تحد من الصيد."
   },
   {
    "id": "ce-035",
@@ -680,7 +680,7 @@
     "Les professeurs avec des compétences nécessaires sont rares"
    ],
    "answer": 3,
-   "answerAr": "المعلمون أصحاب الكفاءات اللازمة قليلون (نادرون)."
+   "answerAr": "المدرسون الذين يمتلكون الكفاءات اللازمة نادرون"
   },
   {
    "id": "ce-036",
@@ -700,7 +700,7 @@
     "Préparer des techniciens aux dangers de la finance."
    ],
    "answer": 2,
-   "answerAr": "دمج قيم اجتماعية وبيئية."
+   "answerAr": "دمج القيم الاجتماعية والبيئية."
   },
   {
    "id": "ce-037",
@@ -719,7 +719,7 @@
     "Le scénario du film est maladroitement construit."
    ],
    "answer": 1,
-   "answerAr": "الفيلم يقع في القوالب النمطية لهذا النوع."
+   "answerAr": "يقع الفيلم في فخ الصور النمطية لهذا النوع."
   },
   {
    "id": "ce-038",
@@ -737,7 +737,7 @@
     "Vulgariser l’information scientifique"
    ],
    "answer": 0,
-   "answerAr": "مشاركة البيانات (وضعها في مكان مشترك)."
+   "answerAr": "تبادل البيانات"
   },
   {
    "id": "ce-039",
@@ -759,7 +759,7 @@
     "Il s’est fait mal aux dents avec le fromage."
    ],
    "answer": 1,
-   "answerAr": "وجد شيئًا في الجبن الخاص به."
+   "answerAr": "لقد وجد شيئًا في الجبن."
   },
   {
    "id": "ce-040",
@@ -799,7 +799,7 @@
     "Pour retirer un chèque cadeau."
    ],
    "answer": 1,
-   "answerAr": "للمشاركة في نهائي مسابقة (لعبة)."
+   "answerAr": "للمشاركة في الجولة النهائية من المسابقة."
   },
   {
    "id": "ce-042",
@@ -820,7 +820,7 @@
     "Obtenir des conseils afin de créer une association."
    ],
    "answer": 1,
-   "answerAr": "التعريف بالدراسات (التكوينات) اللازمة لتصبح مهندسًا."
+   "answerAr": "التعريف ببرامج الدراسة اللازمة لتصبح مهندسًا."
   },
   {
    "id": "ce-043",
@@ -838,7 +838,7 @@
     "Il a imaginé un projet qui modifie le paysage"
    ],
    "answer": 1,
-   "answerAr": "حاول الحفاظ على جمال الموقع."
+   "answerAr": "لقد سعى إلى الحفاظ على جمال الموقع"
   },
   {
    "id": "ce-044",
@@ -856,7 +856,7 @@
     "Ils limitent la variété de leurs menus"
    ],
    "answer": 0,
-   "answerAr": "ينمّون ثقافتهم في التذوق."
+   "answerAr": "إنهم يطورون ثقافتهم الذوقية"
   },
   {
    "id": "ce-045",
@@ -874,7 +874,7 @@
     "Le gaspillage de l’eau dans le réseau domestique"
    ],
    "answer": 3,
-   "answerAr": "إهدار المياه في الشبكة المنزلية."
+   "answerAr": "إهدار المياه في شبكة المياه المنزلية"
   },
   {
    "id": "ce-046",
@@ -892,7 +892,7 @@
     "L’incompétence du personnel de santé"
    ],
    "answer": 1,
-   "answerAr": "غياب برنامج سياسي."
+   "answerAr": "غياب البرنامج السياسي"
   },
   {
    "id": "ce-047",
@@ -910,7 +910,7 @@
     "Elles croyaient voir là leurs propres peintures"
    ],
    "answer": 3,
-   "answerAr": "كانت تظن أنها ترى هناك لوحاتها الخاصة."
+   "answerAr": "كانت النساء يعتقدن أنهن يرين هناك لوحاتهن الخاصة"
   },
   {
    "id": "ce-048",
@@ -932,7 +932,7 @@
     "Une réclamation sur son achat."
    ],
    "answer": 0,
-   "answerAr": "استرداد ثمن السلعة."
+   "answerAr": "استرداد ثمن المنتج."
   },
   {
    "id": "ce-049",
@@ -953,7 +953,7 @@
     "C’est possible pour tous."
    ],
    "answer": 2,
-   "answerAr": "هذا ممكن لكنه مُرهِق (متعب)."
+   "answerAr": "هذا ممكن، لكنه شاق."
   },
   {
    "id": "ce-050",
@@ -971,7 +971,7 @@
     "Montrer l’importance de la chimie dans les rapports humains"
    ],
    "answer": 3,
-   "answerAr": "إظهار أهمية الكيمياء في العلاقات الإنسانية."
+   "answerAr": "إبراز أهمية الكيمياء في العلاقات الإنسانية"
   },
   {
    "id": "ce-051",
@@ -990,7 +990,7 @@
     "Il pense qu’il faut privilégier le contact des élèves avec l’outil internet."
    ],
    "answer": 1,
-   "answerAr": "يرى أنه لا يزال هناك عمل يجب القيام به للتحضير بشكل أفضل لهذا التطور."
+   "answerAr": "يرى أنه لا يزال هناك عمل يتعين القيام به من أجل الإعداد بشكل أفضل لهذا التطور."
   },
   {
    "id": "ce-052",
@@ -1011,7 +1011,7 @@
     "Il s’impose comme le moyen de déplacement à la mode chez les jeunes."
    ],
    "answer": 1,
-   "answerAr": "متاح لعدد متزايد من المستخدمين بفضل الإنترنت."
+   "answerAr": "لقد أصبح متاحًا لعدد متزايد من المستخدمين بفضل الإنترنت."
   },
   {
    "id": "ce-053",
@@ -1029,7 +1029,7 @@
     "L’intérêt de l’intrigue"
    ],
    "answer": 2,
-   "answerAr": "أداء الممثلين."
+   "answerAr": "أداء الممثلين"
   },
   {
    "id": "ce-054",
@@ -1047,7 +1047,7 @@
     "Elle entraînera un gain financier"
    ],
    "answer": 3,
-   "answerAr": "سيؤدي إلى مكسب مالي."
+   "answerAr": "سيؤدي ذلك إلى تحقيق مكاسب مالية"
   },
   {
    "id": "ce-055",
@@ -1065,7 +1065,7 @@
     "Il transforme notre rapport au savoir"
    ],
    "answer": 3,
-   "answerAr": "يغيّر علاقتنا بالمعرفة."
+   "answerAr": "إنه يغير علاقتنا بالمعرفة"
   },
   {
    "id": "ce-056",
@@ -1084,7 +1084,7 @@
     "Le manque d’imagination des lexicologues."
    ],
    "answer": 1,
-   "answerAr": "غموض الكلمة الجديدة «chat» في الكتابة."
+   "answerAr": "الغموض الذي يكتنف المصطلح الجديد «chat» في الكتابة."
   },
   {
    "id": "ce-057",
@@ -1102,7 +1102,7 @@
     "Qui recherchent un contrat de courte durée"
    ],
    "answer": 1,
-   "answerAr": "من لديهم خبرة في البيع عبر الهاتف."
+   "answerAr": "الذين يتمتعون بخبرة في مجال المبيعات عبر الهاتف"
   },
   {
    "id": "ce-058",
@@ -1120,7 +1120,7 @@
     "Du fait de son personnel"
    ],
    "answer": 0,
-   "answerAr": "بسبب حجمه."
+   "answerAr": "نظرًا لحجمها"
   },
   {
    "id": "ce-059",
@@ -1138,7 +1138,7 @@
     "Une hospitalisation est nécessaire"
    ],
    "answer": 1,
-   "answerAr": "التغيير نهائي."
+   "answerAr": "التغيير نهائي"
   },
   {
    "id": "ce-060",
@@ -1157,7 +1157,7 @@
     "Les produits utilisés dans les cultures"
    ],
    "answer": 3,
-   "answerAr": "المواد المستخدمة في الزراعة."
+   "answerAr": "المواد المستخدمة في الزراعة"
   },
   {
    "id": "ce-061",
@@ -1176,7 +1176,7 @@
     "En participant à distance au moyen d’une cybercaméra"
    ],
    "answer": 0,
-   "answerAr": "بإرسال رسائل إلكترونية على منصة البرنامج."
+   "answerAr": "عن طريق إرسال رسائل بريد إلكتروني عبر منصة البرنامج"
   },
   {
    "id": "ce-062",
@@ -1196,7 +1196,7 @@
     "L’image attachée à sa profession est stéréotypée et peu valorisante."
    ],
    "answer": 3,
-   "answerAr": "الصورة المرتبطة بمهنته نمطية وقليلة التقدير."
+   "answerAr": "الصورة المرتبطة بمهنته نمطية ولا تعطيها قيمتها."
   },
   {
    "id": "ce-063",
@@ -1235,7 +1235,7 @@
     "Son exploitation génère des revenus élevés."
    ],
    "answer": 3,
-   "answerAr": "استغلاله يُدرّأرباحًا مرتفعة."
+   "answerAr": "يحقق استغلاله عائدات عالية."
   },
   {
    "id": "ce-065",
@@ -1256,7 +1256,7 @@
     "Le partage d’expériences traditionnelles."
    ],
    "answer": 1,
-   "answerAr": "الابتكار في طرق الإنتاج."
+   "answerAr": "الابتكار في عمليات الإنتاج."
   },
   {
    "id": "ce-066",
@@ -1317,7 +1317,7 @@
     "Elle trouve les acteurs très peu crédibles"
    ],
    "answer": 2,
-   "answerAr": "ترى أن العمل ككل ناجح جدًا."
+   "answerAr": "تجد المراجعة أن الفيلم ناجح جدًّا بشكل عام"
   },
   {
    "id": "ce-069",
@@ -1336,7 +1336,7 @@
     "Le prix des menus."
    ],
    "answer": 0,
-   "answerAr": "أصالة (تميّز) الأطباق."
+   "answerAr": "أصالة الأطباق."
   },
   {
    "id": "ce-070",
@@ -1355,7 +1355,7 @@
     "Proposer aux étudiants des stratégies de recherche d’emploi"
    ],
    "answer": 0,
-   "answerAr": "الترويج لتعلّم مهنة بين الشباب."
+   "answerAr": "الترويج لتعلم مهنة ما بين الشباب"
   },
   {
    "id": "ce-071",
@@ -1375,7 +1375,7 @@
     "Elle transforme le geste graphique."
    ],
    "answer": 1,
-   "answerAr": "تغيّر العلاقة بالوقت."
+   "answerAr": "إنها تغير علاقتنا بالزمن."
   },
   {
    "id": "ce-072",
@@ -1394,7 +1394,7 @@
     "La séduction qui était son principal atout"
    ],
    "answer": 2,
-   "answerAr": "الكرم الذي كانت تُظهره في حياتها."
+   "answerAr": "الكرم الذي أظهرته في حياتها"
   },
   {
    "id": "ce-073",
@@ -1412,7 +1412,7 @@
     "Il déclare que la photographie était une part nécessaire, mais non essentielle à son travail"
    ],
    "answer": 3,
-   "answerAr": "يصرّح بأن التصوير كان جزءًا ضروريًا، لكنه ليس أساسيًا في عمله."
+   "answerAr": "يقول إن التصوير الفوتوغرافي كان جزءًا ضروريًّا، لكنه ليس جوهريًّا في عمله"
   },
   {
    "id": "ce-074",
@@ -1430,7 +1430,7 @@
     "Informer sur le profil d’un poste disponible"
    ],
    "answer": 2,
-   "answerAr": "إبلاغ رد أحد المسؤولين."
+   "answerAr": "إبلاغ الرد الصادر عن أحد المسؤولين"
   },
   {
    "id": "ce-075",
@@ -1449,7 +1449,7 @@
     "Il risque d’entraver la circulation des véhicules de secours."
    ],
    "answer": 3,
-   "answerAr": "قد يعرقل حركة سيارات الإسعاف (الطوارئ)."
+   "answerAr": "قد يؤدي ذلك إلى إعاقة حركة مرور سيارات الإسعاف."
   },
   {
    "id": "ce-076",
@@ -1468,7 +1468,7 @@
     "Elle sert sans succès d’argument commercial."
    ],
    "answer": 2,
-   "answerAr": "تُخفي المشاكل التعليمية الأساسية."
+   "answerAr": "إنها تحجب المشكلات التربوية الجوهرية."
   },
   {
    "id": "ce-077",
@@ -1486,7 +1486,7 @@
     "L’exploitation des forêts peut pallier entièrement le nucléaire"
    ],
    "answer": 2,
-   "answerAr": "التخلي عن الطاقة النووية يجب أن يُخطط له بعناية."
+   "answerAr": "يجب التخطيط للتخلي عن الطاقة النووية تخطيطًا مدروسًا"
   },
   {
    "id": "ce-078",
@@ -1505,7 +1505,7 @@
     "De privilégier leur épanouissement personnel."
    ],
    "answer": 2,
-   "answerAr": "عمل تقييم لقدراتهم (مهاراتهم)."
+   "answerAr": "إجراء تقييم لمهاراتهم."
   },
   {
    "id": "ce-079",
@@ -1524,7 +1524,7 @@
     "Le désir d’évolution durant la vie active."
    ],
    "answer": 3,
-   "answerAr": "الرغبة في التطور خلال الحياة المهنية."
+   "answerAr": "الرغبة في التطور خلال الحياة العملية."
   },
   {
    "id": "ce-080",
@@ -1542,7 +1542,7 @@
     "Ils se rendent régulièrement en ville"
    ],
    "answer": 3,
-   "answerAr": "يذهبون إلى المدينة بانتظام."
+   "answerAr": "إنهم يتوجهون بانتظام إلى المدينة"
   },
   {
    "id": "ce-081",
@@ -1560,7 +1560,7 @@
     "À réfléchir sur la place du tourisme et de l’économie en Europe"
    ],
    "answer": 2,
-   "answerAr": "تشجيع ظهور قيم ثقافية جماعية."
+   "answerAr": "لتعزيز ظهور القيم الثقافية الجماعية"
   },
   {
    "id": "ce-082",
@@ -1581,7 +1581,7 @@
     "Parce qu’ils ont hiberné plus longtemps."
    ],
    "answer": 2,
-   "answerAr": "لأن اليرقات أكلت كثيرًا."
+   "answerAr": "لأن اليرقات قد أكلت كثيرًا."
   },
   {
    "id": "ce-083",
@@ -1599,7 +1599,7 @@
     "Des rendements en baisse."
    ],
    "answer": 3,
-   "answerAr": "إنتاجية (محاصيل) في انخفاض."
+   "answerAr": "انخفاض الغلة."
   },
   {
    "id": "ce-084",
@@ -1618,7 +1618,7 @@
     "Mieux communiquer sur l’utilisation des fonds."
    ],
    "answer": 3,
-   "answerAr": "التواصل بشكل أفضل بخصوص استخدام الأموال."
+   "answerAr": "تحسين التواصل بشأن استخدام الأموال."
   },
   {
    "id": "ce-085",
@@ -1637,7 +1637,7 @@
     "Trouver des bénévoles pour s’occuper des enfants à l’hôpital."
    ],
    "answer": 0,
-   "answerAr": "الحصول على المال لتطوير مراكز إيواء (استقبال)."
+   "answerAr": "الحصول على الأموال لتطوير مراكز الرعاية."
   },
   {
    "id": "ce-086",
@@ -1655,7 +1655,7 @@
     "Le prélèvement abusif lié à leur surpêche."
    ],
    "answer": 0,
-   "answerAr": "توحيد تسمياتهم."
+   "answerAr": "تنسيق تسمياتها."
   },
   {
    "id": "ce-087",
@@ -1673,7 +1673,7 @@
     "Il vante la grande qualité artistique des photos de célébrités."
    ],
    "answer": 0,
-   "answerAr": "يلاحظ كثرة التعديلات التي تُجرى على الصور."
+   "answerAr": "إنه يلاحظ تكرار التعديلات التي تُجرى على الصور."
   },
   {
    "id": "ce-088",
@@ -1693,7 +1693,7 @@
     "Proposer de solutions a des situations de crise."
    ],
    "answer": 2,
-   "answerAr": "تقديم العلاقات العائلية بروح الدعابة."
+   "answerAr": "تقديم العلاقات الأسرية بروح الدعابة."
   },
   {
    "id": "ce-089",
@@ -1711,7 +1711,7 @@
     "Responsabiliser les acteurs concernés."
    ],
    "answer": 3,
-   "answerAr": "تحميل الأطراف المعنية المسؤولية."
+   "answerAr": "تحميل الجهات المعنية المسؤولية."
   },
   {
    "id": "ce-090",
@@ -1729,7 +1729,7 @@
     "À transformer des ateliers d’artistes en logement."
    ],
    "answer": 0,
-   "answerAr": "استقبال الفنانين وأعمالهم أيضًا."
+   "answerAr": "ليستضيف الفنانين وأعمالهم."
   },
   {
    "id": "ce-091",
@@ -1747,7 +1747,7 @@
     "La technologie est le reflet de la modernité."
    ],
    "answer": 2,
-   "answerAr": "الإنسان يترك نفسه تحت سيطرة التكنولوجيا."
+   "answerAr": "الإنسان يسمح للتكنولوجيا بالسيطرة عليه."
   },
   {
    "id": "ce-092",
@@ -1765,7 +1765,7 @@
     "La date de leur prochaine rencontre."
    ],
    "answer": 2,
-   "answerAr": "التأخر في أبحاثه."
+   "answerAr": "التأخير الذي طرأ على أبحاثها."
   },
   {
    "id": "ce-093",
@@ -1785,7 +1785,7 @@
     "Il peine à écrire depuis quelques temps."
    ],
    "answer": 0,
-   "answerAr": "كتب أعمالاًغزيرة ومتنوعة."
+   "answerAr": "لقد كتب أعمالاً وفيرة ومتنوعة."
   },
   {
    "id": "ce-094",
@@ -1803,7 +1803,7 @@
     "Les bienfaits du sport."
    ],
    "answer": 1,
-   "answerAr": "الرياضة بدون ألم."
+   "answerAr": "الرياضة دون ألم."
   },
   {
    "id": "ce-095",
@@ -1822,7 +1822,7 @@
     "Ils tiennent compte des progrès des apprenants."
    ],
    "answer": 0,
-   "answerAr": "يبدّلون بين الوسائط حسب نوع النشاط."
+   "answerAr": "إنهم يتناوبون بين الوسائط المختلفة حسب نوع النشاط."
   },
   {
    "id": "ce-096",
@@ -1840,7 +1840,7 @@
     "à Paris et partout en Europe."
    ],
    "answer": 3,
-   "answerAr": "في باريس وفي كل أنحاء أوروبا."
+   "answerAr": "في باريس وفي جميع أنحاء أوروبا."
   },
   {
    "id": "ce-097",
@@ -1877,7 +1877,7 @@
     "L’expansion de la concurrence internationale."
    ],
    "answer": 3,
-   "answerAr": "توسّع المنافسة الدولية."
+   "answerAr": "توسع المنافسة الدولية."
   },
   {
    "id": "ce-099",
@@ -1896,7 +1896,7 @@
     "Ils sont plus sûrs de leur nouveau choix."
    ],
    "answer": 3,
-   "answerAr": "هم أكثر ثقة في اختيارهم الجديد."
+   "answerAr": "إنهم أكثر ثقة في اختيارهم الجديد."
   },
   {
    "id": "ce-100",
@@ -1915,7 +1915,7 @@
     "Une technique de retouche."
    ],
    "answer": 2,
-   "answerAr": "إبراز قيمة الآخر."
+   "answerAr": "تسليط الضوء على الآخر."
   },
   {
    "id": "ce-101",
@@ -1933,7 +1933,7 @@
     "Des militants associatifs."
    ],
    "answer": 2,
-   "answerAr": "مواطنون عاديون."
+   "answerAr": "من مواطنين عاديين."
   },
   {
    "id": "ce-102",
@@ -1952,7 +1952,7 @@
     "Des critiques émanant de leurs parents."
    ],
    "answer": 2,
-   "answerAr": "من الوضع الاقتصادي المتوتر."
+   "answerAr": "الوضع الاقتصادي المتوتر."
   },
   {
    "id": "ce-103",
@@ -1971,7 +1971,7 @@
     "Les recherches sont limitées par le manque d’informations."
    ],
    "answer": 3,
-   "answerAr": "الأبحاث محدودة بسبب نقص المعلومات."
+   "answerAr": "تتأثر الأبحاث سلبًا بنقص المعلومات."
   },
   {
    "id": "ce-104",
@@ -1991,7 +1991,7 @@
     "Les traditions culinaires peuvent se perpétuer grâce au numérique."
    ],
    "answer": 1,
-   "answerAr": "التكنولوجيا تغيّر العلاقة بفن الطهي."
+   "answerAr": "التكنولوجيا تغير علاقتنا بالفن الطهوي."
   },
   {
    "id": "ce-105",
@@ -2010,7 +2010,7 @@
     "Ils suscitent de nombreuses vocations."
    ],
    "answer": 2,
-   "answerAr": "تسمح للنظام بالاستمرار."
+   "answerAr": "إنهم يضمنون استمرار النظام."
   },
   {
    "id": "ce-106",
@@ -2031,7 +2031,7 @@
     "Les politiques publiques."
    ],
    "answer": 1,
-   "answerAr": "طرق الزراعة."
+   "answerAr": "أساليب الزراعة."
   },
   {
    "id": "ce-107",
@@ -2049,7 +2049,7 @@
     "L’expression du temps est opposée à la représentation habituelle."
    ],
    "answer": 3,
-   "answerAr": "التعبير عن الوقت معاكس للتمثيل المعتاد."
+   "answerAr": "إن التعبير عن الزمن يتعارض مع التصور المعتاد."
   },
   {
    "id": "ce-108",
@@ -2067,7 +2067,7 @@
     "D’écouter les plaintes des riverains."
    ],
    "answer": 0,
-   "answerAr": "مكافحة القذارة في العاصمة."
+   "answerAr": "لمكافحة القذارة في العاصمة."
   },
   {
    "id": "ce-109",
@@ -2087,7 +2087,7 @@
     "Leur maintenance est assurée par des bénévoles."
    ],
    "answer": 1,
-   "answerAr": "ممولون بشكل خفي من الشركات."
+   "answerAr": "يتم تمويلها بشكل سري من قبل الشركات."
   },
   {
    "id": "ce-110",
@@ -2125,7 +2125,7 @@
     "Une manifestation culturelle."
    ],
    "answer": 3,
-   "answerAr": "فعالية (حدث) ثقافية."
+   "answerAr": "حدث ثقافي."
   },
   {
    "id": "ce-112",
@@ -2143,7 +2143,7 @@
     "Promouvoir les énergies propres respectant l’environnement."
    ],
    "answer": 2,
-   "answerAr": "تشجيع التنقل في المدينة بالدراجات غير الآلية."
+   "answerAr": "تشجيع التنقل الحضري بفضل الدراجات غير المزودة بمحركات."
   },
   {
    "id": "ce-113",
@@ -2161,7 +2161,7 @@
     "Il a identifié une nouvelle façon de produire de la laine."
    ],
    "answer": 2,
-   "answerAr": "وجد أسباب انكماش الصوف."
+   "answerAr": "لقد توصل إلى أسباب انكماش الصوف."
   },
   {
    "id": "ce-114",
@@ -2180,7 +2180,7 @@
     "Elle a privilégié les repas rapides."
    ],
    "answer": 1,
-   "answerAr": "نوّعت غذاءها."
+   "answerAr": "لقد نوّعت نظامها الغذائي."
   },
   {
    "id": "ce-115",
@@ -2198,7 +2198,7 @@
     "Les tarifs sont élevés une cuisine ordinaire."
    ],
    "answer": 1,
-   "answerAr": "الموظفون ينقصهم الدفء واللطف."
+   "answerAr": "الموظفون يفتقرون إلى الدفء واللطف."
   },
   {
    "id": "ce-116",
@@ -2216,7 +2216,7 @@
     "Du manque de familles d’accueil."
    ],
    "answer": 3,
-   "answerAr": "من نقص الأسر الحاضنة."
+   "answerAr": "نقص العائلات المضيفة."
   },
   {
    "id": "ce-117",
@@ -2234,7 +2234,7 @@
     "L’impact négatif du festival sur l’environnement."
    ],
    "answer": 1,
-   "answerAr": "البُعد البيئي الحقيقي للمهرجان."
+   "answerAr": "البعد البيئي الحقيقي للمهرجان."
   },
   {
    "id": "ce-118",
@@ -2253,7 +2253,7 @@
     "L’usage du produit promu par la publicité était illicite."
    ],
    "answer": 2,
-   "answerAr": "الرسالة التي نقلها الإعلان كانت غير مقبولة."
+   "answerAr": "كانت الرسالة التي ينقلها الإعلان غير مقبولة."
   },
   {
    "id": "ce-119",
@@ -2291,7 +2291,7 @@
     "Il suscite l’engagement des professionnels du secteur."
    ],
    "answer": 1,
-   "answerAr": "يتطلب إعادة تنظيم الأماكن الأكثر زيارة."
+   "answerAr": "هذا يتطلب إعادة تنظيم الأماكن الأكثر زيارة."
   },
   {
    "id": "ce-121",
@@ -2309,7 +2309,7 @@
     "Elle héberge de multiples lieux d’exposition."
    ],
    "answer": 1,
-   "answerAr": "إنه ملتقى ثقافي بين القارات."
+   "answerAr": "إنه ملتقى ثقافي عابر للقارات."
   },
   {
    "id": "ce-122",
@@ -2328,7 +2328,7 @@
     "Pour obtenir des données sur sa composition."
    ],
    "answer": 3,
-   "answerAr": "للحصول على بيانات عن تركيبته."
+   "answerAr": "للحصول على بيانات حول تركيبته."
   },
   {
    "id": "ce-123",
@@ -2347,7 +2347,7 @@
     "Un soutien scolaire journalier serait bénéfique."
    ],
    "answer": 0,
-   "answerAr": "طرق تعليم جديدة تبدو ضرورية."
+   "answerAr": "يبدو أن هناك حاجة إلى أساليب تعليمية جديدة."
   },
   {
    "id": "ce-124",
@@ -2366,7 +2366,7 @@
     "Les problèmes causés par la surpopulation."
    ],
    "answer": 1,
-   "answerAr": "الشكوك حول طرق الإنتاج."
+   "answerAr": "الشكوك حول أساليب الإنتاج."
   },
   {
    "id": "ce-125",
@@ -2385,7 +2385,7 @@
     "Subventionner les entreprises qui recrutent des handicapés."
    ],
    "answer": 0,
-   "answerAr": "تغيير العقليات بخصوص الإعاقة في العمل."
+   "answerAr": "تغيير العقليات بشأن الإعاقة في مكان العمل."
   },
   {
    "id": "ce-126",
@@ -2403,7 +2403,7 @@
     "Très peu de francophones occupent des fonctions à responsabilité."
    ],
    "answer": 3,
-   "answerAr": "عدد قليل جدًا من المتحدثين بالفرنسية يشغلون مناصب مسؤولية."
+   "answerAr": "يشغل عدد قليل جدًّا من الناطقين بالفرنسية مناصب ذات مسؤولية."
   },
   {
    "id": "ce-127",
@@ -2421,7 +2421,7 @@
     "S’ils se trouvent loin des zones de logement."
    ],
    "answer": 0,
-   "answerAr": "إذا كانوا ينتمون إلى نوع مناسب."
+   "answerAr": "شريطة أن تنتمي إلى نوع مناسب."
   },
   {
    "id": "ce-128",
@@ -2440,7 +2440,7 @@
     "Respecter les normes internationales."
    ],
    "answer": 1,
-   "answerAr": "تقليل المخاطر الصحية."
+   "answerAr": "الحد من المخاطر الصحية."
   },
   {
    "id": "ce-129",
@@ -2479,7 +2479,7 @@
     "Une sortie au zoo."
    ],
    "answer": 1,
-   "answerAr": "نشاط مكياج."
+   "answerAr": "نشاط للرسم على الوجه."
   },
   {
    "id": "ce-131",
@@ -2498,7 +2498,7 @@
     "De signaler sur les photos les modifications effectuées."
    ],
    "answer": 3,
-   "answerAr": "الإشارة على الصور إلى التعديلات التي أُجريت."
+   "answerAr": "يجب الإشارة في الصور إلى التعديلات التي تم إجراؤها."
   },
   {
    "id": "ce-132",
@@ -2517,7 +2517,7 @@
     "Les prix deviennent de plus en plus attractifs."
    ],
    "answer": 0,
-   "answerAr": "الراحة تحسّنت بشكل واضح جدًا."
+   "answerAr": "لقد تحسّن مستوى الراحة بشكل ملحوظ."
   },
   {
    "id": "ce-133",
@@ -2553,7 +2553,7 @@
     "C’est une réclamation destinée au gérant d’un immeuble."
    ],
    "answer": 3,
-   "answerAr": "إنها شكوى موجّهة إلى مدير عمارة."
+   "answerAr": "هذه شكوى موجهة إلى مدير مبنى سكني."
   },
   {
    "id": "ce-135",
@@ -2571,7 +2571,7 @@
     "Protéger les secrets d’élaboration des fromages."
    ],
    "answer": 1,
-   "answerAr": "منع تهريب الجبن المهرب."
+   "answerAr": "منع تهريب الجبن."
   },
   {
    "id": "ce-136",
@@ -2608,7 +2608,7 @@
     "Des séjours alliant détente et découvertes."
    ],
    "answer": 3,
-   "answerAr": "رحلات تجمع بين الاسترخاء والاكتشاف."
+   "answerAr": "إقامات تجمع بين الاسترخاء والاكتشافات."
   },
   {
    "id": "ce-138",
@@ -2664,7 +2664,7 @@
     "Il prédit son échec."
    ],
    "answer": 0,
-   "answerAr": "ينتقد فكرته (مفهومه)."
+   "answerAr": "إنه ينتقد مفهومه هذا."
   },
   {
    "id": "ce-141",
@@ -2683,7 +2683,7 @@
     "On les réforme régulièrement."
    ],
    "answer": 0,
-   "answerAr": "يُديمون شكلاًمن أشكال الإقصاء."
+   "answerAr": "إنها تُكرس شكلاً من أشكال الإقصاء."
   },
   {
    "id": "ce-142",
@@ -2706,7 +2706,7 @@
     "Sélectionner un souvenir."
    ],
    "answer": 3,
-   "answerAr": "اختيار ذكرى."
+   "answerAr": "اختيار تذكار"
   },
   {
    "id": "ce-143",
@@ -2724,7 +2724,7 @@
     "Elle concurrence des modes naturels de rafraîchissement de l’air."
    ],
    "answer": 2,
-   "answerAr": "تؤدي إلى استهلاك كبير جدًا للطاقة."
+   "answerAr": "إنها تؤدي إلى استهلاك مفرط للطاقة."
   },
   {
    "id": "ce-144",
@@ -2742,7 +2742,7 @@
     "Par la répartition équitable des profits entre salariés."
    ],
    "answer": 2,
-   "answerAr": "بأولوية المصلحة الجماعية على الأرباح."
+   "answerAr": "من خلال إعطاء الأولوية للمصلحة الجماعية على الأرباح."
   },
   {
    "id": "ce-145",
@@ -2760,7 +2760,7 @@
     "Il s’associe à l’écriture d’un documentaire."
    ],
    "answer": 1,
-   "answerAr": "ينظر بتفاؤل إلى المستقبل المحتمل."
+   "answerAr": "إنه ينظر بتفاؤل إلى المستقبلات المحتملة."
   },
   {
    "id": "ce-146",
@@ -2778,7 +2778,7 @@
     "Les nombreux échecs des projections proposées le weekend."
    ],
    "answer": 0,
-   "answerAr": "ما المشكلة التي يواجهها الموزعون المستقلون."
+   "answerAr": "ما هي المشكلة التي يواجهها الموزعون المستقلون؟"
   },
   {
    "id": "ce-147",
@@ -2798,7 +2798,7 @@
     "Travailler sur soi-même."
    ],
    "answer": 3,
-   "answerAr": "العمل على النفس."
+   "answerAr": "العمل على تطوير الذات."
   },
   {
    "id": "ce-148",
@@ -2817,7 +2817,7 @@
     "Privilégier les aliments bio et avoir du mal à s’en procurer."
    ],
    "answer": 1,
-   "answerAr": "ضمان جودة المنتج وعدم معرفة مصدره."
+   "answerAr": "الحصول على ضمان بجودة المنتج مع تجاهل مصدره"
   },
   {
    "id": "ce-149",
@@ -2871,7 +2871,7 @@
     "Reverser ses bénéfices à des associations."
    ],
    "answer": 1,
-   "answerAr": "تنظيم رحلات ذات طابع إنساني."
+   "answerAr": "تنظيم إقامات ذات طابع إنساني."
   },
   {
    "id": "ce-152",
@@ -2889,7 +2889,7 @@
     "Les Français sont encore attachés à cette tradition."
    ],
    "answer": 0,
-   "answerAr": "من الصعب تقييم تأثيرها على الصحة."
+   "answerAr": "من الصعب تقييم تأثير ذلك على الصحة."
   },
   {
    "id": "ce-153",
@@ -2908,7 +2908,7 @@
     "De systématiser l’accès gratuit pour les adolescents."
    ],
    "answer": 0,
-   "answerAr": "تحليل وسائل جذب الشباب."
+   "answerAr": "تحليل السبل التي تجذب الشباب."
   },
   {
    "id": "ce-154",
@@ -2926,7 +2926,7 @@
     "Elle permet de dépenser moins d’argent."
    ],
    "answer": 3,
-   "answerAr": "تسمح بإنفاق مال أقل."
+   "answerAr": "تتيح إنفاق أموال أقل."
   },
   {
    "id": "ce-155",
@@ -2944,7 +2944,7 @@
     "Une erreur de règlement."
    ],
    "answer": 0,
-   "answerAr": "تذكير بمبلغ غير مدفوع حاليًا."
+   "answerAr": "تذكير بمبلغ مستحق الدفع."
   },
   {
    "id": "ce-156",
@@ -2962,7 +2962,7 @@
     "Elle veille à la concrétisation des projets professionnels des élèves."
    ],
    "answer": 2,
-   "answerAr": "تستجيب بشكل مناسب لصعوبات الطلاب وطموحاتهم."
+   "answerAr": "إنها تستجيب بشكل ملائم لصعوبات الطلاب وتطلعاتهم."
   },
   {
    "id": "ce-157",
@@ -2980,7 +2980,7 @@
     "Un système d’information."
    ],
    "answer": 0,
-   "answerAr": "أدوات تواصل."
+   "answerAr": "أدوات الاتصال."
   },
   {
    "id": "ce-158",
@@ -2999,7 +2999,7 @@
     "Parce qu’ils ne veulent plus être seuls."
    ],
    "answer": 0,
-   "answerAr": "لخلق رابط بين الأجيال."
+   "answerAr": "لإقامة صلة بين الأجيال."
   },
   {
    "id": "ce-159",
@@ -3018,7 +3018,7 @@
     "Il l’a retenue prisonnière toute la nuit."
    ],
    "answer": 0,
-   "answerAr": "هتف (صفّق) للمغنية بكل قوته."
+   "answerAr": "لقد هتف الجمهور بكل قوته لتحية المغنية."
   },
   {
    "id": "ce-160",
@@ -3037,7 +3037,7 @@
     "D’éviter la discrimination à l’embauche."
    ],
    "answer": 1,
-   "answerAr": "التحقق من ملف المتقدمين."
+   "answerAr": "التحقق من ملفات المرشحين."
   },
   {
    "id": "ce-161",
@@ -3056,7 +3056,7 @@
     "Transmettre des connaissances."
    ],
    "answer": 3,
-   "answerAr": "نقل المعارف."
+   "answerAr": "نقل المعرفة."
   },
   {
    "id": "ce-162",
@@ -3074,7 +3074,7 @@
     "Que ses textes confortent l’image que l’on avait de lui."
    ],
    "answer": 2,
-   "answerAr": "أن كتاباته تسمح بفهم أفضل لمن كان هو."
+   "answerAr": "تتيح كتاباته فهمًا أفضل لشخصيته."
   },
   {
    "id": "ce-163",
@@ -3092,7 +3092,7 @@
     "Les adolescents adorent l’univers imaginé."
    ],
    "answer": 1,
-   "answerAr": "الجمهور يرى نفسه في البطل."
+   "answerAr": "يتعرف الجمهور على نفسه من خلال البطل."
   },
   {
    "id": "ce-164",
@@ -3111,7 +3111,7 @@
     "À une simulation de mission spatiale."
    ],
    "answer": 3,
-   "answerAr": "محاكاة لمهمة فضائية."
+   "answerAr": "في محاكاة لمهمة فضائية."
   },
   {
    "id": "ce-165",
@@ -3129,7 +3129,7 @@
     "Pouvoir travailler en totale autonomie."
    ],
    "answer": 2,
-   "answerAr": "الحصول على شهادة (تدريب) معترف بها."
+   "answerAr": "أن يكون حاصلاً على شهادة معترف بها."
   },
   {
    "id": "ce-166",
@@ -3165,7 +3165,7 @@
     "Leur multiplication réduit le stress des consommateurs."
    ],
    "answer": 2,
-   "answerAr": "تحسين إدارتها قيد الدراسة."
+   "answerAr": "يجري حالياً دراسة كيفية تحسين إدارة هذه الطوابير."
   },
   {
    "id": "ce-168",
@@ -3184,7 +3184,7 @@
     "Elle tente d’imiter sa voisine."
    ],
    "answer": 0,
-   "answerAr": "تحتضن حياة نابضة بالحركة."
+   "answerAr": "إنها تتمتع بحياة مفعمة بالحيوية."
   },
   {
    "id": "ce-169",
@@ -3202,7 +3202,7 @@
     "Opposer un veto à certaines décisions."
    ],
    "answer": 1,
-   "answerAr": "اختيار أعمال (مشاريع) لبلدتهم."
+   "answerAr": "اختيار المبادرات الخاصة ببلديتهم."
   },
   {
    "id": "ce-170",
@@ -3221,7 +3221,7 @@
     "Il véhicule des valeurs obsolètes."
    ],
    "answer": 0,
-   "answerAr": "ينتمي إلى تفكير فلسفي."
+   "answerAr": "إنها تنتمي إلى التفكير الفلسفي."
   },
   {
    "id": "ce-171",
@@ -3241,7 +3241,7 @@
     "Il révèle qu’elles contribuent au déclin industriel."
    ],
    "answer": 2,
-   "answerAr": "يشكك في آثارها الإيجابية."
+   "answerAr": "إنه يشكك في آثارها الإيجابية."
   },
   {
    "id": "ce-172",
@@ -3259,7 +3259,7 @@
     "Ils restaurent à l’identique de vieux édifices."
    ],
    "answer": 2,
-   "answerAr": "يدمجون القديم في مبانيهم."
+   "answerAr": "إنهم يدمجون العناصر القديمة في إنشاءاتهم."
   },
   {
    "id": "ce-173",
@@ -3277,7 +3277,7 @@
     "Les relations de voisinage deviennent anonymes et dénuées de politesse."
    ],
    "answer": 1,
-   "answerAr": "المتاجر الكبرى تتسبب في نهاية المحلات الصغيرة في الحي."
+   "answerAr": "تتسبب المتاجر الكبرى في زوال المتاجر الصغيرة في الأحياء."
   },
   {
    "id": "ce-174",
@@ -3296,7 +3296,7 @@
     "Du rapport entre les générations."
    ],
    "answer": 2,
-   "answerAr": "من الرغبة في التحرر (الاستقلال)."
+   "answerAr": "إرادة التحرر."
   },
   {
    "id": "ce-175",
@@ -3316,7 +3316,7 @@
     "Elle s’occupe de gérer des jardins collectifs."
    ],
    "answer": 2,
-   "answerAr": "تجمع منتجات الأراضي الخاصة."
+   "answerAr": "تقوم المنظمة بجمع المحاصيل من الأراضي الخاصة."
   },
   {
    "id": "ce-176",
@@ -3335,7 +3335,7 @@
     "Elles sécurisent les modes de paiement."
    ],
    "answer": 1,
-   "answerAr": "تساهم في حماية البيئة."
+   "answerAr": "إنها تساهم في حماية البيئة."
   },
   {
    "id": "ce-177",
@@ -3372,7 +3372,7 @@
     "Elle est modelée par ses locuteurs."
    ],
    "answer": 3,
-   "answerAr": "تتشكّل على يد المتحدثين بها."
+   "answerAr": "اللغة تتشكل على يد المتحدثين بها."
   },
   {
    "id": "ce-179",
@@ -3391,7 +3391,7 @@
     "Vulgariser des techniques de rendement des terres."
    ],
    "answer": 0,
-   "answerAr": "إثبات أضرار طرق الزراعة المكثفة."
+   "answerAr": "إثبات الأضرار الناجمة عن أساليب الزراعة المكثفة."
   },
   {
    "id": "ce-180",
@@ -3409,7 +3409,7 @@
     "Elle est incompatible avec les objectifs politiques."
    ],
    "answer": 3,
-   "answerAr": "تتعارض مع الأهداف السياسية."
+   "answerAr": "هذا الأمر يتعارض مع الأهداف السياسية."
   },
   {
    "id": "ce-181",
@@ -3463,7 +3463,7 @@
     "Elles sont source de discrimination envers les femmes. ."
    ],
    "answer": 1,
-   "answerAr": "تمثّل الطبقات الاجتماعية بشكل غير متساوٍ"
+   "answerAr": "إنها تمثل الطبقات الاجتماعية بشكل غير متكافئ."
   },
   {
    "id": "ce-184",
@@ -3481,7 +3481,7 @@
     "Ils sont décimés par la maladie."
    ],
    "answer": 1,
-   "answerAr": "تسمح بحماية التنوع البيولوجي."
+   "answerAr": "إنها تساعد في حماية التنوع البيولوجي."
   },
   {
    "id": "ce-185",
@@ -3499,7 +3499,7 @@
     "En révisant les conditions de rémunération."
    ],
    "answer": 3,
-   "answerAr": "بمراجعة شروط الأجور."
+   "answerAr": "من خلال مراجعة شروط الأجور."
   },
   {
    "id": "ce-186",
@@ -3518,7 +3518,7 @@
     "Elles provoquent la disparition de l’écriture."
    ],
    "answer": 2,
-   "answerAr": "تغيّر طريقة عمل عقولنا (عملياتنا المعرفية)."
+   "answerAr": "هذه القدرات تغير عملياتنا الإدراكية."
   },
   {
    "id": "ce-187",
@@ -3536,7 +3536,7 @@
     "Leur pouvoir d’achat est garanti dans les pays industrialisés."
    ],
    "answer": 2,
-   "answerAr": "إصلاح نظام التقاعد سيؤثر على سلوكهم."
+   "answerAr": "ستؤثر إصلاحات نظام التقاعد على سلوكياتهم."
   },
   {
    "id": "ce-188",
@@ -3554,7 +3554,7 @@
     "On ignore comment elles ont été réalisées."
    ],
    "answer": 3,
-   "answerAr": "لا نعرف كيف تم إنجازها."
+   "answerAr": "لا يُعرف حتى الآن كيف تم نحتها."
   },
   {
    "id": "ce-189",
@@ -3572,7 +3572,7 @@
     "Cela évite le bruit constant des tondeuses dans la ville."
    ],
    "answer": 1,
-   "answerAr": "يساعد على دخول أنواع جديدة ومفيد للنظام البيئي."
+   "answerAr": "هذا يشجع على اندماج أنواع جديدة ويكون مفيدًا للنظام البيئي."
   },
   {
    "id": "ce-190",
@@ -3590,7 +3590,7 @@
     "Respecter les textes au mot près."
    ],
    "answer": 1,
-   "answerAr": "أداء بعض الأدوار."
+   "answerAr": "تجسيد أدوار معينة."
   },
   {
    "id": "ce-191",
@@ -3609,7 +3609,7 @@
     "L’hostilité des critiques spécialisés locaux."
    ],
    "answer": 0,
-   "answerAr": "تكييف العروض الغذائية مع الموضة الحالية."
+   "answerAr": "تكييف عروض الطعام مع الموضة الحالية"
   },
   {
    "id": "ce-192",
@@ -3627,7 +3627,7 @@
     "Elle soutient l’esprit de création."
    ],
    "answer": 3,
-   "answerAr": "تدعم روح الإبداع."
+   "answerAr": "إنها تدعم روح الإبداع."
   },
   {
    "id": "ce-193",
@@ -3646,7 +3646,7 @@
     "Un éditeur refuse de participer à cette tradition."
    ],
    "answer": 2,
-   "answerAr": "عدد الكتب التي ستُنشر انخفض."
+   "answerAr": "لقد انخفض عدد الكتب المقرر صدورها."
   },
   {
    "id": "ce-194",
@@ -3664,7 +3664,7 @@
     "Elles sont recommandées par le corps médical."
    ],
    "answer": 0,
-   "answerAr": "تساهم في نمط حياة صحي."
+   "answerAr": "إنها تساهم في اتباع نمط حياة صحي."
   },
   {
    "id": "ce-195",
@@ -3682,7 +3682,7 @@
     "Elle s’adresse exclusivement à des acteurs confirmés."
    ],
    "answer": 0,
-   "answerAr": "تجمع بين أشكال مختلفة من التعبير الفني."
+   "answerAr": "إنها تجمع بين أشكال مختلفة من التعبير الفني."
   },
   {
    "id": "ce-196",
@@ -3700,7 +3700,7 @@
     "Il soutient les entreprises locales."
    ],
    "answer": 3,
-   "answerAr": "يدعم الشركات المحلية."
+   "answerAr": "إنه يدعم الشركات المحلية."
   },
   {
    "id": "ce-197",
@@ -3718,7 +3718,7 @@
     "Pour soutenir les agriculteurs de proximité."
    ],
    "answer": 3,
-   "answerAr": "لدعم المزارعين القريبين (المحليين)."
+   "answerAr": "لدعم المزارعين المحليين."
   },
   {
    "id": "ce-198",
@@ -3737,7 +3737,7 @@
     "De l’organisation d’une animation clandestine."
    ],
    "answer": 3,
-   "answerAr": "تنظيم نشاط (حفلة) سري."
+   "answerAr": "من تنظيم فعالية سرية."
   },
   {
    "id": "ce-199",
@@ -3756,7 +3756,7 @@
     "Les orientations pédagogiques à soutenir"
    ],
    "answer": 0,
-   "answerAr": "تنفيذ عمل جماعي."
+   "answerAr": "تنفيذ إجراء جماعي"
   },
   {
    "id": "ce-200",
@@ -3793,7 +3793,7 @@
     "Pour proposer davantage de places."
    ],
    "answer": 3,
-   "answerAr": "لتوفير أماكن أكثر."
+   "answerAr": "لتوفير المزيد من الأماكن."
   },
   {
    "id": "ce-202",
@@ -3811,7 +3811,7 @@
     "Publier une méthode pour apprendre à lire."
    ],
    "answer": 2,
-   "answerAr": "فتح مكتبة للجميع."
+   "answerAr": "إنشاء مكتبة للجميع."
   },
   {
    "id": "ce-203",
@@ -3829,7 +3829,7 @@
     "Pour réclamer l’ouverture d’autres parcs."
    ],
    "answer": 1,
-   "answerAr": "للتنديد بنقص الصيانة."
+   "answerAr": "للشكوى من نقص الصيانة."
   },
   {
    "id": "ce-204",
@@ -3865,7 +3865,7 @@
     "Une offre de restauration vannée."
    ],
    "answer": 1,
-   "answerAr": "مكان لاستعادة اللياقة."
+   "answerAr": "مساحة مخصصة للياقة البدنية."
   },
   {
    "id": "ce-206",
@@ -3902,7 +3902,7 @@
     "Ses effets sont néfastes pour l’emploi."
    ],
    "answer": 1,
-   "answerAr": "يؤثر على إنتاجية الموظفين."
+   "answerAr": "هذا يؤثر على إنتاجية الموظفين."
   },
   {
    "id": "ce-208",
@@ -3920,7 +3920,7 @@
     "Le montant élevé des frais d’électricité"
    ],
    "answer": 0,
-   "answerAr": "تزايد الإضاءة العامة."
+   "answerAr": "تكاثر الإضاءة العامة"
   },
   {
    "id": "ce-209",
@@ -3939,7 +3939,7 @@
     "Il transforme l’organisation des rayons."
    ],
    "answer": 1,
-   "answerAr": "يسهّل قراءة الملصقات (البطاقات الغذائية)."
+   "answerAr": "إنه يسهل قراءة الملصقات."
   },
   {
    "id": "ce-210",
@@ -3957,7 +3957,7 @@
     "Ils incitent leur entourage à les imiter"
    ],
    "answer": 3,
-   "answerAr": "يشجعون المحيطين بهم على تقليدهم."
+   "answerAr": "يحثون من حولهم على الاقتداء بهم"
   },
   {
    "id": "ce-211",
@@ -3975,7 +3975,7 @@
     "Elle résulte de difficultés économiques"
    ],
    "answer": 2,
-   "answerAr": "تستجيب للاتجاهات الحالية."
+   "answerAr": "إنها تستجيب للاتجاهات الحالية"
   },
   {
    "id": "ce-212",
@@ -3993,7 +3993,7 @@
     "Il suscite un fort engouement."
    ],
    "answer": 2,
-   "answerAr": "ينتشر بشكل غير محسوس."
+   "answerAr": "إنها تنتشر بشكل غير محسوس."
   },
   {
    "id": "ce-213",
@@ -4011,7 +4011,7 @@
     "Montrer l’utilité du sport dans la résolution de conflits internationaux."
    ],
    "answer": 1,
-   "answerAr": "وصف العلاقة بين الرياضة والسياسة الدولية."
+   "answerAr": "وصف العلاقات بين الرياضة والسياسة الدولية."
   },
   {
    "id": "ce-214",
@@ -4029,7 +4029,7 @@
     "Il varie selon la politique éducative des pays."
    ],
    "answer": 1,
-   "answerAr": "لا ينفصل عن المعارف."
+   "answerAr": "إنه أمر لا ينفصل عن بعد المعرفة."
   },
   {
    "id": "ce-215",
@@ -4047,7 +4047,7 @@
     "Il modifie le moment du coucher."
    ],
    "answer": 3,
-   "answerAr": "يغيّر وقت النوم."
+   "answerAr": "إنها تغير موعد النوم."
   },
   {
    "id": "ce-216",
@@ -4065,7 +4065,7 @@
     "D’organiser des ventes groupées."
    ],
    "answer": 0,
-   "answerAr": "الحد من إهدار الطعام."
+   "answerAr": "الحد من هدر الطعام."
   },
   {
    "id": "ce-217",
@@ -4083,7 +4083,7 @@
     "Aux vibrations transmises par des corps extra-terrestres."
    ],
    "answer": 1,
-   "answerAr": "للشرارات الناتجة عن الاضطرابات الرعدية (العواصف)."
+   "answerAr": "إلى الشرارات الناتجة عن الاضطرابات الرعدية."
   },
   {
    "id": "ce-218",
@@ -4101,7 +4101,7 @@
     "Respectueux des valeurs de sa famille."
    ],
    "answer": 2,
-   "answerAr": "متمرد على كل أشكال السلطة."
+   "answerAr": "متمرد على أي شكل من أشكال السلطة."
   },
   {
    "id": "ce-219",
@@ -4119,7 +4119,7 @@
     "Le malentendu sur le lieu où est enterré Brassens."
    ],
    "answer": 3,
-   "answerAr": "سوء الفهم حول مكان دفن براسنس."
+   "answerAr": "سوء الفهم حول المكان الذي دُفن فيه براسان."
   },
   {
    "id": "ce-220",
@@ -4137,7 +4137,7 @@
     "Elles sont victimes d’accidents fréquents."
    ],
    "answer": 0,
-   "answerAr": "يصبحن أكثر ظهورًا في هذا المجال."
+   "answerAr": "إنهن يكتسبن مزيدًا من الظهور في هذا المجال."
   },
   {
    "id": "ce-221",
@@ -4156,7 +4156,7 @@
     "Pour quitter leur entreprise plus tôt."
    ],
    "answer": 1,
-   "answerAr": "لإعطاء صورة جيدة عن أنفسهم."
+   "answerAr": "لإعطاء انطباع جيد عن أنفسهم."
   },
   {
    "id": "ce-222",
@@ -4174,7 +4174,7 @@
     "Il touche surtout les aides-soignants."
    ],
    "answer": 1,
-   "answerAr": "قد يمتد إلى المجال الشخصي."
+   "answerAr": "يمكن أن يمتد إلى المجال الشخصي."
   },
   {
    "id": "ce-223",
@@ -4192,7 +4192,7 @@
     "Les patients ont le devoir de s’informer davantage."
    ],
    "answer": 1,
-   "answerAr": "احترام أخلاقيات مهنة الطب أمر أساسي."
+   "answerAr": "يعد احترام أخلاقيات المهنة الطبية أمرًا بالغ الأهمية."
   },
   {
    "id": "ce-224",
@@ -4210,7 +4210,7 @@
     "Malgré des études sérieuses, l’analyse est impossible."
    ],
    "answer": 1,
-   "answerAr": "تم تطوير أدوات لتقدير شدته."
+   "answerAr": "لقد تم تطوير أدوات لتقدير شدتها."
   },
   {
    "id": "ce-225",
@@ -4228,7 +4228,7 @@
     "Parce que l’événement s’inscrit dans un principe d’universalité."
    ],
    "answer": 3,
-   "answerAr": "لأن الحدث يندرج ضمن مبدأ العالمية."
+   "answerAr": "لأن هذا الحدث ينطلق من مبدأ العالمية."
   },
   {
    "id": "ce-226",
@@ -4246,7 +4246,7 @@
     "Les primes contribuent à la motivation du personnel."
    ],
    "answer": 1,
-   "answerAr": "المزاج الجيد يضمن أداءً أفضل."
+   "answerAr": "الروح المرحة تضمن أداءً أفضل."
   },
   {
    "id": "ce-227",
@@ -4264,7 +4264,7 @@
     "Ils sont de plus en plus nombreux à choisir ce système."
    ],
    "answer": 2,
-   "answerAr": "يشاركون بمسؤولية في الدروس."
+   "answerAr": "يشارك الطلاب في الدروس بمسؤولية."
   },
   {
    "id": "ce-228",
@@ -4282,7 +4282,7 @@
     "Ils sont plus productifs que les collègues au bureau."
    ],
    "answer": 2,
-   "answerAr": "يوازنون بين الحياة الخاصة والحياة المهنية."
+   "answerAr": "إنهم يحاولون التوفيق بين حياتهم الخاصة وحياتهم المهنية."
   },
   {
    "id": "ce-229",
@@ -4300,7 +4300,7 @@
     "Valoriser la diversité des langues."
    ],
    "answer": 0,
-   "answerAr": "تنمية هوية مشتركة."
+   "answerAr": "بناء هوية مشتركة."
   },
   {
    "id": "ce-230",
@@ -4319,7 +4319,7 @@
     "Le système génétique est affecté."
    ],
    "answer": 3,
-   "answerAr": "الجهاز الجيني يتأثر."
+   "answerAr": "يتأثر النظام الجيني."
   },
   {
    "id": "ce-231",
@@ -4338,7 +4338,7 @@
     "Les nombreuses remarques des participants"
    ],
    "answer": 0,
-   "answerAr": "الغياب التام للإشارات المرئية في اللغة."
+   "answerAr": "الغياب التام للإشارات البصرية للغة"
   },
   {
    "id": "ce-232",
@@ -4356,7 +4356,7 @@
     "Si on recherche leur signification profonde"
    ],
    "answer": 2,
-   "answerAr": "إذا غيّرنا الطريقة التي ندركها بها."
+   "answerAr": "إذا غيّرنا الطريقة التي ننظر بها إلى الأمور"
   },
   {
    "id": "ce-233",
@@ -4376,7 +4376,7 @@
     "Le déroulement des événements"
    ],
    "answer": 3,
-   "answerAr": "تسلسل الأحداث."
+   "answerAr": "تسلسل الأحداث"
   },
   {
    "id": "ce-234",
@@ -4396,7 +4396,7 @@
     "Ils se moquent du quotidien des personnes sans emploi."
    ],
    "answer": 2,
-   "answerAr": "تعرض تقسيمًا متحيزًا جنسيًا للمهام بين الزوجين."
+   "answerAr": "تُظهر تقسيمًا متحيزًا جنسيًا للمهام بين الزوجين."
   },
   {
    "id": "ce-235",
@@ -4416,7 +4416,7 @@
     "Les structures des langues seraient dépendantes de notre expérience du monde."
    ],
    "answer": 1,
-   "answerAr": "قد يكون هناك ترتيب عالمي للتفكير، مستقل عن ترتيب اللغة."
+   "answerAr": "يبدو أن هناك ترتيبًا عالميًا للفكر، مستقلًا عن الترتيب اللغوي."
   },
   {
    "id": "ce-236",
@@ -4436,7 +4436,7 @@
     "Le montant de la caution exigée"
    ],
    "answer": 0,
-   "answerAr": "عدم ثقة (تخوّف) الملاّك."
+   "answerAr": "ريبة الملاك"
   },
   {
    "id": "ce-237",
@@ -4455,7 +4455,7 @@
     "L’accès réglementé à un emplacement protégé."
    ],
    "answer": 3,
-   "answerAr": "الدخول المنظم إلى موقع محمي."
+   "answerAr": "دخول خاضع للرقابة إلى موقع محمي."
   },
   {
    "id": "ce-238",
@@ -4473,7 +4473,7 @@
     "L’absence de prise de décisions effectives"
    ],
    "answer": 3,
-   "answerAr": "غياب اتخاذ قرارات فعلية."
+   "answerAr": "عدم اتخاذ قرارات فعالة"
   },
   {
    "id": "ce-239",
@@ -4493,7 +4493,7 @@
     "Elle ralentit le progrès dans les États émergents."
    ],
    "answer": 2,
-   "answerAr": "تسمح بتجاوز القواعد المفروضة."
+   "answerAr": "إنها تسمح بتجاوز المعايير المحددة."
   },
   {
    "id": "ce-240",
@@ -4512,7 +4512,7 @@
     "La création de jardins communs pour planter des légumes. ."
    ],
    "answer": 0,
-   "answerAr": "توسيع نظام التكييف ليشمل حيا كاملاً"
+   "answerAr": "توسيع نطاق نظام تكييف الهواء ليشمل حيًا بأكمله."
   },
   {
    "id": "ce-241",
@@ -4533,7 +4533,7 @@
     "Il doute de l’intérêt des médias traditionnels."
    ],
    "answer": 3,
-   "answerAr": "يشكك في فائدة وسائل الإعلام التقليدية."
+   "answerAr": "إنه يشكك في جدوى وسائل الإعلام التقليدية."
   },
   {
    "id": "ce-242",
@@ -4595,7 +4595,7 @@
     "Informer des difficultés que peuvent rencontrer les enfants des cités."
    ],
    "answer": 1,
-   "answerAr": "جعل المشاهدين يتأثرون بحياة يومية مؤلمة."
+   "answerAr": "حث المشاهدين على التعاطف مع واقع يومي مؤلم."
   },
   {
    "id": "ce-245",
@@ -4614,7 +4614,7 @@
     "Les opinions des experts sont en total désaccord."
    ],
    "answer": 2,
-   "answerAr": "المصالح المطروحة يصعب التوفيق بينها."
+   "answerAr": "المصالح المعنية يصعب التوفيق بينها."
   },
   {
    "id": "ce-246",
@@ -4632,7 +4632,7 @@
     "Valoriser culturellement des zones urbaines délaissées."
    ],
    "answer": 0,
-   "answerAr": "إعطاء بُعد جديد للأماكن المعروضة."
+   "answerAr": "إضفاء بُعد جديد على الأماكن التي يتم تسليط الضوء عليها."
   },
   {
    "id": "ce-247",
@@ -4652,7 +4652,7 @@
     "À simplifier les procédures."
    ],
    "answer": 1,
-   "answerAr": "تقليل المخاطر (الأمور غير المتوقعة)."
+   "answerAr": "للتقليل من المخاطر."
   },
   {
    "id": "ce-248",
@@ -4674,7 +4674,7 @@
     "Il traite les problèmes liés aux sols."
    ],
    "answer": 1,
-   "answerAr": "يركّز على الجانب المادي."
+   "answerAr": "إنه يصر على المنظور المادي."
   },
   {
    "id": "ce-249",
@@ -4692,7 +4692,7 @@
     "Réduire les risques en éducation physique et sportive"
    ],
    "answer": 2,
-   "answerAr": "السماح للشباب باكتشاف رياضة صعبة."
+   "answerAr": "تمكين الشباب من اكتشاف رياضة صعبة"
   },
   {
    "id": "ce-250",
@@ -4710,7 +4710,7 @@
     "Il voulait ressembler à un personnage de bande dessinée"
    ],
    "answer": 1,
-   "answerAr": "كان يلجأ إلى الرسم للهروب من زملائه."
+   "answerAr": "كان يلجأ إلى الرسم هربًا من زملائه"
   },
   {
    "id": "ce-251",
@@ -4729,7 +4729,7 @@
     "Rénover les anciens locaux en les décorant"
    ],
    "answer": 1,
-   "answerAr": "نشر الفن في أماكن غير متوقعة."
+   "answerAr": "نشر الفن في أماكن غير متوقعة"
   },
   {
    "id": "ce-252",
@@ -4748,7 +4748,7 @@
     "En se jouant des difficultés liées à l’écriture."
    ],
    "answer": 0,
-   "answerAr": "بالتخلي عن القواعد التقليدية للرواية."
+   "answerAr": "من خلال التخلي عن القواعد التقليدية للرواية."
   },
   {
    "id": "ce-253",
@@ -4767,7 +4767,7 @@
     "se déroule dans un ancien monument restauré."
    ],
    "answer": 1,
-   "answerAr": "يسمح باكتشاف نكهات جزر الأنتيل."
+   "answerAr": "تتيح لك اكتشاف نكهات جزر الأنتيل."
   },
   {
    "id": "ce-254",
@@ -4788,7 +4788,7 @@
     "De trouver des réponses rapides."
    ],
    "answer": 2,
-   "answerAr": "الاعتماد أكثر على العقل."
+   "answerAr": "الاعتماد بشكل أكبر على العقل."
   },
   {
    "id": "ce-255",
@@ -4808,7 +4808,7 @@
     "Pour sortir de la crise que son économie subissait."
    ],
    "answer": 3,
-   "answerAr": "للخروج من الأزمة التي كان يعاني منها اقتصادها."
+   "answerAr": "للخروج من الأزمة التي كان يعاني منها اقتصادها"
   },
   {
    "id": "ce-256",
@@ -4829,7 +4829,7 @@
     "Son traitement est peu efficace."
    ],
    "answer": 2,
-   "answerAr": "وجوده يجب أن يُعترف به رسميًا."
+   "answerAr": "يجب إضفاء الطابع الرسمي على وجوده."
   },
   {
    "id": "ce-257",
@@ -4849,7 +4849,7 @@
     "Une analyse du contexte socio-éducatif actuel."
    ],
    "answer": 3,
-   "answerAr": "تحليل للسياق الاجتماعي والتعليمي الحالي."
+   "answerAr": "تحليل للسياق الاجتماعي-التعليمي الحالي."
   },
   {
    "id": "ce-258",
@@ -4867,7 +4867,7 @@
     "Le jeu conviction des comédiens"
    ],
    "answer": 1,
-   "answerAr": "الاستخدام المفرط للفلاش باك (العودة للماضي)."
+   "answerAr": "الإفراط في استخدام مشاهد الفلاشباك"
   },
   {
    "id": "ce-259",
@@ -4886,7 +4886,7 @@
     "Le travail d’un directeur."
    ],
    "answer": 1,
-   "answerAr": "الحلقة رقم 200 من برنامج."
+   "answerAr": "الحلقة رقم 200 من البرنامج."
   },
   {
    "id": "ce-260",
@@ -4904,7 +4904,7 @@
     "Il imagine les répliques impolies de la foule"
    ],
    "answer": 0,
-   "answerAr": "يجد صعوبة في التحرك وسط الزحام."
+   "answerAr": "كان يجد صعوبة في التحرك وسط الحشد"
   },
   {
    "id": "ce-261",
@@ -4922,7 +4922,7 @@
     "S’éloigner de la vie en société"
    ],
    "answer": 2,
-   "answerAr": "استغلال المهارات المكتسبة."
+   "answerAr": "الاستفادة من الكفاءات المكتسبة"
   },
   {
    "id": "ce-262",
@@ -4942,7 +4942,7 @@
     "Ses chansons étaient passées de mode."
    ],
    "answer": 0,
-   "answerAr": "كان يشعر أنه كبير جدًا على الجولات الفنية."
+   "answerAr": "كان يشعر بأنه أكبر من أن يقوم بجولات موسيقية."
   },
   {
    "id": "ce-263",
@@ -4960,7 +4960,7 @@
     "Un couple qui ne s’aime plus"
    ],
    "answer": 3,
-   "answerAr": "زوجان لم يعودا يحبان بعضهما."
+   "answerAr": "زوجان لم يعودا يحبان بعضهما"
   },
   {
    "id": "ce-264",
@@ -4978,7 +4978,7 @@
     "En valorisant les particularités régionales"
    ],
    "answer": 2,
-   "answerAr": "بالإثراء من كل أنواع الإسهامات."
+   "answerAr": "من خلال الاستفادة من جميع أنواع الإسهامات"
   },
   {
    "id": "ce-265",
@@ -4996,7 +4996,7 @@
     "Ils sont incontournables en tant qu’outils d’enseignement"
    ],
    "answer": 0,
-   "answerAr": "من الضروري معرفة استخدامه بشكل صحيح."
+   "answerAr": "من الضروري معرفة كيفية استخدامها بشكل صحيح"
   },
   {
    "id": "ce-266",
@@ -5014,7 +5014,7 @@
     "Elle se maîtrise par des exercices de mémorisation"
    ],
    "answer": 2,
-   "answerAr": "تخضع لبعض القواعد المفهومة."
+   "answerAr": "إنها تستجيب لبعض القواعد المفهومة"
   },
   {
    "id": "ce-267",
@@ -5052,7 +5052,7 @@
     "Elle repose sur la quête du bonheur"
    ],
    "answer": 0,
-   "answerAr": "يجب أن تقوم على الاحترام المتبادل."
+   "answerAr": "يجب أن يقوم هذا الانتقال على أساس التقدير المتبادل"
   },
   {
    "id": "ce-269",
@@ -5071,7 +5071,7 @@
     "Les pères seuls reconstruisent vite une vie de couple après une séparation"
    ],
    "answer": 1,
-   "answerAr": "المجتمع الحالي لا يتقبل بسهولة أن يربّي الأب طفلاًوحده."
+   "answerAr": "لا يتقبل المجتمع الحالي بسهولة أن يُربى الطفل على يد والده وحده"
   },
   {
    "id": "ce-270",
@@ -5090,7 +5090,7 @@
     "Profiter d’un encadrement spécifique."
    ],
    "answer": 3,
-   "answerAr": "الاستفادة من إشراف (رعاية) خاص."
+   "answerAr": "يستفيدون من إشراف متخصص."
   },
   {
    "id": "ce-271",
@@ -5110,7 +5110,7 @@
     "Son charisme incroyable."
    ],
    "answer": 3,
-   "answerAr": "كاريزمته المذهلة."
+   "answerAr": "جاذبيته المذهلة."
   },
   {
    "id": "ce-272",
@@ -5151,7 +5151,7 @@
     "Dans un parc naturel."
    ],
    "answer": 3,
-   "answerAr": "في محمية طبيعية."
+   "answerAr": "في متنزه طبيعي."
   },
   {
    "id": "ce-274",
@@ -5171,7 +5171,7 @@
     "Prévenir une cliente qu’elle devra payer 20 euros de frais d’envoi."
    ],
    "answer": 0,
-   "answerAr": "مطالبة عميلة بدفع ثمن طلبيتها بالكامل."
+   "answerAr": "مطالبة إحدى العميلات بدفع كامل مبلغ طلبها."
   },
   {
    "id": "ce-275",
@@ -5189,7 +5189,7 @@
     "Des passionnés de randonnée"
    ],
    "answer": 3,
-   "answerAr": "عشاق المشي لمسافات طويلة."
+   "answerAr": "عشاق رياضة المشي لمسافات طويلة"
   },
   {
    "id": "ce-276",
@@ -5207,7 +5207,7 @@
     "Il souffrait beaucoup à cause de son état mental fragile"
    ],
    "answer": 1,
-   "answerAr": "كان بالفعل، في عصره، فنانًا معترفًا به من زملائه."
+   "answerAr": "كان، في عصره، فنانًا معترفًا به من قبل أقرانه"
   },
   {
    "id": "ce-277",
@@ -5225,7 +5225,7 @@
     "C’est une preuve d’éducation"
    ],
    "answer": 1,
-   "answerAr": "إنه علامة على المكانة الاجتماعية."
+   "answerAr": "إنه مؤشر اجتماعي"
   },
   {
    "id": "ce-278",
@@ -5243,7 +5243,7 @@
     "Les modes d’écriture du romancier et de l’intellectuel sont identiques"
    ],
    "answer": 1,
-   "answerAr": "تفكير المفكر يمثل عائقًا أمام الإبداع."
+   "answerAr": "منطق المفكر يمثل عائقاً أمام الإبداع"
   },
   {
    "id": "ce-279",
@@ -5281,7 +5281,7 @@
     "Les tarifs proposés dépendent de la programmation."
    ],
    "answer": 1,
-   "answerAr": "التمويل الحكومي يساهم في توسعها."
+   "answerAr": "تساهم التمويلات العامة في توسعها."
   },
   {
    "id": "ce-281",
@@ -5301,7 +5301,7 @@
     "Les fondements théoriques de la démocratie sont utopiques."
    ],
    "answer": 2,
-   "answerAr": "إقامة الديمقراطية ناتجة عن عملية طويلة."
+   "answerAr": "إن إرساء الديمقراطية هو نتيجة لعملية طويلة."
   },
   {
    "id": "ce-282",
@@ -5343,7 +5343,7 @@
     "N’importe qui peut s’improviser photographe."
    ],
    "answer": 0,
-   "answerAr": "التصوير هو أقل أشكال الفن تقديرًا."
+   "answerAr": "التصوير الفوتوغرافي هو الشكل الفني الأقل تقديراً."
   },
   {
    "id": "ce-284",
@@ -5383,7 +5383,7 @@
     "Il trouve inquiétantes les conséquences de la mauvaise gestion des sources d’énergie"
    ],
    "answer": 2,
-   "answerAr": "يستنكر معتبرًا أن اللوم الموجه للمستهلكين غير مبرر."
+   "answerAr": "يعبر عن سخطه معتبراً أن الانتقادات الموجهة إلى المستهلكين غير مبررة."
   },
   {
    "id": "ce-286",
@@ -5404,7 +5404,7 @@
     "Sur la progression des cultures tropicales."
    ],
    "answer": 2,
-   "answerAr": "على تلوث الهواء."
+   "answerAr": "بشأن تلوث الهواء."
   },
   {
    "id": "ce-287",
@@ -5482,7 +5482,7 @@
     "Monter des pièces de théâtre d’auteurs classiques."
    ],
    "answer": 0,
-   "answerAr": "تناول أعمال مشهورة بصعوبتها مع طلابهم."
+   "answerAr": "مناقشة الأعمال التي تُعرف بصعوبتها مع طلابهم."
   },
   {
    "id": "ce-291",
@@ -5500,7 +5500,7 @@
     "Florence aime le bord de mer."
    ],
    "answer": 2,
-   "answerAr": "فلورانس لديها عمل كثير."
+   "answerAr": "فلورنس لديها الكثير من العمل."
   },
   {
    "id": "ce-292",
@@ -5518,7 +5518,7 @@
     "Il valorise le patrimoine littéraire."
    ],
    "answer": 2,
-   "answerAr": "يصيب الكبار أيضًا."
+   "answerAr": "إنه يلامس مشاعر البالغين أيضًا."
   },
   {
    "id": "ce-293",
@@ -5536,7 +5536,7 @@
     "Il représente un attrait touristique essentiel."
    ],
    "answer": 0,
-   "answerAr": "هو فائدة بقدر ما هو مشكلة."
+   "answerAr": "إنها تشكل نعمةً ومشكلةً في آن واحد."
   },
   {
    "id": "ce-294",
@@ -5556,7 +5556,7 @@
     "Son savoir-faire met en valeur des procédés connus."
    ],
    "answer": 1,
-   "answerAr": "أعماله تندمج في محيطها."
+   "answerAr": "تندمج أعماله مع بيئتها."
   },
   {
    "id": "ce-295",
@@ -5574,7 +5574,7 @@
     "Ils sont parfaitement à l’aise avec les derniers outils multimédias."
    ],
    "answer": 3,
-   "answerAr": "مرتاحون تمامًا مع أحدث أدوات الوسائط المتعددة."
+   "answerAr": "إنهم يشعرون براحة تامة في استخدام أحدث أدوات الوسائط المتعددة."
   },
   {
    "id": "ce-296",
@@ -5593,7 +5593,7 @@
     "Parce que la régulation de la consommation d’énergie est inefficace."
    ],
    "answer": 1,
-   "answerAr": "لأن الإمداد بالكهرباء مهدد."
+   "answerAr": "لأن إمدادات الكهرباء معرضة للخطر."
   },
   {
    "id": "ce-297",
@@ -5613,7 +5613,7 @@
     "Voir le violon modifier l’appréciation de l’auditeur."
    ],
    "answer": 0,
-   "answerAr": "الكمانات الحديثة هي الأكثر تقديرًا."
+   "answerAr": "الآلات الحديثة هي الأكثر تقديرًا."
   },
   {
    "id": "ce-298",
@@ -5631,7 +5631,7 @@
     "l’honnêteté des vendeurs est indéniable."
    ],
    "answer": 2,
-   "answerAr": "الحكمة يجب أن تتغلب على الإغراء."
+   "answerAr": "يجب أن تغلب الحكمة على الإغراء."
   },
   {
    "id": "ce-299",
@@ -5650,7 +5650,7 @@
     "Ils tâchent de conserver leur emploi."
    ],
    "answer": 2,
-   "answerAr": "يغتنمون كل الفرص."
+   "answerAr": "إنهم يغتنمون كل الفرص."
   },
   {
    "id": "ce-300",
@@ -5671,7 +5671,7 @@
     "Lutter contre elles peut nuire à certaines libertés."
    ],
    "answer": 3,
-   "answerAr": "محاربتها قد تضر ببعض الحريات."
+   "answerAr": "قد تؤدي مكافحتها إلى المساس ببعض الحريات."
   },
   {
    "id": "ce-301",
@@ -5690,7 +5690,7 @@
     "Ses effets touchent plus particulièrement les seniors."
    ],
    "answer": 0,
-   "answerAr": "إنها إعاقة يمكن أن تتحول إلى ميزة."
+   "answerAr": "إنه عائق يمكن تحويله إلى ميزة."
   },
   {
    "id": "ce-302",
@@ -5709,7 +5709,7 @@
     "Permettre de voyager extramuros à moindres frais."
    ],
    "answer": 0,
-   "answerAr": "لفت الانتباه بحركة دعائية."
+   "answerAr": "جذب الانتباه بفضل حملة دعائية."
   },
   {
    "id": "ce-303",
@@ -5729,7 +5729,7 @@
     "Ils sont vendus à des prix élevés."
    ],
    "answer": 0,
-   "answerAr": "تتلف بعد فترة معينة."
+   "answerAr": "إنها تتلف بعد فترة معينة."
   },
   {
    "id": "ce-304",
@@ -5772,7 +5772,7 @@
     "Évaluer régulièrement leurs acquis."
    ],
    "answer": 0,
-   "answerAr": "تنمية التفكير النقدي لديهم."
+   "answerAr": "تنمية روحهم النقدية."
   },
   {
    "id": "ce-306",
@@ -5793,7 +5793,7 @@
     "Le désir des vivres en communauté."
    ],
    "answer": 2,
-   "answerAr": "عدم الاستقرار في عالم العمل."
+   "answerAr": "هشاشة عالم العمل."
   },
   {
    "id": "ce-307",
@@ -5814,7 +5814,7 @@
     "Si c’est le fruit d’une décision personnelle."
    ],
    "answer": 3,
-   "answerAr": "إذا كان نتيجة قرار شخصي."
+   "answerAr": "إذا كانت نتيجة قرار شخصي."
   },
   {
    "id": "ce-308",
@@ -5833,7 +5833,7 @@
     "Les images influencent en permanence les consommateurs."
    ],
    "answer": 1,
-   "answerAr": "السكان غير مدربين بشكل كافٍعلى التعامل مع الإعلام."
+   "answerAr": "الجمهور لا يتمتع بالتثقيف الكافي في مجال وسائل الإعلام."
   },
   {
    "id": "ce-309",
@@ -5854,7 +5854,7 @@
     "Ils tiennent à la stabilité de l’emploi."
    ],
    "answer": 0,
-   "answerAr": "يقلبون علاقات السلطة."
+   "answerAr": "إنهم يقلبون علاقات السلطة رأسًا على عقب."
   },
   {
    "id": "ce-310",
@@ -5872,7 +5872,7 @@
     "Développer l’activité de recyclage."
    ],
    "answer": 1,
-   "answerAr": "مساعدة الأكثر فقرًا في الحصول على سكن."
+   "answerAr": "مساعدة الأكثر احتياجًا في الحصول على مسكن."
   },
   {
    "id": "ce-311",
@@ -5890,7 +5890,7 @@
     "Il remet en question des traditions profondément ancrées."
    ],
    "answer": 3,
-   "answerAr": "يشكك في تقاليد متجذرة بعمق."
+   "answerAr": "هذا الأمر يضع التقاليد الراسخة في موضع تساؤل."
   },
   {
    "id": "ce-312",
@@ -5908,7 +5908,7 @@
     "Les bateaux en détresse sont laissés à leur sort."
    ],
    "answer": 1,
-   "answerAr": "التكنولوجيا تسهّل نهب البحار."
+   "answerAr": "التكنولوجيا تسهل نهب البحار."
   },
   {
    "id": "ce-313",
@@ -5928,7 +5928,7 @@
     "Elle serait néfaste pour le rendement."
    ],
    "answer": 2,
-   "answerAr": "تجد صعوبة في الانتشار في بيئة العمل."
+   "answerAr": "إنها تكافح من أجل الانتشار في بيئة العمل."
   },
   {
    "id": "ce-314",
@@ -5947,7 +5947,7 @@
     "Leur proposer des énigmes à résoudre."
    ],
    "answer": 1,
-   "answerAr": "السماح لهم باختراع أنشطة."
+   "answerAr": "إتاحة الفرصة لهم لاختراع أنشطة بأنفسهم."
   },
   {
    "id": "ce-315",
@@ -5968,7 +5968,7 @@
     "Son fonctionnement est encore mystérieux."
    ],
    "answer": 3,
-   "answerAr": "طريقة عمله لا تزال غامضة."
+   "answerAr": "لا يزال عمل الدماغ غامضًا."
   },
   {
    "id": "ce-316",
@@ -5988,7 +5988,7 @@
     "Les conséquences sanitaires des ajouts."
    ],
    "answer": 2,
-   "answerAr": "الحجج المنافقة التي يقدمها المصنّعون."
+   "answerAr": "الحجج المنافقة التي يسوقها المصنعون."
   },
   {
    "id": "ce-317",
@@ -6024,7 +6024,7 @@
     "Elles nourrissent une curiosité naissance."
    ],
    "answer": 0,
-   "answerAr": "تلتقط اللحظة الآنية."
+   "answerAr": "إنها تجسد اللحظة الحالية."
   },
   {
    "id": "ce-319",
@@ -6043,7 +6043,7 @@
     "Les moqueries de leurs camarades."
    ],
    "answer": 0,
-   "answerAr": "صعوبة الوصول إلى المعنى."
+   "answerAr": "صعوبة فهم المعنى."
   },
   {
    "id": "ce-320",
@@ -6079,7 +6079,7 @@
     "L’augmentation du prix des entrées pour les spectateurs."
    ],
    "answer": 1,
-   "answerAr": "ارتفاع معدل البطالة بين سكان منطقته."
+   "answerAr": "ارتفاع معدل البطالة بين مواطني بلديته."
   },
   {
    "id": "ce-322",
@@ -6098,7 +6098,7 @@
     "Il souffre d’une image négative."
    ],
    "answer": 0,
-   "answerAr": "غير معروف للجمهور المستهدف."
+   "answerAr": "إنه غير معروف لدى الجمهور المستهدف."
   },
   {
    "id": "ce-323",
@@ -6136,7 +6136,7 @@
     "Le risque de saturation des réseaux."
    ],
    "answer": 3,
-   "answerAr": "خطر تشبّع (ازدحام) الشبكات."
+   "answerAr": "خطر تشبع الشبكات."
   },
   {
    "id": "ce-325",
@@ -6173,7 +6173,7 @@
     "Ils sont susceptibles de ressentir des émotions."
    ],
    "answer": 1,
-   "answerAr": "قادرون على التواصل فيما بينهم."
+   "answerAr": "إنها قادرة على التواصل فيما بينها."
   },
   {
    "id": "ce-327",
@@ -6193,7 +6193,7 @@
     "Restaurer d’anciens bâtiments."
    ],
    "answer": 1,
-   "answerAr": "تدريب المتخصصين في القطاع."
+   "answerAr": "تدريب المتخصصين في هذا القطاع."
   },
   {
    "id": "ce-328",
@@ -6211,7 +6211,7 @@
     "Ils sont à l’origine de l’expansion économique du pays."
    ],
    "answer": 1,
-   "answerAr": "تؤدي إلى اختفاء ممارسات تقليدية."
+   "answerAr": "هذا يؤدي إلى اختفاء الممارسات التقليدية."
   },
   {
    "id": "ce-329",
@@ -6230,7 +6230,7 @@
     "Comme une incitation à l’action"
    ],
    "answer": 3,
-   "answerAr": "كدافع إلى الفعل."
+   "answerAr": "كحافز على العمل"
   },
   {
    "id": "ce-330",
@@ -6249,7 +6249,7 @@
     "L’exclusion des classes populaires des activités touristiques."
    ],
    "answer": 1,
-   "answerAr": "الجشع المالي للعاملين في قطاع السياحة."
+   "answerAr": "الجشع المالي للجهات الفاعلة في القطاع السياحي."
   },
   {
    "id": "ce-331",
@@ -6267,7 +6267,7 @@
     "Une crainte de la hiérarchie quant à la qualité du travail fourni."
    ],
    "answer": 3,
-   "answerAr": "خوف الإدارة على جودة العمل المقدم."
+   "answerAr": "هناك مخاوف لدى الإدارة بشأن جودة العمل المقدم."
   },
   {
    "id": "ce-332",
@@ -6285,7 +6285,7 @@
     "Elle s’abstrait un temps de ses soucis."
    ],
    "answer": 3,
-   "answerAr": "تبتعد لفترة عن همومها."
+   "answerAr": "تنأى بنفسها لفترة عن همومها."
   },
   {
    "id": "ce-333",
@@ -6303,7 +6303,7 @@
     "Ils sont capables de se reconnaître entre eux"
    ],
    "answer": 3,
-   "answerAr": "قادرون على التعرف على بعضهم."
+   "answerAr": "إنهم قادرون على التعرف على بعضهم البعض"
   },
   {
    "id": "ce-334",
@@ -6321,7 +6321,7 @@
     "Il permet d’élargir son réseau social"
    ],
    "answer": 2,
-   "answerAr": "يكشف عزلة (انغلاقًا) غير معروفة."
+   "answerAr": "إنه يكشف عن حبس لم نكن ندركه"
   },
   {
    "id": "ce-335",
@@ -6339,7 +6339,7 @@
     "Elles sont issues de techniques variées."
    ],
    "answer": 3,
-   "answerAr": "ناتجة عن تقنيات متنوعة."
+   "answerAr": "لقد تم إنتاج هذه الأعمال باستخدام تقنيات متنوعة."
   },
   {
    "id": "ce-336",
@@ -6357,7 +6357,7 @@
     "À l’enrichissement du lexique."
    ],
    "answer": 3,
-   "answerAr": "إثراء المفردات."
+   "answerAr": "نحو إثراء المفردات."
   },
   {
    "id": "ce-337",
@@ -6375,7 +6375,7 @@
     "Se disperser dans de nombreuses activités"
    ],
    "answer": 0,
-   "answerAr": "حفظ مفاهيم بدون فهمها."
+   "answerAr": "حفظ المفاهيم دون فهمها."
   },
   {
    "id": "ce-338",
@@ -6393,7 +6393,7 @@
     "Il confirme les résultats de l’étude."
    ],
    "answer": 2,
-   "answerAr": "يخفف من التوقعات المتشائمة (المثيرة للقلق)."
+   "answerAr": "إنه يضع هذه التوقعات المثيرة للقلق في نصابها الصحيح."
   },
   {
    "id": "ce-339",
@@ -6416,7 +6416,7 @@
     "L’uniformité des scénarios."
    ],
    "answer": 0,
-   "answerAr": "شبه غياب البطلات."
+   "answerAr": "الغياب شبه التام للبطلات."
   },
   {
    "id": "ce-340",
@@ -6434,7 +6434,7 @@
     "Parce qu’elle habilite des formateurs à l’utilisation des TIC"
    ],
    "answer": 2,
-   "answerAr": "لأنها توعّي المؤسسات التعليمية بتكنولوجيا المعلومات والاتصال."
+   "answerAr": "لأنها تعمل على توعية مؤسسات التعليم بتكنولوجيا المعلومات والاتصالات"
   },
   {
    "id": "ce-341",
@@ -6453,7 +6453,7 @@
     "De renforcer les liens entre les générations."
    ],
    "answer": 0,
-   "answerAr": "تحقيق أهداف شخصية."
+   "answerAr": "تحقيق الأهداف الشخصية."
   },
   {
    "id": "ce-342",
@@ -6472,7 +6472,7 @@
     "Il perturbe le processus d’acquisition des connaissances"
    ],
    "answer": 3,
-   "answerAr": "يعطّل عملية اكتساب المعارف."
+   "answerAr": "هذا يعطل عملية اكتساب المعرفة"
   },
   {
    "id": "ce-343",
@@ -6491,7 +6491,7 @@
     "Les curieux en mal de musique expérimentale"
    ],
    "answer": 1,
-   "answerAr": "محبو الدقة والرقي الموسيقي."
+   "answerAr": "عشاق الدقة والرقي الموسيقي"
   },
   {
    "id": "ce-344",
@@ -6512,7 +6512,7 @@
     "À se justifier d’une action peu glorieuse."
    ],
    "answer": 1,
-   "answerAr": "التحرر من تاريخ قديم."
+   "answerAr": "التحرر من قصة قديمة."
   },
   {
    "id": "ce-345",
@@ -6530,7 +6530,7 @@
     "Cette initiative coûte beaucoup trop cher"
    ],
    "answer": 3,
-   "answerAr": "هذه المبادرة مكلفة جدًا."
+   "answerAr": "هذه المبادرة مكلفة للغاية"
   },
   {
    "id": "ce-346",
@@ -6550,7 +6550,7 @@
     "Pour trouver des remèdes à ses maux"
    ],
    "answer": 0,
-   "answerAr": "لاكتشاف مراجع جديدة."
+   "answerAr": "لاكتشاف مراجع جديدة"
   },
   {
    "id": "ce-347",
@@ -6568,7 +6568,7 @@
     "Il est irréfutable"
    ],
    "answer": 0,
-   "answerAr": "إنه متكامل (شامل)."
+   "answerAr": "إنه كتاب شامل."
   },
   {
    "id": "ce-348",
@@ -6587,7 +6587,7 @@
     "Elle rend les émissions littéraires prétentieuses."
    ],
    "answer": 1,
-   "answerAr": "تضر بعمل الكتابة لدى الروائي."
+   "answerAr": "إنها تضر بعمل الروائي في الكتابة."
   },
   {
    "id": "ce-349",
@@ -6625,7 +6625,7 @@
     "Lutter contre les inégalités sociales"
    ],
    "answer": 1,
-   "answerAr": "تشخيص اختلالات محتملة."
+   "answerAr": "تشخيص أي اختلالات محتملة"
   },
   {
    "id": "ce-351",
@@ -6643,7 +6643,7 @@
     "Un nouveau concept de magasin"
    ],
    "answer": 2,
-   "answerAr": "استراتيجيات المستهلكين."
+   "answerAr": "استراتيجيات المستهلكين"
   },
   {
    "id": "ce-352",
@@ -6666,7 +6666,7 @@
     "Son travail post-impressionniste."
    ],
    "answer": 1,
-   "answerAr": "تفرّد لوحاته (البورتريهات)."
+   "answerAr": "تفرد لوحاته الشخصية."
   },
   {
    "id": "ce-353",
@@ -6687,7 +6687,7 @@
     "Les préoccupations écologistes des industriels."
    ],
    "answer": 3,
-   "answerAr": "الاهتمامات البيئية لدى الصناعيين."
+   "answerAr": "الاهتمامات البيئية للصناعيين."
   },
   {
    "id": "ce-354",
@@ -6706,7 +6706,7 @@
     "Des internautes publiant sur le net se prennent pour des journalistes."
    ],
    "answer": 1,
-   "answerAr": "ظهر حد فاصل بين الصحفيين المحترفين والآخرين."
+   "answerAr": "لقد ظهرت حدود فاصلة بين الصحفيين المتمرسين والآخرين."
   },
   {
    "id": "ce-355",
@@ -6724,7 +6724,7 @@
     "Le projet national de produire des œuvres majeures"
    ],
    "answer": 2,
-   "answerAr": "الحماس الإبداعي المتناقض مع الماضي."
+   "answerAr": "النشاط الإبداعي المتزايد الذي يتناقض مع الماضي"
   },
   {
    "id": "ce-356",
@@ -6742,7 +6742,7 @@
     "Le jeu des comédiens manque de puissance"
    ],
    "answer": 3,
-   "answerAr": "أداء الممثلين تنقصه القوة."
+   "answerAr": "يفتقر أداء الممثلين إلى القوة"
   },
   {
    "id": "ce-357",
@@ -6763,7 +6763,7 @@
     "Les dérives induites par l’amélioration du patrimoine génétique."
    ],
    "answer": 3,
-   "answerAr": "الانحرافات الناتجة عن تحسين الموروث الجيني."
+   "answerAr": "الانحرافات الناجمة عن تحسين المورثات الجينية."
   },
   {
    "id": "ce-358",
@@ -6781,7 +6781,7 @@
     "Elle perturbe le raisonnement logique"
    ],
    "answer": 2,
-   "answerAr": "تسهّل تحديد الاتجاهات في المكان."
+   "answerAr": "تسهّل تحديد الاتجاهات في المكان"
   },
   {
    "id": "ce-359",
@@ -6799,7 +6799,7 @@
     "Synthétiser les informations des satellites"
    ],
    "answer": 0,
-   "answerAr": "وضع توقعات قصيرة المدى."
+   "answerAr": "وضع تنبؤات قصيرة المدى"
   },
   {
    "id": "ce-360",
@@ -6818,7 +6818,7 @@
     "Une aptitude à l’ouverture qui tend à disparaître."
    ],
    "answer": 0,
-   "answerAr": "مواقف متناقضة تشكّل هوية."
+   "answerAr": "مواقف متناقضة تشكل هوية."
   },
   {
    "id": "ce-361",
@@ -6840,7 +6840,7 @@
     "Proposer des disciplines inédites."
    ],
    "answer": 2,
-   "answerAr": "فتح دروسه لجمهور أوسع."
+   "answerAr": "فتح أبوابها لجمهور أوسع."
   },
   {
    "id": "ce-362",
@@ -6880,7 +6880,7 @@
     "Il ouvre la voie à de prochaines réalisations."
    ],
    "answer": 2,
-   "answerAr": "يعرّف بأعمال كاتب."
+   "answerAr": "إنه يُعرف الجمهور بأعمال الكاتب."
   },
   {
    "id": "ce-364",
@@ -6900,7 +6900,7 @@
     "Il évoque ses rentrées scolaires alors qu’il ne savait pas encore lire."
    ],
    "answer": 0,
-   "answerAr": "يعيش من جديد ذكريات بعيدة في مكتب بيت العائلة."
+   "answerAr": "كان يستعيد ذكريات بعيدة في مكتب منزل العائلة."
   },
   {
    "id": "ce-365",
@@ -6919,7 +6919,7 @@
     "Une perte croissante du nombre d’abonnés."
    ],
    "answer": 1,
-   "answerAr": "نشر مفرط لنسخ غير قانونية."
+   "answerAr": "انتشار مفرط للنسخ غير القانونية."
   },
   {
    "id": "ce-366",
@@ -6938,7 +6938,7 @@
     "Relancer la fréquentation nocturne des quartiers réservés."
    ],
    "answer": 0,
-   "answerAr": "تحسين التعايش بين السكان وسهارى الليل."
+   "answerAr": "تحسين التعايش بين السكان ومحبي السهر."
   },
   {
    "id": "ce-367",
@@ -6956,7 +6956,7 @@
     "Celles des lecteurs"
    ],
    "answer": 3,
-   "answerAr": "قواعد القرّاء."
+   "answerAr": "قواعد القراء"
   },
   {
    "id": "ce-368",
@@ -6976,7 +6976,7 @@
     "La recrudescence d’informations mensongères."
    ],
    "answer": 1,
-   "answerAr": "تعدد مصادر المعلومات."
+   "answerAr": "تكاثر مصادر المعلومات."
   },
   {
    "id": "ce-369",
@@ -6996,7 +6996,7 @@
     "L’influence des lobbies est à prendre en compte."
    ],
    "answer": 1,
-   "answerAr": "التشاور هو مفتاح العمل الناجح."
+   "answerAr": "التشاور هو مفتاح النجاح في العمل."
   },
   {
    "id": "ce-370",
@@ -7014,7 +7014,7 @@
     "L’obtention de diplômes cesse d’assurer l’avenir professionnel des jeunes."
    ],
    "answer": 2,
-   "answerAr": "الكلام عن التدريب المستمر يتعارض مع الواقع الملاحظ."
+   "answerAr": "يتعارض الخطاب المتعلق بالتدريب المستمر مع الواقع الملحوظ."
   },
   {
    "id": "ce-371",
@@ -7033,7 +7033,7 @@
     "Ils sont source de traumatismes musculaires graves."
    ],
    "answer": 2,
-   "answerAr": "حلّت محلها أمراض مهنية."
+   "answerAr": "لقد حلت الأمراض المهنية محلها."
   },
   {
    "id": "ce-372",
@@ -7052,7 +7052,7 @@
     "Le talent de l’ensemble des musiciens. F I N D U T E S T 11 — 3 9 Q U E S T I O N S"
    ],
    "answer": 0,
-   "answerAr": "راحة (سلاسة) الممثل الذي يؤدي الدور الرئيسي."
+   "answerAr": "الطلاقة التي يتحلى بها الممثل الذي يؤدي الدور الرئيسي."
   },
   {
    "id": "ce-373",
@@ -7070,7 +7070,7 @@
     "L’expression picturale populaire existait durant l’époque gallo-romaine."
    ],
    "answer": 3,
-   "answerAr": "التعبير التصويري الشعبي كان موجودًا في العصر الغالي الروماني."
+   "answerAr": "كان التعبير التصويري الشعبي موجودًا خلال العصر الغالو-روماني."
   },
   {
    "id": "ce-374",
@@ -7091,7 +7091,7 @@
     "Elle reflète les clivages de la société."
    ],
    "answer": 0,
-   "answerAr": "تساعد على تطور العقليات."
+   "answerAr": "إنها تشجع على تطور العقليات."
   },
   {
    "id": "ce-375",
@@ -7109,7 +7109,7 @@
     "Il nuit à la performance des cadres."
    ],
    "answer": 1,
-   "answerAr": "من الصعب تطبيقه."
+   "answerAr": "إن تنفيذه أمر دقيق."
   },
   {
    "id": "ce-376",
@@ -7148,7 +7148,7 @@
     "Il s’émerveille de sa technologie."
    ],
    "answer": 2,
-   "answerAr": "يقلق من استخدامه المفرط."
+   "answerAr": "إنه قلق من إساءة استخدامه."
   },
   {
    "id": "ce-378",
@@ -7167,7 +7167,7 @@
     "Il retrace l’improbable parcours de vie d’un ancien cancre."
    ],
    "answer": 3,
-   "answerAr": "يروي مسار حياة غير متوقع لتلميذ فاشل سابق."
+   "answerAr": "إنه يستعرض مسار الحياة غير المتوقع لطالب كان سيئًا في الدراسة."
   },
   {
    "id": "ce-379",
@@ -7185,7 +7185,7 @@
     "Le manque d’inventivité des promoteurs."
    ],
    "answer": 0,
-   "answerAr": "ضخامة المجمّع المُتخيل (المبالغة فيه)."
+   "answerAr": "الإفراط في حجم المجمع المقترح."
   },
   {
    "id": "ce-380",
@@ -7221,7 +7221,7 @@
     "Le rajeunissement des spectateurs."
    ],
    "answer": 0,
-   "answerAr": "منافسة التقارير المباشرة."
+   "answerAr": "المنافسة من البث المباشر."
   },
   {
    "id": "ce-382",
@@ -7239,7 +7239,7 @@
     "Son prix d’achat."
    ],
    "answer": 2,
-   "answerAr": "صلابته (متانته)."
+   "answerAr": "متانتها."
   },
   {
    "id": "ce-383",
@@ -7257,7 +7257,7 @@
     "Leurs compétences sont méconnues."
    ],
    "answer": 0,
-   "answerAr": "كنّرائدات في مجال المعلوماتية."
+   "answerAr": "لقد كنّ رائدات في مجال علوم الحاسوب."
   },
   {
    "id": "ce-384",
@@ -7279,7 +7279,7 @@
     "Il renforce le mythe de la bataille de Bouvines."
    ],
    "answer": 2,
-   "answerAr": "يستكشف تكوين هوية الفرنسيين."
+   "answerAr": "يستكشف عملية تشكيل الهوية لدى الفرنسيين."
   },
   {
    "id": "ce-385",
@@ -7297,7 +7297,7 @@
     "Il suffit d’apprendre à profiter du quotidien."
    ],
    "answer": 1,
-   "answerAr": "لا داعي للسفر بعيدًا لتشعر بالتغيير (بالغربة الممتعة)."
+   "answerAr": "ليس من الضروري السفر بعيدًا لتغيير الأجواء."
   },
   {
    "id": "ce-386",
@@ -7353,7 +7353,7 @@
     "J’éprouvais un sentiment de crainte face à ces troupeaux d’animaux sauvages."
    ],
    "answer": 1,
-   "answerAr": "كنت أشعر تمامًا بهدوء تلك اللحظة."
+   "answerAr": "كنتُ أستشعر تمامًا سكينة تلك اللحظة."
   },
   {
    "id": "ce-389",
@@ -7371,7 +7371,7 @@
     "Les salariés ont tendance à la prendre à l’extérieur."
    ],
    "answer": 2,
-   "answerAr": "الموظفون متمسكون بمصدر الأطعمة."
+   "answerAr": "يولي الموظفون اهتمامًا كبيرًا بمصدر الأطعمة."
   },
   {
    "id": "ce-390",
@@ -7389,7 +7389,7 @@
     "Il semble réservé aux esprits imaginatifs."
    ],
    "answer": 2,
-   "answerAr": "يثري نفسه بالمعارف النظرية."
+   "answerAr": "إنه يثري الدماغ بالمعارف النظرية."
   },
   {
    "id": "ce-391",
@@ -7408,7 +7408,7 @@
     "Elle simplifie le travail des enseignants."
    ],
    "answer": 0,
-   "answerAr": "تعزز تكافؤ الفرص."
+   "answerAr": "إنها تعزز تكافؤ الفرص."
   },
   {
    "id": "ce-392",
@@ -7426,7 +7426,7 @@
     "Les effets du surmenage sur la santé."
    ],
    "answer": 0,
-   "answerAr": "أهمية الترتيبات (التصميمات) الداخلية."
+   "answerAr": "أهمية التصميم الداخلي."
   },
   {
    "id": "ce-393",
@@ -7465,7 +7465,7 @@
     "A s’enrichir au contact de nouvelles civilisations."
    ],
    "answer": 1,
-   "answerAr": "الهروب من روتين الحياة اليومية."
+   "answerAr": "الهروب من رتابة الحياة اليومية."
   },
   {
    "id": "ce-395",
@@ -7520,7 +7520,7 @@
     "Protéger des espaces marins menacés."
    ],
    "answer": 0,
-   "answerAr": "تصميم أماكن معيشة بديلة."
+   "answerAr": "تصميم أماكن معيشية بديلة."
   },
   {
    "id": "ce-398",
@@ -7539,7 +7539,7 @@
     "Elle révèlerait la part de l’acquis due au groupe."
    ],
    "answer": 3,
-   "answerAr": "قد تكشف الجزء المكتسب الذي يرجع إلى الجماعة."
+   "answerAr": "هذا يكشف عن الجزء المكتسب الذي يعزى إلى المجموعة."
   },
   {
    "id": "ce-399",
@@ -7599,7 +7599,7 @@
     "Elles symbolisent la peur de l’inconnu."
    ],
    "answer": 0,
-   "answerAr": "تستفيد من تأثير الموضة."
+   "answerAr": "إنها تستفيد من موجة الموضة هذه."
   },
   {
    "id": "ce-402",
@@ -7618,7 +7618,7 @@
     "L’auteur a imaginé différents scenarios."
    ],
    "answer": 3,
-   "answerAr": "المؤلف تخيّل سيناريوهات مختلفة."
+   "answerAr": "لقد ابتكر المؤلف سيناريوهات مختلفة."
   },
   {
    "id": "ce-403",
@@ -7636,7 +7636,7 @@
     "Ils seraient appropriés pour se détendre lors des pauses."
    ],
    "answer": 0,
-   "answerAr": "قد تسمح للمراهقين بإعادة الارتباط بها."
+   "answerAr": "ستسمح هذه الأدوات للمراهقين بإعادة التواصل مع المدرسة."
   },
   {
    "id": "ce-404",
@@ -7654,7 +7654,7 @@
     "Ils sont fiers de leurs apports à l’économie."
    ],
    "answer": 1,
-   "answerAr": "يشعرون بأنهم غير مفهومين."
+   "answerAr": "يشعرون بأن لا أحد يفهمهم."
   },
   {
    "id": "ce-405",
@@ -7673,7 +7673,7 @@
     "Elles se justifient par des arguments fallacieux."
    ],
    "answer": 3,
-   "answerAr": "يتم تبريرها بحجج مضللة."
+   "answerAr": "إنها تبرر نفسها بحجج خادعة."
   },
   {
    "id": "ce-406",
@@ -7694,7 +7694,7 @@
     "Elle a modifié l’organisation du travail."
    ],
    "answer": 3,
-   "answerAr": "غيّرت تنظيم العمل."
+   "answerAr": "لقد غيّرت طريقة تنظيم العمل."
   },
   {
    "id": "ce-407",
@@ -7712,7 +7712,7 @@
     "Elle affirme que les savoirs sont moins importants pour la compétitivité des entreprises que les ressources matérielles."
    ],
    "answer": 2,
-   "answerAr": "تؤكد صعوبة إدارة شيء غير ملموس مثل المعرفة، مع الاعتراف بأهميتها لتنافسية الشركات."
+   "answerAr": "هذا يؤكد على مدى تعقيد إدارة شيء يصعب إدراكه مثل المعرفة، مع الاعتراف في الوقت نفسه بأهميتها بالنسبة لتنافسية الشركات."
   },
   {
    "id": "ce-408",
@@ -7748,7 +7748,7 @@
     "Ils participent à l’élimination des animaux nuisibles."
    ],
    "answer": 0,
-   "answerAr": "تزيد موارد البلديات."
+   "answerAr": "إنها تزيد من موارد البلديات."
   },
   {
    "id": "ce-410",
@@ -7767,7 +7767,7 @@
     "La nécessité de souder les équipes dans une entreprise."
    ],
    "answer": 1,
-   "answerAr": "فائدة تجنب العيوب المرتبطة بالعزلة."
+   "answerAr": "أهمية تجنب المساوئ المرتبطة بالعزلة."
   },
   {
    "id": "ce-411",
@@ -7785,7 +7785,7 @@
     "De soutenir les entreprises responsables."
    ],
    "answer": 0,
-   "answerAr": "وقف عروض الأزياء (المجموعات)."
+   "answerAr": "إيقاف عروض المجموعات."
   },
   {
    "id": "ce-412",
@@ -7803,7 +7803,7 @@
     "Les linguistes déplorent les mutations du lexique scandinave."
    ],
    "answer": 1,
-   "answerAr": "من السهل نسب أصل خاطئ لكلمة."
+   "answerAr": "من السهل أن يُنسب أصل خاطئ إلى كلمة ما."
   },
   {
    "id": "ce-413",
@@ -7821,7 +7821,7 @@
     "Simplifier l’enseignement."
    ],
    "answer": 0,
-   "answerAr": "امتلاك موارد متعددة."
+   "answerAr": "توفر موارد متنوعة."
   },
   {
    "id": "ce-414",
@@ -7839,7 +7839,7 @@
     "Il faut utiliser des mots basiques."
    ],
    "answer": 0,
-   "answerAr": "يجب تقبّل تطور اللغة."
+   "answerAr": "علينا أن نتقبل تطور اللغة."
   },
   {
    "id": "ce-415",
@@ -7857,7 +7857,7 @@
     "Elle montre leur importance chez les adolescents"
    ],
    "answer": 1,
-   "answerAr": "تشرح أصولها التاريخية."
+   "answerAr": "تشرح هي أصولها التاريخية"
   },
   {
    "id": "ce-416",
@@ -7875,7 +7875,7 @@
     "Elle utilise des outils scientifiques peu fiables"
    ],
    "answer": 1,
-   "answerAr": "تشكك في النظريات المعتادة."
+   "answerAr": "إنها تضع النظريات السائدة موضع تساؤل."
   },
   {
    "id": "ce-417",
@@ -7893,7 +7893,7 @@
     "Leur talent d’agriculteurs."
    ],
    "answer": 1,
-   "answerAr": "روحهم العدوانية (الميّالة للحرب)."
+   "answerAr": "روحهم القتالية."
   },
   {
    "id": "ce-418",
@@ -7911,7 +7911,7 @@
     "Ils sont envahis d’annonces publicitaires."
    ],
    "answer": 0,
-   "answerAr": "يخنقون حرية الإرادة."
+   "answerAr": "إنها تخنق حرية الإرادة."
   },
   {
    "id": "ce-419",
@@ -7929,7 +7929,7 @@
     "Les stratégies de communication."
    ],
    "answer": 3,
-   "answerAr": "استراتيجيات التواصل."
+   "answerAr": "استراتيجيات الاتصال."
   },
   {
    "id": "ce-420",
@@ -7947,7 +7947,7 @@
     "La vivacité de ses mouvements."
    ],
    "answer": 1,
-   "answerAr": "دقة استدلالاته (تفكيره)."
+   "answerAr": "دقة استنتاجاته."
   }
  ]
 }
