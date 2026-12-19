@@ -8,6 +8,8 @@ import { LevelBadge, SpeakButton } from '../shared'
 import type { QcmData, QcmQuestion } from '../types'
 import type { Skill } from './marks'
 import { highlight, keyStems, type Piece } from './keywords'
+import { useEditsSync } from './edits'
+import EditableAr from './EditableAr'
 import ExamTabs from './ExamTabs'
 
 const PAGE = 20
@@ -54,6 +56,7 @@ export default function Qcm({ skill, data }: { skill: Skill; data: QcmData }) {
   const [practice, setPractice] = useState(false)
   const [shown, setShown] = useState(PAGE)
   const [picks, setPicks] = usePicks(skill)
+  useEditsSync()
 
   useEffect(() => {
     document.title = `Questions B2–C2 — ${NAMES[skill].title}`
@@ -191,7 +194,7 @@ function QcmCard({ q, skill, practice, pick, onPick }: { q: QcmQuestion; skill: 
             </p>
           )}
           <p className="qcm-say"><SpeakButton text={q.options[q.answer]} label="Listen to the correct answer">Listen to answer {LETTERS[q.answer]}</SpeakButton></p>
-          {q.answerAr && <p className="ar" lang="ar" dir="rtl">الإجابة: {q.answerAr}</p>}
+          {q.answerAr && <EditableAr fr={q.options[q.answer]} ar={q.answerAr} name="the correct answer" prefix="الإجابة: " />}
         </div>
       )}
     </article>

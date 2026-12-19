@@ -160,6 +160,8 @@ On the question pages, questions are sorted by how many tests they appeared in. 
 
 Wrong-answer marks (`src/exams/marks.ts`) are saved in `localStorage` (`tcf_wrong_v1`, `tcf_wrong_state_v1`) and, while one of these tabs is open, synced with a Firebase database. Its address is in the source, so the database rules decide who can read or change the marks. The browser tests replace the database with a fake one.
 
+The pencil next to an Arabic answer corrects its translation (`src/exams/edits.ts`). Corrections are saved in `localStorage` (`tcf-ar-edits:v1`) and synced with their own document (`tcf_wrong/aredits-…`). They belong to the French sentence, so a correction shows everywhere that sentence is an answer, for every visitor.
+
 Questions ticked for printing on the speaking subjects (`src/eo/picks.ts`) work the same way: saved in `localStorage` (`tcf-eo2-picks:v1`) and, while the subjects are open, synced with their own document next to the marks (`tcf_wrong/eo2picks-…`), so the marks are never touched. Each tick keeps the time of its last change and the newest change wins. Ticks saved by the previous version (`eo2Selected` in the settings) are taken over once.
 
 ## Printing

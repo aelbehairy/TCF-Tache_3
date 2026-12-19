@@ -13,12 +13,15 @@ const KEY = 'tcf-tache3:v1'
 const test = base.extend({
   // A fake database, so that tests never read or change the real marks.
   cloud: async ({ context }, provide) => {
+    // `edits` holds the corrected translations; `refuse` makes the database unreachable for them.
     // `data` holds the wrong-answer marks, `picks` the questions ticked for printing.
-    const cloud = { data: {}, picks: {}, requests: 0 }
+    const cloud = { data: {}, picks: {}, edits: {}, refuse: false, requests: 0 }
     await context.route(/firebaseio\.com/, async (route) => {
       cloud.requests++
       const req = route.request()
-      const doc = req.url().includes('/eo2picks-') ? cloud.picks : cloud.data
+      const isEdits = req.url().includes('/aredits-')
+      if (isEdits && cloud.refuse) return route.abort('aborted')
+      const doc = isEdits ? cloud.edits : req.url().includes('/eo2picks-') ? cloud.picks : cloud.data
       if (req.method() === 'PATCH') Object.assign(doc, JSON.parse(req.postData()))
       await route.fulfill({ json: Object.keys(doc).length ? doc : null, headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, PATCH' } })
     })
@@ -830,6 +833,70 @@ test('exams: marks of the older app and transfer code', async ({ page, go, cloud
   await page.getByRole('button', { name: 'استبدال' }).click()
   await expect(page.getByLabel('Question 3 wrong')).not.toBeChecked()
   await expect.poll(() => cloud.data['reading-41b-3']?.[0]).toBe(0)
+})
+
+test('translations: the pencil corrects the Arabic everywhere, syncs and can be undone', async ({ page, go, cloud }) => {
+  const row = (no) => page.locator('.exam-row').nth(no - 1)
+  const original = exams.lecture.find((e) => e.id === 7).rows[11]
+  expect(original.ar).toBe('حارس أمن')
+  await go('#/exam-lecture/7')
+  const pencil = page.getByRole('button', { name: /^Edit the translation of question 12\b/ })
+  const box = page.getByLabel('Arabic translation of question 12')
+  // Escape and the cancel button change nothing; arrow keys in the box do not change the test.
+  await pencil.click()
+  await expect(box).toBeFocused()
+  await expect(box).toHaveValue(original.ar)
+  await page.keyboard.press('ArrowRight')
+  await expect(page).toHaveURL(/exam-lecture\/7$/)
+  await box.fill('')
+  await expect(page.getByRole('button', { name: 'حفظ' })).toBeDisabled()
+  await page.keyboard.press('Escape')
+  await expect(row(12).locator('.ar')).toHaveText(original.ar)
+  await expect(pencil).toBeFocused()
+  await pencil.click()
+  await box.fill('  رجل   أمن ')
+  await page.getByRole('button', { name: 'حفظ' }).click()
+  await expect(row(12).locator('.ar')).toHaveText('رجل أمن')
+  await expect.poll(() => Object.values(cloud.edits).map((v) => v[0])).toEqual(['رجل أمن'])
+  await page.reload()
+  await expect(row(12).locator('.ar')).toHaveText('رجل أمن')
+  // Another device changes it; the newest change wins.
+  const [key] = Object.keys(cloud.edits)
+  cloud.edits[key] = ['حارس', Date.now() + 60_000]
+  await page.reload()
+  await expect(row(12).locator('.ar')).toHaveText('حارس')
+  // Back to the original, also when the other device's clock is ahead.
+  await pencil.click()
+  await page.getByRole('button', { name: 'الترجمة الأصلية' }).click()
+  await expect(row(12).locator('.ar')).toHaveText(original.ar)
+  await expect.poll(() => cloud.edits[key][0]).toBe('')
+  // Broken entries in the database are ignored.
+  cloud.edits[key] = [{ bad: 1 }, Date.now() + 120_000]
+  await page.reload()
+  await expect(row(12).locator('.ar')).toHaveText(original.ar)
+})
+
+test('translations: a correction shows on the question bank too, and is kept without a connection', async ({ page, go, cloud }) => {
+  const text = (fr) => fr.toLowerCase().replaceAll('’', "'").replace(/[\s.]+$/, '')
+  const q = load('qcm-reading').questions.find((x) => x.id === 'ce-001')
+  const exam = exams.lecture.find((e) => e.rows.some((r) => text(r.fr) === text(q.options[q.answer])))
+  const r = exam.rows.find((x) => text(x.fr) === text(q.options[q.answer]))
+  cloud.refuse = true
+  await go('#/exam-lecture/qcm')
+  await page.getByRole('searchbox').fill(q.question)
+  const card = page.locator('#ce-001')
+  await card.getByRole('button', { name: /^Edit the translation/ }).click()
+  await page.getByLabel('Arabic translation of the correct answer').fill('ترجمة جديدة')
+  await page.keyboard.press('Enter')
+  await expect(card.locator('.ar')).toHaveText('الإجابة: ترجمة جديدة')
+  await expect(card.locator('.ar-local')).toBeVisible()
+  await go(`#/exam-lecture/${exam.id}`)
+  await expect(page.locator('.exam-row').nth(r.no - 1).locator('.ar')).toHaveText('ترجمة جديدة')
+  // Sent as soon as the database answers again.
+  cloud.refuse = false
+  await page.reload()
+  await expect.poll(() => Object.values(cloud.edits).map((v) => v[0])).toEqual(['ترجمة جديدة'])
+  await expect(page.locator('.ar-local')).toHaveCount(0)
 })
 
 test('question banks: most repeated first, filters, answers shown or hidden for practice', async ({ page, go }) => {

@@ -361,6 +361,14 @@ button.opt:hover { border-color: var(--brand); }
 .qcm-answer .bad { color: var(--contre); font-weight: 700; }
 .exam-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: .65rem; align-items: start; }
 .exam-row .ar { margin: .25rem 0 0; }
+.ar-line { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 .25rem; }
+.ar-line .ar { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 42px); }
+.edit-ar { flex: none; }
+.edit-ar.is-edited { color: var(--star); }
+.ar-local { flex-basis: 100%; }
+.ar-form { margin-top: .35rem; }
+.ar-form .field { width: 100%; font-size: 1rem; line-height: 1.6; resize: vertical; }
+.ar-form-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
 .exam-letter { min-width: 1.2rem; text-align: center; color: var(--star); margin-top: .15rem; }
 .exam-row input { width: 26px; height: 26px; margin: 0; accent-color: var(--contre); cursor: pointer; }
 .exam-row.is-wrong { background: var(--contre-bg); }
@@ -574,7 +582,7 @@ a.chip { text-decoration: none; }
      clear of the edge that many printers cannot reach. */
   @page { margin: 20mm 14mm; }
   body:has(> .print-sheet) > #root { display: none; }
-  .speak, .speech-settings, .site-header, .site-footer, .skip-link, .toolbar, .print-bar, .controls, .timer, .pager, .back, .copy, .related, .sections, .progress { display: none; }
+  .speak, .edit-ar, .speech-settings, .site-header, .site-footer, .skip-link, .toolbar, .print-bar, .controls, .timer, .pager, .back, .copy, .related, .sections, .progress { display: none; }
   html, body { background: #fff; color: #000; }
   .print-sheet { display: block; font-size: 10pt; line-height: 1.3; color: #000; }
   .ps-item { break-inside: avoid; border-top: 1px solid #999; padding: 3mm 0; }

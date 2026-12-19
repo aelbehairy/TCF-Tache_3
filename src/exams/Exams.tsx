@@ -6,6 +6,8 @@ import {
   exportCode, importKeys, lastPosition, markKey, parseCode, rememberPosition, setWrong, totalWrong, useCloudSync, useMarks,
   type Skill, type SyncStatus,
 } from './marks'
+import { useEditsSync } from './edits'
+import EditableAr from './EditableAr'
 import ExamTabs from './ExamTabs'
 import { SpeakButton } from '../shared'
 
@@ -34,6 +36,7 @@ const hasSelection = () => (window.getSelection()?.toString().trim() ?? '') !== 
 export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[]; id?: string }) {
   const { isWrong, countWrong } = useMarks()
   const status = useCloudSync()
+  useEditsSync()
   const [onlyWrong, setOnlyWrong] = useState(false)
   const touch = useRef<{ x: number; y: number; t: number } | null>(null)
 
@@ -76,7 +79,8 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
       className="wrap narrow exam"
       onTouchStart={(e) => {
         // One finger on a page with no text selected; otherwise the finger may be dragging a selection handle.
-        touch.current = e.touches.length === 1 && !hasSelection()
+        // In a text box, it moves the cursor.
+        touch.current = e.touches.length === 1 && !hasSelection() && !(e.target as HTMLElement).closest('textarea')
           ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() }
           : null
       }}
@@ -129,7 +133,7 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
                     <strong className="exam-letter">{r.letter}</strong>
                     <div>
                       <p className="arg-fr" lang="fr">{r.fr}</p>
-                      <p className="ar" lang="ar" dir="rtl">{r.ar}</p>
+                      <EditableAr key={r.fr} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
                       {r.dup && <p className="exam-dup"><Repeat size={13} aria-label="Also in" /> {r.dup.replaceAll(',', ', ')}</p>}
                     </div>
                     <SpeakButton text={r.fr} label={`Listen to question ${r.no}`} />
