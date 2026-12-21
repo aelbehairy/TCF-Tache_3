@@ -768,8 +768,9 @@ test('exams: every choice with the correct one marked, or the correct answer onl
   expect(r.opts).toHaveLength(4)
   await go('#/exam-lecture/1')
   const choices = page.getByRole('list', { name: 'Choices of question 1', exact: true })
-  await expect(choices.getByRole('listitem')).toHaveText(r.opts.map((o, i) => `${'ABCD'[i]}${o}`))
-  await expect(choices.locator('.is-correct')).toHaveText(`${r.letter}${r.fr}`)
+  // The Arabic translation is in the card of the correct answer, under the French.
+  await expect(choices.getByRole('listitem')).toHaveText(r.opts.map((o, i) => `${'ABCD'[i]}${o}${'ABCD'[i] === r.letter ? r.ar : ''}`))
+  await expect(choices.locator('.is-correct .opt-body .ar-line')).toHaveText(r.ar)
   await expect(page.locator('.exam-opts')).toHaveCount(exam.rows.filter((x) => x.opts).length)
   // The points of each question, by level: 699 in all.
   await expect(page.locator('.exam-row').first().locator('.exam-head .tag')).toHaveText(['CE · Test 1 · Q1', 'Level A1', '3 pts', 'Important'])

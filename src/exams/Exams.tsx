@@ -242,14 +242,23 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
                             return (
                               <li key={i} className={right ? 'is-correct' : ''}>
                                 <span className="opt-letter">{'ABCD'[i]}</span>
-                                <span className={right ? 'arg-fr' : undefined} lang="fr">{o}</span>
+                                {right ? (
+                                  <div className="opt-body">
+                                    <span className="arg-fr" lang="fr">{o}</span>
+                                    <EditableAr key={r.fr} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
+                                  </div>
+                                ) : <span lang="fr">{o}</span>}
                                 {right && <Check size={16} aria-label="correct answer" className="opt-icon" />}
                               </li>
                             )
                           })}
                         </ol>
-                      ) : <p className="arg-fr" lang="fr">{r.fr}</p>}
-                      <EditableAr key={r.fr} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
+                      ) : (
+                        <>
+                          <p className="arg-fr" lang="fr">{r.fr}</p>
+                          <EditableAr key={r.fr} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
+                        </>
+                      )}
                       {r.dup && <p className="exam-dup"><Repeat size={13} aria-label="Also in" /> {r.dup.replaceAll(',', ', ')}</p>}
                     </div>
                     <SpeakButton text={r.fr} label={`Listen to question ${r.no}`} />

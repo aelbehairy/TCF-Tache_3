@@ -399,6 +399,25 @@ button.opt:hover { border-color: var(--brand); }
 .exam-qnav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0; scroll-margin-top: 70px; }
 .exam-qnav select { width: auto; flex: 0 1 auto; }
 .exam-qnav > :last-child { margin-left: auto; }
+/* The choices as cards: the letter in a rounded square, the correct one in green. */
+.exam-opts { display: grid; gap: .6rem; margin: 0 0 .6rem; padding: 0; list-style: none; }
+.exam-opts li { display: flex; align-items: center; gap: .9rem; margin: 0; padding: .65rem .9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-weight: 400; }
+/* The correct card: the answer centred on the letter like the others, its translation in the bottom right corner. */
+.exam-opts li.is-correct { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: .9rem; row-gap: .1rem; }
+.exam-opts .opt-body { display: contents; }
+.exam-opts .opt-body .ar-line { grid-column: 2 / -1; grid-row: 2; justify-self: end; margin: 0; color: var(--ink); font-weight: 500; font-size: .95rem; }
+.exam-opts span[lang="fr"] { flex: 1; min-width: 0; font-family: inherit; font-size: 1.05rem; font-weight: 400; color: var(--ink); }
+.exam-opts .opt-letter { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 8px; background: var(--surface-2); color: var(--pour); font-weight: 700; font-size: 1rem; }
+.exam-opts li.is-correct { background: color-mix(in srgb, var(--pour) 7%, var(--surface)); border-color: var(--pour); }
+.exam-opts li.is-correct span[lang="fr"] { color: var(--ink); font-weight: 400; }
+.exam-opts .opt-icon { flex: none; color: var(--pour); }
+.exam-opts span[lang="fr"], .exam-opts .opt-letter { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+@media (max-width: 560px) {
+  /* On a phone the cards take the whole width, under the number, the letter, the speaker and the box. */
+  .exam-row > div:has(> .exam-opts) { grid-column: 1 / -1; grid-row: 3; }
+  .exam-opts li { gap: .7rem; padding: .55rem .7rem; }
+  .exam-opts .opt-letter { width: 2rem; height: 2rem; }
+}
 .exam-dup { margin: .35rem 0 0; font-size: .78rem; color: var(--ink-2); overflow-wrap: anywhere; }
 .exam-dup svg { vertical-align: -2px; }
 .sync-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: .7rem 1rem; }
