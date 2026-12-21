@@ -1,17 +1,20 @@
-// An Arabic translation with a pencil button to correct it in place.
-import { useEffect, useRef, useState } from 'react'
+// A text with a pencil button to correct it in place: an Arabic translation, or (in edit mode) the French itself.
+import { useEffect, useRef, useState, type ElementType } from 'react'
 import { Pencil } from 'lucide-react'
-import { MAX_LENGTH, setEdit, useEdit } from './edits'
+import { MAX_LENGTH, frEditId, setEdit, useEdit } from './edits'
 
-/** `fr` is the sentence being translated, `ar` its original translation, `prefix` a text shown before it. */
-export default function EditableAr({ fr, ar, name, prefix = '' }: { fr: string; ar: string; name: string; prefix?: string }) {
-  const { edited, localOnly } = useEdit(fr)
+/** One line, or several lines kept as they are (a text read or heard): there Enter starts a new line. */
+const clean = (s: string, multiline: boolean) =>
+  multiline ? s.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n') : s.replace(/\s+/g, ' ').trim()
+
+function useDraft(id: string, original: string, multiline: boolean) {
+  const { edited, localOnly } = useEdit(id)
   const [draft, setDraft] = useState<string | null>(null)
   const pencil = useRef<HTMLButtonElement>(null)
   const box = useRef<HTMLTextAreaElement>(null)
   const editing = draft !== null
   const wasEditing = useRef(false)
-  const text = edited ?? ar
+  const text = edited ?? original
 
   // The keyboard follows: into the box when it opens, back to the pencil when it closes.
   useEffect(() => {
@@ -23,43 +26,77 @@ export default function EditableAr({ fr, ar, name, prefix = '' }: { fr: string; 
   }, [editing])
 
   const save = () => {
-    const next = (draft ?? '').replace(/\s+/g, ' ').trim()
+    const next = clean(draft ?? '', multiline)
     if (!next) return
-    if (next !== text) setEdit(fr, next === ar ? '' : next)
+    if (next !== text) setEdit(id, next === original ? '' : next)
     setDraft(null)
   }
+  return { edited, localOnly, draft, setDraft, pencil, box, editing, text, save, revert: () => { setEdit(id, ''); setDraft(null) } }
+}
 
-  if (!editing) {
-    return (
-      <div className="ar-line" dir="rtl">
-        <p className="ar" lang="ar" dir="rtl">{prefix}{text}</p>
-        <button ref={pencil} className={`icon-btn edit-ar ${edited ? 'is-edited' : ''}`} onClick={() => setDraft(text)} aria-label={`Edit the translation of ${name}${edited ? ' (edited)' : ''}`} title={edited ? 'معدّلة · Edited' : 'تعديل الترجمة · Edit'}>
-          <Pencil size={16} aria-hidden="true" />
-        </button>
-        {edited && localOnly && <span className="small muted ar-local" role="status">محفوظة على هذا الجهاز فقط</span>}
-      </div>
-    )
-  }
+type Draft = ReturnType<typeof useDraft>
+
+function EditForm({ d, lang, label, revertLabel, multiline }: { d: Draft; lang: 'ar' | 'fr'; label: string; revertLabel: string; multiline: boolean }) {
+  const dir = lang === 'ar' ? 'rtl' : 'ltr'
   return (
-    <form className="ar-form" dir="rtl" onSubmit={(e) => { e.preventDefault(); save() }}>
+    <form className={lang === 'ar' ? 'ar-form' : 'ar-form fr-form'} dir={dir} onSubmit={(e) => { e.preventDefault(); d.save() }}>
       <textarea
-        ref={box}
+        ref={d.box}
         className="field"
-        rows={2}
+        lang={lang}
+        dir={dir}
+        rows={multiline ? 8 : 2}
         maxLength={MAX_LENGTH}
-        aria-label={`Arabic translation of ${name}`}
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
+        aria-label={label}
+        value={d.draft ?? ''}
+        onChange={(e) => d.setDraft(e.target.value)}
         onKeyDown={(e) => {
-          if (e.key === 'Escape') setDraft(null)
-          if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); save() }
+          if (e.key === 'Escape') d.setDraft(null)
+          // Several lines: Enter is a new line, Ctrl or ⌘ + Enter saves.
+          if (e.key === 'Enter' && !e.nativeEvent.isComposing && (!multiline || e.metaKey || e.ctrlKey)) { e.preventDefault(); d.save() }
         }}
       />
-      <div className="ar-form-buttons">
-        <button className="btn" type="submit" disabled={!draft.trim()}>حفظ</button>
-        <button className="btn ghost" type="button" onClick={() => setDraft(null)}>إلغاء</button>
-        {edited && <button className="btn ghost" type="button" onClick={() => { setEdit(fr, ''); setDraft(null) }}>الترجمة الأصلية</button>}
+      <div className="ar-form-buttons" dir="rtl">
+        <button className="btn" type="submit" disabled={!(d.draft ?? '').trim()}>حفظ</button>
+        <button className="btn ghost" type="button" onClick={() => d.setDraft(null)}>إلغاء</button>
+        {d.edited && <button className="btn ghost" type="button" onClick={d.revert}>{revertLabel}</button>}
       </div>
     </form>
+  )
+}
+
+/** `fr` is the sentence being translated, `ar` its original translation, `prefix` a text shown before it. */
+export default function EditableAr({ fr, ar, name, prefix = '', multiline = false }: { fr: string; ar: string; name: string; prefix?: string; multiline?: boolean }) {
+  const d = useDraft(fr, ar, multiline)
+  if (d.editing) return <EditForm d={d} lang="ar" label={`Arabic translation of ${name}`} revertLabel="الترجمة الأصلية" multiline={multiline} />
+  return (
+    <div className={`ar-line ${multiline ? 'is-multiline' : ''}`} dir="rtl">
+      <p className="ar" lang="ar" dir="rtl">{prefix}{d.text}</p>
+      <button ref={d.pencil} className={`icon-btn edit-ar ${d.edited ? 'is-edited' : ''}`} onClick={() => d.setDraft(d.text)} aria-label={`Edit the translation of ${name}${d.edited ? ' (edited)' : ''}`} title={d.edited ? 'معدّلة · Edited' : 'تعديل الترجمة · Edit'}>
+        <Pencil size={16} aria-hidden="true" />
+      </button>
+      {d.edited && d.localOnly && <span className="small muted ar-local" role="status">محفوظة على هذا الجهاز فقط</span>}
+    </div>
+  )
+}
+
+/**
+ * French text that can be corrected: the pencil shows only in edit mode, the correction shows always.
+ * A correction belongs to the original text, so it shows everywhere that text is used.
+ */
+export function EditableFr({ fr, name, editable, as: Tag = 'p', className = '', multiline = false, ...rest }: {
+  fr: string; name: string; editable: boolean; as?: ElementType; className?: string; multiline?: boolean; role?: string; 'aria-label'?: string
+}) {
+  const d = useDraft(frEditId(fr), fr, multiline)
+  if (d.editing) return <EditForm d={d} lang="fr" label={`French text of ${name}`} revertLabel="النص الأصلي" multiline={multiline} />
+  return (
+    <Tag className={`${className} ${d.edited ? 'is-edited-fr' : ''}`.trim()} lang="fr" {...rest}>
+      {d.text}
+      {editable && (
+        <button ref={d.pencil} className={`icon-btn edit-ar edit-fr ${d.edited ? 'is-edited' : ''}`} onClick={() => d.setDraft(d.text)} aria-label={`Edit the French of ${name}${d.edited ? ' (edited)' : ''}`} title={d.edited ? 'معدّل · Edited' : 'تعديل النص · Edit'}>
+          <Pencil size={15} aria-hidden="true" />
+        </button>
+      )}
+    </Tag>
   )
 }

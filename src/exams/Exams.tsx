@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, EyeOff, GalleryHorizontal, List, MessageCircleQuestion, Repeat, Star, X } from 'lucide-react'
+import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, EyeOff, GalleryHorizontal, List, MessageCircleQuestion, Pencil, Repeat, Star, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -8,7 +8,7 @@ import {
 } from './marks'
 import { useEditsSync } from './edits'
 import { setImportant, useImportant, useImportantSync } from './important'
-import EditableAr from './EditableAr'
+import EditableAr, { EditableFr } from './EditableAr'
 import ExamTabs from './ExamTabs'
 import { SpeakButton } from '../shared'
 
@@ -44,6 +44,8 @@ const HEADS_KEY = 'tcf-exam-hide-heads:v1'
 const readHideHeads = () => { try { return localStorage.getItem(HEADS_KEY) === '1' } catch { return false } }
 const QS_KEY = 'tcf-exam-hide-qs:v1'
 const readHideQs = () => { try { return localStorage.getItem(QS_KEY) === '1' } catch { return false } }
+const EDIT_KEY = 'tcf-exam-edit:v1'
+const readEditMode = () => { try { return localStorage.getItem(EDIT_KEY) === '1' } catch { return false } }
 const readView = (): View => { try { return localStorage.getItem(VIEW_KEY) === 'one' ? 'one' : 'all' } catch { return 'all' } }
 const hasSelection =() => (window.getSelection()?.toString().trim() ?? '') !== ''
 
@@ -78,6 +80,12 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   const toggleQs = () => {
     setHideQs(!hideQs)
     try { localStorage.setItem(QS_KEY, hideQs ? '0' : '1') } catch { /* storage unavailable */ }
+  }
+  // Remembered on this device: a pencil on every French text, to correct it.
+  const [editMode, setEditMode] = useState(readEditMode)
+  const toggleEditMode = () => {
+    setEditMode(!editMode)
+    try { localStorage.setItem(EDIT_KEY, editMode ? '0' : '1') } catch { /* storage unavailable */ }
   }
   // The question shown one at a time, as a place in the list of questions that pass the filters,
   // kept with its test: the place in another test does not apply.
@@ -224,6 +232,9 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
             <EyeOff size={16} aria-hidden="true" /> Hide questions
           </button>
         )}
+        <button className="chip" aria-pressed={editMode} onClick={toggleEditMode}>
+          <Pencil size={16} aria-hidden="true" /> Edit texts
+        </button>
         <span className="muted small">{at + 1} / {exams.length}</span>
       </div>
       <div className="progress-bar exam-progress" aria-hidden="true"><span style={{ width: `${((at + 1) / exams.length) * 100}%` }} /></div>
@@ -278,18 +289,22 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                             <MessageCircleQuestion size={20} aria-hidden="true" className="exam-q-icon" />
                             <div className="exam-q-body">
                               <p className="exam-q-kicker">{skill === 'reading' ? 'Question' : 'Question · in the recording'}</p>
-                              <p className="exam-q-fr" lang="fr">{r.q}</p>
-                              <EditableAr key={r.q} fr={r.q} ar={r.qar} name={`the question of question ${r.no}`} />
+                              <EditableFr key={`fr:${r.q}`} fr={r.q} className="exam-q-fr" editable={editMode} name={`the question of question ${r.no}`} />
+                              <EditableAr key={`ar:${r.q}`} fr={r.q} ar={r.qar} name={`the question of question ${r.no}`} />
                             </div>
                             <SpeakButton text={r.q} label={`Listen to the question of question ${r.no}`} />
                           </>}
                           {r.doc && (skill === 'reading' ? (
-                            <div className="exam-doc" lang="fr" aria-label={`Text of question ${r.no}`} role="region">{r.doc}</div>
+                            <>
+                              <EditableFr key={`fr:${r.doc}`} fr={r.doc} as="div" className="exam-doc" multiline editable={editMode} name={`the text of question ${r.no}`} role="region" aria-label={`Text of question ${r.no}`} />
+                              {r.docar && <div className="exam-doc-ar"><EditableAr key={`ar:${r.doc}`} fr={r.doc} ar={r.docar} multiline name={`the text of question ${r.no}`} /></div>}
+                            </>
                           ) : (
                             // Folded: the recording is meant to be heard before it is read.
                             <details className="exam-doc">
                               <summary>Transcript</summary>
-                              <p lang="fr">{r.doc}</p>
+                              <EditableFr key={`fr:${r.doc}`} fr={r.doc} multiline editable={editMode} name={`the transcript of question ${r.no}`} />
+                              {r.docar && <EditableAr key={`ar:${r.doc}`} fr={r.doc} ar={r.docar} multiline name={`the transcript of question ${r.no}`} />}
                             </details>
                           ))}
                         </div>
@@ -303,10 +318,10 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                                 <span className="opt-letter">{'ABCD'[i]}</span>
                                 {right ? (
                                   <div className="opt-body">
-                                    <span className="arg-fr" lang="fr">{o}</span>
-                                    <EditableAr key={r.fr} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
+                                    <EditableFr fr={o} as="span" className="arg-fr" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} />
+                                    <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
                                   </div>
-                                ) : <span lang="fr">{o}</span>}
+                                ) : <EditableFr fr={o} as="span" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} />}
                                 {right && <Check size={16} aria-label="correct answer" className="opt-icon" />}
                               </li>
                             )
@@ -314,8 +329,8 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                         </ol>
                       ) : (
                         <>
-                          <p className="arg-fr" lang="fr">{r.fr}</p>
-                          <EditableAr key={r.fr} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
+                          <EditableFr key={`fr:${r.fr}`} fr={r.fr} className="arg-fr" editable={editMode} name={`the answer of question ${r.no}`} />
+                          <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
                         </>
                       )}
                       {r.dup && <p className="exam-dup"><Repeat size={13} aria-label="Also in" /> {r.dup.replaceAll(',', ', ')}</p>}

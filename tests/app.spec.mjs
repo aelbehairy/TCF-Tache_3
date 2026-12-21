@@ -757,8 +757,8 @@ test('every reading and listening test shows exactly its data', async ({ page, g
       await page.evaluate((h) => { location.hash = h }, `#/exam-${tab}/${e.id}`)
       await expect(page.locator('.exam h2')).toHaveText(e.opt ?? `Compréhension ${e.id}`)
       // The question asked, when known, is in its own card above the answer.
-      expect(await page.locator('.exam-row').evaluateAll((els) => els.map((el) => ['.arg-n', '.exam-letter', '.arg-fr', '.ar:not(.exam-q .ar)', '.exam-q-fr', '.exam-q .ar', 'div.exam-doc, details.exam-doc p'].map((s) => el.querySelector(s)?.textContent ?? null))))
-        .toEqual(e.rows.map((r) => [String(r.no), r.letter, r.fr, r.ar, r.q ?? null, r.qar ?? null, r.doc ?? null]))
+      expect(await page.locator('.exam-row').evaluateAll((els) => els.map((el) => ['.arg-n', '.exam-letter', '.arg-fr', '.ar:not(.exam-q .ar)', '.exam-q-fr', '.exam-q-body .ar', 'div.exam-doc, details.exam-doc p', '.exam-doc-ar .ar, details.exam-doc .ar'].map((s) => el.querySelector(s)?.textContent ?? null))))
+        .toEqual(e.rows.map((r) => [String(r.no), r.letter, r.fr, r.ar, r.q ?? null, r.qar ?? null, r.doc ?? null, r.docar ?? null]))
     }
   }
 })
@@ -889,7 +889,8 @@ test('exams: the question asked is shown above the choices and can be hidden', a
   await go('#/exam-lecture/15/4')
   const card = page.locator('.exam-row .exam-q')
   await expect(card.locator('.exam-q-fr')).toHaveText('À qui est destinée cette annonce ?')
-  await expect(card.locator('.ar')).not.toBeEmpty()
+  await expect(card.locator('.exam-q-body .ar')).not.toBeEmpty()
+  await expect(card.locator('.exam-doc-ar .ar')).not.toBeEmpty()
   await expect(card.getByRole('button', { name: 'Edit the translation of the question of question 4' })).toBeVisible()
   // The text read comes under the question, line by line.
   await expect(card.getByRole('region', { name: 'Text of question 4' })).toHaveText('Prière de n’emporter ni les draps de bain, ni les objets appartenant au bar de la chambre.\nNous vous remercions de votre compréhension.\nLa direction de l’hôtel')
@@ -898,7 +899,7 @@ test('exams: the question asked is shown above the choices and can be hidden', a
   await expect(card.locator('.exam-q-kicker')).toHaveText('Question · in the recording')
   await expect(card.locator('.exam-q-fr')).toHaveText('Quel conseil cette étudiante donne-t-elle au jeune homme ?')
   // The transcript is folded until asked for.
-  const transcript = card.locator('details.exam-doc p')
+  const transcript = card.locator('details.exam-doc p[lang="fr"]')
   await expect(transcript).toBeHidden()
   await card.getByText('Transcript').click()
   await expect(transcript).toBeVisible()
@@ -912,6 +913,48 @@ test('exams: the question asked is shown above the choices and can be hidden', a
   await expect(card).toHaveCount(0)
   await page.getByRole('button', { name: 'Hide questions' }).click()
   await expect(card).toHaveCount(1)
+})
+
+test('exams: in edit mode every French text can be corrected, and the Arabic of the text too', async ({ page, go, cloud }) => {
+  const r = exams.lecture.find((e) => e.id === 1).rows[8]
+  await go('#/exam-lecture/1/9')
+  const card = page.locator('.exam-row')
+  // No French pencil until edit mode is on.
+  await expect(page.getByRole('button', { name: /^Edit the French/ })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Edit texts' }).click()
+  await expect(page.getByRole('button', { name: /^Edit the French/ })).toHaveCount(6)
+  // A choice.
+  await page.getByRole('button', { name: 'Edit the French of choice B of question 9' }).click()
+  const box = page.getByLabel('French text of choice B of question 9')
+  await expect(box).toHaveValue(r.opts[1])
+  await box.fill('Un  titre de transport valide')
+  await page.keyboard.press('Enter')
+  await expect(card.locator('.exam-opts li').nth(1)).toHaveText('BUn titre de transport valide')
+  await expect.poll(() => Object.values(cloud.edits).map((v) => v[0])).toEqual(['Un titre de transport valide'])
+  // The text keeps its lines: Enter is a new line, Ctrl + Enter saves.
+  await page.getByRole('button', { name: 'Edit the French of the text of question 9' }).click()
+  const text = page.getByLabel('French text of the text of question 9')
+  await text.press('End')
+  await text.press('Control+End')
+  await text.press('Enter')
+  await text.pressSequentially('P.S. Merci.')
+  await text.press('Control+Enter')
+  await expect(page.getByRole('region', { name: 'Text of question 9' })).toHaveText(r.doc + '\nP.S. Merci.')
+  // Kept after a reload, and the original is one click away.
+  await page.reload()
+  await expect(page.getByRole('region', { name: 'Text of question 9' })).toHaveText(r.doc + '\nP.S. Merci.')
+  await page.getByRole('button', { name: 'Edit the French of the text of question 9 (edited)' }).click()
+  await page.getByRole('button', { name: 'النص الأصلي' }).click()
+  await expect(page.getByRole('region', { name: 'Text of question 9' })).toHaveText(r.doc)
+  // The Arabic of the text has its own pencil.
+  if (r.docar) {
+    await page.getByRole('button', { name: 'Edit the translation of the text of question 9' }).click()
+    await page.getByLabel('Arabic translation of the text of question 9').fill('سيدتي،\nنص جديد')
+    await page.keyboard.press('Control+Enter')
+    await expect(card.locator('.exam-doc-ar .ar')).toHaveText('سيدتي،\nنص جديد')
+  }
+  await page.getByRole('button', { name: 'Edit texts' }).click()
+  await expect(page.getByRole('button', { name: /^Edit the French/ })).toHaveCount(0)
 })
 
 test('exams: important questions, their filter and their sync', async ({ page, go, cloud }) => {

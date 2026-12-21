@@ -674,3 +674,16 @@ details.exam-doc { white-space: normal; padding: .6rem 1rem; }
 details.exam-doc summary { cursor: pointer; font-weight: 600; color: var(--brand); }
 details.exam-doc p { margin: .6rem 0 .2rem; }
 @media (max-width: 560px) { .exam-doc { padding: .75rem .8rem; font-size: 1rem; } }
+
+/* The Arabic of the text, in a box of its own under the French. */
+.exam-doc-ar { grid-column: 1 / -1; padding: .8rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-right: 4px solid var(--pour); border-radius: 10px; }
+.ar-line.is-multiline .ar { white-space: pre-line; line-height: 1.9; font-size: 1.02rem; color: var(--ink); }
+details.exam-doc .ar-line { margin-top: .6rem; padding-top: .6rem; border-top: 1px dashed var(--line); }
+.exam-q .exam-doc-ar .ar { color: var(--ink); }
+
+/* French texts in edit mode: a small pencil after the text; a corrected text keeps a quiet mark. */
+.edit-fr { display: inline-grid; vertical-align: middle; margin-inline-start: .3rem; width: 30px; height: 30px; }
+.is-edited-fr { text-decoration: underline dotted var(--star); text-underline-offset: 4px; }
+.fr-form { grid-column: 1 / -1; flex: 1; min-width: 0; }
+.fr-form .field { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+.exam-opts .fr-form { margin: 0; }

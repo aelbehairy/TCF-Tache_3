@@ -1,4 +1,4 @@
-// Arabic translations corrected by hand on the Compréhension pages: saved in the browser and synced between
+// Arabic translations, and French texts, corrected by hand on the Compréhension pages: saved in the browser and synced between
 // devices, like the "wrong answer" marks. An edit belongs to the French sentence, not to one question, so a
 // correction shows everywhere that sentence is an answer.
 import { useEffect, useSyncExternalStore } from 'react'
@@ -12,7 +12,11 @@ const STATE_KEY = 'tcf-ar-edits:v1'
 // Anyone with this address can read and change the edits, as far as the database rules allow.
 const SYNC_URL = 'https://tcfexam-b19ea-default-rtdb.firebaseio.com/tcf_wrong/aredits-efCNgDoinQTUIacM7-iN5Zkv.json'
 const SYNC_EVERY_MS = 30_000
-export const MAX_LENGTH = 500
+// Long enough for a whole text read or heard.
+export const MAX_LENGTH = 4000
+
+/** The id of a correction of the French text itself, kept apart from the corrections of its Arabic. */
+export const frEditId = (fr: string) => `\u0001fr ${fr}`
 
 /** A short database-safe key (53-bit hash); case, the apostrophe and the final punctuation do not matter. */
 export function editKey(fr: string): string {
