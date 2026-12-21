@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, EyeOff, GalleryHorizontal, List, Repeat, Star, X } from 'lucide-react'
+import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, EyeOff, GalleryHorizontal, List, MessageCircleQuestion, Repeat, Star, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -42,6 +42,8 @@ const VIEW_KEY = 'tcf-exam-view:v1'
 type View = 'all' | 'one'
 const HEADS_KEY = 'tcf-exam-hide-heads:v1'
 const readHideHeads = () => { try { return localStorage.getItem(HEADS_KEY) === '1' } catch { return false } }
+const QS_KEY = 'tcf-exam-hide-qs:v1'
+const readHideQs = () => { try { return localStorage.getItem(QS_KEY) === '1' } catch { return false } }
 const readView = (): View => { try { return localStorage.getItem(VIEW_KEY) === 'one' ? 'one' : 'all' } catch { return 'all' } }
 const hasSelection =() => (window.getSelection()?.toString().trim() ?? '') !== ''
 
@@ -70,6 +72,12 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   const toggleHeads = () => {
     setHideHeads(!hideHeads)
     try { localStorage.setItem(HEADS_KEY, hideHeads ? '0' : '1') } catch { /* storage unavailable */ }
+  }
+  // Remembered on this device: the question asked above the choices, or only the choices.
+  const [hideQs, setHideQs] = useState(readHideQs)
+  const toggleQs = () => {
+    setHideQs(!hideQs)
+    try { localStorage.setItem(QS_KEY, hideQs ? '0' : '1') } catch { /* storage unavailable */ }
   }
   // The question shown one at a time, as a place in the list of questions that pass the filters,
   // kept with its test: the place in another test does not apply.
@@ -211,6 +219,11 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
         <button className="chip" aria-pressed={hideHeads} onClick={toggleHeads}>
           <EyeOff size={16} aria-hidden="true" /> Hide headers
         </button>
+        {exams.some((e) => e.rows.some((r) => r.q)) && (
+          <button className="chip" aria-pressed={hideQs} onClick={toggleQs}>
+            <EyeOff size={16} aria-hidden="true" /> Hide questions
+          </button>
+        )}
         <span className="muted small">{at + 1} / {exams.length}</span>
       </div>
       <div className="progress-bar exam-progress" aria-hidden="true"><span style={{ width: `${((at + 1) / exams.length) * 100}%` }} /></div>
@@ -259,6 +272,28 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                     <span className="arg-n">{r.no}</span>
                     <strong className="exam-letter">{r.letter}</strong>
                     <div>
+                      {((r.q && r.qar) || r.doc) && !hideQs && (
+                        <div className="exam-q">
+                          {r.q && r.qar && <>
+                            <MessageCircleQuestion size={20} aria-hidden="true" className="exam-q-icon" />
+                            <div className="exam-q-body">
+                              <p className="exam-q-kicker">{skill === 'reading' ? 'Question' : 'Question · in the recording'}</p>
+                              <p className="exam-q-fr" lang="fr">{r.q}</p>
+                              <EditableAr key={r.q} fr={r.q} ar={r.qar} name={`the question of question ${r.no}`} />
+                            </div>
+                            <SpeakButton text={r.q} label={`Listen to the question of question ${r.no}`} />
+                          </>}
+                          {r.doc && (skill === 'reading' ? (
+                            <div className="exam-doc" lang="fr" aria-label={`Text of question ${r.no}`} role="region">{r.doc}</div>
+                          ) : (
+                            // Folded: the recording is meant to be heard before it is read.
+                            <details className="exam-doc">
+                              <summary>Transcript</summary>
+                              <p lang="fr">{r.doc}</p>
+                            </details>
+                          ))}
+                        </div>
+                      )}
                       {r.opts && !onlyCorrect ? (
                         <ol className="exam-opts" aria-label={`Choices of question ${r.no}`}>
                           {r.opts.map((o, i) => {

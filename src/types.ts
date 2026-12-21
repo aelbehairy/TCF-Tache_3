@@ -202,7 +202,8 @@ export interface Exam {
   opt?: string | null
   /** `dup` lists the same answer in other tests: "4-1>D" is test 4, question 1, letter D. */
   /** `opts`, when known, are the four choices in the order of the test; the one at `letter` is `fr`. */
-  rows: { no: number; letter: string; fr: string; ar: string; dup: string; opts?: string[] }[]
+  /** `q`, when known, is the question asked (for listening, the one read at the end of the recording), `qar` its Arabic; `doc` the text read (reading) or the transcript of the recording (listening). */
+  rows: { no: number; letter: string; q?: string; qar?: string; doc?: string; fr: string; ar: string; dup: string; opts?: string[] }[]
 }
 
 /** One B2–C2 question from the reading or listening bank, as imported by scripts/import-qcm.mjs. */

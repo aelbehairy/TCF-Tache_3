@@ -414,7 +414,7 @@ button.opt:hover { border-color: var(--brand); }
 .exam-opts span[lang="fr"], .exam-opts .opt-letter { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 @media (max-width: 560px) {
   /* On a phone the cards take the whole width, under the number, the letter, the speaker and the box. */
-  .exam-row > div:has(> .exam-opts) { grid-column: 1 / -1; grid-row: 3; }
+  .exam-row > div:has(> .exam-opts), .exam-row > div:has(> .exam-q) { grid-column: 1 / -1; grid-row: 3; }
   .exam-opts li { gap: .7rem; padding: .55rem .7rem; }
   .exam-opts .opt-letter { width: 2rem; height: 2rem; }
 }
@@ -652,3 +652,25 @@ a.chip { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+
+/* The question asked, above the choices: a card marked with the brand color. */
+.exam-q { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; align-items: start; margin: 0 0 .75rem; padding: .85rem 1rem; background: color-mix(in srgb, var(--brand) 6%, var(--surface)); border: 1px solid color-mix(in srgb, var(--brand) 22%, var(--line)); border-left: 4px solid var(--brand); border-radius: 10px; }
+.exam-q-icon { color: var(--brand); margin-top: 1.05rem; }
+.exam-q-body { min-width: 0; }
+.exam-q-kicker { margin: 0 0 .2rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+.exam-q-fr { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.12rem; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.exam-q .ar-line { margin-top: .35rem; }
+.exam-q .ar { margin: 0; color: var(--ink-2); font-size: 1rem; }
+@media (max-width: 560px) {
+  .exam-q { padding: .75rem .8rem; gap: .55rem; }
+  .exam-q-fr { font-size: 1.05rem; }
+}
+
+/* The text read, or the transcript heard, under the question: a quiet box like the exam's own page. */
+.exam-doc { grid-column: 1 / -1; margin: .15rem 0 0; padding: .9rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.02rem; line-height: 1.6; color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
+.exam-q:not(:has(.exam-q-body)) { display: block; }
+.exam-q:not(:has(.exam-q-body)) .exam-doc { margin: 0; }
+details.exam-doc { white-space: normal; padding: .6rem 1rem; }
+details.exam-doc summary { cursor: pointer; font-weight: 600; color: var(--brand); }
+details.exam-doc p { margin: .6rem 0 .2rem; }
+@media (max-width: 560px) { .exam-doc { padding: .75rem .8rem; font-size: 1rem; } }

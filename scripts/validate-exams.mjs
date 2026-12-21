@@ -16,6 +16,8 @@ for (const skill of ['reading', 'listening']) {
       if (r.no !== i + 1) errors.push(`${where}: question ${r.no} out of order`)
       if (!/^[A-D—]$/.test(r.letter)) errors.push(`${where} q${r.no}: bad letter "${r.letter}"`)
       for (const k of ['fr', 'ar']) if (typeof r[k] !== 'string' || !r[k].trim()) errors.push(`${where} q${r.no}: missing ${k}`)
+      if ((r.q !== undefined || r.qar !== undefined) && [r.q, r.qar].some((x) => typeof x !== 'string' || !x.trim())) errors.push(`${where} q${r.no}: q and qar go together`)
+      if (r.doc !== undefined && (typeof r.doc !== 'string' || !r.doc.trim())) errors.push(`${where} q${r.no}: empty text`)
       if (typeof r.dup !== 'string') errors.push(`${where} q${r.no}: dup must be text`)
       if (r.opts !== undefined) {
         if (!Array.isArray(r.opts) || r.opts.length !== 4 || r.opts.some((o) => typeof o !== 'string' || !o.trim())) errors.push(`${where} q${r.no}: opts must be 4 choices`)

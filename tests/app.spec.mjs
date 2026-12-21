@@ -756,8 +756,9 @@ test('every reading and listening test shows exactly its data', async ({ page, g
     for (const e of list) {
       await page.evaluate((h) => { location.hash = h }, `#/exam-${tab}/${e.id}`)
       await expect(page.locator('.exam h2')).toHaveText(e.opt ?? `Compréhension ${e.id}`)
-      expect(await page.locator('.exam-row').evaluateAll((els) => els.map((el) => ['.arg-n', '.exam-letter', '.arg-fr', '.ar'].map((s) => el.querySelector(s).textContent))))
-        .toEqual(e.rows.map((r) => [String(r.no), r.letter, r.fr, r.ar]))
+      // The question asked, when known, is in its own card above the answer.
+      expect(await page.locator('.exam-row').evaluateAll((els) => els.map((el) => ['.arg-n', '.exam-letter', '.arg-fr', '.ar:not(.exam-q .ar)', '.exam-q-fr', '.exam-q .ar', 'div.exam-doc, details.exam-doc p'].map((s) => el.querySelector(s)?.textContent ?? null))))
+        .toEqual(e.rows.map((r) => [String(r.no), r.letter, r.fr, r.ar, r.q ?? null, r.qar ?? null, r.doc ?? null]))
     }
   }
 })
@@ -884,6 +885,35 @@ test('exams: the headers above the questions can be hidden', async ({ page, go }
   await expect(page.locator('.exam-head')).toHaveCount(39)
 })
 
+test('exams: the question asked is shown above the choices and can be hidden', async ({ page, go }) => {
+  await go('#/exam-lecture/15/4')
+  const card = page.locator('.exam-row .exam-q')
+  await expect(card.locator('.exam-q-fr')).toHaveText('À qui est destinée cette annonce ?')
+  await expect(card.locator('.ar')).not.toBeEmpty()
+  await expect(card.getByRole('button', { name: 'Edit the translation of the question of question 4' })).toBeVisible()
+  // The text read comes under the question, line by line.
+  await expect(card.getByRole('region', { name: 'Text of question 4' })).toHaveText('Prière de n’emporter ni les draps de bain, ni les objets appartenant au bar de la chambre.\nNous vous remercions de votre compréhension.\nLa direction de l’hôtel')
+  // In listening, the question is the one read at the end of the recording.
+  await go('#/exam-ecoute/24/12')
+  await expect(card.locator('.exam-q-kicker')).toHaveText('Question · in the recording')
+  await expect(card.locator('.exam-q-fr')).toHaveText('Quel conseil cette étudiante donne-t-elle au jeune homme ?')
+  // The transcript is folded until asked for.
+  const transcript = card.locator('details.exam-doc p')
+  await expect(transcript).toBeHidden()
+  await card.getByText('Transcript').click()
+  await expect(transcript).toBeVisible()
+  await expect(transcript).toContainText('Je suis Tunisien et je viens d')
+  await page.getByRole('button', { name: 'Hide questions' }).click()
+  await expect(page.getByRole('button', { name: 'Hide questions' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(card).toHaveCount(0)
+  await expect(page.locator('.exam-row .exam-opts')).toHaveCount(1)
+  await page.reload()
+  await expect(page.locator('.exam-row')).toHaveCount(1)
+  await expect(card).toHaveCount(0)
+  await page.getByRole('button', { name: 'Hide questions' }).click()
+  await expect(card).toHaveCount(1)
+})
+
 test('exams: important questions, their filter and their sync', async ({ page, go, cloud }) => {
   cloud.important['listening-1-5'] = [1, 1000]
   await go('#/exam-lecture/1')
@@ -1001,29 +1031,29 @@ test('translations: the pencil corrects the Arabic everywhere, syncs and can be 
   await box.fill('')
   await expect(page.getByRole('button', { name: 'حفظ' })).toBeDisabled()
   await page.keyboard.press('Escape')
-  await expect(row(12).locator('.ar')).toHaveText(original.ar)
+  await expect(row(12).locator('.ar:not(.exam-q .ar)')).toHaveText(original.ar)
   await expect(pencil).toBeFocused()
   await pencil.click()
   await box.fill('  رجل   أمن ')
   await page.getByRole('button', { name: 'حفظ' }).click()
-  await expect(row(12).locator('.ar')).toHaveText('رجل أمن')
+  await expect(row(12).locator('.ar:not(.exam-q .ar)')).toHaveText('رجل أمن')
   await expect.poll(() => Object.values(cloud.edits).map((v) => v[0])).toEqual(['رجل أمن'])
   await page.reload()
-  await expect(row(12).locator('.ar')).toHaveText('رجل أمن')
+  await expect(row(12).locator('.ar:not(.exam-q .ar)')).toHaveText('رجل أمن')
   // Another device changes it; the newest change wins.
   const [key] = Object.keys(cloud.edits)
   cloud.edits[key] = ['حارس', Date.now() + 60_000]
   await page.reload()
-  await expect(row(12).locator('.ar')).toHaveText('حارس')
+  await expect(row(12).locator('.ar:not(.exam-q .ar)')).toHaveText('حارس')
   // Back to the original, also when the other device's clock is ahead.
   await pencil.click()
   await page.getByRole('button', { name: 'الترجمة الأصلية' }).click()
-  await expect(row(12).locator('.ar')).toHaveText(original.ar)
+  await expect(row(12).locator('.ar:not(.exam-q .ar)')).toHaveText(original.ar)
   await expect.poll(() => cloud.edits[key][0]).toBe('')
   // Broken entries in the database are ignored.
   cloud.edits[key] = [{ bad: 1 }, Date.now() + 120_000]
   await page.reload()
-  await expect(row(12).locator('.ar')).toHaveText(original.ar)
+  await expect(row(12).locator('.ar:not(.exam-q .ar)')).toHaveText(original.ar)
 })
 
 test('translations: a correction shows on the question bank too, and is kept without a connection', async ({ page, go, cloud }) => {
@@ -1041,7 +1071,7 @@ test('translations: a correction shows on the question bank too, and is kept wit
   await expect(card.locator('.ar')).toHaveText('الإجابة: ترجمة جديدة')
   await expect(card.locator('.ar-local')).toBeVisible()
   await go(`#/exam-lecture/${exam.id}`)
-  await expect(page.locator('.exam-row').nth(r.no - 1).locator('.ar')).toHaveText('ترجمة جديدة')
+  await expect(page.locator('.exam-row').nth(r.no - 1).locator('.ar:not(.exam-q .ar)')).toHaveText('ترجمة جديدة')
   // Sent as soon as the database answers again.
   cloud.refuse = false
   await page.reload()
