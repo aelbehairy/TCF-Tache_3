@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Cloud, CloudOff, Repeat, X } from 'lucide-react'
+import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, EyeOff, GalleryHorizontal, List, Repeat, Star, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -7,17 +7,19 @@ import {
   type Skill, type SyncStatus,
 } from './marks'
 import { useEditsSync } from './edits'
+import { setImportant, useImportant, useImportantSync } from './important'
 import EditableAr from './EditableAr'
 import ExamTabs from './ExamTabs'
 import { SpeakButton } from '../shared'
 
+// Points of each question in the TCF scoring, the same in every reading and listening test (699 in all).
 const LEVELS = [
-  { level: 'A1', from: 1, to: 4 },
-  { level: 'A2', from: 5, to: 10 },
-  { level: 'B1', from: 11, to: 19 },
-  { level: 'B2', from: 20, to: 29 },
-  { level: 'C1', from: 30, to: 35 },
-  { level: 'C2', from: 36, to: 39 },
+  { level: 'A1', from: 1, to: 4, pts: 3 },
+  { level: 'A2', from: 5, to: 10, pts: 9 },
+  { level: 'B1', from: 11, to: 19, pts: 15 },
+  { level: 'B2', from: 20, to: 29, pts: 21 },
+  { level: 'C1', from: 30, to: 35, pts: 26 },
+  { level: 'C2', from: 36, to: 39, pts: 33 },
 ]
 const NAMES: Record<Skill, { title: string; noun: string }> = {
   reading: { title: 'Compréhension écrite', noun: 'Reading' },
@@ -30,14 +32,47 @@ const STATUS: Record<SyncStatus, string> = {
   failed: 'فشل المزامنة',
   offline: 'بدون إنترنت، ستتم المزامنة لاحقًا',
 }
+/** "Test 15", "Test 41 (قديم)", "Free test 1": the name of a test in the header of each question. */
+const testName = (e: Exam) => e.opt?.replace(/^Compréhension /, 'Test ') ?? `Test ${e.id}`
 const examName = (e: Exam) => e.opt ?? `Compréhension ${e.id}`
-const hasSelection = () => (window.getSelection()?.toString().trim() ?? '') !== ''
+const ONLY_CORRECT_KEY = 'tcf-exam-only-correct:v1'
+const readOnlyCorrect = () => { try { return localStorage.getItem(ONLY_CORRECT_KEY) === '1' } catch { return false } }
+// Remembered on this device: every question of the test on the page, or one at a time.
+const VIEW_KEY = 'tcf-exam-view:v1'
+type View = 'all' | 'one'
+const HEADS_KEY = 'tcf-exam-hide-heads:v1'
+const readHideHeads = () => { try { return localStorage.getItem(HEADS_KEY) === '1' } catch { return false } }
+const readView = (): View => { try { return localStorage.getItem(VIEW_KEY) === 'one' ? 'one' : 'all' } catch { return 'all' } }
+const hasSelection =() => (window.getSelection()?.toString().trim() ?? '') !== ''
 
 export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[]; id?: string }) {
   const { isWrong, countWrong } = useMarks()
   const status = useCloudSync()
   useEditsSync()
+  useImportantSync()
+  const { isImportant, countImportant } = useImportant()
   const [onlyWrong, setOnlyWrong] = useState(false)
+  const [onlyImportant, setOnlyImportant] = useState(false)
+  // Remembered on this device: every choice, or only the correct answer.
+  const [onlyCorrect, setOnlyCorrect] = useState(readOnlyCorrect)
+  const toggleOnlyCorrect = () => {
+    setOnlyCorrect(!onlyCorrect)
+    try { localStorage.setItem(ONLY_CORRECT_KEY, onlyCorrect ? '0' : '1') } catch { /* storage unavailable */ }
+  }
+  const [view, setView] = useState<View>(readView)
+  const chooseView = (v: View) => {
+    setView(v)
+    try { localStorage.setItem(VIEW_KEY, v) } catch { /* storage unavailable */ }
+  }
+  // Remembered on this device: the header above each question (test, level, points, important) or not.
+  const [hideHeads, setHideHeads] = useState(readHideHeads)
+  const toggleHeads = () => {
+    setHideHeads(!hideHeads)
+    try { localStorage.setItem(HEADS_KEY, hideHeads ? '0' : '1') } catch { /* storage unavailable */ }
+  }
+  // The question shown one at a time, as a place in the list of questions that pass the filters.
+  const [q, setQ] = useState(0)
+  const startAtEnd = useRef(false)
   const touch = useRef<{ x: number; y: number; t: number } | null>(null)
 
   const found = id === undefined ? lastPosition(skill) : exams.findIndex((e) => String(e.id) === id)
@@ -52,14 +87,17 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
     document.title = `${examName(exam)} — ${NAMES[skill].title}`
     rememberPosition(skill, at)
     window.scrollTo(0, 0)
+    // Going back from the first question of a test opens the last question of the previous one.
+    if (!startAtEnd.current) setQ(0)
+    startAtEnd.current = false
   }, [skill, at, exam])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement
       if (e.altKey || e.ctrlKey || e.metaKey || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return
-      if (e.key === 'ArrowLeft') open(prev)
-      if (e.key === 'ArrowRight') open(next)
+      if (e.key === 'ArrowLeft') back()
+      if (e.key === 'ArrowRight') forward()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -67,6 +105,29 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
 
   const key = (no: number) => markKey(skill, String(exam.id), no)
   const wrongHere = exam.rows.filter((r) => isWrong(key(r.no))).length
+  const importantHere = exam.rows.filter((r) => isImportant(key(r.no))).length
+  const shown = (no: number) => (!onlyWrong || isWrong(key(no))) && (!onlyImportant || isImportant(key(no)))
+  const visible = exam.rows.filter((r) => shown(r.no))
+  const one = view === 'one'
+  const qi = Math.max(0, Math.min(q, visible.length - 1))
+  const current = one ? visible[qi] : undefined
+  const goQ = (n: number) => {
+    if (n < 0) {
+      if (!prev) return
+      startAtEnd.current = true
+      setQ(Number.MAX_SAFE_INTEGER)
+      open(prev)
+    } else if (n >= visible.length) {
+      open(next)
+    } else {
+      setQ(n)
+      document.querySelector('.exam-qnav')?.scrollIntoView({ block: 'nearest' })
+    }
+  }
+  // One at a time, the arrows and swipes move between questions, and on to the next test after the last one.
+  const back = () => (one ? goQ(qi - 1) : open(prev))
+  const forward = () => (one ? goQ(qi + 1) : open(next))
+  const filter = (set: (v: boolean) => void, v: boolean) => { set(v); setQ(0) }
   const pager = (
     <div className="exam-nav">
       <button className="btn ghost" disabled={!prev} onClick={() => open(prev)}><ArrowLeft size={18} aria-hidden="true" /> Previous</button>
@@ -94,7 +155,7 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
         touch.current = null
         // A long press, or a drag that ends with text selected, is selecting text: not a swipe.
         if (!quick || hasSelection()) return
-        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) open(dx < 0 ? next : prev)
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? forward : back)()
       }}
     >
       <ExamTabs skill={skill} current="tests" />
@@ -108,18 +169,50 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
         <select className="field" aria-label="Choose a test" lang="fr" value={at} onChange={(e) => open(exams[Number(e.target.value)])}>
           {exams.map((e, i) => <option key={e.id} value={i}>{examName(e)}</option>)}
         </select>
-        <button className="chip" aria-pressed={onlyWrong} onClick={() => setOnlyWrong(!onlyWrong)}>
+        <button className="chip" aria-pressed={onlyWrong} onClick={() => filter(setOnlyWrong, !onlyWrong)}>
           <X size={16} aria-hidden="true" /> Wrong only ({countWrong(skill)})
+        </button>
+        <button className="chip chip-important" aria-pressed={onlyImportant} onClick={() => filter(setOnlyImportant, !onlyImportant)}>
+          <Star size={16} aria-hidden="true" /> Important only ({countImportant(skill)})
+        </button>
+        {exams.some((e) => e.rows.some((r) => r.opts)) && (
+          <button className="chip" aria-pressed={onlyCorrect} onClick={toggleOnlyCorrect}>
+            <Check size={16} aria-hidden="true" /> Correct answer only
+          </button>
+        )}
+        <span className="view-switch" role="group" aria-label="Show the questions">
+          <button className="chip" aria-pressed={!one} onClick={() => chooseView('all')}><List size={16} aria-hidden="true" /> All questions</button>
+          <button className="chip" aria-pressed={one} onClick={() => chooseView('one')}><GalleryHorizontal size={16} aria-hidden="true" /> One by one</button>
+        </span>
+        <button className="chip" aria-pressed={hideHeads} onClick={toggleHeads}>
+          <EyeOff size={16} aria-hidden="true" /> Hide headers
         </button>
         <span className="muted small">{at + 1} / {exams.length}</span>
       </div>
       <div className="progress-bar exam-progress" aria-hidden="true"><span style={{ width: `${((at + 1) / exams.length) * 100}%` }} /></div>
       {pager}
 
-      <h2><span lang="fr">{examName(exam)}</span>{wrongHere > 0 && <span className="wrong-count"> · {wrongHere} wrong</span>}</h2>
-      {onlyWrong && wrongHere === 0 && <div className="empty"><p>No wrong answers marked in this test.</p></div>}
+      <h2><span lang="fr">{examName(exam)}</span>{wrongHere > 0 && <span className="wrong-count"> · {wrongHere} wrong</span>}{importantHere > 0 && <span className="important-count"> · {importantHere} important</span>}</h2>
+      {!onlyCorrect && exams.some((e) => e.rows.some((r) => r.opts)) && !exam.rows.some((r) => r.opts) && <p className="muted small">The choices of this test are not available: only the correct answers are shown.</p>}
+      {(onlyWrong || onlyImportant) && !exam.rows.some((r) => shown(r.no)) && (
+        <div className="empty"><p>No {onlyWrong && onlyImportant ? 'question marked both wrong and important' : onlyWrong ? 'wrong answers marked' : 'important questions marked'} in this test.</p></div>
+      )}
+      {current && (
+        <nav className="exam-qnav" aria-label="Questions">
+          <button className="btn ghost" disabled={qi === 0 && !prev} onClick={() => goQ(qi - 1)}>
+            <ArrowLeft size={18} aria-hidden="true" /> {qi === 0 ? 'Previous test' : 'Previous question'}
+          </button>
+          <select className="field" aria-label="Go to question" value={qi} onChange={(e) => goQ(Number(e.target.value))}>
+            {visible.map((r, i) => <option key={r.no} value={i}>Question {r.no}</option>)}
+          </select>
+          <span className="muted small">{qi + 1} / {visible.length}</span>
+          <button className="btn" disabled={qi === visible.length - 1 && !next} onClick={() => goQ(qi + 1)}>
+            {qi === visible.length - 1 ? 'Next test' : 'Next question'} <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </nav>
+      )}
       {LEVELS.map((l) => {
-        const rows = exam.rows.filter((r) => r.no >= l.from && r.no <= l.to && (!onlyWrong || isWrong(key(r.no))))
+        const rows = (current ? [current] : visible).filter((r) => r.no >= l.from && r.no <= l.to)
         if (!rows.length) return null
         return (
           <section key={l.level} className="group group-eo" aria-label={`Level ${l.level}`}>
@@ -127,12 +220,35 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
             <ol className="args">
               {rows.map((r) => {
                 const wrong = isWrong(key(r.no))
+                const important = isImportant(key(r.no))
                 return (
-                  <li key={r.no} className={`arg exam-row ${wrong ? 'is-wrong' : ''}`}>
+                  <li key={r.no} className={`arg exam-row ${wrong ? 'is-wrong' : ''} ${important ? 'is-important' : ''}`}>
+                    {!hideHeads && <p className="exam-head">
+                      <span className="tag tag-id">{skill === 'reading' ? 'CE' : 'CO'} · {testName(exam)} · Q{r.no}</span>
+                      <span className={`tag tag-level level-${l.level[0].toLowerCase()}`}><span className="sr-only">Level </span>{l.level}</span>
+                      <span className="tag tag-pts">{l.pts} pts</span>
+                      <label className="tag tag-important">
+                        <input type="checkbox" checked={important} onChange={(e) => setImportant(key(r.no), e.target.checked)} aria-label={`Question ${r.no} important`} />
+                        <Star size={14} aria-hidden="true" /> Important
+                      </label>
+                    </p>}
                     <span className="arg-n">{r.no}</span>
                     <strong className="exam-letter">{r.letter}</strong>
                     <div>
-                      <p className="arg-fr" lang="fr">{r.fr}</p>
+                      {r.opts && !onlyCorrect ? (
+                        <ol className="exam-opts" aria-label={`Choices of question ${r.no}`}>
+                          {r.opts.map((o, i) => {
+                            const right = 'ABCD'[i] === r.letter
+                            return (
+                              <li key={i} className={right ? 'is-correct' : ''}>
+                                <span className="opt-letter">{'ABCD'[i]}</span>
+                                <span className={right ? 'arg-fr' : undefined} lang="fr">{o}</span>
+                                {right && <Check size={16} aria-label="correct answer" className="opt-icon" />}
+                              </li>
+                            )
+                          })}
+                        </ol>
+                      ) : <p className="arg-fr" lang="fr">{r.fr}</p>}
                       <EditableAr key={r.fr} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
                       {r.dup && <p className="exam-dup"><Repeat size={13} aria-label="Also in" /> {r.dup.replaceAll(',', ', ')}</p>}
                     </div>
@@ -145,7 +261,12 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
           </section>
         )
       })}
-      {pager}
+      {current ? (
+        <div className="exam-nav">
+          <button className="btn ghost" disabled={qi === 0 && !prev} onClick={() => goQ(qi - 1)}><ArrowLeft size={18} aria-hidden="true" /> {qi === 0 ? 'Previous test' : 'Previous question'}</button>
+          <button className="btn" disabled={qi === visible.length - 1 && !next} onClick={() => goQ(qi + 1)}>{qi === visible.length - 1 ? 'Next test' : 'Next question'} <ArrowRight size={18} aria-hidden="true" /></button>
+        </div>
+      ) : pager}
 
       <SyncPanel />
       <p className="sync-status" role="status">

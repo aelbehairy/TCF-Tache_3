@@ -822,10 +822,10 @@
    },
    {
     "no": 38,
-    "letter": "A",
-    "fr": "Elle est trop éloignée des orientations politiques actuelles.",
-    "ar": "إنها بعيدة جدًا عن التوجهات السياسية الحالية.",
-    "dup": "5-39>A,19-38>A"
+    "letter": "C",
+    "fr": "Elle fait ressurgir des rivalités ou des antagonismes oubliés.",
+    "ar": "إنه يعيد إحياء منافسات أو عداوات منسية.",
+    "dup": "5-39>C,19-38>C"
    },
    {
     "no": 39,
@@ -1387,10 +1387,10 @@
    },
    {
     "no": 39,
-    "letter": "A",
-    "fr": "Elle est trop éloignée des orientations politiques actuelles.",
-    "ar": "إنها بعيدة جدًا عن التوجهات السياسية الحالية.",
-    "dup": "3-38>A,19-38>A"
+    "letter": "C",
+    "fr": "Elle fait ressurgir des rivalités ou des antagonismes oubliés.",
+    "ar": "إنه يعيد إحياء منافسات أو عداوات منسية.",
+    "dup": "3-38>C,19-38>C"
    }
   ]
  },
@@ -4993,9 +4993,9 @@
    },
    {
     "no": 36,
-    "letter": "A",
-    "fr": "Il privilégie des partenaires impliqués dans la vie de leur région.",
-    "ar": "إنه يفضل الشركاء المشاركين في حياة منطقتهم.",
+    "letter": "D",
+    "fr": "II propose des prestations qui contribuent au développement humanitaire.",
+    "ar": "إنها تقدم خدمات تساهم في التنمية الإنسانية.",
     "dup": ""
    },
    {
@@ -5286,10 +5286,10 @@
    },
    {
     "no": 38,
-    "letter": "A",
-    "fr": "Elle est trop éloignée des orientations politiques actuelles.",
-    "ar": "إنها بعيدة جدًا عن التوجهات السياسية الحالية.",
-    "dup": "3-38>A,5-39>A"
+    "letter": "C",
+    "fr": "Elle fait ressurgir des rivalités ou des antagonismes oubliés.",
+    "ar": "إنه يعيد إحياء منافسات أو عداوات منسية.",
+    "dup": "3-38>C,5-39>C"
    },
    {
     "no": 39,

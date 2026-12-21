@@ -15,13 +15,13 @@ const test = base.extend({
   cloud: async ({ context }, provide) => {
     // `edits` holds the corrected translations; `refuse` makes the database unreachable for them.
     // `data` holds the wrong-answer marks, `picks` the questions ticked for printing.
-    const cloud = { data: {}, picks: {}, edits: {}, refuse: false, requests: 0 }
+    const cloud = { data: {}, picks: {}, edits: {}, important: {}, refuse: false, requests: 0 }
     await context.route(/firebaseio\.com/, async (route) => {
       cloud.requests++
       const req = route.request()
       const isEdits = req.url().includes('/aredits-')
       if (isEdits && cloud.refuse) return route.abort('aborted')
-      const doc = isEdits ? cloud.edits : req.url().includes('/eo2picks-') ? cloud.picks : cloud.data
+      const doc = isEdits ? cloud.edits : req.url().includes('/important-') ? cloud.important : req.url().includes('/eo2picks-') ? cloud.picks : cloud.data
       if (req.method() === 'PATCH') Object.assign(doc, JSON.parse(req.postData()))
       await route.fulfill({ json: Object.keys(doc).length ? doc : null, headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, PATCH' } })
     })
@@ -760,6 +760,112 @@ test('every reading and listening test shows exactly its data', async ({ page, g
         .toEqual(e.rows.map((r) => [String(r.no), r.letter, r.fr, r.ar]))
     }
   }
+})
+
+test('exams: every choice with the correct one marked, or the correct answer only', async ({ page, go }) => {
+  const exam = exams.lecture.find((e) => e.id === 1)
+  const r = exam.rows[0]
+  expect(r.opts).toHaveLength(4)
+  await go('#/exam-lecture/1')
+  const choices = page.getByRole('list', { name: 'Choices of question 1', exact: true })
+  await expect(choices.getByRole('listitem')).toHaveText(r.opts.map((o, i) => `${'ABCD'[i]}${o}`))
+  await expect(choices.locator('.is-correct')).toHaveText(`${r.letter}${r.fr}`)
+  await expect(page.locator('.exam-opts')).toHaveCount(exam.rows.filter((x) => x.opts).length)
+  // The points of each question, by level: 699 in all.
+  await expect(page.locator('.exam-row').first().locator('.exam-head .tag')).toHaveText(['CE · Test 1 · Q1', 'Level A1', '3 pts', 'Important'])
+  const pts = await page.locator('.exam-head .tag-pts').allTextContents()
+  expect(pts).toHaveLength(39)
+  expect([pts[0], pts[4], pts[10], pts[19], pts[29], pts[38]]).toEqual(['3 pts', '9 pts', '15 pts', '21 pts', '26 pts', '33 pts'])
+  expect(pts.reduce((s, p) => s + parseInt(p), 0)).toBe(699)
+  await page.getByRole('button', { name: 'Correct answer only' }).click()
+  await expect(page.locator('.exam-opts')).toHaveCount(0)
+  await expect(page.locator('.exam-row').first().locator('.arg-fr')).toHaveText(r.fr)
+  // Remembered after a reload; a test without choices says so.
+  await page.reload()
+  await expect(page.getByRole('button', { name: 'Correct answer only' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Correct answer only' }).click()
+  await go('#/exam-lecture/43')
+  await expect(page.getByText('The choices of this test are not available')).toBeVisible()
+  await go('#/exam-ecoute/1')
+  await expect(page.getByRole('button', { name: 'Correct answer only' })).toHaveCount(0)
+})
+
+test('exams: one question at a time, with next and previous', async ({ page, go }) => {
+  await go('#/exam-lecture/2')
+  const rows = page.locator('.exam-row')
+  await expect(rows).toHaveCount(39)
+  await page.getByRole('button', { name: 'One by one' }).click()
+  await expect(rows).toHaveCount(1)
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q1')
+  const nav = page.getByRole('navigation', { name: 'Questions' })
+  await nav.getByRole('button', { name: 'Next question' }).click()
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q2')
+  await page.keyboard.press('ArrowRight')
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q3')
+  await page.keyboard.press('ArrowLeft')
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q2')
+  await nav.getByLabel('Go to question').selectOption({ label: 'Question 39' })
+  await expect(nav).toContainText('39 / 39')
+  await nav.getByRole('button', { name: 'Next test' }).click()
+  await expect(page).toHaveURL(/exam-lecture\/3$/)
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 3 · Q1')
+  // Back from the first question opens the last question of the test before.
+  await nav.getByRole('button', { name: 'Previous test' }).click()
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q39')
+  // Remembered after a reload; the filters work on the questions shown one at a time.
+  await page.reload()
+  await expect(rows).toHaveCount(1)
+  await page.getByLabel('Question 1 important').check()
+  await nav.getByRole('button', { name: 'Next question' }).click()
+  await page.getByLabel('Question 2 important').check()
+  await page.getByRole('button', { name: /^Important only/ }).click()
+  await expect(nav).toContainText('1 / 2')
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q1')
+  await page.getByRole('button', { name: /^Important only/ }).click()
+  await page.getByRole('button', { name: 'All questions' }).click()
+  await expect(rows).toHaveCount(39)
+  await expect(nav).toHaveCount(0)
+})
+
+test('exams: the headers above the questions can be hidden', async ({ page, go }) => {
+  await go('#/exam-ecoute/1')
+  await expect(page.locator('.exam-head')).toHaveCount(39)
+  await page.getByRole('button', { name: 'Hide headers' }).click()
+  await expect(page.getByRole('button', { name: 'Hide headers' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.exam-head')).toHaveCount(0)
+  await expect(page.locator('.exam-row')).toHaveCount(39)
+  await page.reload()
+  await expect(page.locator('.exam-head')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Hide headers' }).click()
+  await expect(page.locator('.exam-head')).toHaveCount(39)
+})
+
+test('exams: important questions, their filter and their sync', async ({ page, go, cloud }) => {
+  cloud.important['listening-1-5'] = [1, 1000]
+  await go('#/exam-lecture/1')
+  await page.getByLabel('Question 3 important').check()
+  await page.getByLabel('Question 20 important').check()
+  await page.getByLabel('Question 20 wrong').check()
+  await expect(page.locator('.important-count')).toContainText('2 important')
+  await expect(page.locator('.exam-row.is-important')).toHaveCount(2)
+  await expect.poll(() => cloud.important['reading-1-3']?.[0]).toBe(1)
+  expect(cloud.data['reading-1-3']).toBeUndefined() // the wrong-answer marks are not touched
+  await page.getByRole('button', { name: 'Important only (2)' }).click()
+  await expect(page.locator('.exam-row')).toHaveCount(2)
+  await page.getByRole('button', { name: /^Wrong only/ }).click()
+  await expect(page.locator('.exam-row')).toHaveCount(1)
+  await page.getByRole('button', { name: /^Wrong only/ }).click()
+  await page.getByLabel('Question 3 important').click() // leaves the filtered list at once
+  await expect(page.locator('.exam-row')).toHaveCount(1)
+  await expect.poll(() => cloud.important['reading-1-3']?.[0]).toBe(0)
+  await page.reload()
+  await expect(page.getByLabel('Question 20 important')).toBeChecked()
+  await expect(page.getByLabel('Question 3 important')).not.toBeChecked()
+  // A tick made on another device arrives.
+  await go('#/exam-ecoute/1')
+  await expect(page.getByLabel('Question 5 important')).toBeChecked()
+  await page.getByRole('button', { name: 'Important only (1)' }).click()
+  await expect(page.locator('.exam-row')).toHaveCount(1)
 })
 
 test('exams: next, arrow keys, chooser and last test', async ({ page, go }) => {

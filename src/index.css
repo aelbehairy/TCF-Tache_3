@@ -361,6 +361,15 @@ button.opt:hover { border-color: var(--brand); }
 .qcm-answer .bad { color: var(--contre); font-weight: 700; }
 .exam-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: .65rem; align-items: start; }
 .exam-row .ar { margin: .25rem 0 0; }
+.exam-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .2rem; padding-bottom: .45rem; border-bottom: 1px dashed var(--line); }
+.exam-head .tag { display: inline-flex; align-items: center; padding: .15rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 600; line-height: 1.5; white-space: nowrap; text-transform: none; letter-spacing: normal; }
+.exam-head .tag-id { background: color-mix(in srgb, var(--surface-2) 70%, transparent); color: var(--ink-2); border: 1px solid var(--line); }
+.exam-head .tag-pts { background: color-mix(in srgb, var(--star) 12%, transparent); color: var(--star); border: 1px solid color-mix(in srgb, var(--star) 35%, transparent); }
+.exam-opts { list-style: none; margin: 0; padding: 0; display: grid; gap: .2rem; }
+.exam-opts li { display: flex; align-items: flex-start; gap: .5rem; padding: .2rem .45rem; border-radius: 8px; font-family: var(--font-latin); line-height: 1.45; color: var(--ink-2); }
+.exam-opts li.is-correct { background: var(--pour-bg); color: var(--pour); font-weight: 600; }
+.exam-opts .opt-letter { flex: none; min-width: 1.1rem; font-weight: 700; }
+.exam-opts .opt-icon { flex: none; margin-top: .2rem; }
 .ar-line { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 0 .25rem; }
 .ar-line .ar { flex: 0 1 auto; min-width: 0; max-width: calc(100% - 42px); }
 .edit-ar { flex: none; }
@@ -370,8 +379,26 @@ button.opt:hover { border-color: var(--brand); }
 .ar-form .field { width: 100%; font-size: 1rem; line-height: 1.6; resize: vertical; }
 .ar-form-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
 .exam-letter { min-width: 1.2rem; text-align: center; color: var(--star); margin-top: .15rem; }
-.exam-row input { width: 26px; height: 26px; margin: 0; accent-color: var(--contre); cursor: pointer; }
+.exam-row > input { width: 26px; height: 26px; margin: 0; accent-color: var(--contre); cursor: pointer; }
 .exam-row.is-wrong { background: var(--contre-bg); }
+.exam-row.is-important { box-shadow: inset 4px 0 0 var(--star); }
+.important-count { color: var(--star); }
+.chip-important[aria-pressed="false"] svg { color: var(--star); }
+.exam-head .tag-important { gap: .3rem; cursor: pointer; background: var(--surface); color: var(--ink-2); border: 1px dashed var(--line); }
+.exam-head .tag-important input { width: 16px; height: 16px; margin: 0; accent-color: var(--star); cursor: pointer; }
+.exam-head .tag-important:has(input:checked) { background: color-mix(in srgb, var(--star) 14%, transparent); color: var(--star); border-style: solid; border-color: var(--star); }
+.exam-head .tag-important:has(input:checked) svg { fill: currentColor; }
+.exam-head .tag-important:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 2px; }
+/* The header band takes the colour of the question's level: green A1–A2, blue B1–B2, red C1–C2. */
+.exam-head { --head: var(--brand); background: color-mix(in srgb, var(--head) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--head) 28%, transparent); border-left: 4px solid var(--head); border-radius: 10px; padding: .45rem .6rem; margin-bottom: .45rem; }
+.exam-head:has(.level-a) { --head: var(--pour); }
+.exam-head:has(.level-b) { --head: var(--brand); }
+.exam-head:has(.level-c) { --head: var(--contre); }
+.exam-head .tag-id, .exam-head .tag-important { background: var(--surface); }
+.view-switch { display: inline-flex; gap: .35rem; flex-wrap: wrap; }
+.exam-qnav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0; scroll-margin-top: 70px; }
+.exam-qnav select { width: auto; flex: 0 1 auto; }
+.exam-qnav > :last-child { margin-left: auto; }
 .exam-dup { margin: .35rem 0 0; font-size: .78rem; color: var(--ink-2); overflow-wrap: anywhere; }
 .exam-dup svg { vertical-align: -2px; }
 .sync-panel { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: .7rem 1rem; }

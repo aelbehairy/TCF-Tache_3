@@ -17,6 +17,10 @@ for (const skill of ['reading', 'listening']) {
       if (!/^[A-D—]$/.test(r.letter)) errors.push(`${where} q${r.no}: bad letter "${r.letter}"`)
       for (const k of ['fr', 'ar']) if (typeof r[k] !== 'string' || !r[k].trim()) errors.push(`${where} q${r.no}: missing ${k}`)
       if (typeof r.dup !== 'string') errors.push(`${where} q${r.no}: dup must be text`)
+      if (r.opts !== undefined) {
+        if (!Array.isArray(r.opts) || r.opts.length !== 4 || r.opts.some((o) => typeof o !== 'string' || !o.trim())) errors.push(`${where} q${r.no}: opts must be 4 choices`)
+        else if (r.opts['ABCD'.indexOf(r.letter)] !== r.fr) errors.push(`${where} q${r.no}: choice ${r.letter} is not the answer text`)
+      }
     })
   }
   const total = exams.reduce((n, e) => n + e.rows.length, 0)

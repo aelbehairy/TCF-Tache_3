@@ -201,7 +201,8 @@ export interface Exam {
   title?: string | null
   opt?: string | null
   /** `dup` lists the same answer in other tests: "4-1>D" is test 4, question 1, letter D. */
-  rows: { no: number; letter: string; fr: string; ar: string; dup: string }[]
+  /** `opts`, when known, are the four choices in the order of the test; the one at `letter` is `fr`. */
+  rows: { no: number; letter: string; fr: string; ar: string; dup: string; opts?: string[] }[]
 }
 
 /** One B2–C2 question from the reading or listening bank, as imported by scripts/import-qcm.mjs. */
