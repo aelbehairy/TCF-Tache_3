@@ -787,8 +787,16 @@ test('exams: every choice with the correct one marked, or the correct answer onl
   await page.getByRole('button', { name: 'Correct answer only' }).click()
   await go('#/exam-lecture/43')
   await expect(page.getByText('The choices of this test are not available')).toBeVisible()
+  // Écoute has its choices too, except where the source has only pictures or audio.
+  const co = exams.ecoute.find((e) => e.id === 1)
+  const c = co.rows.find((x) => x.opts)
   await go('#/exam-ecoute/1')
-  await expect(page.getByRole('button', { name: 'Correct answer only' })).toHaveCount(0)
+  await expect(page.locator('.exam-row').first().locator('.tag-id')).toHaveText('CO · Test 1 · Q1')
+  await expect(page.locator('.exam-opts')).toHaveCount(co.rows.filter((x) => x.opts).length)
+  await expect(page.getByRole('list', { name: `Choices of question ${c.no}`, exact: true }).locator('.is-correct span[lang="fr"]')).toHaveText(c.fr)
+  await expect(page.getByRole('button', { name: 'Correct answer only' })).toBeVisible()
+  await go('#/exam-ecoute/F1')
+  await expect(page.getByText('The choices of this test are not available')).toBeVisible()
 })
 
 test('exams: one question at a time, with next and previous', async ({ page, go }) => {
@@ -808,14 +816,15 @@ test('exams: one question at a time, with next and previous', async ({ page, go 
   await nav.getByLabel('Go to question').selectOption({ label: 'Question 39' })
   await expect(nav).toContainText('39 / 39')
   await nav.getByRole('button', { name: 'Next test' }).click()
-  await expect(page).toHaveURL(/exam-lecture\/3$/)
+  await expect(page).toHaveURL(/exam-lecture\/3\/1$/)
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 3 · Q1')
   // Back from the first question opens the last question of the test before.
   await nav.getByRole('button', { name: 'Previous test' }).click()
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q39')
   // Remembered after a reload; the filters work on the questions shown one at a time.
   await page.reload()
-  await expect(rows).toHaveCount(1)
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q39')
+  await nav.getByLabel('Go to question').selectOption({ label: 'Question 1' })
   await page.getByLabel('Question 1 important').check()
   await nav.getByRole('button', { name: 'Next question' }).click()
   await page.getByLabel('Question 2 important').check()
@@ -826,6 +835,40 @@ test('exams: one question at a time, with next and previous', async ({ page, go 
   await page.getByRole('button', { name: 'All questions' }).click()
   await expect(rows).toHaveCount(39)
   await expect(nav).toHaveCount(0)
+})
+
+test('exams: the link names the question shown one at a time', async ({ page, go }) => {
+  const rows = page.locator('.exam-row')
+  // Opened from a link: straight to the question, one at a time.
+  await go('#/exam-lecture/14/12')
+  await expect(rows).toHaveCount(1)
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 14 · Q12')
+  await expect(page.getByRole('button', { name: 'One by one' })).toHaveAttribute('aria-pressed', 'true')
+  // The link follows the question, without adding steps to the history.
+  const steps = await page.evaluate(() => history.length)
+  await page.keyboard.press('ArrowRight')
+  await expect(page).toHaveURL(/#\/exam-lecture\/14\/13$/)
+  await page.getByRole('navigation', { name: 'Questions' }).getByRole('button', { name: 'Previous question' }).click()
+  await expect(page).toHaveURL(/#\/exam-lecture\/14\/12$/)
+  expect(await page.evaluate(() => history.length)).toBe(steps)
+  await page.reload()
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 14 · Q12')
+  // Typed or pasted again: the page goes to that question.
+  await go('#/exam-lecture/14/30')
+  await expect(rows.locator('.tag-id')).toHaveText('CE · Test 14 · Q30')
+  // Every question on the page: the link names only the test.
+  await page.getByRole('button', { name: 'All questions' }).click()
+  await expect(page).toHaveURL(/#\/exam-lecture\/14$/)
+  await expect(rows).toHaveCount(39)
+  // Écoute too, and on to the next test.
+  await go('#/exam-ecoute/3/39')
+  await expect(rows.locator('.tag-id')).toHaveText('CO · Test 3 · Q39')
+  await page.getByRole('navigation', { name: 'Questions' }).getByRole('button', { name: 'Next test' }).click()
+  await expect(page).toHaveURL(/#\/exam-ecoute\/4\/1$/)
+  await expect(rows.locator('.tag-id')).toHaveText('CO · Test 4 · Q1')
+  // A question that does not exist opens the first one.
+  await go('#/exam-ecoute/4/99')
+  await expect(rows.locator('.tag-id')).toHaveText('CO · Test 4 · Q1')
 })
 
 test('exams: the headers above the questions can be hidden', async ({ page, go }) => {

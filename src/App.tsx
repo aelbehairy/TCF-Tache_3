@@ -91,8 +91,8 @@ export default function App() {
               {route.name === 'eo-tache3' && <EoTache3 id={route.id} api={api} />}
               {route.name === 'eo-questions' && <EoQuestions category={route.id} api={api} />}
               {route.name === 'eo-outils' && <EoOutils topicId={route.id} api={api} />}
-              {route.name === 'exam-lecture' && <Reading id={route.id} />}
-              {route.name === 'exam-ecoute' && <Listening id={route.id} />}
+              {route.name === 'exam-lecture' && <Reading id={route.id} q={route.q} />}
+              {route.name === 'exam-ecoute' && <Listening id={route.id} q={route.q} />}
               {route.name === 'exam-prep' && <Prep part={route.id} api={api} />}
             </Suspense>
           </LoadBoundary>

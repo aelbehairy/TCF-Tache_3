@@ -20,8 +20,8 @@ export type Route =
   | { name: 'eo-tache3'; id?: string }
   | { name: 'eo-questions'; id?: string }
   | { name: 'eo-outils'; id?: string }
-  | { name: 'exam-lecture'; id?: string }
-  | { name: 'exam-ecoute'; id?: string }
+  | { name: 'exam-lecture'; id?: string; q?: string }
+  | { name: 'exam-ecoute'; id?: string; q?: string }
   | { name: 'exam-prep'; id?: string }
   | { name: 'notfound' }
 
@@ -31,6 +31,9 @@ export function parseHash(hash: string): Route {
   if (path === '/ecrit') return { name: 'ecrit' }
   if (path === '/about') return { name: 'about' }
   if (path === '/settings') return { name: 'settings' }
+  // A question of a test, shown one at a time: "#/exam-lecture/14/12" is question 12 of test 14.
+  const question = path.match(/^\/(exam-lecture|exam-ecoute)\/([\w-]+)\/(\d+)$/)
+  if (question) return { name: question[1] as 'exam-lecture' | 'exam-ecoute', id: question[2], q: question[3] }
   // These sections load their data lazily, so the page itself checks the id.
   const lazy = path.match(/^\/(eo-tache2|eo-tache3|eo-questions|eo-outils|exam-lecture|exam-ecoute|exam-prep)(?:\/([\w-]+))?$/)
   if (lazy) return { name: lazy[1] as 'eo-tache2' | 'eo-tache3' | 'eo-questions' | 'eo-outils' | 'exam-lecture' | 'exam-ecoute' | 'exam-prep', id: lazy[2] }

@@ -45,7 +45,8 @@ const readHideHeads = () => { try { return localStorage.getItem(HEADS_KEY) === '
 const readView = (): View => { try { return localStorage.getItem(VIEW_KEY) === 'one' ? 'one' : 'all' } catch { return 'all' } }
 const hasSelection =() => (window.getSelection()?.toString().trim() ?? '') !== ''
 
-export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[]; id?: string }) {
+/** `q`, from the link, is the number of the question to open one at a time. */
+export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; exams: Exam[]; id?: string; q?: string }) {
   const { isWrong, countWrong } = useMarks()
   const status = useCloudSync()
   useEditsSync()
@@ -70,8 +71,9 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
     setHideHeads(!hideHeads)
     try { localStorage.setItem(HEADS_KEY, hideHeads ? '0' : '1') } catch { /* storage unavailable */ }
   }
-  // The question shown one at a time, as a place in the list of questions that pass the filters.
-  const [q, setQ] = useState(0)
+  // The question shown one at a time, as a place in the list of questions that pass the filters,
+  // kept with its test: the place in another test does not apply.
+  const [pos, setPos] = useState({ at: -1, q: 0 })
   const startAtEnd = useRef(false)
   const touch = useRef<{ x: number; y: number; t: number } | null>(null)
 
@@ -82,15 +84,23 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
   const prev = exams[at - 1]
   const next = exams[at + 1]
   const open = (e?: Exam) => { if (e) window.location.hash = examHref(skill, String(e.id)) }
+  const setQ = (n: number) => setPos({ at, q: n })
 
   useEffect(() => {
     document.title = `${examName(exam)} — ${NAMES[skill].title}`
     rememberPosition(skill, at)
     window.scrollTo(0, 0)
-    // Going back from the first question of a test opens the last question of the previous one.
-    if (!startAtEnd.current) setQ(0)
+    setPos({ at, q: startQ() })
     startAtEnd.current = false
   }, [skill, at, exam])
+
+  // A link with a question number opens that question, one at a time.
+  useEffect(() => {
+    const i = fromLink()
+    if (i < 0) return
+    chooseView('one')
+    setQ(i)
+  }, [qParam]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -109,13 +119,27 @@ export default function Exams({ skill, exams, id }: { skill: Skill; exams: Exam[
   const shown = (no: number) => (!onlyWrong || isWrong(key(no))) && (!onlyImportant || isImportant(key(no)))
   const visible = exam.rows.filter((r) => shown(r.no))
   const one = view === 'one'
-  const qi = Math.max(0, Math.min(q, visible.length - 1))
+  const qi = Math.max(0, Math.min(pos.at === at ? pos.q : startQ(), visible.length - 1))
   const current = one ? visible[qi] : undefined
+  function fromLink() {
+    return qParam === undefined ? -1 : visible.findIndex((r) => String(r.no) === qParam)
+  }
+  // Where a test opens: the question named in the link, the last one when going back from the next test, or the first.
+  function startQ() {
+    const i = fromLink()
+    return i >= 0 ? i : startAtEnd.current ? visible.length - 1 : 0
+  }
+  // The link follows the question shown, so that it can be bookmarked or opened again later.
+  // Replacing it does not add a step to the history, nor reload the page.
+  useEffect(() => {
+    const section = examHref(skill, '').slice(0, -1), hash = window.location.hash
+    const href = examHref(skill, String(exam.id)) + (current ? `/${current.no}` : '')
+    if (!unknown && hash !== href && (hash === section || hash.startsWith(`${section}/`))) window.location.replace(href)
+  }, [skill, exam.id, current, unknown])
   const goQ = (n: number) => {
     if (n < 0) {
       if (!prev) return
       startAtEnd.current = true
-      setQ(Number.MAX_SAFE_INTEGER)
       open(prev)
     } else if (n >= visible.length) {
       open(next)
