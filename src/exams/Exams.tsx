@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Languages, List, MessageCircleQuestion, Pencil, Repeat, Star, TriangleAlert, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
@@ -62,6 +62,9 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   const { isImportant, countImportant } = useImportant()
   const [onlyWrong, setOnlyWrong] = useState(false)
   const [onlyImportant, setOnlyImportant] = useState(false)
+  const [onlySimilar, setOnlySimilar] = useState(false)
+  // The questions whose choices look alike, in every test of this section ("test-question").
+  const similarRows = useMemo(() => new Set(exams.flatMap((e) => e.rows.filter((r) => r.opts && similarChoices(r.opts).length).map((r) => `${e.id}-${r.no}`))), [exams])
   // Remembered on this device: every choice, or only the correct answer.
   const [onlyCorrect, setOnlyCorrect] = useState(readOnlyCorrect)
   const toggleOnlyCorrect = () => {
@@ -102,6 +105,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   const shownFilters: ActiveFilter[] = [
     ...(onlyWrong ? [{ key: 'wrong', label: 'Wrong only', clear: () => filter(setOnlyWrong, false) }] : []),
     ...(onlyImportant ? [{ key: 'important', label: 'Important only', clear: () => filter(setOnlyImportant, false) }] : []),
+    ...(onlySimilar ? [{ key: 'similar', label: 'Similar choices only', clear: () => filter(setOnlySimilar, false) }] : []),
   ]
   // The View choices that differ from the default, the same way.
   const viewChoices: ActiveFilter[] = [
@@ -158,7 +162,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   const key = (no: number) => markKey(skill, String(exam.id), no)
   const wrongHere = exam.rows.filter((r) => isWrong(key(r.no))).length
   const importantHere = exam.rows.filter((r) => isImportant(key(r.no))).length
-  const shown = (no: number) => (!onlyWrong || isWrong(key(no))) && (!onlyImportant || isImportant(key(no)))
+  const shown = (no: number) => (!onlyWrong || isWrong(key(no))) && (!onlyImportant || isImportant(key(no))) && (!onlySimilar || similarRows.has(`${exam.id}-${no}`))
   const visible = exam.rows.filter((r) => shown(r.no))
   const one = view === 'one'
   const qi = Math.max(0, Math.min(pos.at === at ? pos.q : startQ(), visible.length - 1))
@@ -251,6 +255,11 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
             <Choice type="checkbox" checked={onlyImportant} onChange={() => filter(setOnlyImportant, !onlyImportant)} count={countImportant(skill)}>
               <Star size={15} aria-hidden="true" /> Important only
             </Choice>
+            {hasOpts && (
+              <Choice type="checkbox" checked={onlySimilar} onChange={() => filter(setOnlySimilar, !onlySimilar)} count={similarRows.size}>
+                <TriangleAlert size={15} aria-hidden="true" /> Similar choices only
+              </Choice>
+            )}
           </FilterGroup>
         </FilterMenu>
         <FilterMenu active={viewChoices.length} label="View" icon={<Eye size={18} aria-hidden="true" />} panelLabel="View options">
@@ -276,8 +285,10 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
 
       <h2><span lang="fr">{examName(exam)}</span>{wrongHere > 0 && <span className="wrong-count"> · {wrongHere} wrong</span>}{importantHere > 0 && <span className="important-count"> · {importantHere} important</span>}</h2>
       {!onlyCorrect && exams.some((e) => e.rows.some((r) => r.opts)) && !exam.rows.some((r) => r.opts) && <p className="muted small">The choices of this test are not available: only the correct answers are shown.</p>}
-      {(onlyWrong || onlyImportant) && !exam.rows.some((r) => shown(r.no)) && (
-        <div className="empty"><p>No {onlyWrong && onlyImportant ? 'question marked both wrong and important' : onlyWrong ? 'wrong answers marked' : 'important questions marked'} in this test.</p></div>
+      {(onlyWrong || onlyImportant || onlySimilar) && !exam.rows.some((r) => shown(r.no)) && (
+        <div className="empty"><p>No {onlySimilar
+          ? (onlyWrong || onlyImportant ? 'question with similar choices among those marked' : 'question with similar choices')
+          : onlyWrong && onlyImportant ? 'question marked both wrong and important' : onlyWrong ? 'wrong answers marked' : 'important questions marked'} in this test.</p></div>
       )}
       {/* One at a time, the question to show is chosen at the top. */}
       {current && (

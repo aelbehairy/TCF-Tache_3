@@ -10,8 +10,12 @@ const topics = load('topics').topics
 const KEY = 'tcf-tache3:v1'
 // The exam options: which questions in the Filter panel, how they look in the View panel.
 // Opens the right panel when closed and gives its tick box, or its radio button for the two views.
+const STOP = new Set('a à au aux avec ce ces cet cette d de des du elle elles en est et il ils je l la le les leur leurs lui m ma mais me mes moi mon n ne nos notre nous on ou où par pas pour plus qu que qui s sa se ses son sont sur t ta te tes toi ton tu un une vos votre vous y être avoir ont été fait faire peut doit sans dans ni très bien tout tous toute toutes même autre autres afin entre chez lors dont si comme car donc aussi encore déjà quand alors cela ça celui celle ceux celles'.split(' '))
+const stems = (s) => new Set(s.replace(/[’']/g, ' ').split(/[^\p{L}\p{N}]+/u).map((w) => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => w.slice(0, 6)))
+const similar = (opts) => opts.some((a, i) => opts.some((b, j) => j > i && [...stems(a)].filter((w) => stems(b).has(w)).length >= 2))
+
 async function option(page, name) {
-  const filter = /Wrong only|Important only/.test(String(name))
+  const filter = /Wrong only|Important only|Similar choices only/.test(String(name))
   const button = page.locator('.exam-bar').getByRole('button', { name: filter ? /^Filter/ : /^View/ })
   if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click()
   const role = /All questions|One by one/.test(String(name)) ? 'radio' : 'checkbox'
@@ -969,6 +973,25 @@ test('exams: choices that look alike carry a warning', async ({ page, go }) => {
   await go('#/exam-lecture/17/29')
   await toggle(page, 'Correct answer only')
   await expect(page.locator('.exam-row .exam-similar')).toHaveCount(0)
+  await toggle(page, 'Correct answer only')
+})
+
+test('exams: the filter shows only the questions whose choices look alike', async ({ page, go }) => {
+  const expected = exams.lecture.find((e) => e.id === 17).rows.filter((r) => r.opts && similar(r.opts)).map((r) => String(r.no))
+  expect(expected).toContain('29')
+  await go('#/exam-lecture/17')
+  await expect(await option(page, /^Similar choices only/)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await toggle(page, /^Similar choices only/)
+  await expect(page.getByRole('list', { name: 'Active filters' })).toContainText('Similar choices only')
+  await expect(page.locator('.exam-row .arg-n')).toHaveText(expected)
+  // Every question shown carries the warning; one by one goes through them only.
+  await expect(page.locator('.exam-row .exam-similar')).toHaveCount(expected.length)
+  await toggle(page, 'One by one')
+  await expect(page.locator('.exam-qnav')).toContainText(`1 / ${expected.length}`)
+  await toggle(page, 'All questions')
+  await page.getByRole('list', { name: 'Active filters' }).getByRole('button', { name: /Similar choices only/ }).click()
+  await expect(page.locator('.exam-row')).toHaveCount(39)
 })
 
 test('exams: the translation can be hidden, and is remembered', async ({ page, go }) => {
