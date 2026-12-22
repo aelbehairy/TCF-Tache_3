@@ -93,6 +93,10 @@ test('the welcome page explains the TCF Canada and links to every section', asyn
   await expect(page.locator('.tab[aria-current]')).toHaveCount(0)
   // The four tests, with the sections that prepare for each.
   // The grammar site: in the header of every page and on the welcome page, in a new tab.
+  // French Practice Studio, at the top, opens in a new tab.
+  const practice = page.getByRole('link', { name: 'French Practice Studio (opens a new tab)' })
+  await expect(practice).toHaveAttribute('href', 'https://aelbehairy.github.io/tcfceco/')
+  await expect(practice).toHaveAttribute('target', '_blank')
   for (const link of [page.getByRole('link', { name: 'TCF Grammar (opens a new tab)' }), page.locator('.welcome-cta').getByRole('link', { name: /TCF Grammar/ })]) {
     await expect(link).toHaveAttribute('href', 'https://francais-production.up.railway.app')
     await expect(link).toHaveAttribute('target', '_blank')
