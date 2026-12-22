@@ -957,6 +957,20 @@ test('exams: the question asked is shown above the choices and can be hidden', a
   await expect(card).toHaveCount(1)
 })
 
+test('exams: choices that look alike carry a warning', async ({ page, go }) => {
+  await go('#/exam-lecture/17/29')
+  const note = page.locator('.exam-row').getByRole('note')
+  await expect(note).toContainText('Similar choices: A and B (handicap, travail)')
+  await expect(page.locator('.exam-opts li.is-similar')).toHaveCount(2)
+  await expect(page.locator('.exam-opts li').nth(1)).toHaveClass(/is-similar/)
+  // Not on choices that do not look alike, and not when only the correct answer is shown.
+  await go('#/exam-lecture/1/1')
+  await expect(page.locator('.exam-row .exam-similar')).toHaveCount(0)
+  await go('#/exam-lecture/17/29')
+  await toggle(page, 'Correct answer only')
+  await expect(page.locator('.exam-row .exam-similar')).toHaveCount(0)
+})
+
 test('exams: the translation can be hidden, and is remembered', async ({ page, go }) => {
   await go('#/exam-lecture/15/4')
   const row = page.locator('.exam-row')

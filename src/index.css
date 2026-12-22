@@ -735,3 +735,12 @@ details.exam-doc .doc-ar-box .ar-line { margin: 0; padding: 0; border: 0; }
 .exam.hide-ar .doc-tools + .doc-row .doc-fr { padding-top: .75rem; }
 .exam.hide-ar .doc-pair .doc-row:last-child .doc-fr { padding-bottom: .75rem; }
 .brand-mark svg { display: block; width: 100%; height: 100%; }
+
+/* Choices that look alike: a warning above them, and a dashed amber edge on each. */
+.exam-similar { display: flex; gap: .55rem; align-items: flex-start; margin: 0 0 .6rem; padding: .6rem .85rem; background: color-mix(in srgb, var(--star) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--star) 40%, var(--line)); border-radius: 10px; color: var(--ink); font-size: .92rem; line-height: 1.5; }
+.exam-similar svg { flex: none; color: var(--star); margin-top: .15rem; }
+.exam-similar strong { color: var(--star); }
+.exam-similar .ar-note { display: block; margin-top: .15rem; color: var(--ink-2); }
+.exam-opts li.is-similar { border-left: 4px dashed var(--star); }
+.exam-opts li.is-similar.is-correct { border-left: 4px solid var(--pour); }
+.exam.hide-ar .exam-similar .ar-note { display: none; }

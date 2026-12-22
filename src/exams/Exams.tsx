@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Languages, List, MessageCircleQuestion, Pencil, Repeat, Star, X } from 'lucide-react'
+import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Languages, List, MessageCircleQuestion, Pencil, Repeat, Star, TriangleAlert, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -8,6 +8,7 @@ import {
 } from './marks'
 import { useEditsSync } from './edits'
 import { setImportant, useImportant, useImportantSync } from './important'
+import { similarChoices } from './similar'
 import EditableAr, { DocPair, EditableFr } from './EditableAr'
 import ExamTabs from './ExamTabs'
 import { ActiveFilters, Choice, FilterGroup, FilterMenu, type ActiveFilter } from '../filters'
@@ -333,11 +334,14 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                         </div>
                       )}
                       {r.opts && !onlyCorrect ? (
+                        <>
+                        <SimilarNote opts={r.opts} />
                         <ol className="exam-opts" aria-label={`Choices of question ${r.no}`}>
                           {r.opts.map((o, i) => {
                             const right = 'ABCD'[i] === r.letter
+                            const alike = similarChoices(r.opts!).some((p) => p.a === i || p.b === i)
                             return (
-                              <li key={i} className={right ? 'is-correct' : ''}>
+                              <li key={i} className={[right && 'is-correct', alike && 'is-similar'].filter(Boolean).join(' ')}>
                                 <span className="opt-letter">{'ABCD'[i]}</span>
                                 {right ? (
                                   <div className="opt-body">
@@ -355,6 +359,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                             )
                           })}
                         </ol>
+                        </>
                       ) : (
                         // The correct answer alone, in the same card as among the choices.
                         <ol className="exam-opts" aria-label={`Correct answer of question ${r.no}`}>
@@ -436,5 +441,21 @@ function SyncPanel() {
       </div>
       <p role="status">{message}</p>
     </details>
+  )
+}
+
+/** A warning above choices that look alike: which ones, and the words they share. */
+function SimilarNote({ opts }: { opts: string[] }) {
+  const pairs = similarChoices(opts)
+  if (!pairs.length) return null
+  return (
+    <p className="exam-similar" role="note">
+      <TriangleAlert size={17} aria-hidden="true" />
+      <span>
+        <strong>Similar choices:</strong>{' '}
+        {pairs.map((p) => `${'ABCD'[p.a]} and ${'ABCD'[p.b]} (${p.shared.join(', ')})`).join(' · ')}. Read the difference carefully.
+        <span className="ar-note" lang="ar" dir="rtl">اختيارات متشابهة: اقرأ الفرق بينها بعناية.</span>
+      </span>
+    </p>
   )
 }
