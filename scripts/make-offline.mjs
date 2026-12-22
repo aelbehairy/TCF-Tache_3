@@ -18,13 +18,15 @@ if (scripts.length !== 1) throw new Error(`expected 1 script, got ${scripts.map(
 
 const js = scripts[0].code.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--')
 const css = styles.map((s) => String(s.source)).join('\n').replace(/<\/style/gi, '<\\/style')
-const icon = 'data:image/svg+xml;base64,' + readFileSync(new URL('../public/favicon.svg', import.meta.url)).toString('base64')
+// The icons go inside the page too: the one file has nothing next to it.
+const TYPES = { svg: 'image/svg+xml', png: 'image/png' }
+const inline = (name) => `data:${TYPES[name.split('.').pop()]};base64,` + readFileSync(new URL(`../public/${name}`, import.meta.url)).toString('base64')
 
 // Replacement functions, so that "$" sequences in the bundle are not treated as patterns.
 let html = String(output.find((o) => o.fileName === 'index.html').source)
   .replace(/<link rel="stylesheet"[^>]*>/g, '')
   .replace(/<script type="module"[^>]*><\/script>/g, '')
-  .replace('./favicon.svg', () => icon)
+  .replace(/\.\/([\w-]+\.(?:svg|png))\?v=\d+/g, (_, name) => inline(name))
   .replace('</head>', () => `<style>${css}</style>\n</head>`)
   .replace('</body>', () => `<script type="module">${js}</script>\n</body>`)
 
