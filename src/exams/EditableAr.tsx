@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type ElementType } from 'react'
 import { Pencil } from 'lucide-react'
 import { MAX_LENGTH, frEditId, setEdit, useEdit } from './edits'
+import { SpeakButton } from '../shared'
 
 /** One line, or several lines kept as they are (a text read or heard): there Enter starts a new line. */
 const clean = (s: string, multiline: boolean) =>
@@ -98,5 +99,49 @@ export function EditableFr({ fr, name, editable, as: Tag = 'p', className = '', 
         </button>
       )}
     </Tag>
+  )
+}
+
+const paragraphs = (s: string) => s.split('\n').map((l) => l.trim()).filter(Boolean)
+
+/**
+ * A text read or heard with its Arabic: each French paragraph beside its translation on a wide
+ * screen, and the translation right under it on a phone. When the paragraphs do not line up the two
+ * texts are shown whole. In edit mode, or while the translation is being corrected, the texts are
+ * shown whole too, each with its pencil.
+ */
+export function DocPair({ fr, ar, name, editable, label }: { fr: string; ar?: string; name: string; editable: boolean; label?: string }) {
+  const frEdit = useEdit(frEditId(fr))
+  const d = useDraft(fr, ar ?? '', true)
+  const frText = frEdit.edited ?? fr
+  const whole = !ar || editable || d.editing
+
+  const fp = paragraphs(frText), ap = paragraphs(d.text)
+  const rows = !whole && fp.length === ap.length ? fp.map((f, i) => [f, ap[i]]) : [[frText, d.text]]
+  return (
+    <div className={`doc-pair ${whole ? 'is-whole' : ''} ${ar ? '' : 'is-fr-only'}`.trim()} role="region" aria-label={label}>
+      <div className="doc-tools">
+        <SpeakButton text={frText} label={`Listen to ${name}`}>Listen</SpeakButton>
+        {ar && !whole && (
+          <button ref={d.pencil} className={`icon-btn edit-ar ${d.edited ? 'is-edited' : ''}`} onClick={() => d.setDraft(d.text)} aria-label={`Edit the translation of ${name}${d.edited ? ' (edited)' : ''}`} title={d.edited ? 'معدّلة · Edited' : 'تعديل الترجمة · Edit'}>
+            <Pencil size={16} aria-hidden="true" />
+          </button>
+        )}
+        {ar && !whole && d.edited && d.localOnly && <span className="small muted ar-local" role="status" dir="rtl">محفوظة على هذا الجهاز فقط</span>}
+      </div>
+      {whole ? (
+        <div className="doc-row">
+          <EditableFr fr={fr} as="div" className="doc-fr" multiline editable={editable} name={name} />
+          {ar && (d.editing
+            ? <EditForm d={d} lang="ar" label={`Arabic translation of ${name}`} revertLabel="الترجمة الأصلية" multiline />
+            : <div className="doc-ar-box"><EditableAr fr={fr} ar={ar} multiline name={name} /></div>)}
+        </div>
+      ) : rows.map(([f, a], i) => (
+        <div className="doc-row" key={i}>
+          <p className={`doc-fr ${frEdit.edited ? 'is-edited-fr' : ''}`.trim()} lang="fr">{f}</p>
+          <p className="doc-ar" lang="ar" dir="rtl">{a}</p>
+        </div>
+      ))}
+    </div>
   )
 }

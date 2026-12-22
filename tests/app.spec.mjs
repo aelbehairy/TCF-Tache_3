@@ -771,7 +771,11 @@ test('every reading and listening test shows exactly its data', async ({ page, g
       await page.evaluate((h) => { location.hash = h }, `#/exam-${tab}/${e.id}`)
       await expect(page.locator('.exam h2')).toHaveText(e.opt ?? `Compréhension ${e.id}`)
       // The question asked, when known, is in its own card above the answer.
-      expect(await page.locator('.exam-row').evaluateAll((els) => els.map((el) => ['.arg-n', '.exam-letter', '.arg-fr', '.ar:not(.exam-q .ar)', '.exam-q-fr', '.exam-q-body .ar', 'div.exam-doc, details.exam-doc p', '.exam-doc-ar .ar, details.exam-doc .ar'].map((s) => el.querySelector(s)?.textContent ?? null))))
+      // The text and its Arabic are shown paragraph by paragraph: joined back they are the whole text.
+      expect(await page.locator('.exam-row').evaluateAll((els) => els.map((el) => {
+        const joined = (s) => { const all = [...el.querySelectorAll(s)].map((t) => t.textContent); return all.length ? all.join('\n') : null }
+        return [...['.arg-n', 'li.is-correct .opt-letter', '.arg-fr', '.ar:not(.exam-q .ar)', '.exam-q-fr', '.exam-q-body .ar'].map((s) => el.querySelector(s)?.textContent ?? null), joined('.doc-pair .doc-fr'), joined('.doc-pair .doc-ar')]
+      })))
         .toEqual(e.rows.map((r) => [String(r.no), r.letter, r.fr, r.ar, r.q ?? null, r.qar ?? null, r.doc ?? null, r.docar ?? null]))
     }
   }
@@ -785,6 +789,8 @@ test('exams: every choice with the correct one marked, or the correct answer onl
   const choices = page.getByRole('list', { name: 'Choices of question 1', exact: true })
   // The Arabic translation is in the card of the correct answer, under the French.
   await expect(choices.getByRole('listitem')).toHaveText(r.opts.map((o, i) => `${'ABCD'[i]}${o}${'ABCD'[i] === r.letter ? r.ar : ''}`))
+  // Its speaker is inside the correct card.
+  await expect(choices.locator('li.is-correct').getByRole('button', { name: 'Listen to question 1', exact: true })).toBeVisible()
   await expect(choices.locator('.is-correct .opt-body .ar-line')).toHaveText(r.ar)
   await expect(page.locator('.exam-opts')).toHaveCount(exam.rows.filter((x) => x.opts).length)
   // The points of each question, by level: 699 in all.
@@ -794,8 +800,11 @@ test('exams: every choice with the correct one marked, or the correct answer onl
   expect([pts[0], pts[4], pts[10], pts[19], pts[29], pts[38]]).toEqual(['3 pts', '9 pts', '15 pts', '21 pts', '26 pts', '33 pts'])
   expect(pts.reduce((s, p) => s + parseInt(p), 0)).toBe(699)
   await toggle(page, 'Correct answer only')
-  await expect(page.locator('.exam-opts')).toHaveCount(0)
-  await expect(page.locator('.exam-row').first().locator('.arg-fr')).toHaveText(r.fr)
+  await expect(page.getByRole('list', { name: /^Choices of/ })).toHaveCount(0)
+  // The correct answer alone keeps its card: the letter, the French, the Arabic, and its speaker inside.
+  const only = page.getByRole('list', { name: 'Correct answer of question 1', exact: true }).locator('li.is-correct')
+  await expect(only).toHaveText(`${r.letter}${r.fr}${r.ar}`)
+  await expect(only.getByRole('button', { name: 'Listen to question 1', exact: true })).toBeVisible()
   // Remembered after a reload; a test without choices says so.
   await page.reload()
   await expect(await option(page, 'Correct answer only')).toBeChecked()
@@ -830,28 +839,35 @@ test('exams: one question at a time, with next and previous', async ({ page, go 
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q3')
   await page.keyboard.press('ArrowLeft')
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q2')
-  await nav.getByLabel('Go to question').selectOption({ label: 'Question 39' })
-  await expect(nav).toContainText('39 / 39')
-  await nav.getByRole('button', { name: 'Next test' }).click()
+  // The question is chosen at the top; the buttons under it stay within the test.
+  const picker = page.locator('.exam-qnav')
+  await picker.getByLabel('Go to question').selectOption({ label: 'Question 39' })
+  await expect(picker).toContainText('39 / 39')
+  await expect(nav.getByRole('button', { name: 'Next question' })).toBeDisabled()
+  await expect(nav.getByRole('button', { name: 'Previous question' })).toBeEnabled()
+  // The arrow key goes on to the next test, and back to the last question of the test before.
+  await page.locator('.exam h2').click()
+  await page.keyboard.press('ArrowRight')
   await expect(page).toHaveURL(/exam-lecture\/3\/1$/)
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 3 · Q1')
-  // Back from the first question opens the last question of the test before.
-  await nav.getByRole('button', { name: 'Previous test' }).click()
+  await expect(nav.getByRole('button', { name: 'Previous question' })).toBeDisabled()
+  await page.keyboard.press('ArrowLeft')
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q39')
   // Remembered after a reload; the filters work on the questions shown one at a time.
   await page.reload()
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q39')
-  await nav.getByLabel('Go to question').selectOption({ label: 'Question 1' })
+  await picker.getByLabel('Go to question').selectOption({ label: 'Question 1' })
   await page.getByLabel('Question 1 important').check()
   await nav.getByRole('button', { name: 'Next question' }).click()
   await page.getByLabel('Question 2 important').check()
   await toggle(page, /^Important only/)
-  await expect(nav).toContainText('1 / 2')
+  await expect(picker).toContainText('1 / 2')
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q1')
   await toggle(page, /^Important only/)
   await toggle(page, 'All questions')
   await expect(rows).toHaveCount(39)
   await expect(nav).toHaveCount(0)
+  await expect(picker).toHaveCount(0)
 })
 
 test('exams: the link names the question shown one at a time', async ({ page, go }) => {
@@ -881,7 +897,7 @@ test('exams: the link names the question shown one at a time', async ({ page, go
   // Écoute too, and on to the next test.
   await go('#/exam-ecoute/3/39')
   await expect(rows.locator('.tag-id')).toHaveText('CO · Test 3 · Q39')
-  await page.getByRole('navigation', { name: 'Questions' }).getByRole('button', { name: 'Next test' }).click()
+  await page.getByRole('navigation', { name: 'Tests' }).getByRole('button', { name: /^Next test/ }).click()
   await expect(page).toHaveURL(/#\/exam-ecoute\/4\/1$/)
   await expect(rows.locator('.tag-id')).toHaveText('CO · Test 4 · Q1')
   // A question that does not exist opens the first one.
@@ -907,10 +923,14 @@ test('exams: the question asked is shown above the choices and can be hidden', a
   const card = page.locator('.exam-row .exam-q')
   await expect(card.locator('.exam-q-fr')).toHaveText('À qui est destinée cette annonce ?')
   await expect(card.locator('.exam-q-body .ar')).not.toBeEmpty()
-  await expect(card.locator('.exam-doc-ar .ar')).not.toBeEmpty()
   await expect(card.getByRole('button', { name: 'Edit the translation of the question of question 4' })).toBeVisible()
-  // The text read comes under the question, line by line.
-  await expect(card.getByRole('region', { name: 'Text of question 4' })).toHaveText('Prière de n’emporter ni les draps de bain, ni les objets appartenant au bar de la chambre.\nNous vous remercions de votre compréhension.\nLa direction de l’hôtel')
+  // The text read comes under the question, each paragraph with its Arabic, and it can be listened to.
+  const doc = card.getByRole('region', { name: 'Text of question 4' })
+  await expect(doc.locator('.doc-fr')).toHaveText(['Prière de n’emporter ni les draps de bain, ni les objets appartenant au bar de la chambre.', 'Nous vous remercions de votre compréhension.', 'La direction de l’hôtel'])
+  await expect(doc.locator('.doc-ar')).toHaveCount(3)
+  for (const ar of await doc.locator('.doc-ar').all()) await expect(ar).not.toBeEmpty()
+  await expect(doc.getByRole('button', { name: 'Listen to the text of question 4' })).toBeVisible()
+  await expect(doc.getByRole('button', { name: 'Edit the translation of the text of question 4' })).toBeVisible()
   // In listening, the question is the one read at the end of the recording.
   await go('#/exam-ecoute/24/12')
   await expect(card.locator('.exam-q-kicker')).toHaveText('Question · in the recording')
@@ -921,6 +941,7 @@ test('exams: the question asked is shown above the choices and can be hidden', a
   await card.getByText('Transcript').click()
   await expect(transcript).toBeVisible()
   await expect(transcript).toContainText('Je suis Tunisien et je viens d')
+  await expect(card.getByRole('button', { name: 'Listen to the transcript of question 12' })).toBeVisible()
   await toggle(page, 'Hide questions')
   await expect(page.getByRole('list', { name: 'Active filters' })).toContainText('Questions hidden')
   await expect(card).toHaveCount(0)
@@ -956,19 +977,23 @@ test('exams: in edit mode every French text can be corrected, and the Arabic of 
   await text.press('Enter')
   await text.pressSequentially('P.S. Merci.')
   await text.press('Control+Enter')
-  await expect(page.getByRole('region', { name: 'Text of question 9' })).toHaveText(r.doc + '\nP.S. Merci.')
+  await expect(page.getByRole('region', { name: 'Text of question 9' }).locator('.doc-fr')).toHaveText(r.doc + '\nP.S. Merci.')
   // Kept after a reload, and the original is one click away.
   await page.reload()
-  await expect(page.getByRole('region', { name: 'Text of question 9' })).toHaveText(r.doc + '\nP.S. Merci.')
+  await expect(page.getByRole('region', { name: 'Text of question 9' }).locator('.doc-fr')).toHaveText(r.doc + '\nP.S. Merci.')
   await page.getByRole('button', { name: 'Edit the French of the text of question 9 (edited)' }).click()
   await page.getByRole('button', { name: 'النص الأصلي' }).click()
-  await expect(page.getByRole('region', { name: 'Text of question 9' })).toHaveText(r.doc)
+  await expect(page.getByRole('region', { name: 'Text of question 9' }).locator('.doc-fr')).toHaveText(r.doc)
   // The Arabic of the text has its own pencil.
   if (r.docar) {
     await page.getByRole('button', { name: 'Edit the translation of the text of question 9' }).click()
     await page.getByLabel('Arabic translation of the text of question 9').fill('سيدتي،\nنص جديد')
     await page.keyboard.press('Control+Enter')
-    await expect(card.locator('.exam-doc-ar .ar')).toHaveText('سيدتي،\nنص جديد')
+    await expect(card.locator('.doc-ar-box .ar')).toHaveText('سيدتي،\nنص جديد')
+    // Out of edit mode it is shown paragraph by paragraph next to the French.
+    await toggle(page, 'Edit texts')
+    await expect(card.locator('.doc-ar')).toHaveText(['سيدتي،\nنص جديد'])
+    await toggle(page, 'Edit texts')
   }
   await toggle(page, 'Edit texts')
   await expect(page.getByRole('button', { name: /^Edit the French/ })).toHaveCount(0)
@@ -1007,7 +1032,7 @@ test('exams: important questions, their filter and their sync', async ({ page, g
 test('exams: next, arrow keys, chooser and last test', async ({ page, go }) => {
   await go('#/exam-lecture')
   await expect(page.locator('.exam h2')).toHaveText('Compréhension 1')
-  await page.getByRole('button', { name: 'Next' }).first().click()
+  await page.getByRole('navigation', { name: 'Tests', exact: true }).getByRole('button', { name: /^Next test/ }).click()
   await expect(page).toHaveURL(/exam-lecture\/2$/)
   await expect(page.locator('.exam h2')).toHaveText('Compréhension 2')
   await page.keyboard.press('ArrowRight')

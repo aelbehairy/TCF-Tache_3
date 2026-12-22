@@ -8,7 +8,7 @@ import {
 } from './marks'
 import { useEditsSync } from './edits'
 import { setImportant, useImportant, useImportantSync } from './important'
-import EditableAr, { EditableFr } from './EditableAr'
+import EditableAr, { DocPair, EditableFr } from './EditableAr'
 import ExamTabs from './ExamTabs'
 import { ActiveFilters, Choice, FilterGroup, FilterMenu, type ActiveFilter } from '../filters'
 import { SpeakButton } from '../shared'
@@ -178,18 +178,26 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
       open(next)
     } else {
       setQ(n)
-      document.querySelector('.exam-qnav')?.scrollIntoView({ block: 'nearest' })
+      // The buttons are under the question: show the next one from its top.
+      requestAnimationFrame(() => document.querySelector('.exam-row')?.scrollIntoView({ block: 'start' }))
     }
   }
   // One at a time, the arrows and swipes move between questions, and on to the next test after the last one.
   const back = () => (one ? goQ(qi - 1) : open(prev))
   const forward = () => (one ? goQ(qi + 1) : open(next))
   const filter = (set: (v: boolean) => void, v: boolean) => { set(v); setQ(0) }
+  // The test before and the test after, with their names, above the questions.
   const pager = (
-    <div className="exam-nav">
-      <button className="btn ghost" disabled={!prev} onClick={() => open(prev)}><ArrowLeft size={18} aria-hidden="true" /> Previous</button>
-      <button className="btn ghost" disabled={!next} onClick={() => open(next)}>Next <ArrowRight size={18} aria-hidden="true" /></button>
-    </div>
+    <nav className="exam-nav exam-tests-nav" aria-label="Tests">
+      <button className="btn ghost" disabled={!prev} onClick={() => open(prev)}>
+        <ArrowLeft size={18} aria-hidden="true" />
+        <span className="nav-label">Previous test{prev && <small lang="fr">{examName(prev)}</small>}</span>
+      </button>
+      <button className="btn ghost" disabled={!next} onClick={() => open(next)}>
+        <span className="nav-label">Next test{next && <small lang="fr">{examName(next)}</small>}</span>
+        <ArrowRight size={18} aria-hidden="true" />
+      </button>
+    </nav>
   )
 
   return (
@@ -261,19 +269,14 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
       {(onlyWrong || onlyImportant) && !exam.rows.some((r) => shown(r.no)) && (
         <div className="empty"><p>No {onlyWrong && onlyImportant ? 'question marked both wrong and important' : onlyWrong ? 'wrong answers marked' : 'important questions marked'} in this test.</p></div>
       )}
+      {/* One at a time, the question to show is chosen at the top. */}
       {current && (
-        <nav className="exam-qnav" aria-label="Questions">
-          <button className="btn ghost" disabled={qi === 0 && !prev} onClick={() => goQ(qi - 1)}>
-            <ArrowLeft size={18} aria-hidden="true" /> {qi === 0 ? 'Previous test' : 'Previous question'}
-          </button>
+        <div className="exam-qnav">
           <select className="field" aria-label="Go to question" value={qi} onChange={(e) => goQ(Number(e.target.value))}>
             {visible.map((r, i) => <option key={r.no} value={i}>Question {r.no}</option>)}
           </select>
           <span className="muted small">{qi + 1} / {visible.length}</span>
-          <button className="btn" disabled={qi === visible.length - 1 && !next} onClick={() => goQ(qi + 1)}>
-            {qi === visible.length - 1 ? 'Next test' : 'Next question'} <ArrowRight size={18} aria-hidden="true" />
-          </button>
-        </nav>
+        </div>
       )}
       {LEVELS.map((l) => {
         const rows = (current ? [current] : visible).filter((r) => r.no >= l.from && r.no <= l.to)
@@ -297,7 +300,6 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                       </label>
                     </p>}
                     <span className="arg-n">{r.no}</span>
-                    <strong className="exam-letter">{r.letter}</strong>
                     <div>
                       {((r.q && r.qar) || r.doc) && !hideQs && (
                         <div className="exam-q">
@@ -311,16 +313,12 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                             <SpeakButton text={r.q} label={`Listen to the question of question ${r.no}`} />
                           </>}
                           {r.doc && (skill === 'reading' ? (
-                            <>
-                              <EditableFr key={`fr:${r.doc}`} fr={r.doc} as="div" className="exam-doc" multiline editable={editMode} name={`the text of question ${r.no}`} role="region" aria-label={`Text of question ${r.no}`} />
-                              {r.docar && <div className="exam-doc-ar"><EditableAr key={`ar:${r.doc}`} fr={r.doc} ar={r.docar} multiline name={`the text of question ${r.no}`} /></div>}
-                            </>
+                            <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the text of question ${r.no}`} label={`Text of question ${r.no}`} />
                           ) : (
                             // Folded: the recording is meant to be heard before it is read.
                             <details className="exam-doc">
                               <summary>Transcript</summary>
-                              <EditableFr key={`fr:${r.doc}`} fr={r.doc} multiline editable={editMode} name={`the transcript of question ${r.no}`} />
-                              {r.docar && <EditableAr key={`ar:${r.doc}`} fr={r.doc} ar={r.docar} multiline name={`the transcript of question ${r.no}`} />}
+                              <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the transcript of question ${r.no}`} />
                             </details>
                           ))}
                         </div>
@@ -338,20 +336,34 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                                     <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
                                   </div>
                                 ) : <EditableFr fr={o} as="span" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} />}
-                                {right && <Check size={16} aria-label="correct answer" className="opt-icon" />}
+                                {right && (
+                                  <span className="opt-end">
+                                    <SpeakButton text={r.fr} label={`Listen to question ${r.no}`} />
+                                    <Check size={16} aria-label="correct answer" className="opt-icon" />
+                                  </span>
+                                )}
                               </li>
                             )
                           })}
                         </ol>
                       ) : (
-                        <>
-                          <EditableFr key={`fr:${r.fr}`} fr={r.fr} className="arg-fr" editable={editMode} name={`the answer of question ${r.no}`} />
-                          <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
-                        </>
+                        // The correct answer alone, in the same card as among the choices.
+                        <ol className="exam-opts" aria-label={`Correct answer of question ${r.no}`}>
+                          <li className="is-correct">
+                            <span className="opt-letter">{r.letter}</span>
+                            <div className="opt-body">
+                              <EditableFr key={`fr:${r.fr}`} fr={r.fr} as="span" className="arg-fr" editable={editMode} name={`the answer of question ${r.no}`} />
+                              <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
+                            </div>
+                            <span className="opt-end">
+                              <SpeakButton text={r.fr} label={`Listen to question ${r.no}`} />
+                              <Check size={16} aria-label="correct answer" className="opt-icon" />
+                            </span>
+                          </li>
+                        </ol>
                       )}
                       {r.dup && <p className="exam-dup"><Repeat size={13} aria-label="Also in" /> {r.dup.replaceAll(',', ', ')}</p>}
                     </div>
-                    <SpeakButton text={r.fr} label={`Listen to question ${r.no}`} />
                     <input type="checkbox" aria-label={`Question ${r.no} wrong`} checked={wrong} onChange={(e) => setWrong(key(r.no), e.target.checked)} />
                   </li>
                 )
@@ -360,12 +372,17 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
           </section>
         )
       })}
-      {current ? (
-        <div className="exam-nav">
-          <button className="btn ghost" disabled={qi === 0 && !prev} onClick={() => goQ(qi - 1)}><ArrowLeft size={18} aria-hidden="true" /> {qi === 0 ? 'Previous test' : 'Previous question'}</button>
-          <button className="btn" disabled={qi === visible.length - 1 && !next} onClick={() => goQ(qi + 1)}>{qi === visible.length - 1 ? 'Next test' : 'Next question'} <ArrowRight size={18} aria-hidden="true" /></button>
-        </div>
-      ) : pager}
+      {/* One at a time, the question buttons come under the question, and stay within this test. */}
+      {current && (
+        <nav className="exam-nav exam-qbuttons" aria-label="Questions">
+          <button className="btn ghost" disabled={qi === 0} onClick={() => goQ(qi - 1)}>
+            <ArrowLeft size={18} aria-hidden="true" /> Previous question
+          </button>
+          <button className="btn" disabled={qi === visible.length - 1} onClick={() => goQ(qi + 1)}>
+            Next question <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </nav>
+      )}
 
       <SyncPanel />
       <p className="sync-status" role="status">

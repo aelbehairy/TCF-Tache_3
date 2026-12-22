@@ -60,7 +60,8 @@ export default function App() {
         Skip to content
       </a>
       <header className="site-header">
-        <div className="wrap header-inner">
+        {/* As wide as the page under it: the exam pages are wider than the others. */}
+        <div className={`wrap header-inner ${route.name === 'exam-lecture' || route.name === 'exam-ecoute' ? 'is-wide' : ''}`.trim()}>
           <a className="brand" href="#/">
             <span className="brand-mark" aria-hidden="true">T3</span>
             <span>

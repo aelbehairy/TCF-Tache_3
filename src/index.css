@@ -93,6 +93,8 @@ main:focus { outline: none; }
 
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
 .narrow { max-width: 920px; }
+/* The exam pages hold the text, its translation side by side and the choices: they get more room. */
+.narrow.exam, .header-inner.is-wide { max-width: 1240px; }
 .muted { color: var(--ink-2); }
 .small { font-size: .88rem; }
 .center { text-align: center; }
@@ -359,9 +361,13 @@ button.opt:hover { border-color: var(--brand); }
 .qcm-answer p { margin: .2rem 0; }
 .qcm-answer .ok { color: var(--pour); font-weight: 700; }
 .qcm-answer .bad { color: var(--contre); font-weight: 700; }
-.exam-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: .65rem; align-items: start; }
+.exam-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .65rem; align-items: start; }
+/* Each part in its column, so the header above sits exactly over the question. */
+.exam-row > .arg-n { grid-column: 1; }
+.exam-row > div { grid-column: 2; }
+.exam-row > input { grid-column: 3; }
 .exam-row .ar { margin: .25rem 0 0; }
-.exam-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .2rem; padding-bottom: .45rem; border-bottom: 1px dashed var(--line); }
+.exam-head { grid-column: 2; display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .2rem; padding-bottom: .45rem; border-bottom: 1px dashed var(--line); }
 .exam-head .tag { display: inline-flex; align-items: center; padding: .15rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 600; line-height: 1.5; white-space: nowrap; text-transform: none; letter-spacing: normal; }
 .exam-head .tag-id { background: color-mix(in srgb, var(--surface-2) 70%, transparent); color: var(--ink-2); border: 1px solid var(--line); }
 .exam-head .tag-pts { background: color-mix(in srgb, var(--star) 12%, transparent); color: var(--star); border: 1px solid color-mix(in srgb, var(--star) 35%, transparent); }
@@ -378,7 +384,6 @@ button.opt:hover { border-color: var(--brand); }
 .ar-form { margin-top: .35rem; }
 .ar-form .field { width: 100%; font-size: 1rem; line-height: 1.6; resize: vertical; }
 .ar-form-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
-.exam-letter { min-width: 1.2rem; text-align: center; color: var(--star); margin-top: .15rem; }
 .exam-row > input { width: 26px; height: 26px; margin: 0; accent-color: var(--contre); cursor: pointer; }
 .exam-row.is-wrong { background: var(--contre-bg); }
 .exam-row.is-important { box-shadow: inset 4px 0 0 var(--star); }
@@ -414,6 +419,7 @@ button.opt:hover { border-color: var(--brand); }
 @media (max-width: 560px) {
   /* On a phone the cards take the whole width, under the number, the letter, the speaker and the box. */
   .exam-row > div:has(> .exam-opts), .exam-row > div:has(> .exam-q) { grid-column: 1 / -1; grid-row: 3; }
+  .exam-head { grid-column: 1 / -1; }
   .exam-opts li { gap: .7rem; padding: .55rem .7rem; }
   .exam-opts .opt-letter { width: 2rem; height: 2rem; }
 }
@@ -686,3 +692,37 @@ details.exam-doc .ar-line { margin-top: .6rem; padding-top: .6rem; border-top: 1
 .fr-form { grid-column: 1 / -1; flex: 1; min-width: 0; }
 .fr-form .field { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
 .exam-opts .fr-form { margin: 0; }
+
+/* The speaker of the correct answer, inside its card next to the check mark. */
+.opt-end { display: flex; align-items: center; gap: .35rem; flex: none; }
+.exam-opts li.is-correct .opt-end { grid-column: 3; grid-row: 1; }
+
+/* The text read or heard with its Arabic: paragraph beside paragraph, or the Arabic under each one on a phone. */
+.doc-pair { grid-column: 1 / -1; margin: .15rem 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.doc-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .35rem .6rem; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.doc-tools .edit-ar { margin-left: auto; }
+.doc-tools .ar-local { flex-basis: auto; }
+.doc-row { display: grid; grid-template-columns: minmax(0, 1fr); }
+.doc-row + .doc-row { border-top: 1px solid var(--line); }
+.doc-pair .doc-fr { margin: 0; padding: .75rem .9rem .45rem; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 1.02rem; line-height: 1.6; color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
+.doc-pair .doc-ar, .doc-ar-box { margin: 0; padding: .45rem .9rem .75rem; background: color-mix(in srgb, var(--pour) 6%, var(--surface)); border-right: 3px solid var(--pour); font-size: 1.02rem; line-height: 1.9; color: var(--ink); white-space: pre-line; }
+.doc-ar-box .ar-line { margin: 0; padding: 0; border: 0; }
+.doc-ar-box .ar { color: var(--ink); }
+.doc-pair.is-whole .doc-fr { padding-bottom: .75rem; }
+@media (min-width: 760px) {
+  .doc-pair:not(.is-fr-only) .doc-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .doc-pair .doc-fr { padding: .75rem 1rem; }
+  .doc-pair .doc-ar, .doc-ar-box { padding: .75rem 1rem; border-right: 0; border-left: 1px solid var(--line); }
+}
+details.exam-doc .doc-pair { margin: .6rem 0 .2rem; }
+details.exam-doc .doc-pair p { margin: 0; }
+details.exam-doc .doc-ar-box .ar-line { margin: 0; padding: 0; border: 0; }
+
+/* The test before and after: the label, and the test's name under it. */
+.exam-tests-nav .btn { min-width: 0; text-align: start; }
+.exam-tests-nav .btn:last-child { text-align: end; }
+.nav-label { display: grid; line-height: 1.25; }
+.nav-label small { font-size: .78rem; font-weight: 400; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Under the sticky top bar when a question is scrolled to. */
+.exam-row { scroll-margin-top: 70px; }
