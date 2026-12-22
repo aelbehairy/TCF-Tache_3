@@ -395,7 +395,6 @@ button.opt:hover { border-color: var(--brand); }
 .exam-head:has(.level-b) { --head: var(--brand); }
 .exam-head:has(.level-c) { --head: var(--contre); }
 .exam-head .tag-id, .exam-head .tag-important { background: var(--surface); }
-.view-switch { display: inline-flex; gap: .35rem; flex-wrap: wrap; }
 .exam-qnav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .75rem 0; scroll-margin-top: 70px; }
 .exam-qnav select { width: auto; flex: 0 1 auto; }
 .exam-qnav > :last-child { margin-left: auto; }

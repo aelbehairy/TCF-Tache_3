@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, EyeOff, GalleryHorizontal, List, MessageCircleQuestion, Pencil, Repeat, Star, X } from 'lucide-react'
+import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, List, MessageCircleQuestion, Pencil, Repeat, Star, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -10,6 +10,7 @@ import { useEditsSync } from './edits'
 import { setImportant, useImportant, useImportantSync } from './important'
 import EditableAr, { EditableFr } from './EditableAr'
 import ExamTabs from './ExamTabs'
+import { ActiveFilters, Choice, FilterGroup, FilterMenu, type ActiveFilter } from '../filters'
 import { SpeakButton } from '../shared'
 
 // Points of each question in the TCF scoring, the same in every reading and listening test (699 in all).
@@ -87,6 +88,22 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     setEditMode(!editMode)
     try { localStorage.setItem(EDIT_KEY, editMode ? '0' : '1') } catch { /* storage unavailable */ }
   }
+  const hasOpts = exams.some((e) => e.rows.some((r) => r.opts))
+  const hasQs = exams.some((e) => e.rows.some((r) => r.q))
+  // The choices of the Filter panel that are on, each as a chip that turns it off.
+  const shownFilters: ActiveFilter[] = [
+    ...(onlyWrong ? [{ key: 'wrong', label: 'Wrong only', clear: () => filter(setOnlyWrong, false) }] : []),
+    ...(onlyImportant ? [{ key: 'important', label: 'Important only', clear: () => filter(setOnlyImportant, false) }] : []),
+  ]
+  // The View choices that differ from the default, the same way.
+  const viewChoices: ActiveFilter[] = [
+    ...(view === 'one' ? [{ key: 'one', label: 'One by one', clear: () => chooseView('all') }] : []),
+    ...(onlyCorrect && hasOpts ? [{ key: 'correct', label: 'Correct answer only', clear: toggleOnlyCorrect }] : []),
+    ...(hideHeads ? [{ key: 'heads', label: 'Headers hidden', clear: toggleHeads }] : []),
+    ...(hideQs && hasQs ? [{ key: 'qs', label: 'Questions hidden', clear: toggleQs }] : []),
+    ...(editMode ? [{ key: 'edit', label: 'Edit texts', clear: toggleEditMode }] : []),
+  ]
+  const active = [...shownFilters, ...viewChoices]
   // The question shown one at a time, as a place in the list of questions that pass the filters,
   // kept with its test: the place in another test does not apply.
   const [pos, setPos] = useState({ at: -1, q: 0 })
@@ -209,34 +226,33 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
         <select className="field" aria-label="Choose a test" lang="fr" value={at} onChange={(e) => open(exams[Number(e.target.value)])}>
           {exams.map((e, i) => <option key={e.id} value={i}>{examName(e)}</option>)}
         </select>
-        <button className="chip" aria-pressed={onlyWrong} onClick={() => filter(setOnlyWrong, !onlyWrong)}>
-          <X size={16} aria-hidden="true" /> Wrong only ({countWrong(skill)})
-        </button>
-        <button className="chip chip-important" aria-pressed={onlyImportant} onClick={() => filter(setOnlyImportant, !onlyImportant)}>
-          <Star size={16} aria-hidden="true" /> Important only ({countImportant(skill)})
-        </button>
-        {exams.some((e) => e.rows.some((r) => r.opts)) && (
-          <button className="chip" aria-pressed={onlyCorrect} onClick={toggleOnlyCorrect}>
-            <Check size={16} aria-hidden="true" /> Correct answer only
-          </button>
-        )}
-        <span className="view-switch" role="group" aria-label="Show the questions">
-          <button className="chip" aria-pressed={!one} onClick={() => chooseView('all')}><List size={16} aria-hidden="true" /> All questions</button>
-          <button className="chip" aria-pressed={one} onClick={() => chooseView('one')}><GalleryHorizontal size={16} aria-hidden="true" /> One by one</button>
-        </span>
-        <button className="chip" aria-pressed={hideHeads} onClick={toggleHeads}>
-          <EyeOff size={16} aria-hidden="true" /> Hide headers
-        </button>
-        {exams.some((e) => e.rows.some((r) => r.q)) && (
-          <button className="chip" aria-pressed={hideQs} onClick={toggleQs}>
-            <EyeOff size={16} aria-hidden="true" /> Hide questions
-          </button>
-        )}
-        <button className="chip" aria-pressed={editMode} onClick={toggleEditMode}>
-          <Pencil size={16} aria-hidden="true" /> Edit texts
-        </button>
+        <FilterMenu active={shownFilters.length}>
+          <FilterGroup legend="Show" ar="عرض">
+            <Choice type="checkbox" checked={onlyWrong} onChange={() => filter(setOnlyWrong, !onlyWrong)} count={countWrong(skill)}>
+              <X size={15} aria-hidden="true" /> Wrong only
+            </Choice>
+            <Choice type="checkbox" checked={onlyImportant} onChange={() => filter(setOnlyImportant, !onlyImportant)} count={countImportant(skill)}>
+              <Star size={15} aria-hidden="true" /> Important only
+            </Choice>
+          </FilterGroup>
+        </FilterMenu>
+        <FilterMenu active={viewChoices.length} label="View" icon={<Eye size={18} aria-hidden="true" />} panelLabel="View options">
+          <FilterGroup legend="Questions" ar="الأسئلة">
+            <Choice name="exam-view" checked={!one} onChange={() => chooseView('all')}><List size={15} aria-hidden="true" /> All questions</Choice>
+            <Choice name="exam-view" checked={one} onChange={() => chooseView('one')}><GalleryHorizontal size={15} aria-hidden="true" /> One by one</Choice>
+          </FilterGroup>
+          <FilterGroup legend="On each question" ar="في كل سؤال">
+            {hasOpts && <Choice type="checkbox" checked={onlyCorrect} onChange={toggleOnlyCorrect}><Check size={15} aria-hidden="true" /> Correct answer only</Choice>}
+            <Choice type="checkbox" checked={hideHeads} onChange={toggleHeads}><EyeOff size={15} aria-hidden="true" /> Hide headers</Choice>
+            {hasQs && <Choice type="checkbox" checked={hideQs} onChange={toggleQs}><EyeOff size={15} aria-hidden="true" /> Hide questions</Choice>}
+          </FilterGroup>
+          <FilterGroup legend="Edit" ar="تعديل" note="A pencil on every French text: the question, the text and the choices.">
+            <Choice type="checkbox" checked={editMode} onChange={toggleEditMode}><Pencil size={15} aria-hidden="true" /> Edit texts</Choice>
+          </FilterGroup>
+        </FilterMenu>
         <span className="muted small">{at + 1} / {exams.length}</span>
       </div>
+      <ActiveFilters items={active} />
       <div className="progress-bar exam-progress" aria-hidden="true"><span style={{ width: `${((at + 1) / exams.length) * 100}%` }} /></div>
       {pager}
 

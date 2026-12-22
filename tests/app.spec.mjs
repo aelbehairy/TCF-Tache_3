@@ -8,6 +8,20 @@ const ot = load('eo-outils')
 const exams = { lecture: load('exam-reading'), ecoute: load('exam-listening') }
 const topics = load('topics').topics
 const KEY = 'tcf-tache3:v1'
+// The exam options: which questions in the Filter panel, how they look in the View panel.
+// Opens the right panel when closed and gives its tick box, or its radio button for the two views.
+async function option(page, name) {
+  const filter = /Wrong only|Important only/.test(String(name))
+  const button = page.locator('.exam-bar').getByRole('button', { name: filter ? /^Filter/ : /^View/ })
+  if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click()
+  const role = /All questions|One by one/.test(String(name)) ? 'radio' : 'checkbox'
+  return page.getByRole('group', { name: filter ? 'Filters' : 'View options' }).getByRole(role, { name })
+}
+/** Turns an exam option on or off, then closes the panel. */
+async function toggle(page, name) {
+  await (await option(page, name)).click()
+  await page.keyboard.press('Escape')
+}
 
 // `go` opens a hash route; every test fails on console errors, page errors or failed requests.
 const test = base.extend({
@@ -779,13 +793,14 @@ test('exams: every choice with the correct one marked, or the correct answer onl
   expect(pts).toHaveLength(39)
   expect([pts[0], pts[4], pts[10], pts[19], pts[29], pts[38]]).toEqual(['3 pts', '9 pts', '15 pts', '21 pts', '26 pts', '33 pts'])
   expect(pts.reduce((s, p) => s + parseInt(p), 0)).toBe(699)
-  await page.getByRole('button', { name: 'Correct answer only' }).click()
+  await toggle(page, 'Correct answer only')
   await expect(page.locator('.exam-opts')).toHaveCount(0)
   await expect(page.locator('.exam-row').first().locator('.arg-fr')).toHaveText(r.fr)
   // Remembered after a reload; a test without choices says so.
   await page.reload()
-  await expect(page.getByRole('button', { name: 'Correct answer only' })).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('button', { name: 'Correct answer only' }).click()
+  await expect(await option(page, 'Correct answer only')).toBeChecked()
+  await page.keyboard.press('Escape')
+  await toggle(page, 'Correct answer only')
   await go('#/exam-lecture/43')
   await expect(page.getByText('The choices of this test are not available')).toBeVisible()
   // Écoute has its choices too, except where the source has only pictures or audio.
@@ -795,7 +810,8 @@ test('exams: every choice with the correct one marked, or the correct answer onl
   await expect(page.locator('.exam-row').first().locator('.tag-id')).toHaveText('CO · Test 1 · Q1')
   await expect(page.locator('.exam-opts')).toHaveCount(co.rows.filter((x) => x.opts).length)
   await expect(page.getByRole('list', { name: `Choices of question ${c.no}`, exact: true }).locator('.is-correct span[lang="fr"]')).toHaveText(c.fr)
-  await expect(page.getByRole('button', { name: 'Correct answer only' })).toBeVisible()
+  await expect(await option(page, 'Correct answer only')).toBeVisible()
+  await page.keyboard.press('Escape')
   await go('#/exam-ecoute/F1')
   await expect(page.getByText('The choices of this test are not available')).toBeVisible()
 })
@@ -804,7 +820,7 @@ test('exams: one question at a time, with next and previous', async ({ page, go 
   await go('#/exam-lecture/2')
   const rows = page.locator('.exam-row')
   await expect(rows).toHaveCount(39)
-  await page.getByRole('button', { name: 'One by one' }).click()
+  await toggle(page, 'One by one')
   await expect(rows).toHaveCount(1)
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q1')
   const nav = page.getByRole('navigation', { name: 'Questions' })
@@ -829,11 +845,11 @@ test('exams: one question at a time, with next and previous', async ({ page, go 
   await page.getByLabel('Question 1 important').check()
   await nav.getByRole('button', { name: 'Next question' }).click()
   await page.getByLabel('Question 2 important').check()
-  await page.getByRole('button', { name: /^Important only/ }).click()
+  await toggle(page, /^Important only/)
   await expect(nav).toContainText('1 / 2')
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 2 · Q1')
-  await page.getByRole('button', { name: /^Important only/ }).click()
-  await page.getByRole('button', { name: 'All questions' }).click()
+  await toggle(page, /^Important only/)
+  await toggle(page, 'All questions')
   await expect(rows).toHaveCount(39)
   await expect(nav).toHaveCount(0)
 })
@@ -844,7 +860,8 @@ test('exams: the link names the question shown one at a time', async ({ page, go
   await go('#/exam-lecture/14/12')
   await expect(rows).toHaveCount(1)
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 14 · Q12')
-  await expect(page.getByRole('button', { name: 'One by one' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(await option(page, 'One by one')).toBeChecked()
+  await page.keyboard.press('Escape')
   // The link follows the question, without adding steps to the history.
   const steps = await page.evaluate(() => history.length)
   await page.keyboard.press('ArrowRight')
@@ -858,7 +875,7 @@ test('exams: the link names the question shown one at a time', async ({ page, go
   await go('#/exam-lecture/14/30')
   await expect(rows.locator('.tag-id')).toHaveText('CE · Test 14 · Q30')
   // Every question on the page: the link names only the test.
-  await page.getByRole('button', { name: 'All questions' }).click()
+  await toggle(page, 'All questions')
   await expect(page).toHaveURL(/#\/exam-lecture\/14$/)
   await expect(rows).toHaveCount(39)
   // Écoute too, and on to the next test.
@@ -875,13 +892,13 @@ test('exams: the link names the question shown one at a time', async ({ page, go
 test('exams: the headers above the questions can be hidden', async ({ page, go }) => {
   await go('#/exam-ecoute/1')
   await expect(page.locator('.exam-head')).toHaveCount(39)
-  await page.getByRole('button', { name: 'Hide headers' }).click()
-  await expect(page.getByRole('button', { name: 'Hide headers' })).toHaveAttribute('aria-pressed', 'true')
+  await toggle(page, 'Hide headers')
+  await expect(page.getByRole('list', { name: 'Active filters' })).toContainText('Headers hidden')
   await expect(page.locator('.exam-head')).toHaveCount(0)
   await expect(page.locator('.exam-row')).toHaveCount(39)
   await page.reload()
   await expect(page.locator('.exam-head')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Hide headers' }).click()
+  await toggle(page, 'Hide headers')
   await expect(page.locator('.exam-head')).toHaveCount(39)
 })
 
@@ -904,14 +921,14 @@ test('exams: the question asked is shown above the choices and can be hidden', a
   await card.getByText('Transcript').click()
   await expect(transcript).toBeVisible()
   await expect(transcript).toContainText('Je suis Tunisien et je viens d')
-  await page.getByRole('button', { name: 'Hide questions' }).click()
-  await expect(page.getByRole('button', { name: 'Hide questions' })).toHaveAttribute('aria-pressed', 'true')
+  await toggle(page, 'Hide questions')
+  await expect(page.getByRole('list', { name: 'Active filters' })).toContainText('Questions hidden')
   await expect(card).toHaveCount(0)
   await expect(page.locator('.exam-row .exam-opts')).toHaveCount(1)
   await page.reload()
   await expect(page.locator('.exam-row')).toHaveCount(1)
   await expect(card).toHaveCount(0)
-  await page.getByRole('button', { name: 'Hide questions' }).click()
+  await toggle(page, 'Hide questions')
   await expect(card).toHaveCount(1)
 })
 
@@ -921,7 +938,7 @@ test('exams: in edit mode every French text can be corrected, and the Arabic of 
   const card = page.locator('.exam-row')
   // No French pencil until edit mode is on.
   await expect(page.getByRole('button', { name: /^Edit the French/ })).toHaveCount(0)
-  await page.getByRole('button', { name: 'Edit texts' }).click()
+  await toggle(page, 'Edit texts')
   await expect(page.getByRole('button', { name: /^Edit the French/ })).toHaveCount(6)
   // A choice.
   await page.getByRole('button', { name: 'Edit the French of choice B of question 9' }).click()
@@ -953,7 +970,7 @@ test('exams: in edit mode every French text can be corrected, and the Arabic of 
     await page.keyboard.press('Control+Enter')
     await expect(card.locator('.exam-doc-ar .ar')).toHaveText('سيدتي،\nنص جديد')
   }
-  await page.getByRole('button', { name: 'Edit texts' }).click()
+  await toggle(page, 'Edit texts')
   await expect(page.getByRole('button', { name: /^Edit the French/ })).toHaveCount(0)
 })
 
@@ -967,11 +984,12 @@ test('exams: important questions, their filter and their sync', async ({ page, g
   await expect(page.locator('.exam-row.is-important')).toHaveCount(2)
   await expect.poll(() => cloud.important['reading-1-3']?.[0]).toBe(1)
   expect(cloud.data['reading-1-3']).toBeUndefined() // the wrong-answer marks are not touched
-  await page.getByRole('button', { name: 'Important only (2)' }).click()
+  await expect(await option(page, /^Important only/)).toHaveAccessibleName('Important only 2')
+  await toggle(page, /^Important only/)
   await expect(page.locator('.exam-row')).toHaveCount(2)
-  await page.getByRole('button', { name: /^Wrong only/ }).click()
+  await toggle(page, /^Wrong only/)
   await expect(page.locator('.exam-row')).toHaveCount(1)
-  await page.getByRole('button', { name: /^Wrong only/ }).click()
+  await toggle(page, /^Wrong only/)
   await page.getByLabel('Question 3 important').click() // leaves the filtered list at once
   await expect(page.locator('.exam-row')).toHaveCount(1)
   await expect.poll(() => cloud.important['reading-1-3']?.[0]).toBe(0)
@@ -981,7 +999,8 @@ test('exams: important questions, their filter and their sync', async ({ page, g
   // A tick made on another device arrives.
   await go('#/exam-ecoute/1')
   await expect(page.getByLabel('Question 5 important')).toBeChecked()
-  await page.getByRole('button', { name: 'Important only (1)' }).click()
+  await expect(await option(page, /^Important only/)).toHaveAccessibleName('Important only 1')
+  await toggle(page, /^Important only/)
   await expect(page.locator('.exam-row')).toHaveCount(1)
 })
 
@@ -1013,7 +1032,12 @@ test('exams: wrong marks, filter, sync both ways and only on these tabs', async 
   await page.getByLabel('Question 39 wrong').check()
   await expect(page.locator('.wrong-count')).toContainText('2 wrong')
   await expect.poll(() => cloud.data['reading-1-39']?.[0]).toBe(1)
-  await page.getByRole('button', { name: 'Wrong only (2)' }).click()
+  await expect(await option(page, /^Wrong only/)).toHaveAccessibleName('Wrong only 2')
+  await toggle(page, /^Wrong only/)
+  // Each choice that is on shows under the bar as a chip that turns it off.
+  await expect(page.getByRole('button', { name: 'Remove filter: Wrong only' })).toBeVisible()
+  await expect(page.locator('.exam-bar').getByRole('button', { name: /^Filter/ })).toContainText('1')
+  await expect(page.locator('.exam-bar').getByRole('button', { name: /^View/ })).not.toContainText('1')
   await expect(page.locator('.exam-row')).toHaveCount(2)
   await page.getByLabel('Question 39 wrong').click() // clearing it removes the row from this view
   await expect(page.locator('.exam-row')).toHaveCount(1)

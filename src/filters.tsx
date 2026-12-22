@@ -31,8 +31,10 @@ export function SearchAndFilters({ query, setQuery, label, active, children }: {
   )
 }
 
-/** A "Filter" button that opens the choices in a panel; closes on Escape, "Done" or a click outside. */
-export function FilterMenu({ active, children }: { active: number; children: ReactNode }) {
+/** A "Filter" button (or another name and icon) that opens the choices in a panel; closes on Escape, "Done" or a click outside. */
+export function FilterMenu({ active, children, label = 'Filter', icon, panelLabel = 'Filters' }: {
+  active: number; children: ReactNode; label?: string; icon?: ReactNode; panelLabel?: string
+}) {
   const [open, setOpen] = useState(false)
   const box = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
@@ -51,10 +53,10 @@ export function FilterMenu({ active, children }: { active: number; children: Rea
   return (
     <div className="filter-menu" ref={box}>
       <button ref={button} className={`btn ${active ? '' : 'ghost'}`} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <Filter size={18} aria-hidden="true" /> Filter{active > 0 && <span className="filter-count" aria-label={`${active} active`}>{active}</span>}
+        {icon ?? <Filter size={18} aria-hidden="true" />} {label}{active > 0 && <span className="filter-count" aria-label={`${active} active`}>{active}</span>}
       </button>
       {open && (
-        <div className="filter-panel" id={id} role="group" aria-label="Filters">
+        <div className="filter-panel" id={id} role="group" aria-label={panelLabel}>
           {children}
           <div className="filter-done"><button className="btn small" onClick={() => setOpen(false)}>Done</button></div>
         </div>
