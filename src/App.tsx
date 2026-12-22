@@ -13,6 +13,7 @@ import Welcome from './Welcome'
 import { CopyButton, LangToggles, SpeakButton, SpeechSettings, LoadBoundary, PriorityBadge, PriorityPanel, priorityRank, type PrefsApi } from './shared'
 import { PrintButton, PrintLine } from './print'
 import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from './filters'
+import siteIcon from '../public/favicon.svg?raw'
 
 // Each section below ships in its own chunk together with its JSON.
 const EoTache2 = lazy(() => import('./eo/Tache2'))
@@ -63,7 +64,8 @@ export default function App() {
         {/* As wide as the page under it: the exam pages are wider than the others. */}
         <div className={`wrap header-inner ${route.name === 'exam-lecture' || route.name === 'exam-ecoute' ? 'is-wide' : ''}`.trim()}>
           <a className="brand" href="#/">
-            <span className="brand-mark" aria-hidden="true">T3</span>
+            {/* The site icon itself, so the two never differ. */}
+            <span className="brand-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: siteIcon }} />
             <span>
               <span className="brand-title">TCF Canada</span>
               <span className="brand-sub">Écrit &amp; oral · FR · عربي · EN</span>

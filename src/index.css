@@ -103,7 +103,7 @@ main:focus { outline: none; }
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
 .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--ink); }
-.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--brand); color: var(--brand-ink); font-family: var(--font-latin); font-weight: 700; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; flex: none; font-family: var(--font-latin); font-weight: 700; }
 .brand-title { display: block; font-weight: 700; white-space: nowrap; }
 .brand-sub { display: block; font-size: .75rem; color: var(--ink-2); letter-spacing: .04em; }
 .nav-link { display: inline-flex; align-items: center; gap: .35rem; text-decoration: none; font-weight: 600; padding: .45rem .7rem; border-radius: 10px; }
@@ -726,3 +726,12 @@ details.exam-doc .doc-ar-box .ar-line { margin: 0; padding: 0; border: 0; }
 
 /* Under the sticky top bar when a question is scrolled to. */
 .exam-row { scroll-margin-top: 70px; }
+
+/* Translation hidden: only the French is left, the text in one column. */
+.exam.hide-ar .ar-line, .exam.hide-ar .doc-ar, .exam.hide-ar .doc-ar-box, .exam.hide-ar .doc-tools .edit-ar, .exam.hide-ar .ar-local { display: none; }
+.exam.hide-ar .doc-pair .doc-row { grid-template-columns: minmax(0, 1fr); }
+.exam.hide-ar .doc-row + .doc-row { border-top: 0; }
+.exam.hide-ar .doc-pair .doc-fr { padding-top: .35rem; padding-bottom: .35rem; }
+.exam.hide-ar .doc-tools + .doc-row .doc-fr { padding-top: .75rem; }
+.exam.hide-ar .doc-pair .doc-row:last-child .doc-fr { padding-bottom: .75rem; }
+.brand-mark svg { display: block; width: 100%; height: 100%; }

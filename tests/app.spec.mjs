@@ -953,6 +953,26 @@ test('exams: the question asked is shown above the choices and can be hidden', a
   await expect(card).toHaveCount(1)
 })
 
+test('exams: the translation can be hidden, and is remembered', async ({ page, go }) => {
+  await go('#/exam-lecture/15/4')
+  const row = page.locator('.exam-row')
+  const arabic = row.locator('[lang="ar"]')
+  await expect(arabic.first()).toBeVisible()
+  await toggle(page, 'Hide translation')
+  await expect(page.getByRole('list', { name: 'Active filters' })).toContainText('Translation hidden')
+  for (const ar of await arabic.all()) await expect(ar).toBeHidden()
+  // The French stays: the question, the text, the choices and the speakers.
+  await expect(row.locator('.exam-q-fr')).toBeVisible()
+  await expect(row.locator('.doc-fr').first()).toBeVisible()
+  await expect(row.getByRole('button', { name: 'Listen to the text of question 4' })).toBeVisible()
+  await expect(row.locator('li.is-correct .arg-fr')).toBeVisible()
+  await page.reload()
+  await expect(row.locator('.exam-q-fr')).toBeVisible()
+  for (const ar of await arabic.all()) await expect(ar).toBeHidden()
+  await toggle(page, 'Hide translation')
+  await expect(arabic.first()).toBeVisible()
+})
+
 test('exams: in edit mode every French text can be corrected, and the Arabic of the text too', async ({ page, go, cloud }) => {
   const r = exams.lecture.find((e) => e.id === 1).rows[8]
   await go('#/exam-lecture/1/9')

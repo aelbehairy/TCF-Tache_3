@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, List, MessageCircleQuestion, Pencil, Repeat, Star, X } from 'lucide-react'
+import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Languages, List, MessageCircleQuestion, Pencil, Repeat, Star, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -45,6 +45,8 @@ const HEADS_KEY = 'tcf-exam-hide-heads:v1'
 const readHideHeads = () => { try { return localStorage.getItem(HEADS_KEY) === '1' } catch { return false } }
 const QS_KEY = 'tcf-exam-hide-qs:v1'
 const readHideQs = () => { try { return localStorage.getItem(QS_KEY) === '1' } catch { return false } }
+const AR_KEY = 'tcf-exam-hide-ar:v1'
+const readHideAr = () => { try { return localStorage.getItem(AR_KEY) === '1' } catch { return false } }
 const EDIT_KEY = 'tcf-exam-edit:v1'
 const readEditMode = () => { try { return localStorage.getItem(EDIT_KEY) === '1' } catch { return false } }
 const readView = (): View => { try { return localStorage.getItem(VIEW_KEY) === 'one' ? 'one' : 'all' } catch { return 'all' } }
@@ -77,6 +79,11 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     try { localStorage.setItem(HEADS_KEY, hideHeads ? '0' : '1') } catch { /* storage unavailable */ }
   }
   // Remembered on this device: the question asked above the choices, or only the choices.
+  const [hideAr, setHideAr] = useState(readHideAr)
+  const toggleAr = () => {
+    setHideAr(!hideAr)
+    try { localStorage.setItem(AR_KEY, hideAr ? '0' : '1') } catch { /* storage unavailable */ }
+  }
   const [hideQs, setHideQs] = useState(readHideQs)
   const toggleQs = () => {
     setHideQs(!hideQs)
@@ -101,6 +108,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     ...(onlyCorrect && hasOpts ? [{ key: 'correct', label: 'Correct answer only', clear: toggleOnlyCorrect }] : []),
     ...(hideHeads ? [{ key: 'heads', label: 'Headers hidden', clear: toggleHeads }] : []),
     ...(hideQs && hasQs ? [{ key: 'qs', label: 'Questions hidden', clear: toggleQs }] : []),
+    ...(hideAr ? [{ key: 'ar', label: 'Translation hidden', clear: toggleAr }] : []),
     ...(editMode ? [{ key: 'edit', label: 'Edit texts', clear: toggleEditMode }] : []),
   ]
   const active = [...shownFilters, ...viewChoices]
@@ -202,7 +210,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
 
   return (
     <div
-      className="wrap narrow exam"
+      className={`wrap narrow exam ${hideAr ? 'hide-ar' : ''}`.trim()}
       onTouchStart={(e) => {
         // One finger on a page with no text selected; otherwise the finger may be dragging a selection handle.
         // In a text box, it moves the cursor.
@@ -253,6 +261,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
             {hasOpts && <Choice type="checkbox" checked={onlyCorrect} onChange={toggleOnlyCorrect}><Check size={15} aria-hidden="true" /> Correct answer only</Choice>}
             <Choice type="checkbox" checked={hideHeads} onChange={toggleHeads}><EyeOff size={15} aria-hidden="true" /> Hide headers</Choice>
             {hasQs && <Choice type="checkbox" checked={hideQs} onChange={toggleQs}><EyeOff size={15} aria-hidden="true" /> Hide questions</Choice>}
+            <Choice type="checkbox" checked={hideAr} onChange={toggleAr}><Languages size={15} aria-hidden="true" /> Hide translation</Choice>
           </FilterGroup>
           <FilterGroup legend="Edit" ar="تعديل" note="A pencil on every French text: the question, the text and the choices.">
             <Choice type="checkbox" checked={editMode} onChange={toggleEditMode}><Pencil size={15} aria-hidden="true" /> Edit texts</Choice>
