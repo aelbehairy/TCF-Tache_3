@@ -133,7 +133,7 @@ main:focus { outline: none; }
   .tab .short { display: none; }
   .tab .long { display: inline; }
 }
-@media (min-width: 1100px) {
+@media (min-width: 1180px) {
   .site-header { top: 0; }
   /* One header row: the links beside the tabs show their icon only. */
   .nav-link span { display: none; }
@@ -141,7 +141,7 @@ main:focus { outline: none; }
   .header-inner { flex-wrap: nowrap; }
   .tabs { order: 0; flex: 0 1 auto; }
   .tabs ul { display: flex; }
-  .tab { padding: .25rem .5rem; min-height: 60px; font-size: .82rem; }
+  .tab { padding: .25rem .4rem; min-height: 60px; font-size: .82rem; }
   .brand-sub { display: none; }
 }
 .loading { padding-block: 3rem; color: var(--ink-2); }
@@ -588,7 +588,7 @@ a.chip { text-decoration: none; }
 .q-cat.is-focus .group-h { border-bottom-color: var(--star); }
 .q-cat { scroll-margin-top: 64px; margin-bottom: 1rem; overflow: clip; }
 .q-cat .group-h { position: sticky; top: 56px; z-index: 2; border-radius: var(--radius) var(--radius) 0 0; }
-@media (min-width: 1100px) { .q-cat .group-h { top: 61px; } .q-cat { scroll-margin-top: 70px; } }
+@media (min-width: 1180px) { .q-cat .group-h { top: 61px; } .q-cat { scroll-margin-top: 70px; } }
 .flash { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; margin: .7rem 0; display: grid; gap: .7rem; }
 .flash-card { font: inherit; text-align: center; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem 1rem; display: grid; gap: .5rem; cursor: pointer; }
 .flash-card .fr { font-family: var(--font-latin); font-size: 1.25rem; }
@@ -744,3 +744,50 @@ details.exam-doc .doc-ar-box .ar-line { margin: 0; padding: 0; border: 0; }
 .exam-opts li.is-similar { border-left: 4px dashed var(--star); }
 .exam-opts li.is-similar.is-correct { border-left: 4px solid var(--pour); }
 .exam.hide-ar .exam-similar .ar-note { display: none; }
+
+/* The same answer under a different question: a note with links to those questions. */
+.exam-same-answer { display: flex; gap: .55rem; align-items: flex-start; margin: 0 0 .6rem; padding: .6rem .85rem; background: color-mix(in srgb, var(--brand) 7%, var(--surface)); border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--line)); border-radius: 10px; color: var(--ink); font-size: .92rem; line-height: 1.5; }
+.exam-same-answer > svg { flex: none; color: var(--brand); margin-top: .15rem; }
+.exam-same-answer strong { color: var(--brand); }
+.exam-same-answer p { margin: 0; }
+.exam-same-answer ul { margin: .2rem 0; padding-inline-start: 1.1rem; }
+.exam-same-answer a { font-weight: 600; white-space: nowrap; }
+.exam-same-answer .ar-note { color: var(--ink-2); }
+.exam.hide-ar .exam-same-answer .ar-note { display: none; }
+
+/* The icon beside the answer, and the questions with the same answer it opens under the choices. */
+.same-btn { color: var(--brand); }
+.same-btn.is-open { background: color-mix(in srgb, var(--brand) 14%, transparent); }
+.same-panel { display: grid; gap: .9rem; margin: 0 0 .6rem; padding: .75rem; background: color-mix(in srgb, var(--brand) 4%, var(--surface)); border: 1px dashed color-mix(in srgb, var(--brand) 45%, var(--line)); border-radius: 10px; }
+.same-q-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin: 0 0 .45rem; }
+.same-q-head a { font-weight: 700; white-space: nowrap; }
+.same-q-text { font-weight: 600; color: var(--ink); }
+.same-opts { margin: 0; gap: .4rem; }
+.same-opts li { padding: .45rem .7rem; }
+.same-opts .opt-letter { width: 1.8rem; height: 1.8rem; font-size: .9rem; }
+
+/* Correct here, wrong elsewhere: in red, and the matching wrong choice marked in the other question. */
+.same-wrong-title { margin-top: .5rem !important; }
+.same-wrong-title strong, .same-group.is-wrong { color: var(--contre); }
+.same-group { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--brand); }
+.same-opts li.is-trap { border: 1px dashed var(--contre); background: var(--contre-bg); }
+.same-opts li.is-trap .opt-letter { color: var(--contre); }
+.trap-tag { display: inline-flex; align-items: center; gap: .2rem; margin-left: auto; flex: none; font-size: .78rem; font-weight: 700; color: var(--contre); white-space: nowrap; }
+.trap-tag { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+/* Key words to remember a question by, in light red: in the question and its text, and in the answer. */
+.kw-content { background: color-mix(in srgb, var(--contre) 14%, transparent); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--contre) 40%, transparent); }
+.kw-answer { background: color-mix(in srgb, var(--contre) 14%, transparent); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--contre) 40%, transparent); }
+
+/* Correct here, wrong elsewhere: folded, opened with its heading. */
+.same-wrong { margin-top: .5rem; }
+.same-wrong summary { cursor: pointer; }
+.same-wrong summary strong { color: var(--contre); }
+.same-wrong[open] summary { margin-bottom: .2rem; }
+
+/* The text, then the question asked under it in a blue box of its own, just above the choices. */
+.exam-q { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; padding: 0; background: none; border: 0; border-radius: 0; }
+.exam-q .doc-pair { margin: 0; }
+.exam-ask { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; align-items: start; padding: .85rem 1rem; background: var(--rec-bg); border: 1px solid color-mix(in srgb, var(--rec) 30%, var(--line)); border-left: 4px solid var(--rec); border-radius: 10px; }
+.exam-ask .exam-q-icon, .exam-ask .exam-q-kicker { color: var(--rec); }
+@media (max-width: 560px) { .exam-ask { padding: .75rem .8rem; gap: .55rem; } }

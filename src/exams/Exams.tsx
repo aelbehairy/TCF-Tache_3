@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Languages, List, MessageCircleQuestion, Pencil, Repeat, Star, TriangleAlert, X } from 'lucide-react'
+import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Highlighter, Languages, List, MessageCircleQuestion, Pencil, Repeat, Split, Star, TriangleAlert, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -9,6 +9,8 @@ import {
 import { useEditsSync } from './edits'
 import { setImportant, useImportant, useImportantSync } from './important'
 import { similarChoices } from './similar'
+import { keywordIndex } from './examKeywords'
+import { sameAnswerElsewhere, wrongElsewhere, type OtherQuestion, type WrongElsewhere } from './sameAnswer'
 import EditableAr, { DocPair, EditableFr } from './EditableAr'
 import ExamTabs from './ExamTabs'
 import { ActiveFilters, Choice, FilterGroup, FilterMenu, type ActiveFilter } from '../filters'
@@ -46,6 +48,8 @@ const HEADS_KEY = 'tcf-exam-hide-heads:v1'
 const readHideHeads = () => { try { return localStorage.getItem(HEADS_KEY) === '1' } catch { return false } }
 const QS_KEY = 'tcf-exam-hide-qs:v1'
 const readHideQs = () => { try { return localStorage.getItem(QS_KEY) === '1' } catch { return false } }
+const KW_KEY = 'tcf-exam-keywords:v1'
+const readKeywords = () => { try { return localStorage.getItem(KW_KEY) !== '0' } catch { return true } }
 const AR_KEY = 'tcf-exam-hide-ar:v1'
 const readHideAr = () => { try { return localStorage.getItem(AR_KEY) === '1' } catch { return false } }
 const EDIT_KEY = 'tcf-exam-edit:v1'
@@ -64,6 +68,28 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   const [onlyImportant, setOnlyImportant] = useState(false)
   const [onlySimilar, setOnlySimilar] = useState(false)
   // The questions whose choices look alike, in every test of this section ("test-question").
+  // The questions whose answer is also the answer of a different question, in another test.
+  const sameAnswer = useMemo(() => sameAnswerElsewhere(exams), [exams])
+  // The questions whose correct answer is a wrong choice in another question.
+  const wrongElse = useMemo(() => wrongElsewhere(exams), [exams])
+  // The question ("test-number") whose same-answer questions are open under its choices.
+  const [openSame, setOpenSame] = useState<string | null>(null)
+  const sameButton = (no: number) => {
+    const k = `${exam.id}-${no}`
+    if (!sameAnswer.has(k) && !wrongElse.has(k)) return null
+    const open = openSame === k
+    return (
+      <button
+        className={`icon-btn same-btn ${open ? 'is-open' : ''}`.trim()}
+        aria-expanded={open}
+        aria-label={`Questions with the same answer as question ${no}`}
+        title="Same answer, different question · نفس الإجابة لسؤال مختلف"
+        onClick={() => setOpenSame(open ? null : k)}
+      >
+        <Split size={17} aria-hidden="true" />
+      </button>
+    )
+  }
   const similarRows = useMemo(() => new Set(exams.flatMap((e) => e.rows.filter((r) => r.opts && similarChoices(r.opts).length).map((r) => `${e.id}-${r.no}`))), [exams])
   // Remembered on this device: every choice, or only the correct answer.
   const [onlyCorrect, setOnlyCorrect] = useState(readOnlyCorrect)
@@ -83,6 +109,14 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     try { localStorage.setItem(HEADS_KEY, hideHeads ? '0' : '1') } catch { /* storage unavailable */ }
   }
   // Remembered on this device: the question asked above the choices, or only the choices.
+  // Key words highlighted: on unless turned off on this device.
+  const [showKw, setShowKw] = useState(readKeywords)
+  const toggleKw = () => {
+    setShowKw(!showKw)
+    try { localStorage.setItem(KW_KEY, showKw ? '0' : '1') } catch { /* storage unavailable */ }
+  }
+  const keywords = useMemo(() => keywordIndex(exams), [exams])
+  const kw = (no: number) => (showKw ? keywords.get(`${exam.id}-${no}`) : undefined)
   const [hideAr, setHideAr] = useState(readHideAr)
   const toggleAr = () => {
     setHideAr(!hideAr)
@@ -114,6 +148,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     ...(hideHeads ? [{ key: 'heads', label: 'Headers hidden', clear: toggleHeads }] : []),
     ...(hideQs && hasQs ? [{ key: 'qs', label: 'Questions hidden', clear: toggleQs }] : []),
     ...(hideAr ? [{ key: 'ar', label: 'Translation hidden', clear: toggleAr }] : []),
+    ...(!showKw ? [{ key: 'kw', label: 'Key words off', clear: toggleKw }] : []),
     ...(editMode ? [{ key: 'edit', label: 'Edit texts', clear: toggleEditMode }] : []),
   ]
   const active = [...shownFilters, ...viewChoices]
@@ -272,6 +307,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
             <Choice type="checkbox" checked={hideHeads} onChange={toggleHeads}><EyeOff size={15} aria-hidden="true" /> Hide headers</Choice>
             {hasQs && <Choice type="checkbox" checked={hideQs} onChange={toggleQs}><EyeOff size={15} aria-hidden="true" /> Hide questions</Choice>}
             <Choice type="checkbox" checked={hideAr} onChange={toggleAr}><Languages size={15} aria-hidden="true" /> Hide translation</Choice>
+            <Choice type="checkbox" checked={showKw} onChange={toggleKw}><Highlighter size={15} aria-hidden="true" /> Highlight key words</Choice>
           </FilterGroup>
           <FilterGroup legend="Edit" ar="تعديل" note="A pencil on every French text: the question, the text and the choices.">
             <Choice type="checkbox" checked={editMode} onChange={toggleEditMode}><Pencil size={15} aria-hidden="true" /> Edit texts</Choice>
@@ -324,26 +360,26 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                     <div>
                       {((r.q && r.qar) || r.doc) && !hideQs && (
                         <div className="exam-q">
-                          {r.q && r.qar && <>
-                            <MessageCircleQuestion size={20} aria-hidden="true" className="exam-q-icon" />
-                            <div className="exam-q-body">
-                              <p className="exam-q-kicker">{skill === 'reading' ? 'Question' : 'Question · in the recording'}</p>
-                              <EditableFr key={`fr:${r.q}`} fr={r.q} className="exam-q-fr" editable={editMode} name={`the question of question ${r.no}`} />
-                              <EditableAr key={`ar:${r.q}`} fr={r.q} ar={r.qar} name={`the question of question ${r.no}`} />
-                            </div>
-                            <SpeakButton text={r.q} label={`Listen to the question of question ${r.no}`} />
-                          </>}
+                          {/* The text first, as in the exam; the question asked under it, just above the choices. */}
                           {r.doc && (skill === 'reading' ? (
-                            <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the text of question ${r.no}`} label={`Text of question ${r.no}`} />
+                            <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the text of question ${r.no}`} label={`Text of question ${r.no}`} marks={kw(r.no)?.content} />
                           ) : (
-                            // Folded: the recording is meant to be heard before it is read.
-                            <details className="exam-doc">
-                              <summary>Transcript</summary>
-                              <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the transcript of question ${r.no}`} />
-                            </details>
+                            <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the transcript of question ${r.no}`} label={`Transcript of question ${r.no}`} marks={kw(r.no)?.content} />
                           ))}
+                          {r.q && r.qar && (
+                            <div className="exam-ask">
+                              <MessageCircleQuestion size={20} aria-hidden="true" className="exam-q-icon" />
+                              <div className="exam-q-body">
+                                <p className="exam-q-kicker">{skill === 'reading' ? 'Question' : 'Question · in the recording'}</p>
+                                <EditableFr key={`fr:${r.q}`} fr={r.q} className="exam-q-fr" editable={editMode} name={`the question of question ${r.no}`} marks={kw(r.no)?.content} />
+                                <EditableAr key={`ar:${r.q}`} fr={r.q} ar={r.qar} name={`the question of question ${r.no}`} />
+                              </div>
+                              <SpeakButton text={r.q} label={`Listen to the question of question ${r.no}`} />
+                            </div>
+                          )}
                         </div>
                       )}
+                      <SameAnswerNote skill={skill} others={sameAnswer.get(`${exam.id}-${r.no}`)} wrong={wrongElse.get(`${exam.id}-${r.no}`)} />
                       {r.opts && !onlyCorrect ? (
                         <>
                         <SimilarNote opts={r.opts} />
@@ -356,12 +392,13 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                                 <span className="opt-letter">{'ABCD'[i]}</span>
                                 {right ? (
                                   <div className="opt-body">
-                                    <EditableFr fr={o} as="span" className="arg-fr" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} />
+                                    <EditableFr fr={o} as="span" className="arg-fr" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} marks={kw(r.no)?.answer} markClass="kw kw-answer" />
                                     <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
                                   </div>
                                 ) : <EditableFr fr={o} as="span" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} />}
                                 {right && (
                                   <span className="opt-end">
+                                    {sameButton(r.no)}
                                     <SpeakButton text={r.fr} label={`Listen to question ${r.no}`} />
                                     <Check size={16} aria-label="correct answer" className="opt-icon" />
                                   </span>
@@ -377,16 +414,18 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                           <li className="is-correct">
                             <span className="opt-letter">{r.letter}</span>
                             <div className="opt-body">
-                              <EditableFr key={`fr:${r.fr}`} fr={r.fr} as="span" className="arg-fr" editable={editMode} name={`the answer of question ${r.no}`} />
+                              <EditableFr key={`fr:${r.fr}`} fr={r.fr} as="span" className="arg-fr" editable={editMode} name={`the answer of question ${r.no}`} marks={kw(r.no)?.answer} markClass="kw kw-answer" />
                               <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
                             </div>
                             <span className="opt-end">
+                              {sameButton(r.no)}
                               <SpeakButton text={r.fr} label={`Listen to question ${r.no}`} />
                               <Check size={16} aria-label="correct answer" className="opt-icon" />
                             </span>
                           </li>
                         </ol>
                       )}
+                      {openSame === `${exam.id}-${r.no}` && <SameAnswerPanel skill={skill} exams={exams} no={r.no} others={sameAnswer.get(`${exam.id}-${r.no}`) ?? []} wrong={wrongElse.get(`${exam.id}-${r.no}`) ?? []} />}
                       {r.dup && <p className="exam-dup"><Repeat size={13} aria-label="Also in" /> {r.dup.replaceAll(',', ', ')}</p>}
                     </div>
                     <input type="checkbox" aria-label={`Question ${r.no} wrong`} checked={wrong} onChange={(e) => setWrong(key(r.no), e.target.checked)} />
@@ -468,5 +507,93 @@ function SimilarNote({ opts }: { opts: string[] }) {
         <span className="ar-note" lang="ar" dir="rtl">اختيارات متشابهة: اقرأ الفرق بينها بعناية.</span>
       </span>
     </p>
+  )
+}
+
+const qLink = (skill: Skill, test: string, no: number) => `${examHref(skill, test)}/${no}`
+
+/**
+ * Warnings on the answer: it is also the answer of a different question, or it is a wrong choice in
+ * another question. Either way it cannot be chosen by memory.
+ */
+function SameAnswerNote({ skill, others, wrong }: { skill: Skill; others?: OtherQuestion[]; wrong?: WrongElsewhere[] }) {
+  if (!others?.length && !wrong?.length) return null
+  return (
+    <div className="exam-same-answer" role="note">
+      <Split size={17} aria-hidden="true" />
+      <div>
+        {!!others?.length && <>
+          <p><strong>Same answer, different question.</strong> This answer is also the answer of:</p>
+          <ul aria-label="Questions with the same answer">
+            {others.map((o) => (
+              <li key={`${o.test}-${o.no}`}>
+                <a href={qLink(skill, o.test, o.no)}>Test {o.test} · Q{o.no}</a>
+                {o.q && <> <span lang="fr">« {o.q} »</span></>}
+              </li>
+            ))}
+          </ul>
+          <p className="ar-note" lang="ar" dir="rtl">نفس الإجابة لسؤال مختلف: أجب من النص، لا من الذاكرة.</p>
+        </>}
+        {!!wrong?.length && <>
+          <details className="same-wrong">
+          <summary className="same-wrong-title"><strong>Correct here, wrong elsewhere</strong> · a wrong choice in {wrong.length} {wrong.length === 1 ? 'question' : 'questions'}</summary>
+          <ul aria-label="Questions where this answer is wrong">
+            {wrong.map((o) => (
+              <li key={`${o.test}-${o.no}`}>
+                <a href={qLink(skill, o.test, o.no)}>Test {o.test} · Q{o.no}</a> (choice {o.letter})
+                {o.q && <> <span lang="fr">« {o.q} »</span></>}
+              </li>
+            ))}
+          </ul>
+          </details>
+          <p className="ar-note" lang="ar" dir="rtl">هذه الإجابة صحيحة هنا لكنها خاطئة في سؤال آخر: انتبه.</p>
+        </>}
+      </div>
+    </div>
+  )
+}
+
+/** Every choice of another question, its correct one marked, and the choice with the same words as this answer. */
+function OtherChoices({ skill, exams, test, no, trap }: { skill: Skill; exams: Exam[]; test: string; no: number; trap?: string }) {
+  const row = exams.find((e) => String(e.id) === test)?.rows.find((r) => r.no === no)
+  if (!row) return null
+  return (
+    <article className="same-q">
+      <p className="same-q-head">
+        <a href={qLink(skill, test, no)}>Test {test} · Q{no}</a>
+        {row.q && <span className="same-q-text" lang="fr">{row.q}</span>}
+      </p>
+      {row.opts ? (
+        <ol className="exam-opts same-opts" aria-label={`Choices of test ${test} question ${no}`}>
+          {row.opts.map((op, i) => {
+            const right = 'ABCD'[i] === row.letter, isTrap = 'ABCD'[i] === trap
+            return (
+              <li key={i} className={[right && 'is-correct', isTrap && 'is-trap'].filter(Boolean).join(' ')}>
+                <span className="opt-letter">{'ABCD'[i]}</span>
+                <span lang="fr">{op}</span>
+                {right && <Check size={16} aria-label="correct answer" className="opt-icon" />}
+                {isTrap && <span className="trap-tag"><X size={14} aria-hidden="true" /> wrong here</span>}
+              </li>
+            )
+          })}
+        </ol>
+      ) : (
+        <ol className="exam-opts same-opts" aria-label={`Correct answer of test ${test} question ${no}`}>
+          <li className="is-correct"><span className="opt-letter">{row.letter}</span><span lang="fr">{row.fr}</span><Check size={16} aria-label="correct answer" className="opt-icon" /></li>
+        </ol>
+      )}
+    </article>
+  )
+}
+
+/** Opened by the icon beside the answer: those questions, each with every choice. */
+function SameAnswerPanel({ skill, exams, no, others, wrong }: { skill: Skill; exams: Exam[]; no: number; others: OtherQuestion[]; wrong: WrongElsewhere[] }) {
+  return (
+    <section className="same-panel" aria-label={`Questions with the same answer as question ${no}`}>
+      {!!others.length && <p className="same-group">Same answer, different question</p>}
+      {others.map((o) => <OtherChoices key={`s${o.test}-${o.no}`} skill={skill} exams={exams} test={o.test} no={o.no} />)}
+      {!!wrong.length && <p className="same-group is-wrong">Correct here, wrong there</p>}
+      {wrong.map((o) => <OtherChoices key={`w${o.test}-${o.no}`} skill={skill} exams={exams} test={o.test} no={o.no} trap={o.letter} />)}
+    </section>
   )
 }

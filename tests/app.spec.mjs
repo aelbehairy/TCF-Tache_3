@@ -943,10 +943,8 @@ test('exams: the question asked is shown above the choices and can be hidden', a
   await go('#/exam-ecoute/24/12')
   await expect(card.locator('.exam-q-kicker')).toHaveText('Question · in the recording')
   await expect(card.locator('.exam-q-fr')).toHaveText('Quel conseil cette étudiante donne-t-elle au jeune homme ?')
-  // The transcript is folded until asked for.
-  const transcript = card.locator('details.exam-doc p[lang="fr"]')
-  await expect(transcript).toBeHidden()
-  await card.getByText('Transcript').click()
+  // The transcript is shown under the question, without opening anything.
+  const transcript = card.getByRole('region', { name: 'Transcript of question 12' }).locator('.doc-fr')
   await expect(transcript).toBeVisible()
   await expect(transcript).toContainText('Je suis Tunisien et je viens d')
   await expect(card.getByRole('button', { name: 'Listen to the transcript of question 12' })).toBeVisible()
@@ -976,6 +974,60 @@ test('exams: choices that look alike carry a warning', async ({ page, go }) => {
   await toggle(page, 'Correct answer only')
 })
 
+test('exams: the same answer under a different question carries a warning with links', async ({ page, go }) => {
+  await go('#/exam-lecture/4/8')
+  const note = page.locator('.exam-row').getByRole('note').filter({ hasText: 'Same answer, different question' })
+  await expect(note).toContainText('Que propose le club « Images » ?')
+  await expect(note.getByRole('list', { name: 'Questions with the same answer' }).getByRole('link')).toHaveText(['Test 18 · Q4', 'Test 36 · Q5', 'Test 39 · Q4'])
+  // The link opens that question.
+  await note.getByRole('list', { name: 'Questions with the same answer' }).getByRole('link', { name: 'Test 18 · Q4' }).click()
+  await expect(page).toHaveURL(/#\/exam-lecture\/18\/4$/)
+  await expect(page.locator('.exam-row .tag-id')).toHaveText('CE · Test 18 · Q4')
+  await expect(page.locator('.exam-row .exam-same-answer')).toContainText('Que propose Jardimarché ?')
+  // Écoute too; and not on the same question asked again in other words, nor on other questions.
+  await go('#/exam-ecoute/1/9')
+  await expect(page.locator('.exam-row .exam-same-answer')).toContainText('Que veut faire le client ?')
+  // The icon beside the answer opens those questions with all their choices.
+  await go('#/exam-lecture/4/8')
+  const icon = page.getByRole('button', { name: 'Questions with the same answer as question 8' })
+  await expect(page.locator('.exam-opts li.is-correct').first().locator('.opt-end').getByRole('button', { name: /^Questions with the same answer/ })).toBeVisible()
+  await expect(icon).toHaveAttribute('aria-expanded', 'false')
+  await icon.click()
+  const panel = page.getByRole('region', { name: 'Questions with the same answer as question 8' })
+  await expect(panel.locator('.same-q')).toHaveCount(3 + 6)
+  const other = exams.lecture.find((e) => String(e.id) === '18').rows.find((r) => r.no === 4)
+  const choices = panel.getByRole('list', { name: 'Choices of test 18 question 4' })
+  await expect(choices.getByRole('listitem')).toHaveText(other.opts.map((o, i) => `${'ABCD'[i]}${o}`))
+  await expect(choices.locator('li.is-correct .opt-letter')).toHaveText(other.letter)
+  await icon.click()
+  await expect(panel).toHaveCount(0)
+  // Not beside an answer that has no such question.
+  await go('#/exam-lecture/1/1')
+  await expect(page.getByRole('button', { name: /^Questions with the same answer/ })).toHaveCount(0)
+  await go('#/exam-lecture/8/7')
+  await expect(page.locator('.exam-row .exam-same-answer')).toHaveCount(0)
+  await go('#/exam-lecture/1/1')
+  await expect(page.locator('.exam-row .exam-same-answer')).toHaveCount(0)
+})
+
+test('exams: a correct answer that is a wrong choice in another question is pointed out', async ({ page, go }) => {
+  await go('#/exam-ecoute/6/11')
+  const note = page.locator('.exam-row').getByRole('note').filter({ hasText: 'Correct here, wrong elsewhere' })
+  const list = note.getByRole('list', { name: 'Questions where this answer is wrong' })
+  // Folded: the questions are listed once it is opened.
+  await expect(list).toBeHidden()
+  await note.getByText('Correct here, wrong elsewhere').click()
+  await expect(list).toBeVisible()
+  await expect(list).toContainText('Test 18 · Q16 (choice B)')
+  await expect(list).toContainText('Où sera Sophia à 19h ?')
+  // The icon beside the answer shows that question, its own answer, and the same words marked wrong there.
+  await page.getByRole('button', { name: 'Questions with the same answer as question 11' }).click()
+  const choices = page.getByRole('region', { name: 'Questions with the same answer as question 11' }).getByRole('list', { name: 'Choices of test 18 question 16' })
+  await expect(choices.locator('li.is-trap')).toContainText('BAu cinéma.')
+  await expect(choices.locator('li.is-trap')).toContainText('wrong here')
+  await expect(choices.locator('li.is-correct .opt-letter')).toHaveText('C')
+})
+
 test('exams: the filter shows only the questions whose choices look alike', async ({ page, go }) => {
   const expected = exams.lecture.find((e) => e.id === 17).rows.filter((r) => r.opts && similar(r.opts)).map((r) => String(r.no))
   expect(expected).toContain('29')
@@ -992,6 +1044,27 @@ test('exams: the filter shows only the questions whose choices look alike', asyn
   await toggle(page, 'All questions')
   await page.getByRole('list', { name: 'Active filters' }).getByRole('button', { name: /Similar choices only/ }).click()
   await expect(page.locator('.exam-row')).toHaveCount(39)
+})
+
+test('exams: key words of the question and of the answer are highlighted, and can be turned off', async ({ page, go }) => {
+  await go('#/exam-lecture/4/8')
+  const row = page.locator('.exam-row')
+  // In the question asked and its text, in yellow; in the correct answer, in red.
+  await expect(row.locator('.exam-q-fr mark.kw-content')).toHaveText(['Jardimarché'])
+  const content = await row.locator('mark.kw-content').allTextContents()
+  expect(new Set(content.map((w) => w.toLowerCase())).size).toBeGreaterThanOrEqual(3)
+  await expect(row.locator('li.is-correct mark.kw-answer')).toHaveText(['participer', 'concours'])
+  await expect(row.locator('li:not(.is-correct) mark')).toHaveCount(0)
+  // The text reads the same: the marks only add colour.
+  await expect(row.locator('li.is-correct .arg-fr')).toHaveText('De participer à un concours')
+  await toggle(page, 'Highlight key words')
+  await expect(page.getByRole('list', { name: 'Active filters' })).toContainText('Key words off')
+  await expect(row.locator('mark')).toHaveCount(0)
+  await page.reload()
+  await expect(row.locator('.exam-q-fr')).toBeVisible()
+  await expect(row.locator('mark')).toHaveCount(0)
+  await toggle(page, 'Highlight key words')
+  await expect(row.locator('li.is-correct mark.kw-answer')).toHaveCount(2)
 })
 
 test('exams: the translation can be hidden, and is remembered', async ({ page, go }) => {
