@@ -791,3 +791,11 @@ details.exam-doc .doc-ar-box .ar-line { margin: 0; padding: 0; border: 0; }
 .exam-ask { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; align-items: start; padding: .85rem 1rem; background: var(--rec-bg); border: 1px solid color-mix(in srgb, var(--rec) 30%, var(--line)); border-left: 4px solid var(--rec); border-radius: 10px; }
 .exam-ask .exam-q-icon, .exam-ask .exam-q-kicker { color: var(--rec); }
 @media (max-width: 560px) { .exam-ask { padding: .75rem .8rem; gap: .55rem; } }
+
+/* A clear separator between one question and the next: more room and a thicker line. */
+.exam .args > .exam-row { padding-bottom: 1.4rem; }
+.exam .args > .exam-row + .exam-row { margin-top: .5rem; padding-top: 1.4rem; border-top: 3px solid color-mix(in srgb, var(--brand) 22%, var(--line)); }
+
+/* Between the question and the choices: a line. */
+.exam-q:has(+ *) { margin-bottom: .4rem; }
+.exam-q:has(+ *)::after { content: ""; display: block; height: 2px; margin-top: .6rem; background: var(--line); border-radius: 2px; }
