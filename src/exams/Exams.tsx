@@ -10,6 +10,7 @@ import { useEditsSync } from './edits'
 import { setImportant, useImportant, useImportantSync } from './important'
 import { similarChoices } from './similar'
 import { keywordIndex } from './examKeywords'
+import { setEdit, useEditValues } from './edits'
 import { sameAnswerElsewhere, wrongElsewhere, type OtherQuestion, type WrongElsewhere } from './sameAnswer'
 import EditableAr, { DocPair, EditableFr } from './EditableAr'
 import ExamTabs from './ExamTabs'
@@ -117,6 +118,38 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   }
   const keywords = useMemo(() => keywordIndex(exams), [exams])
   const kw = (no: number) => (showKw ? keywords.get(`${exam.id}-${no}`) : undefined)
+  // Words highlighted or un-highlighted by hand, per question, saved and synced like the corrections:
+  // "+word" added, "-word" removed (a key word taken away).
+  const [markMode, setMarkMode] = useState(false)
+  const editValue = useEditValues()
+  const userId = (no: number) => `\u0002kw ${skill} ${exam.id}-${no}`
+  const userMarks = (no: number) => {
+    const add = new Set<string>(), remove = new Set<string>()
+    for (const t of (editValue(userId(no)) ?? '').split(' ')) {
+      if (t.startsWith('+')) add.add(t.slice(1))
+      else if (t.startsWith('-')) remove.add(t.slice(1))
+    }
+    return { add, remove }
+  }
+  /** The words highlighted in one text of the question: its key words, with the changes made by hand. */
+  const marksFor = (no: number, auto?: Set<string>) => {
+    const u = userMarks(no)
+    const out = new Set([...(auto ?? []), ...u.add])
+    u.remove.forEach((w) => out.delete(w))
+    return out
+  }
+  const pickFor = (no: number, auto?: Set<string>) => (markMode ? (w: string) => {
+    const u = userMarks(no)
+    const keyWords = new Set([...(kw(no)?.content ?? []), ...(kw(no)?.answer ?? [])])
+    if (marksFor(no, auto).has(w)) {
+      u.add.delete(w)
+      if (keyWords.has(w)) u.remove.add(w)
+    } else {
+      u.remove.delete(w)
+      if (!auto?.has(w)) u.add.add(w)
+    }
+    setEdit(userId(no), [...[...u.add].map((x) => `+${x}`), ...[...u.remove].map((x) => `-${x}`)].join(' '))
+  } : undefined)
   const [hideAr, setHideAr] = useState(readHideAr)
   const toggleAr = () => {
     setHideAr(!hideAr)
@@ -149,6 +182,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     ...(hideQs && hasQs ? [{ key: 'qs', label: 'Questions hidden', clear: toggleQs }] : []),
     ...(hideAr ? [{ key: 'ar', label: 'Translation hidden', clear: toggleAr }] : []),
     ...(!showKw ? [{ key: 'kw', label: 'Key words off', clear: toggleKw }] : []),
+    ...(markMode ? [{ key: 'mark', label: 'Marking words', clear: () => setMarkMode(false) }] : []),
     ...(editMode ? [{ key: 'edit', label: 'Edit texts', clear: toggleEditMode }] : []),
   ]
   const active = [...shownFilters, ...viewChoices]
@@ -308,6 +342,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
             {hasQs && <Choice type="checkbox" checked={hideQs} onChange={toggleQs}><EyeOff size={15} aria-hidden="true" /> Hide questions</Choice>}
             <Choice type="checkbox" checked={hideAr} onChange={toggleAr}><Languages size={15} aria-hidden="true" /> Hide translation</Choice>
             <Choice type="checkbox" checked={showKw} onChange={toggleKw}><Highlighter size={15} aria-hidden="true" /> Highlight key words</Choice>
+            <Choice type="checkbox" checked={markMode} onChange={() => setMarkMode(!markMode)}><Highlighter size={15} aria-hidden="true" /> Mark words</Choice>
           </FilterGroup>
           <FilterGroup legend="Edit" ar="تعديل" note="A pencil on every French text: the question, the text and the choices.">
             <Choice type="checkbox" checked={editMode} onChange={toggleEditMode}><Pencil size={15} aria-hidden="true" /> Edit texts</Choice>
@@ -316,6 +351,12 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
         <span className="muted small">{at + 1} / {exams.length}</span>
       </div>
       <ActiveFilters items={active} />
+      {markMode && (
+        <p className="mark-hint" role="status">
+          <Highlighter size={16} aria-hidden="true" /> Tap any word of a question, its text or its choices to highlight it; tap it again to take the highlight away. Saved and synced.
+          <span lang="ar" dir="rtl">اضغط على أي كلمة لتمييزها، واضغط مرة أخرى لإزالة التمييز.</span>
+        </p>
+      )}
       <div className="progress-bar exam-progress" aria-hidden="true"><span style={{ width: `${((at + 1) / exams.length) * 100}%` }} /></div>
       {pager}
 
@@ -362,16 +403,16 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                         <div className="exam-q">
                           {/* The text first, as in the exam; the question asked under it, just above the choices. */}
                           {r.doc && (skill === 'reading' ? (
-                            <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the text of question ${r.no}`} label={`Text of question ${r.no}`} marks={kw(r.no)?.content} />
+                            <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the text of question ${r.no}`} label={`Text of question ${r.no}`} marks={marksFor(r.no, kw(r.no)?.content)} onPick={pickFor(r.no, kw(r.no)?.content)} />
                           ) : (
-                            <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the transcript of question ${r.no}`} label={`Transcript of question ${r.no}`} marks={kw(r.no)?.content} />
+                            <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the transcript of question ${r.no}`} label={`Transcript of question ${r.no}`} marks={marksFor(r.no, kw(r.no)?.content)} onPick={pickFor(r.no, kw(r.no)?.content)} />
                           ))}
                           {r.q && r.qar && (
                             <div className="exam-ask">
                               <MessageCircleQuestion size={20} aria-hidden="true" className="exam-q-icon" />
                               <div className="exam-q-body">
                                 <p className="exam-q-kicker">{skill === 'reading' ? 'Question' : 'Question · in the recording'}</p>
-                                <EditableFr key={`fr:${r.q}`} fr={r.q} className="exam-q-fr" editable={editMode} name={`the question of question ${r.no}`} marks={kw(r.no)?.content} />
+                                <EditableFr key={`fr:${r.q}`} fr={r.q} className="exam-q-fr" editable={editMode} name={`the question of question ${r.no}`} marks={marksFor(r.no, kw(r.no)?.content)} onPick={pickFor(r.no, kw(r.no)?.content)} />
                                 <EditableAr key={`ar:${r.q}`} fr={r.q} ar={r.qar} name={`the question of question ${r.no}`} />
                               </div>
                               <SpeakButton text={r.q} label={`Listen to the question of question ${r.no}`} />
@@ -392,10 +433,10 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                                 <span className="opt-letter">{'ABCD'[i]}</span>
                                 {right ? (
                                   <div className="opt-body">
-                                    <EditableFr fr={o} as="span" className="arg-fr" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} marks={kw(r.no)?.answer} markClass="kw kw-answer" />
+                                    <EditableFr fr={o} as="span" className="arg-fr" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} marks={marksFor(r.no, kw(r.no)?.answer)} onPick={pickFor(r.no, kw(r.no)?.answer)} markClass="kw kw-answer" />
                                     <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
                                   </div>
-                                ) : <EditableFr fr={o} as="span" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} />}
+                                ) : <EditableFr fr={o} as="span" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} marks={marksFor(r.no)} onPick={pickFor(r.no)} markClass="kw kw-answer" />}
                                 {right && (
                                   <span className="opt-end">
                                     {sameButton(r.no)}
@@ -414,7 +455,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                           <li className="is-correct">
                             <span className="opt-letter">{r.letter}</span>
                             <div className="opt-body">
-                              <EditableFr key={`fr:${r.fr}`} fr={r.fr} as="span" className="arg-fr" editable={editMode} name={`the answer of question ${r.no}`} marks={kw(r.no)?.answer} markClass="kw kw-answer" />
+                              <EditableFr key={`fr:${r.fr}`} fr={r.fr} as="span" className="arg-fr" editable={editMode} name={`the answer of question ${r.no}`} marks={marksFor(r.no, kw(r.no)?.answer)} onPick={pickFor(r.no, kw(r.no)?.answer)} markClass="kw kw-answer" />
                               <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
                             </div>
                             <span className="opt-end">

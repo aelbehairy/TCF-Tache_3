@@ -146,3 +146,9 @@ export function setEdit(fr: string, ar: string) {
   save()
   void push([key])
 }
+
+/** Reads any saved change by its id, for a page that needs many of them at once. */
+export function useEditValues(): (id: string) => string | undefined {
+  const all = useSyncExternalStore(subscribe, () => edits)
+  return (id) => all[editKey(id)]?.[0] || undefined
+}

@@ -1067,6 +1067,33 @@ test('exams: key words of the question and of the answer are highlighted, and ca
   await expect(row.locator('li.is-correct mark.kw-answer')).toHaveCount(2)
 })
 
+test('exams: any word can be highlighted or un-highlighted by hand, saved and synced', async ({ page, go, cloud }) => {
+  await go('#/exam-lecture/4/8')
+  const row = page.locator('.exam-row')
+  await expect(row.locator('.kw-pick')).toHaveCount(0)
+  await toggle(page, 'Mark words')
+  await expect(page.getByRole('status').filter({ hasText: 'Tap any word' })).toBeVisible()
+  // A word of a wrong choice: highlighted.
+  const b = row.locator('.exam-opts li').nth(1)
+  await b.locator('.kw-pick', { hasText: 'courses' }).click()
+  await expect(b.locator('mark')).toHaveText(['courses'])
+  // A key word of the question: its highlight taken away.
+  await row.locator('.exam-q-fr mark', { hasText: 'Jardimarché' }).click()
+  await expect(row.locator('.exam-q-fr mark')).toHaveCount(0)
+  await expect.poll(() => Object.values(cloud.edits).map((v) => v[0])).toEqual(['+courses -jardimarche'])
+  // Kept after a reload, and shown with the marking turned off.
+  await page.reload()
+  await expect(b.locator('mark')).toHaveText(['courses'])
+  await expect(row.locator('.exam-q-fr mark')).toHaveCount(0)
+  await expect(row.locator('.kw-pick')).toHaveCount(0)
+  // Tapped again, both are back as they were.
+  await toggle(page, 'Mark words')
+  await b.locator('mark', { hasText: 'courses' }).click()
+  await row.locator('.exam-q-fr .kw-pick', { hasText: 'Jardimarché' }).click()
+  await expect(b.locator('mark')).toHaveCount(0)
+  await expect(row.locator('.exam-q-fr mark')).toHaveText(['Jardimarché'])
+})
+
 test('exams: the translation can be hidden, and is remembered', async ({ page, go }) => {
   await go('#/exam-lecture/15/4')
   const row = page.locator('.exam-row')
