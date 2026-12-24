@@ -1077,10 +1077,15 @@ test('exams: any word can be highlighted or un-highlighted by hand, saved and sy
   const b = row.locator('.exam-opts li').nth(1)
   await b.locator('.kw-pick', { hasText: 'courses' }).click()
   await expect(b.locator('mark')).toHaveText(['courses'])
-  // A key word of the question: its highlight taken away.
+  // A key word of the question: its highlight taken away there only, not in the text.
   await row.locator('.exam-q-fr mark', { hasText: 'Jardimarché' }).click()
   await expect(row.locator('.exam-q-fr mark')).toHaveCount(0)
-  await expect.poll(() => Object.values(cloud.edits).map((v) => v[0])).toEqual(['+courses -jardimarche'])
+  await expect(row.locator('.doc-pair mark', { hasText: /JARDIMARCHÉ/ })).toHaveCount(1)
+  // Only the word tapped: the same word elsewhere in the text stays as it was.
+  const doc = row.getByRole('region', { name: 'Text of question 8' })
+  await doc.locator('.kw-pick', { hasText: 'jardin' }).first().click()
+  await expect(doc.locator('mark', { hasText: /^jardin$/ })).toHaveCount(1)
+  await expect.poll(() => Object.values(cloud.edits).map((v) => v[0])).toEqual([expect.stringMatching(/^\+o1:3 \+d:\d+ -q:2$/)])
   // Kept after a reload, and shown with the marking turned off.
   await page.reload()
   await expect(b.locator('mark')).toHaveText(['courses'])
@@ -1089,7 +1094,9 @@ test('exams: any word can be highlighted or un-highlighted by hand, saved and sy
   // Tapped again, both are back as they were.
   await toggle(page, 'Mark words')
   await b.locator('mark', { hasText: 'courses' }).click()
+  await doc.locator('mark', { hasText: /^jardin$/ }).click()
   await row.locator('.exam-q-fr .kw-pick', { hasText: 'Jardimarché' }).click()
+  await expect(doc.locator('mark', { hasText: /^jardin$/ })).toHaveCount(0)
   await expect(b.locator('mark')).toHaveCount(0)
   await expect(row.locator('.exam-q-fr mark')).toHaveText(['Jardimarché'])
 })

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ElementType } from 'react'
 import { Pencil } from 'lucide-react'
 import { MAX_LENGTH, frEditId, setEdit, useEdit } from './edits'
 import { SpeakButton } from '../shared'
-import Marked from './Marked'
+import Marked, { wordCount, type Picker } from './Marked'
 
 /** One line, or several lines kept as they are (a text read or heard): there Enter starts a new line. */
 const clean = (s: string, multiline: boolean) =>
@@ -86,18 +86,18 @@ export default function EditableAr({ fr, ar, name, prefix = '', multiline = fals
  * French text that can be corrected: the pencil shows only in edit mode, the correction shows always.
  * A correction belongs to the original text, so it shows everywhere that text is used.
  */
-export function EditableFr({ fr, name, editable, as: Tag = 'p', className = '', multiline = false, marks, markClass = 'kw kw-content', onPick, ...rest }: {
+export function EditableFr({ fr, name, editable, as: Tag = 'p', className = '', multiline = false, marks, markClass = 'kw kw-content', pick, ...rest }: {
   fr: string; name: string; editable: boolean; as?: ElementType; className?: string; multiline?: boolean; role?: string; 'aria-label'?: string
   /** Key words to highlight in the text. */
   marks?: Set<string>; markClass?: string
-  /** Called with a word tapped, to add or remove its highlight. */
-  onPick?: (word: string) => void
+  /** The words highlighted by hand, and what a tap does. */
+  pick?: Picker
 }) {
   const d = useDraft(frEditId(fr), fr, multiline)
   if (d.editing) return <EditForm d={d} lang="fr" label={`French text of ${name}`} revertLabel="النص الأصلي" multiline={multiline} />
   return (
     <Tag className={`${className} ${d.edited ? 'is-edited-fr' : ''}`.trim()} lang="fr" {...rest}>
-      <Marked text={d.text} words={marks} className={markClass} onPick={onPick} />
+      <Marked text={d.text} words={marks} className={markClass} pick={pick} />
       {editable && (
         <button ref={d.pencil} className={`icon-btn edit-ar edit-fr ${d.edited ? 'is-edited' : ''}`} onClick={() => d.setDraft(d.text)} aria-label={`Edit the French of ${name}${d.edited ? ' (edited)' : ''}`} title={d.edited ? 'معدّل · Edited' : 'تعديل النص · Edit'}>
           <Pencil size={15} aria-hidden="true" />
@@ -115,7 +115,7 @@ const paragraphs = (s: string) => s.split('\n').map((l) => l.trim()).filter(Bool
  * texts are shown whole. In edit mode, or while the translation is being corrected, the texts are
  * shown whole too, each with its pencil.
  */
-export function DocPair({ fr, ar, name, editable, label, marks, onPick }: { fr: string; ar?: string; name: string; editable: boolean; label?: string; marks?: Set<string>; onPick?: (word: string) => void }) {
+export function DocPair({ fr, ar, name, editable, label, marks, pick }: { fr: string; ar?: string; name: string; editable: boolean; label?: string; marks?: Set<string>; pick?: Picker }) {
   const frEdit = useEdit(frEditId(fr))
   const d = useDraft(fr, ar ?? '', true)
   const frText = frEdit.edited ?? fr
@@ -136,14 +136,14 @@ export function DocPair({ fr, ar, name, editable, label, marks, onPick }: { fr: 
       </div>
       {whole ? (
         <div className="doc-row">
-          <EditableFr fr={fr} as="div" className="doc-fr" multiline editable={editable} name={name} marks={marks} onPick={onPick} />
+          <EditableFr fr={fr} as="div" className="doc-fr" multiline editable={editable} name={name} marks={marks} pick={pick} />
           {ar && (d.editing
             ? <EditForm d={d} lang="ar" label={`Arabic translation of ${name}`} revertLabel="الترجمة الأصلية" multiline />
             : <div className="doc-ar-box"><EditableAr fr={fr} ar={ar} multiline name={name} /></div>)}
         </div>
       ) : rows.map(([f, a], i) => (
         <div className="doc-row" key={i}>
-          <p className={`doc-fr ${frEdit.edited ? 'is-edited-fr' : ''}`.trim()} lang="fr"><Marked text={f} words={marks} className="kw kw-content" onPick={onPick} /></p>
+          <p className={`doc-fr ${frEdit.edited ? 'is-edited-fr' : ''}`.trim()} lang="fr"><Marked text={f} words={marks} className="kw kw-content" pick={pick} offset={rows.slice(0, i).reduce((n, [p]) => n + wordCount(p), 0)} /></p>
           <p className="doc-ar" lang="ar" dir="rtl">{a}</p>
         </div>
       ))}
