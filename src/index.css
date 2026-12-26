@@ -806,3 +806,9 @@ details.exam-doc .doc-ar-box .ar-line { margin: 0; padding: 0; border: 0; }
 .mark-hint { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; margin: .5rem 0; padding: .5rem .8rem; background: var(--contre-bg); border: 1px dashed var(--contre); border-radius: 10px; font-size: .9rem; color: var(--ink); }
 .mark-hint svg { color: var(--contre); flex: none; }
 .mark-hint [lang="ar"] { flex-basis: 100%; color: var(--ink-2); }
+
+/* Under the test name: how many questions also come in other tests, and how many only here. */
+.exam-dup-sum { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: -.4rem 0 .9rem; }
+.exam-dup-sum .tag { display: inline-flex; align-items: center; gap: .3rem; }
+.tag-repeat { background: color-mix(in srgb, var(--rec, #2563eb) 14%, transparent); color: var(--ink); }
+.tag-new { background: color-mix(in srgb, #16a34a 16%, transparent); color: var(--ink); }

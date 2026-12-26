@@ -1430,3 +1430,11 @@ test('every Arabic text node is right to left and every French or English one le
     expect(bad, hash).toEqual([])
   }
 })
+
+test('each test says how many of its questions come in other tests and how many are new', async ({ page, go }) => {
+  await go('#/exam-lecture/1')
+  const sum = page.getByLabel('Questions repeated in other tests')
+  await expect(sum).toContainText(/26 in other tests/i)
+  await expect(sum).toContainText(/13 new/i)
+  await expect(sum).toContainText('of 39 questions')
+})

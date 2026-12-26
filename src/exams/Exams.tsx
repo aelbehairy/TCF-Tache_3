@@ -354,6 +354,16 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
       {pager}
 
       <h2><span lang="fr">{examName(exam)}</span>{wrongHere > 0 && <span className="wrong-count"> · {wrongHere} wrong</span>}{importantHere > 0 && <span className="important-count"> · {importantHere} important</span>}</h2>
+      {(() => {
+        const repeated = exam.rows.filter((r) => r.dup).length
+        return (
+          <p className="exam-dup-sum" aria-label="Questions repeated in other tests">
+            <span className="tag tag-repeat"><Repeat size={13} aria-hidden="true" /> {repeated} in other tests</span>
+            <span className="tag tag-new">{exam.rows.length - repeated} new</span>
+            <span className="muted small">of {exam.rows.length} questions</span>
+          </p>
+        )
+      })()}
       {!onlyCorrect && exams.some((e) => e.rows.some((r) => r.opts)) && !exam.rows.some((r) => r.opts) && <p className="muted small">The choices of this test are not available: only the correct answers are shown.</p>}
       {(onlyWrong || onlyImportant || onlySimilar) && !exam.rows.some((r) => shown(r.no)) && (
         <div className="empty"><p>No {onlySimilar
