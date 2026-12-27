@@ -15,7 +15,7 @@ const stems = (s) => new Set(s.replace(/[’']/g, ' ').split(/[^\p{L}\p{N}]+/u).
 const similar = (opts) => opts.some((a, i) => opts.some((b, j) => j > i && [...stems(a)].filter((w) => stems(b).has(w)).length >= 2))
 
 async function option(page, name) {
-  const filter = /Wrong only|Important only|Similar choices only/.test(String(name))
+  const filter = /Wrong only|Important only|Similar choices only|New only|Repeated only|Repeated in later tests/.test(String(name))
   const button = page.locator('.exam-bar').getByRole('button', { name: filter ? /^Filter/ : /^View/ })
   if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click()
   const role = /All questions|One by one/.test(String(name)) ? 'radio' : 'checkbox'
@@ -1652,4 +1652,46 @@ test('answer words in the choices: red, bold, underlined, with a note to select 
   await expect(page.locator('.exam-opts li.is-correct .aw')).toHaveText('stéréotypée')
   expect(await page.locator('.exam-opts li:not(.is-correct) .aw').count()).toBe(0)
   expect(await page.locator('.exam-opts li.is-correct .aw').count()).toBeGreaterThan(0)
+})
+
+test('exams: filter the new questions only, or only those repeated in other tests', async ({ page, go }) => {
+  const test1 = load('exam-reading')[0]
+  const repeated = test1.rows.filter((r) => r.dup).length
+  await go('#/exam-lecture/1')
+  const rows = page.locator('.exam-row')
+  await expect(rows).toHaveCount(test1.rows.length)
+  await expect(await option(page, /^New only/)).toHaveAccessibleName(`New only ${test1.rows.length - repeated}`)
+  await expect(await option(page, /^Repeated only/)).toHaveAccessibleName(`Repeated only ${repeated}`)
+  await page.keyboard.press('Escape')
+  // New only: no question that also comes in another test.
+  await toggle(page, /^New only/)
+  await expect(rows).toHaveCount(test1.rows.length - repeated)
+  await expect(page.locator('.exam-row .exam-dup')).toHaveCount(0)
+  // Repeated only turns New only off: every question shown is also in another test.
+  await toggle(page, /^Repeated only/)
+  await expect(rows).toHaveCount(repeated)
+  await expect(page.locator('.exam-row .exam-dup')).toHaveCount(repeated)
+  await expect(await option(page, /^New only/)).not.toBeChecked()
+  await page.keyboard.press('Escape')
+  // Its chip turns it off.
+  await page.getByRole('button', { name: /Repeated only/ }).first().click()
+  await expect(rows).toHaveCount(test1.rows.length)
+})
+
+test('exams: filter the questions that come again in a later test', async ({ page, go }) => {
+  const reading = load('exam-reading')
+  const at = reading.findIndex((e) => String(e.id) === '21')
+  const place = new Map(reading.map((e, i) => [String(e.id), i]))
+  const rowsOf = reading[at].rows
+  const later = rowsOf.filter((r) => r.dup && r.dup.split(',').some((d) => place.get(d.split('-')[0]) > at))
+  const repeated = rowsOf.filter((r) => r.dup)
+  // Some repeated questions came only in earlier tests: they are left out.
+  expect(later.length).toBeLessThan(repeated.length)
+  await go('#/exam-lecture/21')
+  await toggle(page, /^New only/)
+  await toggle(page, /^Repeated in later tests/)
+  await expect(page.locator('.exam-row')).toHaveCount(later.length)
+  await expect(page.locator('.exam-row .arg-n')).toHaveText(later.map((r) => String(r.no)))
+  await expect(await option(page, /^New only/)).not.toBeChecked()
+  await expect(await option(page, /^Repeated in later tests/)).toHaveAccessibleName(`Repeated in later tests ${later.length}`)
 })

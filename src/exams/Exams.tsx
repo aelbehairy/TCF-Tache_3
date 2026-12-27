@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, KeyRound, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Highlighter, Languages, List, MessageCircleQuestion, Pencil, Repeat, Split, Star, TriangleAlert, X } from 'lucide-react'
+import { Check, FastForward, KeyRound, Sparkles, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Highlighter, Languages, List, MessageCircleQuestion, Pencil, Repeat, Split, Star, TriangleAlert, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -70,6 +70,12 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   const [onlyWrong, setOnlyWrong] = useState(false)
   const [onlyImportant, setOnlyImportant] = useState(false)
   const [onlySimilar, setOnlySimilar] = useState(false)
+  // Only the questions that come in no other test, or only those that do.
+  const [onlyNew, setOnlyNew] = useState(false)
+  const [onlyRepeated, setOnlyRepeated] = useState(false)
+  // Only the questions that come again in a later test, after this one in the list.
+  const [onlyLater, setOnlyLater] = useState(false)
+  const placeOf = useMemo(() => new Map(exams.map((e, i) => [String(e.id), i])), [exams])
   // The questions whose choices look alike, in every test of this section ("test-question").
   // The questions whose answer is also the answer of a different question, in another test.
   const sameAnswer = useMemo(() => sameAnswerElsewhere(exams), [exams])
@@ -173,6 +179,9 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     ...(onlyWrong ? [{ key: 'wrong', label: 'Wrong only', clear: () => filter(setOnlyWrong, false) }] : []),
     ...(onlyImportant ? [{ key: 'important', label: 'Important only', clear: () => filter(setOnlyImportant, false) }] : []),
     ...(onlySimilar ? [{ key: 'similar', label: 'Similar choices only', clear: () => filter(setOnlySimilar, false) }] : []),
+    ...(onlyNew ? [{ key: 'new', label: 'New only', clear: () => filter(setOnlyNew, false) }] : []),
+    ...(onlyRepeated ? [{ key: 'repeated', label: 'Repeated only', clear: () => filter(setOnlyRepeated, false) }] : []),
+    ...(onlyLater ? [{ key: 'later', label: 'Repeated in later tests', clear: () => filter(setOnlyLater, false) }] : []),
   ]
   // The View choices that differ from the default, the same way.
   const viewChoices: ActiveFilter[] = [
@@ -230,8 +239,13 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
 
   const key = (no: number) => markKey(skill, String(exam.id), no)
   const wrongHere = exam.rows.filter((r) => isWrong(key(r.no))).length
+  // The questions of this test that also come in other tests.
+  const repeatedHere = new Set(exam.rows.filter((r) => r.dup).map((r) => r.no))
+  // Those that come again in a test after this one ("4-3>B" is test 4, question 3).
+  const laterHere = new Set(exam.rows.filter((r) => r.dup?.split(',').some((d) => (placeOf.get(d.split('-')[0]) ?? -1) > at)).map((r) => r.no))
   const importantHere = exam.rows.filter((r) => isImportant(key(r.no))).length
   const shown = (no: number) => (!onlyWrong || isWrong(key(no))) && (!onlyImportant || isImportant(key(no))) && (!onlySimilar || similarRows.has(`${exam.id}-${no}`))
+    && (!onlyNew || !repeatedHere.has(no)) && (!onlyRepeated || repeatedHere.has(no)) && (!onlyLater || laterHere.has(no))
   const visible = exam.rows.filter((r) => shown(r.no))
   const one = view === 'one'
   const qi = Math.max(0, Math.min(pos.at === at ? pos.q : startQ(), visible.length - 1))
@@ -330,6 +344,18 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
               </Choice>
             )}
           </FilterGroup>
+          <FilterGroup legend="In other tests" ar="في امتحانات أخرى" note="Counted in this test. Later tests: those after this one in the list.">
+            {/* One at a time: turning one on turns the others off. */}
+            <Choice type="checkbox" checked={onlyNew} onChange={() => { setOnlyRepeated(false); setOnlyLater(false); filter(setOnlyNew, !onlyNew) }} count={exam.rows.length - repeatedHere.size}>
+              <Sparkles size={15} aria-hidden="true" /> New only
+            </Choice>
+            <Choice type="checkbox" checked={onlyRepeated} onChange={() => { setOnlyNew(false); setOnlyLater(false); filter(setOnlyRepeated, !onlyRepeated) }} count={repeatedHere.size}>
+              <Repeat size={15} aria-hidden="true" /> Repeated only
+            </Choice>
+            <Choice type="checkbox" checked={onlyLater} onChange={() => { setOnlyNew(false); setOnlyRepeated(false); filter(setOnlyLater, !onlyLater) }} count={laterHere.size}>
+              <FastForward size={15} aria-hidden="true" /> Repeated in later tests
+            </Choice>
+          </FilterGroup>
         </FilterMenu>
         <FilterMenu active={viewChoices.length} label="View" icon={<Eye size={18} aria-hidden="true" />} panelLabel="View options">
           <FilterGroup legend="Questions" ar="الأسئلة">
@@ -372,8 +398,10 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
         )
       })()}
       {!onlyCorrect && exams.some((e) => e.rows.some((r) => r.opts)) && !exam.rows.some((r) => r.opts) && <p className="muted small">The choices of this test are not available: only the correct answers are shown.</p>}
-      {(onlyWrong || onlyImportant || onlySimilar) && !exam.rows.some((r) => shown(r.no)) && (
-        <div className="empty"><p>No {onlySimilar
+      {(onlyWrong || onlyImportant || onlySimilar || onlyNew || onlyRepeated || onlyLater) && !exam.rows.some((r) => shown(r.no)) && (
+        <div className="empty"><p>No {onlyNew || onlyRepeated || onlyLater
+          ? `${onlyNew ? 'new question' : onlyLater ? 'question repeated in a later test' : 'question repeated in other tests'}${onlyWrong || onlyImportant || onlySimilar ? ' among those chosen' : ''}`
+          : onlySimilar
           ? (onlyWrong || onlyImportant ? 'question with similar choices among those marked' : 'question with similar choices')
           : onlyWrong && onlyImportant ? 'question marked both wrong and important' : onlyWrong ? 'wrong answers marked' : 'important questions marked'} in this test.</p></div>
       )}
