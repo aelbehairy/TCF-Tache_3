@@ -1,0 +1,136 @@
+// The words found only in correct answers, for one comprehension section.
+import { useEffect, useMemo, useState } from 'react'
+import { Search } from 'lucide-react'
+import { examHref } from '../lib'
+import type { Exam } from '../types'
+import type { Skill } from './marks'
+import { answerMarks, answerPairs, answerWords, questionGroups, type AnswerWord } from './answerWords'
+import { normWord, stem, WORD } from './examKeywords'
+import ExamTabs from './ExamTabs'
+import { PrintButton } from '../print'
+import arabic from '../data/answer-words-ar.json'
+
+// The meaning of each word in Arabic, as it is used in its answers.
+const AR_WORDS = arabic as Record<string, string>
+/** The meaning of a word: of any of its forms that has one. */
+const meaning = (w: AnswerWord) => w.forms.map((f) => AR_WORDS[f]).find(Boolean) ?? AR_WORDS[w.word]
+const TITLE: Record<Skill, string> = { reading: 'Compréhension écrite', listening: 'Compréhension orale' }
+
+/** The answer with the word marked, in any of its forms, or the two words of a pair. */
+function Marked({ text, word }: { text: string; word: AnswerWord }) {
+  const red = answerMarks([word])(text)
+  const out: (string | React.ReactElement)[] = []
+  let last = 0
+  let i = 0
+  for (const m of text.matchAll(WORD)) {
+    if (!red[i++]) continue
+    out.push(text.slice(last, m.index), <mark key={m.index} className="kw kw-answer">{m[0]}</mark>)
+    last = m.index + m[0].length
+  }
+  out.push(text.slice(last))
+  return <>{out}</>
+}
+
+export default function AnswerWords({ skill, exams }: { skill: Skill; exams: Exam[] }) {
+  // The words alone, then the pairs of words side by side whose words are not answer words alone.
+  const singles = useMemo(() => answerWords(exams), [exams])
+  const pairs = useMemo(() => answerPairs(exams, new Set(singles.map((w) => w.word))), [exams, singles])
+  const [kind, setKind] = useState<'all' | 'one' | 'two'>('all')
+  const words = kind === 'one' ? singles : kind === 'two' ? pairs : [...singles, ...pairs]
+  const group = useMemo(() => questionGroups(exams), [exams])
+  // Different questions whose four choices are known: a question repeated in several tests counts once.
+  const checked = useMemo(() => new Set(exams.flatMap((e) => e.rows.filter((r) => r.opts).map((r) => group(`${e.id}-${r.no}`)))).size, [exams, group])
+  const [query, setQuery] = useState('')
+  useEffect(() => {
+    document.title = `Answer words — ${TITLE[skill]}`
+    window.scrollTo(0, 0)
+  }, [skill])
+  const typed = query.trim()
+  const q = normWord(typed)
+  const shown = q ? words.filter((w) => w.word.includes(stem(q)) || w.word.includes(q) || w.forms.some((f) => f.includes(q)) || w.form.includes(typed.toLowerCase()) || meaning(w)?.includes(typed)) : words
+  // The different questions whose correct answer has one of the words shown.
+  const questions = new Set(shown.flatMap((w) => w.uses.map((u) => group(`${u.test}-${u.no}`)))).size
+
+  // Printed or saved as PDF: the words shown, each with its meaning, its correct answers and their translation.
+  const sheet = () => (
+    <>
+      <div className="ps-item">
+        <p className="ps-cat">{TITLE[skill]} · Answer words · {shown.length} words · {questions} unique questions</p>
+        <h2 lang="fr">Mots des bonnes réponses</h2>
+        <p>Only ever in a correct answer, never in a wrong choice. If a choice has one of them, choose it.</p>
+        <p lang="ar" dir="rtl">كلمات لم تظهر إلا في الإجابات الصحيحة. إذا وجدت واحدة منها في اختيار، فاختره.</p>
+      </div>
+      <div className="ps-words">
+        {shown.map((w) => (
+          <section key={w.word} className="ps-word">
+            <h3><span lang="fr">{w.form}</span> <span className="ps-n">×{w.uses.length}</span>{meaning(w) && <span className="ps-mean" lang="ar" dir="rtl">{meaning(w)}</span>}</h3>
+            <ol>
+              {w.uses.map((u) => (
+                <li key={`${u.test}-${u.no}`}>
+                  <p lang="fr"><Marked text={u.answer} word={w} /> <small>(T{u.test} · Q{u.no})</small></p>
+                  {u.ar && <p lang="ar" dir="rtl">{u.ar}</p>}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </>
+  )
+
+  return (
+    <div className="wrap narrow exam answer-words">
+      <ExamTabs skill={skill} current="words" />
+      <section className="hero">
+        <h1 lang="fr">{TITLE[skill]}</h1>
+        <p className="lead">
+          {singles.length} words, and {pairs.length} pairs of words side by side, that are only ever in a correct answer:
+          each is in two correct answers or more, and in no wrong choice, over the {checked} questions whose four choices are known.
+          If a choice has one of them, choose it.
+        </p>
+        <p className="lead" lang="ar" dir="rtl">كلمات لم تظهر إلا في الإجابات الصحيحة، ولم تأتِ أبدًا في اختيار خاطئ. إذا وجدت واحدة منها في اختيار، فاختره.</p>
+      </section>
+      <div className="words-bar">
+        <label className="field words-search">
+          <Search size={17} aria-hidden="true" />
+          <input type="search" placeholder="Find a word, in French or Arabic" aria-label="Find a word" value={query} onChange={(e) => setQuery(e.target.value)} />
+        </label>
+        <PrintButton label="Print" disabled={!shown.length} sheet={sheet} />
+        <PrintButton label="Save as PDF" pdf={`answer-words-${skill === 'reading' ? 'lecture' : 'ecoute'}`} disabled={!shown.length} sheet={sheet} />
+      </div>
+      <div className="chip-row ws-show" role="group" aria-label="Show">
+        {([['all', 'All', singles.length + pairs.length], ['one', 'One word', singles.length], ['two', 'Two words', pairs.length]] as const).map(([k, label, n]) => (
+          <button key={k} className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{label} ({n})</button>
+        ))}
+      </div>
+      <p className="muted small words-count" role="status">
+        <strong>{shown.length}</strong> of {words.length} words · in <strong>{questions}</strong> unique questions
+      </p>
+      <ul className="words-list" aria-label="Answer words">
+        {shown.map((w) => (
+          <li key={w.word}>
+            <details className={`word-card ${w.pair ? 'is-pair' : ''}`.trim()} data-forms={w.forms.join('|')}>
+              <summary>
+                <span className="word-name">
+                  <strong lang="fr">{w.form}</strong>
+                  {w.pair && <span className="pair-tag">2 words</span>}
+                  {meaning(w) && <span className="word-mean" lang="ar" dir="rtl">{meaning(w)}</span>}
+                </span>
+                <span className="word-count" aria-label={`in ${w.uses.length} correct answers`}>×{w.uses.length}</span>
+              </summary>
+              <ul className="word-uses">
+                {w.uses.map((u) => (
+                  <li key={`${u.test}-${u.no}`}>
+                    <a href={`${examHref(skill, u.test)}/${u.no}`} className="tag tag-id">Test {u.test} · Q{u.no}</a>
+                    <span lang="fr"><Marked text={u.answer} word={w} /></span>
+                    {u.ar && <span className="word-ar" lang="ar" dir="rtl">{u.ar}</span>}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

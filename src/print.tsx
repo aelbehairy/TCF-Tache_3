@@ -1,9 +1,13 @@
 // Printing: a button that builds a plain sheet, shown only on paper, and opens the print dialog.
 import { useEffect, useState, type ReactNode } from 'react'
 import { createPortal, flushSync } from 'react-dom'
-import { Printer } from 'lucide-react'
+import { FileDown, Printer } from 'lucide-react'
 
-export function PrintButton({ label, sheet, disabled }: { label: string; sheet: () => ReactNode; disabled?: boolean }) {
+/**
+ * With `pdf`, the same sheet is saved as a PDF file: the print window opens with its destination
+ * "Save as PDF", and the file is named `pdf`. Printing through the browser keeps the Arabic right.
+ */
+export function PrintButton({ label, sheet, disabled, pdf }: { label: string; sheet: () => ReactNode; disabled?: boolean; pdf?: string }) {
   const [open, setOpen] = useState(false)
 
   // The sheet stays until the next action on the page: phones return from print() before the
@@ -21,11 +25,19 @@ export function PrintButton({ label, sheet, disabled }: { label: string; sheet: 
 
   const onPrint = () => {
     flushSync(() => setOpen(true))
+    // The browser names the PDF after the page title.
+    const title = document.title
+    if (pdf) {
+      document.title = pdf
+      window.addEventListener('afterprint', () => { document.title = title }, { once: true })
+    }
     window.print()
   }
   return (
     <>
-      <button className="btn ghost" onClick={onPrint} disabled={disabled}><Printer size={18} aria-hidden="true" /> {label}</button>
+      <button className="btn ghost" onClick={onPrint} disabled={disabled} title={pdf ? 'Choose “Save as PDF” in the print window' : undefined}>
+        {pdf ? <FileDown size={18} aria-hidden="true" /> : <Printer size={18} aria-hidden="true" />} {label}
+      </button>
       {open && createPortal(<div className="print-sheet">{sheet()}</div>, document.body)}
     </>
   )

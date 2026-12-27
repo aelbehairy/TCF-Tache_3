@@ -773,7 +773,7 @@ test('sources page lists all sections and footers credit the right source', asyn
 
 test('every reading and listening test shows exactly its data', async ({ page, go }) => {
   for (const [tab, list] of Object.entries(exams)) {
-    await go(`#/exam-${tab}`)
+    await go(`#/exam-${tab}/1`)
     await expect(page.getByLabel('Choose a test').locator('option')).toHaveCount(47)
     for (const e of list) {
       await page.evaluate((h) => { location.hash = h }, `#/exam-${tab}/${e.id}`)
@@ -1198,7 +1198,7 @@ test('exams: important questions, their filter and their sync', async ({ page, g
 })
 
 test('exams: next, arrow keys, chooser and last test', async ({ page, go }) => {
-  await go('#/exam-lecture')
+  await go('#/exam-lecture/1')
   await expect(page.locator('.exam h2')).toHaveText('Compréhension 1')
   await page.getByRole('navigation', { name: 'Tests', exact: true }).getByRole('button', { name: /^Next test/ }).click()
   await expect(page).toHaveURL(/exam-lecture\/2$/)
@@ -1207,9 +1207,11 @@ test('exams: next, arrow keys, chooser and last test', async ({ page, go }) => {
   await expect(page.locator('.exam h2')).toHaveText('Compréhension 3')
   await page.getByLabel('Choose a test').selectOption({ label: 'Free test 1' })
   await expect(page).toHaveURL(/exam-lecture\/F1$/)
+  // The first page of a section offers to continue with the last test opened there.
   await go('#/exam-ecoute')
-  await expect(page.locator('.exam h2')).toHaveText('Compréhension 1')
+  await expect(page.getByRole('link', { name: /^Continue/ })).toHaveText(/Compréhension 1/)
   await go('#/exam-lecture')
+  await page.getByRole('link', { name: /^Continue/ }).click()
   await expect(page.locator('.exam h2')).toHaveText('Free test 1')
   await go('#/exam-lecture/999')
   await expect(page.getByRole('alert')).toContainText('does not exist')
@@ -1389,7 +1391,7 @@ test('question banks: most repeated first, filters, answers shown or hidden for 
     await expect(page.locator('.qcm-score')).toHaveText('0 correct of 0 answered')
     await expect(cards.nth(0).locator('button.opt')).toHaveCount(4)
     await page.getByRole('link', { name: 'Tests: answer keys' }).click()
-    await expect(page.locator('.exam-row').first()).toBeVisible()
+    await expect(page.getByRole('list', { name: 'Tests' }).getByRole('link').first()).toBeVisible()
   }
 })
 
@@ -1437,4 +1439,217 @@ test('each test says how many of its questions come in other tests and how many 
   await expect(sum).toContainText(/26 in other tests/i)
   await expect(sum).toContainText(/13 new/i)
   await expect(sum).toContainText('of 39 questions')
+})
+
+test('the first page of Lecture lists every test with its repeated, new, wrong and important questions', async ({ page, go }) => {
+  const reading = load('exam-reading')
+  await go('#/exam-lecture/1')
+  await page.getByLabel('Question 7 wrong').check()
+  await page.getByLabel('Question 3 important').check()
+  await page.getByRole('link', { name: 'Tests: answer keys' }).click()
+  await expect(page).toHaveURL(/#\/exam-lecture$/)
+  const cards = page.getByRole('list', { name: 'Tests' }).getByRole('link')
+  await expect(cards).toHaveCount(reading.length)
+  const first = cards.filter({ hasText: /^Compréhension 1\b/ }).first()
+  await expect(first).toContainText('26 in other tests')
+  await expect(first).toContainText('13 new')
+  await expect(first).toContainText('1 wrong')
+  await expect(first).toContainText('1 important')
+  const totals = page.getByRole('list', { name: 'All tests' })
+  await expect(totals).toContainText(`${reading.length} tests`)
+  // A question repeated in several tests counts once.
+  await expect(totals).toContainText('1106 unique questions')
+  await expect(totals).toContainText('1 wrong')
+  await first.click()
+  await expect(page.locator('.exam h2')).toHaveText(/^Compréhension 1/)
+})
+
+test('answer words: only in correct answers, never in a wrong choice, each linked to its questions', async ({ page, go }) => {
+  const norm = (w) => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(?:l|d|j|m|n|s|t|c|qu|jusqu|lorsqu|puisqu)['’]/, '').replace(/-(?:t-)?(?:il|ils|elle|elles|on|je|tu|nous|vous)$/, '').replace(/['’-]+$/, '')
+  // A word in all its forms: no feminine or plural ending.
+  const stem = (w) => w.length <= 4 ? w : w.replace(/(?:es|s|x)$/, '').replace(/e?e$/, '')
+  const stems = (t) => (t.match(/[\p{L}\p{N}][\p{L}\p{N}’'-]*/gu) ?? []).map((x) => stem(norm(x)))
+  const meanings = load('answer-words-ar')
+  for (const [tab, file] of [['lecture', 'exam-reading'], ['ecoute', 'exam-listening']]) {
+    const data = load(file)
+    await go(`#/exam-${tab}/words`)
+    await expect(page.getByRole('link', { name: 'Answer words' })).toHaveAttribute('aria-current', 'page')
+    const cards = page.getByRole('list', { name: 'Answer words' }).locator(':scope > li')
+    await expect(cards.first()).toBeVisible()
+    // Every word on the page, checked against the data.
+    await page.evaluate(() => document.querySelectorAll('.word-card').forEach((d) => { d.open = true }))
+    const words = await page.$$eval('.word-card', (cs) => cs.map((c) => ({
+      forms: c.dataset.forms.split('|'),
+      pair: c.classList.contains('is-pair'),
+      count: Number(c.querySelector('.word-count').textContent.replace('×', '')),
+      meaning: c.querySelector('.word-mean')?.textContent ?? '',
+      uses: [...c.querySelectorAll('.word-uses > li')].map((li) => ({ ref: li.querySelector('a').textContent.match(/Test (\S+) · Q(\d+)/i).slice(1), answer: li.querySelector('span[lang=fr]').textContent })),
+    })))
+    expect(words.filter((w) => !w.pair).length).toBeGreaterThan(30)
+    expect(words.filter((w) => w.pair).length).toBeGreaterThan(30)
+    const wrongChoices = data.flatMap((e) => e.rows.flatMap((r) => (r.opts ?? []).filter((o, j) => j !== 'ABCD'.indexOf(r.letter))))
+    const wrong = new Set(wrongChoices.flatMap(stems))
+    // Two words side by side, by stem.
+    const pairsOf = (t) => { const x = stems(t); return x.slice(1).map((b, i) => `${x[i]} ${b}`) }
+    const wrongPairs = new Set(wrongChoices.flatMap(pairsOf))
+    const row = (t, q) => data.find((e) => String(e.id) === t).rows.find((r) => r.no === Number(q))
+    for (const w of words) {
+      const s = w.forms[0].split(' ').map(stem).join(' ')
+      expect(w.forms.every((x) => x.split(' ').map(stem).join(' ') === s), `${w.forms} are forms of one word`).toBe(true)
+      // In no wrong choice, in any of its forms; a pair, never side by side in a wrong choice.
+      expect((w.pair ? wrongPairs : wrong).has(s), `${w.forms} in a wrong choice`).toBe(false)
+      // In two correct answers or more, each the correct answer of its question.
+      expect(w.count).toBeGreaterThanOrEqual(2)
+      expect(w.uses).toHaveLength(w.count)
+      for (const u of w.uses) {
+        const r = row(...u.ref)
+        expect(u.answer, `${u.ref} correct answer`).toBe(r.opts['ABCD'.indexOf(r.letter)])
+        expect(w.pair ? pairsOf(u.answer) : stems(u.answer)).toContain(s)
+      }
+      // With its meaning in Arabic.
+      expect(w.meaning, `meaning of ${w.forms}`).not.toBe('')
+      expect(w.forms.map((x) => meanings[x]).concat(meanings[s])).toContain(w.meaning)
+    }
+    // "stéréotypée" (one question) and "stéréotypes" (another) are one word, in two correct answers.
+    if (tab === 'lecture') expect(words.find((w) => w.forms.includes('stereotypee'))?.count).toBe(2)
+  }
+  // A search narrows the list; a question link opens that question.
+  await page.getByLabel('Find a word').fill('zzzz')
+  await expect(page.getByRole('status')).toHaveText(/^0 of/)
+  await page.getByLabel('Find a word').fill('')
+  const first = page.getByRole('list', { name: 'Answer words' }).locator(':scope > li').first()
+  await first.locator('summary').click()
+  const link = first.locator('.word-uses a').first()
+  const [, t, q] = (await link.innerText()).match(/Test (\S+) · Q(\d+)/i)
+  await link.click()
+  await expect(page).toHaveURL(new RegExp(`exam-ecoute/${t}/${q}$`))
+})
+
+test('answer words: print the words shown, with their answers and translations', async ({ page, go }) => {
+  await go('#/exam-lecture/words')
+  await page.evaluate(() => { window.print = () => { window.__printed = true } })
+  const cards = page.getByRole('list', { name: 'Answer words' }).locator(':scope > li')
+  await expect(cards.first()).toBeVisible()
+  const n = await cards.count()
+  await page.getByRole('button', { name: 'Print' }).click()
+  expect(await page.evaluate(() => window.__printed)).toBe(true)
+  await expect(page.locator('.print-sheet .ps-word')).toHaveCount(n)
+  await expect(page.locator('.print-sheet .ps-word').first().locator('p[dir="rtl"]').first()).not.toBeEmpty()
+  // Only the words found are printed.
+  await page.getByLabel('Find a word').fill('stéréotyp')
+  await page.getByRole('button', { name: 'Print' }).click()
+  await expect(page.locator('.print-sheet .ps-word')).toHaveCount(await cards.count())
+})
+
+test('word search: per word, how many questions, correct answers and wrong choices', async ({ page, go }) => {
+  const data = load('exam-reading')
+  const norm = (w) => w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(?:l|d|j|m|n|s|t|c|qu)['’]/, '')
+  // A word in all its forms: no feminine or plural ending.
+  const stem = (w) => w.length <= 4 ? w : w.replace(/(?:es|s|x)$/, '').replace(/e?e$/, '')
+  const has = (t, word) => (t.match(/[\p{L}\p{N}][\p{L}\p{N}’'-]*/gu) ?? []).some((x) => norm(x) === word || stem(norm(x)) === stem(word))
+  // The same question in several tests counts once.
+  const parent = new Map(), find = (k) => { while (parent.has(k) && parent.get(k) !== k) k = parent.get(k); return k }
+  for (const e of data) for (const r of e.rows) for (const d of r.dup ? r.dup.split(',') : []) { const a = find(d.split('>')[0]), b = find(`${e.id}-${r.no}`); if (a !== b) parent.set(a, b) }
+  const count = (word) => {
+    const right = new Set(), wrong = new Set()
+    for (const e of data) for (const r of e.rows) {
+      const g = find(`${e.id}-${r.no}`), at = 'ABCD'.indexOf(r.letter)
+      ;(r.opts ?? [r.fr]).forEach((o, i) => { if (has(o, word)) ((r.opts ? i === at : true) ? right : wrong).add(g) })
+    }
+    return [right.size, wrong.size]
+  }
+  await go('#/exam-lecture/search')
+  await expect(page.getByRole('link', { name: 'Word search' })).toHaveAttribute('aria-current', 'page')
+  const box = page.getByLabel('Words to search for')
+  await box.fill('message')
+  const row = page.getByRole('row', { name: /^message/ })
+  const [right, wrong] = count('message')
+  await expect(row.getByRole('cell').nth(1)).toHaveText(String(right))
+  await expect(row.getByRole('cell').nth(2)).toHaveText(String(wrong))
+  await expect(row).toContainText(wrong ? 'In both' : 'Only in correct answers')
+  // Two words: a row each, and one for both together.
+  await box.fill('message, nature')
+  await expect(page.getByRole('row')).toHaveCount(4)
+  const [r2, w2] = count('nature')
+  const nature = page.getByRole('row', { name: /^nature/ })
+  await expect(nature.getByRole('cell').nth(1)).toHaveText(String(r2))
+  await expect(nature.getByRole('cell').nth(2)).toHaveText(String(w2))
+  // Where the word is: the correct answers first; a filter for the wrong choices; a link to the question.
+  await nature.getByRole('button', { name: 'nature' }).click()
+  const hits = page.getByRole('region', { name: 'Where nature is' }).locator('.ws-list > li')
+  await expect(hits.first()).toHaveClass(/is-right/)
+  await page.getByRole('button', { name: /^Wrong choice/ }).click()
+  await expect(hits).toHaveCount(await page.locator('.ws-list > li.is-wrong').count())
+  await expect(hits.first().locator('mark')).toHaveText(/nature/i)
+  const [, t, q] = (await hits.first().locator('a').innerText()).match(/Test (\S+) · Q(\d+)/i)
+  await hits.first().locator('a').click()
+  await expect(page).toHaveURL(new RegExp(`exam-lecture/${t}/${q}$`))
+})
+
+test('answer words: unique questions, Arabic meanings, and saving as PDF', async ({ page, go }) => {
+  const meanings = load('answer-words-ar')
+  await go('#/exam-lecture/words')
+  const cards = page.getByRole('list', { name: 'Answer words' }).locator(':scope > li')
+  await expect(cards.first()).toBeVisible()
+  await expect(page.getByRole('status')).toHaveText(/^\d+ of \d+ words · in \d+ unique questions$/)
+  // Each word with its meaning in Arabic; a search in Arabic finds it.
+  const first = cards.first()
+  const mean = await first.locator('.word-mean').innerText()
+  expect(Object.values(meanings)).toContain(mean)
+  await page.getByLabel('Find a word').fill(mean)
+  await expect(cards.first().locator('.word-mean')).toHaveText(mean)
+  // One word: the unique questions are its answers (stéréotypée and stéréotypes).
+  await page.getByLabel('Find a word').fill('stéréotyp')
+  await expect(page.getByRole('status')).toHaveText(/^1 of \d+ words · in 2 unique questions$/)
+  // Saved as PDF: the print window opens with the file named after the section, then the title comes back.
+  await page.evaluate(() => { window.print = () => { window.__title = document.title; window.dispatchEvent(new Event('afterprint')) } })
+  const title = await page.title()
+  await page.getByRole('button', { name: 'Save as PDF' }).click()
+  expect(await page.evaluate(() => window.__title)).toBe('answer-words-lecture')
+  await expect(page.locator('.print-sheet .ps-mean').first()).not.toBeEmpty()
+  expect(await page.title()).toBe(title)
+})
+
+test('word search: a word in all its forms, and close words when it is in no choice', async ({ page, go }) => {
+  await go('#/exam-lecture/search')
+  const box = page.getByLabel('Words to search for')
+  // "stéréotypé" finds "stéréotypée" and "stéréotypes".
+  await box.fill('stéréotypé')
+  const row = page.getByRole('row', { name: /^stéréotypé/ })
+  await expect(row.getByRole('cell').nth(0)).toHaveText('2')
+  await row.getByRole('button').click()
+  const marks = page.locator('.ws-list mark')
+  await expect(marks).toHaveCount(2)
+  expect((await marks.allInnerTexts()).map((t) => t.toLowerCase()).sort()).toEqual(['stéréotypes', 'stéréotypée'])
+  // Spelt wrong: close words are offered, and one of them replaces it.
+  await box.fill('steriotype')
+  const note = page.getByRole('note')
+  await expect(note).toContainText('steriotype is in no choice')
+  await note.getByRole('button', { name: /^stéréotypée/ }).click()
+  await expect(box).toHaveValue('stéréotypée')
+  await expect(page.getByRole('row', { name: /^stéréotypée/ }).getByRole('cell').nth(0)).toHaveText('2')
+})
+
+test('answer words in the choices: red, bold, underlined, with a note to select that answer', async ({ page, go }) => {
+  await go('#/exam-lecture/4/27')
+  const choices = page.getByRole('list', { name: 'Choices of question 27' }).locator(':scope > li')
+  const right = choices.filter({ has: page.getByLabel('correct answer') })
+  await expect(right.locator('.aw')).toHaveText('stéréotypes')
+  const style = await right.locator('.aw').evaluate((e) => { const s = getComputedStyle(e); return [Number(s.fontWeight), s.textDecorationLine] })
+  expect(style[0]).toBeGreaterThanOrEqual(700)
+  expect(style[1]).toContain('underline')
+  const note = right.getByRole('link', { name: /select this answer/ })
+  await expect(note).toBeVisible()
+  // Only the correct answer: no answer word, nor note, in the wrong choices.
+  await expect(page.locator('.exam-opts .aw')).toHaveCount(1)
+  await expect(page.locator('.aw-note')).toHaveCount(1)
+  // The note leads to the list of answer words.
+  await note.click()
+  await expect(page).toHaveURL(/#\/exam-lecture\/words$/)
+  // Another form of the same word, in another question: "stéréotypée".
+  await go('#/exam-lecture/7/26')
+  await expect(page.locator('.exam-opts').first()).toBeVisible()
+  await expect(page.locator('.exam-opts li.is-correct .aw')).toHaveText('stéréotypée')
+  expect(await page.locator('.exam-opts li:not(.is-correct) .aw').count()).toBe(0)
+  expect(await page.locator('.exam-opts li.is-correct .aw').count()).toBeGreaterThan(0)
 })

@@ -10,24 +10,34 @@ export type Picker = {
   onPick?: (place: string, highlighted: boolean) => void
 }
 
-export default function Marked({ text, words, className, pick, offset = 0 }: {
-  text: string; words?: Set<string>; className: string; pick?: Picker; offset?: number
+/**
+ * `answer`: for each word of the text, whether it is an answer word or part of an answer pair, shown in red
+ * whatever else is marked: one in a choice points to it.
+ */
+export default function Marked({ text, words, className, pick, offset = 0, answer }: {
+  text: string; words?: Set<string>; className: string; pick?: Picker; offset?: number; answer?: (text: string) => boolean[]
 }) {
-  if (!words?.size && !pick?.user.add.size && !pick?.user.remove.size && !pick?.onPick) return <>{text}</>
+  const red = answer?.(text) ?? []
+  if (!words?.size && !red.some(Boolean) && !pick?.user.add.size && !pick?.user.remove.size && !pick?.onPick) return <>{text}</>
   const parts: React.ReactNode[] = []
   let last = 0
   let n = offset
+  let i = 0
   for (const m of text.matchAll(WORD)) {
     const place = `${pick?.part}:${n++}`
     const hit = pick?.user.add.has(place) || (!!words?.has(normWord(m[0])) && !pick?.user.remove.has(place))
-    if (!hit && !pick?.onPick) continue
+    const key = !!red[i++]
+    if (!hit && !key && !pick?.onPick) continue
     parts.push(text.slice(last, m.index))
+    const classes = (...c: (string | false)[]) => c.filter(Boolean).join(' ')
     if (pick?.onPick) {
       const Tag = hit ? 'mark' : 'span'
       const onPick = pick.onPick
-      parts.push(<Tag key={m.index} className={hit ? `${className} kw-pick` : 'kw-pick'} onClick={(e) => { e.preventDefault(); onPick(place, hit) }}>{m[0]}</Tag>)
+      parts.push(<Tag key={m.index} className={classes(hit && className, key && 'aw', 'kw-pick')} onClick={(e) => { e.preventDefault(); onPick(place, hit) }}>{m[0]}</Tag>)
+    } else if (hit) {
+      parts.push(<mark key={m.index} className={classes(className, key && 'aw')}>{m[0]}</mark>)
     } else {
-      parts.push(<mark key={m.index} className={className}>{m[0]}</mark>)
+      parts.push(<strong key={m.index} className="aw">{m[0]}</strong>)
     }
     last = m.index + m[0].length
   }

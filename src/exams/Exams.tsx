@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Highlighter, Languages, List, MessageCircleQuestion, Pencil, Repeat, Split, Star, TriangleAlert, X } from 'lucide-react'
+import { Check, KeyRound, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Highlighter, Languages, List, MessageCircleQuestion, Pencil, Repeat, Split, Star, TriangleAlert, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -10,6 +10,7 @@ import { useEditsSync } from './edits'
 import { setImportant, useImportant, useImportantSync } from './important'
 import { similarChoices } from './similar'
 import { keywordIndex } from './examKeywords'
+import { answerMarks, answerPairs, answerWords } from './answerWords'
 import { setEdit, useEditValues } from './edits'
 import type { Picker } from './Marked'
 import { sameAnswerElsewhere, wrongElsewhere, type OtherQuestion, type WrongElsewhere } from './sameAnswer'
@@ -40,7 +41,7 @@ const STATUS: Record<SyncStatus, string> = {
 }
 /** "Test 15", "Test 41 (قديم)", "Free test 1": the name of a test in the header of each question. */
 const testName = (e: Exam) => e.opt?.replace(/^Compréhension /, 'Test ') ?? `Test ${e.id}`
-const examName = (e: Exam) => e.opt ?? `Compréhension ${e.id}`
+export const examName = (e: Exam) => e.opt ?? `Compréhension ${e.id}`
 const ONLY_CORRECT_KEY = 'tcf-exam-only-correct:v1'
 const readOnlyCorrect = () => { try { return localStorage.getItem(ONLY_CORRECT_KEY) === '1' } catch { return false } }
 // Remembered on this device: every question of the test on the page, or one at a time.
@@ -118,6 +119,12 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     try { localStorage.setItem(KW_KEY, showKw ? '0' : '1') } catch { /* storage unavailable */ }
   }
   const keywords = useMemo(() => keywordIndex(exams), [exams])
+  // The words and pairs of words only ever in correct answers (the Answer words page): shown in red in the choices.
+  const answerStems = useMemo(() => {
+    const singles = answerWords(exams)
+    return answerMarks([...singles, ...answerPairs(exams, new Set(singles.map((w) => w.word)))])
+  }, [exams])
+  const hasAnswerWord = (text: string) => answerStems(text).some(Boolean)
   const kw = (no: number) => (showKw ? keywords.get(`${exam.id}-${no}`) : undefined)
   // Words highlighted or un-highlighted by hand, each in its own place, saved and synced like the corrections:
   // "+part:n" highlighted, "-part:n" a key word's highlight taken away. Parts: q the question, d the text,
@@ -436,8 +443,14 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                                 <span className="opt-letter">{'ABCD'[i]}</span>
                                 {right ? (
                                   <div className="opt-body">
-                                    <EditableFr fr={o} as="span" className="arg-fr" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} marks={kw(r.no)?.answer} pick={pickFor(r.no, `o${i}`)} markClass="kw kw-answer" />
+                                    <EditableFr fr={o} as="span" className="arg-fr" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} marks={kw(r.no)?.answer} pick={pickFor(r.no, `o${i}`)} markClass="kw kw-answer" answer={answerStems} />
                                     <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
+                                    {hasAnswerWord(o) && <AnswerWordNote skill={skill} />}
+                                  </div>
+                                ) : hasAnswerWord(o) ? (
+                                  <div className="opt-body">
+                                    <EditableFr fr={o} as="span" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} pick={pickFor(r.no, `o${i}`)} markClass="kw kw-answer" answer={answerStems} />
+                                    <AnswerWordNote skill={skill} />
                                   </div>
                                 ) : <EditableFr fr={o} as="span" editable={editMode} name={`choice ${'ABCD'[i]} of question ${r.no}`} pick={pickFor(r.no, `o${i}`)} markClass="kw kw-answer" />}
                                 {right && (
@@ -458,8 +471,9 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                           <li className="is-correct">
                             <span className="opt-letter">{r.letter}</span>
                             <div className="opt-body">
-                              <EditableFr key={`fr:${r.fr}`} fr={r.fr} as="span" className="arg-fr" editable={editMode} name={`the answer of question ${r.no}`} marks={kw(r.no)?.answer} pick={pickFor(r.no, r.opts ? `o${'ABCD'.indexOf(r.letter)}` : 'a')} markClass="kw kw-answer" />
+                              <EditableFr key={`fr:${r.fr}`} fr={r.fr} as="span" className="arg-fr" editable={editMode} name={`the answer of question ${r.no}`} marks={kw(r.no)?.answer} pick={pickFor(r.no, r.opts ? `o${'ABCD'.indexOf(r.letter)}` : 'a')} markClass="kw kw-answer" answer={answerStems} />
                               <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
+                              {hasAnswerWord(r.fr) && <AnswerWordNote skill={skill} />}
                             </div>
                             <span className="opt-end">
                               {sameButton(r.no)}
@@ -639,5 +653,15 @@ function SameAnswerPanel({ skill, exams, no, others, wrong }: { skill: Skill; ex
       {!!wrong.length && <p className="same-group is-wrong">Correct here, wrong there</p>}
       {wrong.map((o) => <OtherChoices key={`w${o.test}-${o.no}`} skill={skill} exams={exams} test={o.test} no={o.no} trap={o.letter} />)}
     </section>
+  )
+}
+
+/** Under a choice with an answer word: that word was only ever in correct answers. */
+function AnswerWordNote({ skill }: { skill: Skill }) {
+  return (
+    <a className="aw-note" href={`${examHref(skill, '').slice(0, -1)}/words`} title="Words only ever in correct answers · كلمات لم تأتِ إلا في إجابات صحيحة">
+      <KeyRound size={13} aria-hidden="true" /> Answer word: select this answer
+      <span lang="ar" dir="rtl">اختر هذه الإجابة</span>
+    </a>
   )
 }

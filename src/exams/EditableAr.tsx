@@ -86,18 +86,20 @@ export default function EditableAr({ fr, ar, name, prefix = '', multiline = fals
  * French text that can be corrected: the pencil shows only in edit mode, the correction shows always.
  * A correction belongs to the original text, so it shows everywhere that text is used.
  */
-export function EditableFr({ fr, name, editable, as: Tag = 'p', className = '', multiline = false, marks, markClass = 'kw kw-content', pick, ...rest }: {
+export function EditableFr({ fr, name, editable, as: Tag = 'p', className = '', multiline = false, marks, markClass = 'kw kw-content', pick, answer, ...rest }: {
   fr: string; name: string; editable: boolean; as?: ElementType; className?: string; multiline?: boolean; role?: string; 'aria-label'?: string
   /** Key words to highlight in the text. */
   marks?: Set<string>; markClass?: string
   /** The words highlighted by hand, and what a tap does. */
   pick?: Picker
+  /** The answer words and pairs, shown in red. */
+  answer?: (text: string) => boolean[]
 }) {
   const d = useDraft(frEditId(fr), fr, multiline)
   if (d.editing) return <EditForm d={d} lang="fr" label={`French text of ${name}`} revertLabel="النص الأصلي" multiline={multiline} />
   return (
     <Tag className={`${className} ${d.edited ? 'is-edited-fr' : ''}`.trim()} lang="fr" {...rest}>
-      <Marked text={d.text} words={marks} className={markClass} pick={pick} />
+      <Marked text={d.text} words={marks} className={markClass} pick={pick} answer={answer} />
       {editable && (
         <button ref={d.pencil} className={`icon-btn edit-ar edit-fr ${d.edited ? 'is-edited' : ''}`} onClick={() => d.setDraft(d.text)} aria-label={`Edit the French of ${name}${d.edited ? ' (edited)' : ''}`} title={d.edited ? 'معدّل · Edited' : 'تعديل النص · Edit'}>
           <Pencil size={15} aria-hidden="true" />

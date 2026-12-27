@@ -13,9 +13,18 @@ beaucoup cet chose choses dire dit doivent être faire fait jour jours mais mons
 export const normWord = (w: string) =>
   w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^(?:l|d|j|m|n|s|t|c|qu|jusqu|lorsqu|puisqu)['’]/, '').replace(/-(?:t-)?(?:il|ils|elle|elles|on|je|tu|nous|vous)$/, '').replace(/['’-]+$/, '')
 
+/**
+ * A word without its feminine and plural endings: "stéréotypé", "stéréotypée" and "stéréotypés" are
+ * the same word. Short words are kept whole: "les" is not "le".
+ */
+export const stem = (w: string) => w.length <= 4 ? w : w.replace(/(?:es|s|x)$/, '').replace(/e?e$/, '')
+
 export const WORD = /[\p{L}\p{N}][\p{L}\p{N}’'-]*/gu
 
-const contentWords = (s: string) =>
+/** A word that carries meaning: four letters or more, and not one of the most common words. */
+export const isContent = (w: string) => w.length >= 4 && !STOP.has(w) && !/^\d+$/.test(w)
+
+export const contentWords = (s: string) =>
   (s.match(WORD) ?? []).map(normWord).filter((w) => w.length >= 4 && !STOP.has(w) && !/^\d+$/.test(w) && !w.includes('-t-'))
 
 export type Keywords = { content: Set<string>; answer: Set<string> }
