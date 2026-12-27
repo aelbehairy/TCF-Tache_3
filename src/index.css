@@ -967,3 +967,25 @@ mark.aw { color: var(--contre); }
 /* The question, under the text and above the choices, in the blue of the tests' question box. */
 .qcm-ask { margin: .2rem 0 .7rem; padding: .7rem .9rem; background: color-mix(in srgb, var(--rec) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--rec) 30%, var(--line)); border-left: 4px solid var(--rec); border-radius: 10px; }
 .qcm-ask .qcm-q { margin: 0; }
+
+/* The sheet drawn for a PDF download: off the screen, one column, black on white. */
+.pdf-sheet { position: fixed; left: -10000px; top: 0; width: 760px; padding: 0; background: #fff; color: #000; font-family: var(--font-ui); font-size: 15px; line-height: 1.4; color-scheme: light; }
+.pdf-sheet .ps-item, .pdf-sheet .ps-word { background: #fff; padding: 10px 6px; border-top: 1px solid #bbb; }
+.pdf-sheet .ps-item { border-top: 0; }
+.pdf-sheet .ps-cat { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #555; }
+.pdf-sheet h2 { margin: 2px 0 6px; font-family: var(--font-latin); font-size: 26px; }
+.pdf-sheet p { margin: 0 0 3px; }
+.pdf-sheet [dir="rtl"] { text-align: right; font-family: var(--font-ar); color: #333; }
+.pdf-sheet .ps-word h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; font-size: 18px; }
+.pdf-sheet .ps-word h3 .ps-n { font-size: 13px; color: #666; }
+.pdf-sheet .ps-word h3 .ps-mean { margin-left: auto; font-family: var(--font-ar); font-weight: 700; color: #000; }
+.pdf-sheet .ps-word ol { margin: 0; padding-left: 22px; }
+.pdf-sheet .ps-word li { margin-bottom: 4px; }
+.pdf-sheet small { color: #777; font-size: 11px; }
+.pdf-sheet mark { background: none; color: #b42318; font-weight: 800; text-decoration: underline; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+/* The numbers written by hand: the PDF drawing misplaces list markers. */
+.pdf-sheet .ps-word ol { list-style: none; padding-left: 0; counter-reset: use; }
+.pdf-sheet .ps-word li { counter-increment: use; padding-left: 24px; position: relative; }
+.pdf-sheet .ps-word li::before { content: counter(use) "."; position: absolute; left: 4px; top: 0; color: #555; }

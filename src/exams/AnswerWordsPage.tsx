@@ -7,7 +7,7 @@ import type { Skill } from './marks'
 import { answerMarks, answerPairs, answerWords, questionGroups, type AnswerWord } from './answerWords'
 import { normWord, stem, WORD } from './examKeywords'
 import ExamTabs from './ExamTabs'
-import { PrintButton } from '../print'
+import { PdfButton, PrintButton } from '../print'
 import arabic from '../data/answer-words-ar.json'
 
 // The meaning of each word in Arabic, as it is used in its answers.
@@ -96,7 +96,7 @@ export default function AnswerWords({ skill, exams }: { skill: Skill; exams: Exa
           <input type="search" placeholder="Find a word, in French or Arabic" aria-label="Find a word" value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
         <PrintButton label="Print" disabled={!shown.length} sheet={sheet} />
-        <PrintButton label="Save as PDF" pdf={`answer-words-${skill === 'reading' ? 'lecture' : 'ecoute'}`} disabled={!shown.length} sheet={sheet} />
+        <PdfButton label="Download PDF" pdf={`answer-words-${skill === 'reading' ? 'lecture' : 'ecoute'}`} disabled={!shown.length} sheet={sheet} />
       </div>
       <div className="chip-row ws-show" role="group" aria-label="Show">
         {([['all', 'All', singles.length + pairs.length], ['one', 'One word', singles.length], ['two', 'Two words', pairs.length]] as const).map(([k, label, n]) => (

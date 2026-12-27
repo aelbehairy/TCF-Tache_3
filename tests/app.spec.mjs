@@ -1601,13 +1601,14 @@ test('answer words: unique questions, Arabic meanings, and saving as PDF', async
   // One word: the unique questions are its answers (stéréotypée and stéréotypes).
   await page.getByLabel('Find a word').fill('stéréotyp')
   await expect(page.getByRole('status')).toHaveText(/^1 of \d+ words · in 2 unique questions$/)
-  // Saved as PDF: the print window opens with the file named after the section, then the title comes back.
-  await page.evaluate(() => { window.print = () => { window.__title = document.title; window.dispatchEvent(new Event('afterprint')) } })
-  const title = await page.title()
-  await page.getByRole('button', { name: 'Save as PDF' }).click()
-  expect(await page.evaluate(() => window.__title)).toBe('answer-words-lecture')
-  await expect(page.locator('.print-sheet .ps-mean').first()).not.toBeEmpty()
-  expect(await page.title()).toBe(title)
+  // Download PDF: a PDF file named after the section, at once, with no print window.
+  await page.evaluate(() => { window.print = () => { window.__printed = true } })
+  const [file] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.getByRole('button', { name: 'Download PDF' }).click()])
+  expect(file.suggestedFilename()).toBe('answer-words-lecture.pdf')
+  const bytes = readFileSync(await file.path())
+  expect(bytes.subarray(0, 5).toString()).toBe('%PDF-')
+  expect(await page.evaluate(() => window.__printed)).toBeUndefined()
+  await expect(page.getByRole('button', { name: 'Download PDF' })).toBeEnabled()
 })
 
 test('word search: a word in all its forms, and close words when it is in no choice', async ({ page, go }) => {
