@@ -109,18 +109,22 @@ export default function WordSearch({ skill, exams }: { skill: Skill; exams: Exam
         </table>
       )}
 
-      {exact.filter((x) => x.right.length > 0 || x.wrong > 0).map((x) => {
+      {/* Each word searched: already in the Answer words or not, and when not, added with one click if it can be. */}
+      {/* A word in no choice has the note with close words below instead. */}
+      {exact.filter((x) => x.right.length > 0 || x.wrong > 0 || added.includes(x.form) || x.already).map((x) => {
         const isAdded = added.includes(x.form)
-        const unique = x.wrong === 0
+        const inList = isAdded || x.already
+        const unique = x.wrong === 0 && x.right.length > 0
         return (
-          <p key={x.form} className={`ws-exact${unique ? ' is-unique' : ''}`} role="note">
+          <p key={x.form} className={`ws-exact${inList ? ' is-in' : unique ? ' is-unique' : ''}`} role="note" aria-label={`${x.typed} in Answer words`}>
+            {inList
+              ? <span className="ws-verdict is-right"><Check size={14} aria-hidden="true" /> Already in Answer words{isAdded ? ' (added)' : ''}</span>
+              : <span className="ws-verdict is-wrong"><X size={14} aria-hidden="true" /> Not in Answer words</span>}
             <span><strong lang="fr">{x.typed}</strong> exactly as written: in {x.right.length} correct answer{x.right.length === 1 ? '' : 's'} and {x.wrong} wrong choice{x.wrong === 1 ? '' : 's'}.</span>
-            {isAdded ? <>
-              <span className="ws-verdict is-right"><KeyRound size={14} aria-hidden="true" /> In Answer words</span>
-              <button className="btn ghost" onClick={() => saveAdded(added.filter((f) => f !== x.form))}><Trash2 size={15} aria-hidden="true" /> Remove</button>
-            </> : x.already ? <span className="ws-verdict is-right"><KeyRound size={14} aria-hidden="true" /> Already an answer word</span>
+            {isAdded ? <button className="btn ghost" onClick={() => saveAdded(added.filter((f) => f !== x.form))}><Trash2 size={15} aria-hidden="true" /> Remove</button>
+              : x.already ? <a className="btn ghost" href={`${examHref(skill, '').slice(0, -1)}/words`}><KeyRound size={15} aria-hidden="true" /> See Answer words</a>
               : unique ? <button className="btn" onClick={() => saveAdded([...added, x.form])}><Plus size={15} aria-hidden="true" /> Add to Answer words</button>
-              : <span className="muted small">Not unique: also in a wrong choice, so it cannot be added.</span>}
+              : <span className="muted small">{x.right.length ? 'Cannot be added: it is also in a wrong choice.' : x.wrong ? 'Cannot be added: it is only in wrong choices.' : 'Cannot be added: it is in no choice.'}</span>}
           </p>
         )
       })}

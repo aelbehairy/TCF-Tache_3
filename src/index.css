@@ -949,8 +949,9 @@ mark.aw { color: var(--contre); }
 .practice-bar .btn { margin-left: auto; }
 /* Word search: a word exactly as typed, and the button that adds it to the Answer words. */
 .ws-exact { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: 0 0 .8rem; padding: .6rem .8rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; }
-.ws-exact.is-unique { border-color: color-mix(in srgb, var(--ok, #1a7f37) 45%, var(--line)); }
+.ws-exact.is-unique, .ws-exact.is-in { border-color: color-mix(in srgb, var(--ok, #1a7f37) 45%, var(--line)); }
 .ws-exact .btn { margin-left: auto; }
+.ws-exact .ws-verdict { flex: none; }
 .added-tag { color: var(--ok, #1a7f37); }
 .word-remove { width: 30px; height: 30px; }
 /* The result of the whole test, once every question is answered. */
