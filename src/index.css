@@ -989,3 +989,12 @@ mark.aw { color: var(--contre); }
 .pdf-sheet .ps-word ol { list-style: none; padding-left: 0; counter-reset: use; }
 .pdf-sheet .ps-word li { counter-increment: use; padding-left: 24px; position: relative; }
 .pdf-sheet .ps-word li::before { content: counter(use) "."; position: absolute; left: 4px; top: 0; color: #555; }
+/* The table of words downloaded as PDF. */
+.pdf-sheet .ps-table { width: 100%; border-collapse: collapse; margin: 0; }
+.pdf-sheet .ps-table th, .pdf-sheet .ps-table td { padding: 7px 10px; border-bottom: 1px solid #ccc; text-align: left; vertical-align: middle; }
+.pdf-sheet .ps-table th { background: #f0ede6; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #444; }
+.pdf-sheet .ps-table th[dir="rtl"], .pdf-sheet .ps-table td[dir="rtl"] { text-align: right; font-family: var(--font-ar); }
+.pdf-sheet .ps-table td[dir="rtl"] { font-size: 17px; color: #000; }
+.pdf-sheet .ps-table strong { font-size: 16px; }
+.pdf-sheet .ps-table .ps-num { width: 1%; white-space: nowrap; color: #666; }
+.pdf-sheet .ps-pair { font-size: 11px; color: #8a5a00; }

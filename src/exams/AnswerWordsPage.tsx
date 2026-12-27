@@ -78,6 +78,37 @@ export default function AnswerWords({ skill, exams }: { skill: Skill; exams: Exa
     </>
   )
 
+  // Downloaded as PDF: only the words shown and their meaning, in a table, 25 rows to a block.
+  const table = () => {
+    const blocks: AnswerWord[][] = []
+    for (let i = 0; i < shown.length; i += 25) blocks.push(shown.slice(i, i + 25))
+    return (
+      <>
+        <div className="ps-item">
+          <p className="ps-cat">{TITLE[skill]} · Answer words · {shown.length} words · {questions} unique questions</p>
+          <h2 lang="fr">Mots des bonnes réponses</h2>
+          <p>Only ever in a correct answer, never in a wrong choice. If a choice has one of them, choose it.</p>
+          <p lang="ar" dir="rtl">كلمات لم تظهر إلا في الإجابات الصحيحة. إذا وجدت واحدة منها في اختيار، فاختره.</p>
+        </div>
+        {blocks.map((rows, b) => (
+          <table key={b} className="ps-block ps-table">
+            <thead><tr><th>#</th><th>Mot</th><th>Answers</th><th lang="ar" dir="rtl">المعنى</th></tr></thead>
+            <tbody>
+              {rows.map((w, i) => (
+                <tr key={w.word}>
+                  <td className="ps-num">{b * 25 + i + 1}</td>
+                  <td lang="fr"><strong>{w.form}</strong>{w.pair && <span className="ps-pair"> · 2 words</span>}</td>
+                  <td className="ps-num">×{w.uses.length}</td>
+                  <td lang="ar" dir="rtl">{meaning(w) ?? ''}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ))}
+      </>
+    )
+  }
+
   return (
     <div className="wrap narrow exam answer-words">
       <ExamTabs skill={skill} current="words" />
@@ -96,7 +127,9 @@ export default function AnswerWords({ skill, exams }: { skill: Skill; exams: Exa
           <input type="search" placeholder="Find a word, in French or Arabic" aria-label="Find a word" value={query} onChange={(e) => setQuery(e.target.value)} />
         </label>
         <PrintButton label="Print" disabled={!shown.length} sheet={sheet} />
-        <PdfButton label="Download PDF" pdf={`answer-words-${skill === 'reading' ? 'lecture' : 'ecoute'}`} disabled={!shown.length} sheet={sheet} />
+        {/* Two PDF files: the table of words and their meaning, or each word with its answers. */}
+        <PdfButton label="PDF: words table" pdf={`answer-words-${skill === 'reading' ? 'lecture' : 'ecoute'}-table`} disabled={!shown.length} sheet={table} />
+        <PdfButton label="PDF: with answers" pdf={`answer-words-${skill === 'reading' ? 'lecture' : 'ecoute'}-answers`} disabled={!shown.length} sheet={sheet} />
       </div>
       <div className="chip-row ws-show" role="group" aria-label="Show">
         {([['all', 'All', singles.length + pairs.length], ['one', 'One word', singles.length], ['two', 'Two words', pairs.length]] as const).map(([k, label, n]) => (

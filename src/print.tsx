@@ -4,7 +4,7 @@ import { createPortal, flushSync } from 'react-dom'
 import { FileDown, Loader2, Printer } from 'lucide-react'
 
 /**
- * The sheet as a PDF file, downloaded at once. Each block (`.ps-item`, `.ps-word`) is drawn by the browser, so
+ * The sheet as a PDF file, downloaded at once. Each block (`.ps-item`, `.ps-word`, `.ps-block`) is drawn by the browser, so
  * the Arabic stays right, and goes whole on an A4 page: a block is never cut between two pages.
  * The two libraries load only now: the site does not get heavier.
  */
@@ -14,7 +14,7 @@ async function downloadPdf(sheet: HTMLElement, name: string) {
   const page = { w: 210, h: 297, margin: 12 }
   const width = page.w - 2 * page.margin
   let y = page.margin
-  for (const block of sheet.querySelectorAll<HTMLElement>('.ps-item, .ps-word')) {
+  for (const block of sheet.querySelectorAll<HTMLElement>('.ps-item, .ps-word, .ps-block')) {
     const canvas = await html2canvas(block, { scale: 1.6, backgroundColor: '#ffffff', logging: false })
     let w = width, h = (canvas.height * width) / canvas.width
     // Taller than a page: made smaller to fit.
