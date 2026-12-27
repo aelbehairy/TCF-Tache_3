@@ -731,13 +731,14 @@ details.exam-doc .doc-ar-box .ar-line { margin: 0; padding: 0; border: 0; }
 /* Under the sticky top bar when a question is scrolled to. */
 .exam-row { scroll-margin-top: 70px; }
 
-/* Translation hidden: only the French is left, the text in one column. */
-.exam.hide-ar .ar-line, .exam.hide-ar .doc-ar, .exam.hide-ar .doc-ar-box, .exam.hide-ar .doc-tools .edit-ar, .exam.hide-ar .ar-local { display: none; }
-.exam.hide-ar .doc-pair .doc-row { grid-template-columns: minmax(0, 1fr); }
-.exam.hide-ar .doc-row + .doc-row { border-top: 0; }
-.exam.hide-ar .doc-pair .doc-fr { padding-top: .35rem; padding-bottom: .35rem; }
-.exam.hide-ar .doc-tools + .doc-row .doc-fr { padding-top: .75rem; }
-.exam.hide-ar .doc-pair .doc-row:last-child .doc-fr { padding-bottom: .75rem; }
+/* Translation hidden: only the French is left, the text in one column. In exam mode, a question answered
+   wrong (.show-ar) shows its translation all the same. */
+.exam.hide-ar .exam-row:not(.show-ar) :is(.ar-line, .doc-ar, .doc-ar-box, .doc-tools .edit-ar, .ar-local) { display: none; }
+.exam.hide-ar .exam-row:not(.show-ar) .doc-pair .doc-row { grid-template-columns: minmax(0, 1fr); }
+.exam.hide-ar .exam-row:not(.show-ar) .doc-row + .doc-row { border-top: 0; }
+.exam.hide-ar .exam-row:not(.show-ar) .doc-pair .doc-fr { padding-top: .35rem; padding-bottom: .35rem; }
+.exam.hide-ar .exam-row:not(.show-ar) .doc-tools + .doc-row .doc-fr { padding-top: .75rem; }
+.exam.hide-ar .exam-row:not(.show-ar) .doc-pair .doc-row:last-child .doc-fr { padding-bottom: .75rem; }
 .brand-mark svg { display: block; width: 100%; height: 100%; }
 
 /* Choices that look alike: a warning above them, and a dashed amber edge on each. */
@@ -941,3 +942,28 @@ mark.aw { color: var(--contre); }
 .word-card.is-pair { border-left-color: var(--star); }
 .pair-tag { justify-self: start; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--star); background: var(--star-bg); border-radius: 999px; padding: .05rem .45rem; }
 .exam.hide-ar .aw-note span[lang="ar"] { display: none; }
+
+/* Exam mode: the choices as buttons; once one is chosen, the correct one in green and a wrong choice in red. */
+.practice-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: 0 0 1rem; padding: .6rem .9rem; background: var(--rec-bg); border: 1px solid color-mix(in srgb, var(--rec) 35%, var(--line)); border-radius: 12px; font-size: .92rem; }
+.practice-bar > svg { color: var(--rec); flex: none; }
+.practice-bar .btn { margin-left: auto; }
+.exam-practice li:has(> .practice-opt) { padding: 0; }
+.exam-practice li:has(> .practice-opt):hover { border-color: var(--brand); }
+.practice-opt { display: flex; align-items: center; gap: .9rem; width: 100%; padding: .65rem .9rem; background: none; border: 0; border-radius: inherit; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.practice-opt:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.exam-practice li.is-picked-wrong { background: var(--contre-bg); border-color: var(--contre); }
+.exam-practice li.is-picked-wrong .opt-letter { background: var(--contre); color: var(--surface); }
+.exam-practice li.is-picked-wrong .opt-x { margin-left: auto; color: var(--contre); }
+.exam-practice li.is-other { opacity: .7; }
+.practice-show { margin: .2rem 0 .4rem; }
+@media (max-width: 560px) { .practice-opt { gap: .7rem; padding: .55rem .7rem; } .practice-bar .btn { margin-left: 0; } }
+/* Before the answer is chosen: the French only. */
+.exam-row.practice-hide .ar-line, .exam-row.practice-hide .doc-ar, .exam-row.practice-hide .doc-ar-box, .exam-row.practice-hide .doc-tools .edit-ar, .exam-row.practice-hide .ar-local { display: none; }
+.exam-row.practice-hide .doc-pair .doc-row { grid-template-columns: minmax(0, 1fr); }
+.exam-row.practice-hide .doc-row + .doc-row { border-top: 0; }
+.exam-row.practice-hide .doc-pair .doc-fr { padding-top: .35rem; padding-bottom: .35rem; }
+.exam-row.practice-hide .doc-tools + .doc-row .doc-fr { padding-top: .75rem; }
+.exam-row.practice-hide .doc-pair .doc-row:last-child .doc-fr { padding-bottom: .75rem; }
+/* The question, under the text and above the choices, in the blue of the tests' question box. */
+.qcm-ask { margin: .2rem 0 .7rem; padding: .7rem .9rem; background: color-mix(in srgb, var(--rec) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--rec) 30%, var(--line)); border-left: 4px solid var(--rec); border-radius: 10px; }
+.qcm-ask .qcm-q { margin: 0; }

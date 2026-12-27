@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, FastForward, KeyRound, Sparkles, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Highlighter, Languages, List, MessageCircleQuestion, Pencil, Repeat, Split, Star, TriangleAlert, X } from 'lucide-react'
+import { Check, FastForward, GraduationCap, RotateCcw, KeyRound, Sparkles, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Highlighter, Languages, List, MessageCircleQuestion, Pencil, Repeat, Split, Star, TriangleAlert, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -56,6 +56,9 @@ const readKeywords = () => { try { return localStorage.getItem(KW_KEY) !== '0' }
 const AR_KEY = 'tcf-exam-hide-ar:v1'
 const readHideAr = () => { try { return localStorage.getItem(AR_KEY) === '1' } catch { return false } }
 const EDIT_KEY = 'tcf-exam-edit:v1'
+// Remembered on this device: as in the exam, the question and its choices only, the answer shown once chosen.
+const PRACTICE_KEY = 'tcf-exam-practice:v1'
+const readPractice = () => { try { return localStorage.getItem(PRACTICE_KEY) === '1' } catch { return false } }
 const readEditMode = () => { try { return localStorage.getItem(EDIT_KEY) === '1' } catch { return false } }
 const readView = (): View => { try { return localStorage.getItem(VIEW_KEY) === 'one' ? 'one' : 'all' } catch { return 'all' } }
 const hasSelection =() => (window.getSelection()?.toString().trim() ?? '') !== ''
@@ -131,7 +134,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     return answerMarks([...singles, ...answerPairs(exams, new Set(singles.map((w) => w.word)))])
   }, [exams])
   const hasAnswerWord = (text: string) => answerStems(text).some(Boolean)
-  const kw = (no: number) => (showKw ? keywords.get(`${exam.id}-${no}`) : undefined)
+  const kw = (no: number) => (showKw && !examMode ? keywords.get(`${exam.id}-${no}`) : undefined)
   // Words highlighted or un-highlighted by hand, each in its own place, saved and synced like the corrections:
   // "+part:n" highlighted, "-part:n" a key word's highlight taken away. Parts: q the question, d the text,
   // o0–o3 the choices, a the answer when there are no choices.
@@ -147,7 +150,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     }
     return { add, remove }
   }
-  const pickFor = (no: number, part: string): Picker => ({
+  const pickFor = (no: number, part: string): Picker | undefined => examMode ? undefined : ({
     part,
     user: userMarks(no),
     onPick: markMode ? (place, highlighted) => {
@@ -173,6 +176,19 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     try { localStorage.setItem(EDIT_KEY, editMode ? '0' : '1') } catch { /* storage unavailable */ }
   }
   const hasOpts = exams.some((e) => e.rows.some((r) => r.opts))
+  // Exam mode: no answer, translation, highlight nor note until a choice is made. A wrong choice shows the
+  // correct one, and ticks the question as wrong. The choices made are kept until the page is left.
+  const [examMode, setExamMode] = useState(readPractice)
+  const toggleExamMode = () => {
+    setExamMode(!examMode)
+    try { localStorage.setItem(PRACTICE_KEY, examMode ? '0' : '1') } catch { /* storage unavailable */ }
+  }
+  /** The choice made, by "test-question": its place, or -1 when the answer was only asked for. */
+  const [picks, setPicks] = useState<Record<string, number>>({})
+  const choose = (no: number, i: number, right: boolean) => {
+    setPicks((p) => ({ ...p, [`${exam.id}-${no}`]: i }))
+    if (i >= 0 && !right) setWrong(key(no), true)
+  }
   const hasQs = exams.some((e) => e.rows.some((r) => r.q))
   // The choices of the Filter panel that are on, each as a chip that turns it off.
   const shownFilters: ActiveFilter[] = [
@@ -186,7 +202,8 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   // The View choices that differ from the default, the same way.
   const viewChoices: ActiveFilter[] = [
     ...(view === 'one' ? [{ key: 'one', label: 'One by one', clear: () => chooseView('all') }] : []),
-    ...(onlyCorrect && hasOpts ? [{ key: 'correct', label: 'Correct answer only', clear: toggleOnlyCorrect }] : []),
+    ...(examMode ? [{ key: 'practice', label: 'Exam mode', clear: toggleExamMode }] : []),
+    ...(onlyCorrect && hasOpts && !examMode ? [{ key: 'correct', label: 'Correct answer only', clear: toggleOnlyCorrect }] : []),
     ...(hideHeads ? [{ key: 'heads', label: 'Headers hidden', clear: toggleHeads }] : []),
     ...(hideQs && hasQs ? [{ key: 'qs', label: 'Questions hidden', clear: toggleQs }] : []),
     ...(hideAr ? [{ key: 'ar', label: 'Translation hidden', clear: toggleAr }] : []),
@@ -362,6 +379,9 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
             <Choice name="exam-view" checked={!one} onChange={() => chooseView('all')}><List size={15} aria-hidden="true" /> All questions</Choice>
             <Choice name="exam-view" checked={one} onChange={() => chooseView('one')}><GalleryHorizontal size={15} aria-hidden="true" /> One by one</Choice>
           </FilterGroup>
+          <FilterGroup legend="Practice" ar="تدريب" note="The question and its choices only, as in the exam. Choose an answer to see the correct one: a wrong choice ticks the question as wrong.">
+            <Choice type="checkbox" checked={examMode} onChange={toggleExamMode}><GraduationCap size={15} aria-hidden="true" /> Exam mode</Choice>
+          </FilterGroup>
           <FilterGroup legend="On each question" ar="في كل سؤال">
             {hasOpts && <Choice type="checkbox" checked={onlyCorrect} onChange={toggleOnlyCorrect}><Check size={15} aria-hidden="true" /> Correct answer only</Choice>}
             <Choice type="checkbox" checked={hideHeads} onChange={toggleHeads}><EyeOff size={15} aria-hidden="true" /> Hide headers</Choice>
@@ -405,6 +425,20 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
           ? (onlyWrong || onlyImportant ? 'question with similar choices among those marked' : 'question with similar choices')
           : onlyWrong && onlyImportant ? 'question marked both wrong and important' : onlyWrong ? 'wrong answers marked' : 'important questions marked'} in this test.</p></div>
       )}
+      {examMode && (() => {
+        const done = exam.rows.filter((r) => (picks[`${exam.id}-${r.no}`] ?? -1) >= 0)
+        const good = done.filter((r) => 'ABCD'[picks[`${exam.id}-${r.no}`]] === r.letter).length
+        return (
+          <div className="practice-bar">
+            <GraduationCap size={18} aria-hidden="true" />
+            <span><strong>Exam mode</strong> · choose an answer to see the correct one.</span>
+            <span className="qcm-score" role="status">{good} correct of {done.length} answered</span>
+            <button className="btn ghost" disabled={!exam.rows.some((r) => `${exam.id}-${r.no}` in picks)} onClick={() => setPicks((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !k.startsWith(`${exam.id}-`))))}>
+              <RotateCcw size={16} aria-hidden="true" /> Start again
+            </button>
+          </div>
+        )
+      })()}
       {/* One at a time, the question to show is chosen at the top. */}
       {current && (
         <div className="exam-qnav">
@@ -424,8 +458,13 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
               {rows.map((r) => {
                 const wrong = isWrong(key(r.no))
                 const important = isImportant(key(r.no))
+                const pick = picks[`${exam.id}-${r.no}`]
+                // In exam mode, nothing that gives the answer away until it is chosen.
+                const hidden = examMode && pick === undefined
+                // A wrong choice: the translation shows, even when it is hidden.
+                const missed = examMode && pick !== undefined && pick >= 0 && 'ABCD'[pick] !== r.letter
                 return (
-                  <li key={r.no} className={`arg exam-row ${wrong ? 'is-wrong' : ''} ${important ? 'is-important' : ''}`}>
+                  <li key={r.no} className={`arg exam-row ${wrong ? 'is-wrong' : ''} ${important ? 'is-important' : ''} ${hidden ? 'practice-hide' : ''} ${missed ? 'show-ar' : ''}`}>
                     {!hideHeads && <p className="exam-head">
                       <span className="tag tag-id">{skill === 'reading' ? 'CE' : 'CO'} · {testName(exam)} · Q{r.no}</span>
                       <span className={`tag tag-level level-${l.level[0].toLowerCase()}`}><span className="sr-only">Level </span>{l.level}</span>
@@ -458,8 +497,53 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                           )}
                         </div>
                       )}
-                      <SameAnswerNote skill={skill} others={sameAnswer.get(`${exam.id}-${r.no}`)} wrong={wrongElse.get(`${exam.id}-${r.no}`)} />
-                      {r.opts && !onlyCorrect ? (
+                      {!examMode && <SameAnswerNote skill={skill} others={sameAnswer.get(`${exam.id}-${r.no}`)} wrong={wrongElse.get(`${exam.id}-${r.no}`)} />}
+                      {examMode ? (r.opts ? (
+                        <ol className="exam-opts exam-practice" aria-label={`Choices of question ${r.no}`}>
+                          {r.opts.map((o, i) => {
+                            const right = 'ABCD'[i] === r.letter
+                            if (pick === undefined) return (
+                              <li key={i}>
+                                <button className="practice-opt" onClick={() => choose(r.no, i, right)}>
+                                  <span className="opt-letter">{'ABCD'[i]}</span><span lang="fr">{o}</span>
+                                </button>
+                              </li>
+                            )
+                            return (
+                              <li key={i} className={right ? 'is-correct' : pick === i ? 'is-picked-wrong' : 'is-other'}>
+                                <span className="opt-letter">{'ABCD'[i]}</span>
+                                {right ? (
+                                  <div className="opt-body">
+                                    <span lang="fr" className="arg-fr">{o}</span>
+                                    <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
+                                  </div>
+                                ) : <span lang="fr">{o}</span>}
+                                {right && (
+                                  <span className="opt-end">
+                                    <SpeakButton text={r.fr} label={`Listen to question ${r.no}`} />
+                                    <Check size={16} aria-label={pick === i ? 'correct answer, your choice' : 'correct answer'} className="opt-icon" />
+                                  </span>
+                                )}
+                                {!right && pick === i && <X size={17} aria-label="your choice, wrong" className="opt-icon opt-x" />}
+                              </li>
+                            )
+                          })}
+                        </ol>
+                      ) : pick === undefined ? (
+                        // The choices of this test are not known: the answer on demand.
+                        <button className="btn ghost practice-show" onClick={() => choose(r.no, -1, true)}><Eye size={16} aria-hidden="true" /> Show the answer</button>
+                      ) : (
+                        <ol className="exam-opts" aria-label={`Correct answer of question ${r.no}`}>
+                          <li className="is-correct">
+                            <span className="opt-letter">{r.letter}</span>
+                            <div className="opt-body">
+                              <span lang="fr" className="arg-fr">{r.fr}</span>
+                              <EditableAr key={`ar:${r.fr}`} fr={r.fr} ar={r.ar} name={`question ${r.no}`} />
+                            </div>
+                            <span className="opt-end"><Check size={16} aria-label="correct answer" className="opt-icon" /></span>
+                          </li>
+                        </ol>
+                      )) : r.opts && !onlyCorrect ? (
                         <>
                         <SimilarNote opts={r.opts} />
                         <ol className="exam-opts" aria-label={`Choices of question ${r.no}`}>
@@ -512,7 +596,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                         </ol>
                       )}
                       {openSame === `${exam.id}-${r.no}` && <SameAnswerPanel skill={skill} exams={exams} no={r.no} others={sameAnswer.get(`${exam.id}-${r.no}`) ?? []} wrong={wrongElse.get(`${exam.id}-${r.no}`) ?? []} />}
-                      {r.dup && <p className="exam-dup"><Repeat size={13} aria-label="Also in" /> {r.dup.replaceAll(',', ', ')}</p>}
+                      {r.dup && !examMode && <p className="exam-dup"><Repeat size={13} aria-label="Also in" /> {r.dup.replaceAll(',', ', ')}</p>}
                     </div>
                     <input type="checkbox" aria-label={`Question ${r.no} wrong`} checked={wrong} onChange={(e) => setWrong(key(r.no), e.target.checked)} />
                   </li>

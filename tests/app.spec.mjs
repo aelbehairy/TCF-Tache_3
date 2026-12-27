@@ -1695,3 +1695,56 @@ test('exams: filter the questions that come again in a later test', async ({ pag
   await expect(await option(page, /^New only/)).not.toBeChecked()
   await expect(await option(page, /^Repeated in later tests/)).toHaveAccessibleName(`Repeated in later tests ${later.length}`)
 })
+
+test('exams: exam mode shows the question and its choices only; a wrong choice shows the answer and ticks it wrong', async ({ page, go }) => {
+  await go('#/exam-lecture/4/27')
+  await toggle(page, 'Exam mode')
+  const row = page.locator('.exam-row')
+  // Nothing gives the answer away: no translation, no highlight, no answer word, no note.
+  await expect(row.locator('[lang="ar"]:visible')).toHaveCount(0)
+  await expect(row.locator('mark, .aw, .aw-note, .exam-dup, .exam-similar, .exam-same-answer')).toHaveCount(0)
+  await expect(row.getByLabel('correct answer')).toHaveCount(0)
+  const choices = page.getByRole('list', { name: 'Choices of question 27' })
+  await expect(choices.locator('.practice-opt')).toHaveCount(4)
+  // A wrong choice: in red, the correct one in green with its translation, and the question ticked wrong.
+  await choices.getByRole('button', { name: /^A/ }).click()
+  await expect(choices.locator('li.is-picked-wrong')).toContainText('La réalisation')
+  await expect(choices.getByLabel('your choice, wrong')).toBeVisible()
+  await expect(choices.locator('li.is-correct')).toContainText('stéréotypes')
+  await expect(choices.locator('li.is-correct [lang="ar"]').first()).toBeVisible()
+  await expect(choices.locator('.practice-opt')).toHaveCount(0)
+  await expect(page.getByLabel('Question 27 wrong')).toBeChecked()
+  await expect(page.getByRole('status').filter({ hasText: 'answered' })).toHaveText('0 correct of 1 answered')
+  // The right choice: green, and not ticked wrong.
+  await page.getByRole('button', { name: 'Next question' }).click()
+  const next = page.getByRole('list', { name: 'Choices of question 28' })
+  const letter = load('exam-reading').find((e) => String(e.id) === '4').rows.find((r) => r.no === 28).letter
+  await next.getByRole('button', { name: new RegExp(`^${letter}`) }).click()
+  await expect(next.getByLabel('correct answer, your choice')).toBeVisible()
+  await expect(page.getByLabel('Question 28 wrong')).not.toBeChecked()
+  await expect(page.getByRole('status').filter({ hasText: 'answered' })).toHaveText('1 correct of 2 answered')
+  // Start again: the choices come back; the wrong tick stays.
+  await page.getByRole('button', { name: 'Start again' }).click()
+  await expect(next.locator('.practice-opt')).toHaveCount(4)
+  await expect(page.getByRole('status').filter({ hasText: 'answered' })).toHaveText('0 correct of 0 answered')
+  // Remembered on this device.
+  await page.reload()
+  await expect(page.locator('.practice-bar')).toBeVisible()
+})
+
+test('exams: in exam mode, a wrong choice shows the translation even when it is hidden', async ({ page, go }) => {
+  await go('#/exam-lecture/4/27')
+  await toggle(page, 'Hide translation')
+  await toggle(page, 'Exam mode')
+  const row = page.locator('.exam-row')
+  await page.getByRole('list', { name: 'Choices of question 27' }).getByRole('button', { name: /^A/ }).click()
+  // The text, the question and the correct answer, in Arabic.
+  await expect(row.locator('.doc-ar:visible').first()).toBeVisible()
+  await expect(row.locator('.exam-ask [lang="ar"]:visible').first()).toBeVisible()
+  await expect(row.locator('li.is-correct [lang="ar"]:visible').first()).toBeVisible()
+  // A right choice keeps it hidden.
+  await page.getByRole('button', { name: 'Next question' }).click()
+  const letter = load('exam-reading').find((e) => String(e.id) === '4').rows.find((r) => r.no === 28).letter
+  await page.getByRole('list', { name: 'Choices of question 28' }).getByRole('button', { name: new RegExp(`^${letter}`) }).click()
+  await expect(row.locator('[lang="ar"]:visible')).toHaveCount(0)
+})

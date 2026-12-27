@@ -165,13 +165,14 @@ function QcmCard({ q, skill, practice, pick, onPick }: { q: QcmQuestion; skill: 
         <span className={`qcm-count ${q.tests.length > 1 ? 'is-repeated' : ''}`} title={`Appeared in ${q.tests.length} ${q.tests.length === 1 ? 'test' : 'tests'}`}>×{q.tests.length}</span>
         <span className="small muted">{q.tests.map((t) => testLabel(skill, t)).join(' · ')}</span>
       </div>
-      <div className="title-row">
-        <h2 className="qcm-q" id={`${q.id}-q`} lang="fr">{q.question ? <Marked pieces={title} /> : <span className="muted">Question inside the transcript</span>}</h2>
-        {q.question && <SpeakButton text={q.question} label="Listen to the question" />}
-      </div>
       <div className="qcm-text" lang="fr">
         <div className="title-row"><p className="qcm-label">{NAMES[skill].text}</p><SpeakButton text={q.text} label={`Listen to the ${NAMES[skill].text.toLowerCase()}`} /></div>
         {paragraphs.map((p, i) => <p key={i}><Marked pieces={p} /></p>)}
+      </div>
+      {/* The text first, as in the exam; the question asked under it, just above the choices. */}
+      <div className="title-row qcm-ask">
+        <h2 className="qcm-q" id={`${q.id}-q`} lang="fr">{q.question ? <Marked pieces={title} /> : <span className="muted">Question inside the transcript</span>}</h2>
+        {q.question && <SpeakButton text={q.question} label="Listen to the question" />}
       </div>
       <ol className="qcm-opts">
         {q.options.map((o, i) => {
