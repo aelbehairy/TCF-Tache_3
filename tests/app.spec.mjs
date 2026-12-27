@@ -1750,3 +1750,68 @@ test('exams: in exam mode, a wrong choice shows the translation even when it is 
   await page.getByRole('list', { name: 'Choices of question 28' }).getByRole('button', { name: new RegExp(`^${letter}`) }).click()
   await expect(row.locator('[lang="ar"]:visible')).toHaveCount(0)
 })
+
+test('exams: exam mode shows every question, without filters, and the arrow keys do not move', async ({ page, go }) => {
+  await go('#/exam-lecture/21')
+  await toggle(page, /^New only/)
+  const exam = load('exam-reading').find((e) => String(e.id) === '21')
+  await expect(page.locator('.exam-row')).toHaveCount(exam.rows.filter((r) => !r.dup).length)
+  await toggle(page, 'Exam mode')
+  await expect(page.locator('.exam-row')).toHaveCount(exam.rows.length)
+  await expect(page.getByRole('button', { name: /^Filter/ })).toHaveCount(0)
+  await expect(page.locator('.active-filters')).not.toContainText('New only')
+  const at = page.url()
+  await page.locator('h1').click()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowLeft')
+  await page.waitForTimeout(200)
+  expect(page.url()).toBe(at)
+})
+
+test('exams: after the last question in exam mode, the result of the whole test', async ({ page, go }) => {
+  await go('#/exam-lecture/4')
+  await toggle(page, 'Exam mode')
+  const exam = load('exam-reading').find((e) => String(e.id) === '4')
+  const pts = (no) => [3, 9, 15, 21, 26, 33][[4, 10, 19, 29, 35, 39].findIndex((to) => no <= to)]
+  let good = 0, points = 0
+  for (const r of exam.rows) {
+    // The correct choice in the even questions, a wrong one in the odd.
+    const pick = r.no % 2 ? 'ABCD'.split('').find((l) => l !== r.letter) : r.letter
+    if (pick === r.letter) { good++; points += pts(r.no) }
+    await expect(page.locator('.exam-result')).toHaveCount(0)
+    await page.getByRole('list', { name: `Choices of question ${r.no}`, exact: true }).getByRole('button', { name: new RegExp(`^${pick}`) }).click()
+  }
+  const result = page.getByRole('region', { name: 'Test result' })
+  await expect(result).toBeVisible()
+  await expect(result).toContainText(`${good} / ${exam.rows.length}`)
+  await expect(result).toContainText(`${points} / 699`)
+  await expect(result.locator('.result-missed a')).toHaveCount(exam.rows.length - good)
+  await result.getByRole('button', { name: 'Start again' }).click()
+  await expect(result).toHaveCount(0)
+})
+
+test('word search: a word exactly as written, only in correct answers, can be added to Answer words', async ({ page, go }) => {
+  await go('#/exam-lecture/search')
+  const box = page.getByLabel('Words to search for')
+  await box.fill('innovations')
+  await expect(page.locator('.ws-exact')).toContainText('Not unique')
+  await expect(page.getByRole('button', { name: 'Add to Answer words' })).toHaveCount(0)
+  await box.fill('L’innovation')
+  await expect(page.locator('.ws-exact')).toContainText('in 2 correct answers and 0 wrong choices')
+  await page.getByRole('button', { name: 'Add to Answer words' }).click()
+  await expect(page.locator('.ws-exact')).toContainText('In Answer words')
+  await go('#/exam-lecture/words')
+  const card = page.locator('.word-card.is-added')
+  await expect(card).toHaveCount(1)
+  await expect(card.locator('summary')).toContainText('L’innovation')
+  await expect(card.locator('summary')).toContainText('×2')
+  // Marked in red in the choices of the tests, and not "d’innovation".
+  await card.locator('summary').click()
+  const use = card.locator('.word-uses a').first()
+  await use.click()
+  await expect(page.locator('.exam-row .aw', { hasText: /^L’innovation$/i }).first()).toBeVisible()
+  // Removed again.
+  await go('#/exam-lecture/words')
+  await page.getByRole('button', { name: 'Remove L’innovation from Answer words' }).click()
+  await expect(page.locator('.word-card.is-added')).toHaveCount(0)
+})

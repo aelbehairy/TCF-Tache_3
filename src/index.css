@@ -947,6 +947,25 @@ mark.aw { color: var(--contre); }
 .practice-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: 0 0 1rem; padding: .6rem .9rem; background: var(--rec-bg); border: 1px solid color-mix(in srgb, var(--rec) 35%, var(--line)); border-radius: 12px; font-size: .92rem; }
 .practice-bar > svg { color: var(--rec); flex: none; }
 .practice-bar .btn { margin-left: auto; }
+/* Word search: a word exactly as typed, and the button that adds it to the Answer words. */
+.ws-exact { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin: 0 0 .8rem; padding: .6rem .8rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; }
+.ws-exact.is-unique { border-color: color-mix(in srgb, var(--ok, #1a7f37) 45%, var(--line)); }
+.ws-exact .btn { margin-left: auto; }
+.added-tag { color: var(--ok, #1a7f37); }
+.word-remove { width: 30px; height: 30px; }
+/* The result of the whole test, once every question is answered. */
+.exam-result { margin: 1.5rem 0; padding: 1.1rem 1.2rem; background: var(--rec-bg); border: 2px solid color-mix(in srgb, var(--rec) 45%, var(--line)); border-radius: 14px; scroll-margin-top: 1rem; }
+.exam-result h2 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .8rem; font-size: 1.3rem; }
+.exam-result h2 > svg { color: var(--rec); }
+.exam-result h2 [lang="ar"] { margin-left: auto; font-size: 1rem; font-weight: 600; }
+.result-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .6rem; margin-bottom: 1rem; }
+.result-stats p { margin: 0; padding: .6rem; text-align: center; background: var(--card, #fff); border: 1px solid var(--line); border-radius: 10px; }
+.result-stats strong { display: block; font-size: 1.35rem; }
+.result-stats span { color: var(--muted); font-size: .85rem; }
+.result-levels { width: 100%; max-width: 420px; border-collapse: collapse; margin-bottom: .8rem; font-size: .95rem; }
+.result-levels th, .result-levels td { padding: .3rem .6rem; border-bottom: 1px solid var(--line); text-align: center; }
+.result-missed { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.result-missed a.tag { text-decoration: none; }
 .exam-practice li:has(> .practice-opt) { padding: 0; }
 .exam-practice li:has(> .practice-opt):hover { border-color: var(--brand); }
 .practice-opt { display: flex; align-items: center; gap: .9rem; width: 100%; padding: .65rem .9rem; background: none; border: 0; border-radius: inherit; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }

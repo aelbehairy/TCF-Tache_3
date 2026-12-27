@@ -10,7 +10,7 @@ import { useEditsSync } from './edits'
 import { setImportant, useImportant, useImportantSync } from './important'
 import { similarChoices } from './similar'
 import { keywordIndex } from './examKeywords'
-import { answerMarks, answerPairs, answerWords } from './answerWords'
+import { addedId, answerMarks, answerPairs, answerWords, parseAdded } from './answerWords'
 import { setEdit, useEditValues } from './edits'
 import type { Picker } from './Marked'
 import { sameAnswerElsewhere, wrongElsewhere, type OtherQuestion, type WrongElsewhere } from './sameAnswer'
@@ -28,6 +28,16 @@ const LEVELS = [
   { level: 'C1', from: 30, to: 35, pts: 26 },
   { level: 'C2', from: 36, to: 39, pts: 33 },
 ]
+// The CEFR band of a TCF score, from 100 points a band.
+const BANDS = [
+  { band: 'C2', from: 600 }, { band: 'C1', from: 500 }, { band: 'B2', from: 400 },
+  { band: 'B1', from: 300 }, { band: 'A2', from: 200 }, { band: 'A1', from: 100 },
+]
+// The NCLC level of a TCF Canada score (IRCC tables), from the lowest score of each level.
+const NCLC: Record<Skill, [number, string][]> = {
+  reading: [[549, '10+'], [524, '9'], [499, '8'], [453, '7'], [406, '6'], [375, '5'], [342, '4']],
+  listening: [[549, '10+'], [523, '9'], [503, '8'], [458, '7'], [398, '6'], [369, '5'], [331, '4']],
+}
 const NAMES: Record<Skill, { title: string; noun: string }> = {
   reading: { title: 'Compréhension écrite', noun: 'Reading' },
   listening: { title: 'Compréhension orale', noun: 'Listening' },
@@ -129,10 +139,13 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   }
   const keywords = useMemo(() => keywordIndex(exams), [exams])
   // The words and pairs of words only ever in correct answers (the Answer words page): shown in red in the choices.
-  const answerStems = useMemo(() => {
+  const autoAnswers = useMemo(() => {
     const singles = answerWords(exams)
-    return answerMarks([...singles, ...answerPairs(exams, new Set(singles.map((w) => w.word)))])
+    return [...singles, ...answerPairs(exams, new Set(singles.map((w) => w.word)))]
   }, [exams])
+  // With the words added by hand from the word search, exactly as written.
+  const added = useEditValues()(addedId(skill)) ?? ''
+  const answerStems = useMemo(() => answerMarks([...autoAnswers, ...parseAdded(added).map((f) => ({ word: f, form: f, forms: [f], uses: [], exact: true }))]), [autoAnswers, added])
   const hasAnswerWord = (text: string) => answerStems(text).some(Boolean)
   const kw = (no: number) => (showKw && !examMode ? keywords.get(`${exam.id}-${no}`) : undefined)
   // Words highlighted or un-highlighted by hand, each in its own place, saved and synced like the corrections:
@@ -211,7 +224,8 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     ...(markMode ? [{ key: 'mark', label: 'Marking words', clear: () => setMarkMode(false) }] : []),
     ...(editMode ? [{ key: 'edit', label: 'Edit texts', clear: toggleEditMode }] : []),
   ]
-  const active = [...shownFilters, ...viewChoices]
+  // Exam mode shows every question of the test: the filters do not apply there.
+  const active = [...(examMode ? [] : shownFilters), ...viewChoices]
   // The question shown one at a time, as a place in the list of questions that pass the filters,
   // kept with its test: the place in another test does not apply.
   const [pos, setPos] = useState({ at: -1, q: 0 })
@@ -247,6 +261,8 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement
       if (e.altKey || e.ctrlKey || e.metaKey || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return
+      // In exam mode only the buttons move between questions and tests.
+      if (examMode) return
       if (e.key === 'ArrowLeft') back()
       if (e.key === 'ArrowRight') forward()
     }
@@ -261,7 +277,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   // Those that come again in a test after this one ("4-3>B" is test 4, question 3).
   const laterHere = new Set(exam.rows.filter((r) => r.dup?.split(',').some((d) => (placeOf.get(d.split('-')[0]) ?? -1) > at)).map((r) => r.no))
   const importantHere = exam.rows.filter((r) => isImportant(key(r.no))).length
-  const shown = (no: number) => (!onlyWrong || isWrong(key(no))) && (!onlyImportant || isImportant(key(no))) && (!onlySimilar || similarRows.has(`${exam.id}-${no}`))
+  const shown = (no: number) => examMode || (!onlyWrong || isWrong(key(no))) && (!onlyImportant || isImportant(key(no))) && (!onlySimilar || similarRows.has(`${exam.id}-${no}`))
     && (!onlyNew || !repeatedHere.has(no)) && (!onlyRepeated || repeatedHere.has(no)) && (!onlyLater || laterHere.has(no))
   const visible = exam.rows.filter((r) => shown(r.no))
   const one = view === 'one'
@@ -326,7 +342,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
       onTouchMove={(e) => { if (e.touches.length > 1) touch.current = null }}
       onTouchCancel={() => { touch.current = null }}
       onTouchEnd={(e) => {
-        if (!touch.current) return
+        if (!touch.current || examMode) return
         const dx = e.changedTouches[0].clientX - touch.current.x
         const dy = e.changedTouches[0].clientY - touch.current.y
         const quick = Date.now() - touch.current.t < 600
@@ -347,7 +363,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
         <select className="field" aria-label="Choose a test" lang="fr" value={at} onChange={(e) => open(exams[Number(e.target.value)])}>
           {exams.map((e, i) => <option key={e.id} value={i}>{examName(e)}</option>)}
         </select>
-        <FilterMenu active={shownFilters.length}>
+        {!examMode && <FilterMenu active={shownFilters.length}>
           <FilterGroup legend="Show" ar="عرض">
             <Choice type="checkbox" checked={onlyWrong} onChange={() => filter(setOnlyWrong, !onlyWrong)} count={countWrong(skill)}>
               <X size={15} aria-hidden="true" /> Wrong only
@@ -373,7 +389,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
               <FastForward size={15} aria-hidden="true" /> Repeated in later tests
             </Choice>
           </FilterGroup>
-        </FilterMenu>
+        </FilterMenu>}
         <FilterMenu active={viewChoices.length} label="View" icon={<Eye size={18} aria-hidden="true" />} panelLabel="View options">
           <FilterGroup legend="Questions" ar="الأسئلة">
             <Choice name="exam-view" checked={!one} onChange={() => chooseView('all')}><List size={15} aria-hidden="true" /> All questions</Choice>
@@ -418,7 +434,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
         )
       })()}
       {!onlyCorrect && exams.some((e) => e.rows.some((r) => r.opts)) && !exam.rows.some((r) => r.opts) && <p className="muted small">The choices of this test are not available: only the correct answers are shown.</p>}
-      {(onlyWrong || onlyImportant || onlySimilar || onlyNew || onlyRepeated || onlyLater) && !exam.rows.some((r) => shown(r.no)) && (
+      {!examMode && (onlyWrong || onlyImportant || onlySimilar || onlyNew || onlyRepeated || onlyLater) && !exam.rows.some((r) => shown(r.no)) && (
         <div className="empty"><p>No {onlyNew || onlyRepeated || onlyLater
           ? `${onlyNew ? 'new question' : onlyLater ? 'question repeated in a later test' : 'question repeated in other tests'}${onlyWrong || onlyImportant || onlySimilar ? ' among those chosen' : ''}`
           : onlySimilar
@@ -606,6 +622,9 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
           </section>
         )
       })}
+      {examMode && (
+        <ExamResult skill={skill} exam={exam} picks={picks} onAgain={() => setPicks((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !k.startsWith(`${exam.id}-`))))} />
+      )}
       {/* One at a time, the question buttons come under the question, and stay within this test. */}
       {current && (
         <nav className="exam-nav exam-qbuttons" aria-label="Questions">
@@ -764,6 +783,61 @@ function SameAnswerPanel({ skill, exams, no, others, wrong }: { skill: Skill; ex
       {others.map((o) => <OtherChoices key={`s${o.test}-${o.no}`} skill={skill} exams={exams} test={o.test} no={o.no} />)}
       {!!wrong.length && <p className="same-group is-wrong">Correct here, wrong there</p>}
       {wrong.map((o) => <OtherChoices key={`w${o.test}-${o.no}`} skill={skill} exams={exams} test={o.test} no={o.no} trap={o.letter} />)}
+    </section>
+  )
+}
+
+/** In exam mode, once every question with choices is answered: the score of the whole test. */
+function ExamResult({ skill, exam, picks, onAgain }: { skill: Skill; exam: Exam; picks: Record<string, number>; onAgain: () => void }) {
+  const scored = exam.rows.filter((r) => r.opts)
+  const pick = (no: number) => picks[`${exam.id}-${no}`] ?? -1
+  const finished = scored.length > 0 && scored.every((r) => pick(r.no) >= 0)
+  const box = useRef<HTMLElement>(null)
+  const was = useRef(finished)
+  useEffect(() => {
+    if (finished && !was.current) box.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    was.current = finished
+  }, [finished])
+  if (!finished) return null
+  const right = (r: Exam['rows'][number]) => 'ABCD'[pick(r.no)] === r.letter
+  const ptsOf = (no: number) => LEVELS.find((l) => no >= l.from && no <= l.to)?.pts ?? 0
+  const good = scored.filter(right)
+  const points = good.reduce((s, r) => s + ptsOf(r.no), 0)
+  const most = scored.reduce((s, r) => s + ptsOf(r.no), 0)
+  const band = BANDS.find((b) => points >= b.from)?.band ?? 'Below A1'
+  const nclc = NCLC[skill].find(([from]) => points >= from)?.[1] ?? 'Below 4'
+  const missed = scored.filter((r) => !right(r))
+  return (
+    <section ref={box} className="exam-result" aria-label="Test result">
+      <h2><GraduationCap size={22} aria-hidden="true" /> Result <span lang="ar" dir="rtl">النتيجة</span></h2>
+      <div className="result-stats">
+        <p><strong>{good.length} / {scored.length}</strong><span>correct</span></p>
+        <p><strong>{Math.round((good.length / scored.length) * 100)}%</strong><span>score</span></p>
+        <p><strong>{points} / {most}</strong><span>TCF points</span></p>
+        <p><strong>{band}</strong><span>level</span></p>
+        <p><strong>{nclc}</strong><span>NCLC</span></p>
+      </div>
+      <table className="result-levels">
+        <thead><tr><th scope="col">Level</th><th scope="col">Correct</th><th scope="col">Points</th></tr></thead>
+        <tbody>
+          {LEVELS.map((l) => {
+            const rows = scored.filter((r) => r.no >= l.from && r.no <= l.to)
+            if (!rows.length) return null
+            const ok = rows.filter(right).length
+            return <tr key={l.level}><th scope="row">{l.level}</th><td>{ok} / {rows.length}</td><td>{ok * l.pts} / {rows.length * l.pts}</td></tr>
+          })}
+        </tbody>
+      </table>
+      {missed.length > 0 && (
+        <p className="result-missed">
+          <span>Wrong answers:</span>{' '}
+          {missed.map((r) => <a key={r.no} className="tag" href={qLink(skill, String(exam.id), r.no)}>Q{r.no}</a>)}
+        </p>
+      )}
+      <p className="muted small">The points follow the TCF scale (699 in all); the level and NCLC are an estimate.</p>
+      <button className="btn" onClick={() => { onAgain(); window.scrollTo(0, 0) }}>
+        <RotateCcw size={16} aria-hidden="true" /> Start again
+      </button>
     </section>
   )
 }

@@ -1,12 +1,14 @@
 // Search the tests for one word or several: in how many questions, in correct answers, in wrong choices.
 import { useEffect, useMemo, useState } from 'react'
-import { Check, Search, X } from 'lucide-react'
+import { Check, KeyRound, Plus, Search, Trash2, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import type { Skill } from './marks'
 import { WORD, normWord } from './examKeywords'
 import { matcher, nearWords, parseTerms, searchIndex, searchWords, vocabulary, type Result, type Where } from './wordSearch'
 import ExamTabs from './ExamTabs'
+import { addedId, answerMarks, answerPairs, answerWords, exactForm, exactUses, parseAdded } from './answerWords'
+import { setEdit, useEditValues } from './edits'
 
 const TITLE: Record<Skill, string> = { reading: 'Compréhension écrite', listening: 'Compréhension orale' }
 const WHERE: Record<Where, string> = { right: 'Correct answer', wrong: 'Wrong choice' }
@@ -55,6 +57,17 @@ export default function WordSearch({ skill, exams }: { skill: Skill; exams: Exam
   const label = (l: string) => l.split(' + ').map((t) => typed.get(t) ?? t).join(' + ')
   const results = useMemo(() => searchWords(rows, terms), [rows, terms])
   const all = useMemo(() => { const ms = terms.map(matcher); return (w: string) => ms.some((m) => m(w)) }, [terms])
+  // A word exactly as typed ("L’innovation", not "d’innovation" nor "innovations"): when it is only ever in
+  // correct answers, it can be added to the Answer words by hand.
+  const auto = useMemo(() => { const singles = answerWords(exams); return answerMarks([...singles, ...answerPairs(exams, new Set(singles.map((w) => w.word)))]) }, [exams])
+  const added = parseAdded(useEditValues()(addedId(skill)))
+  const saveAdded = (forms: string[]) => setEdit(addedId(skill), forms.join('|'))
+  const exact = useMemo(() => {
+    const seen = new Set<string>()
+    return query.split(/[\s,;]+/).filter((t) => t && !t.endsWith('*') && (t.match(WORD) ?? []).length === 1 && t.match(WORD)?.[0].length === t.replace(/[.!?]+$/, '').length)
+      .map((t) => t.replace(/[.!?]+$/, '')).filter((t) => { const f = exactForm(t); if (seen.has(f)) return false; seen.add(f); return true })
+      .map((t) => ({ typed: t, form: exactForm(t), ...exactUses(exams, exactForm(t)), already: auto(t).some(Boolean) }))
+  }, [query, exams, auto])
 
   return (
     <div className="wrap narrow exam word-search">
@@ -95,6 +108,22 @@ export default function WordSearch({ skill, exams }: { skill: Skill; exams: Exam
           </tbody>
         </table>
       )}
+
+      {exact.filter((x) => x.right.length > 0 || x.wrong > 0).map((x) => {
+        const isAdded = added.includes(x.form)
+        const unique = x.wrong === 0
+        return (
+          <p key={x.form} className={`ws-exact${unique ? ' is-unique' : ''}`} role="note">
+            <span><strong lang="fr">{x.typed}</strong> exactly as written: in {x.right.length} correct answer{x.right.length === 1 ? '' : 's'} and {x.wrong} wrong choice{x.wrong === 1 ? '' : 's'}.</span>
+            {isAdded ? <>
+              <span className="ws-verdict is-right"><KeyRound size={14} aria-hidden="true" /> In Answer words</span>
+              <button className="btn ghost" onClick={() => saveAdded(added.filter((f) => f !== x.form))}><Trash2 size={15} aria-hidden="true" /> Remove</button>
+            </> : x.already ? <span className="ws-verdict is-right"><KeyRound size={14} aria-hidden="true" /> Already an answer word</span>
+              : unique ? <button className="btn" onClick={() => saveAdded([...added, x.form])}><Plus size={15} aria-hidden="true" /> Add to Answer words</button>
+              : <span className="muted small">Not unique: also in a wrong choice, so it cannot be added.</span>}
+          </p>
+        )
+      })}
 
       {results.filter((r) => !r.questions && !r.label.includes(' + ')).map((r) => {
         const near = nearWords(vocab, r.label)

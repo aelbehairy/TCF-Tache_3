@@ -1,10 +1,11 @@
 // The words found only in correct answers, for one comprehension section.
 import { useEffect, useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
+import { Search, Trash2 } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import type { Skill } from './marks'
-import { answerMarks, answerPairs, answerWords, questionGroups, type AnswerWord } from './answerWords'
+import { addedId, addedWords, answerMarks, answerPairs, answerWords, parseAdded, questionGroups, type AnswerWord } from './answerWords'
+import { setEdit, useEditValues } from './edits'
 import { normWord, stem, WORD } from './examKeywords'
 import ExamTabs from './ExamTabs'
 import { PdfButton, PrintButton } from '../print'
@@ -35,8 +36,13 @@ export default function AnswerWords({ skill, exams }: { skill: Skill; exams: Exa
   // The words alone, then the pairs of words side by side whose words are not answer words alone.
   const singles = useMemo(() => answerWords(exams), [exams])
   const pairs = useMemo(() => answerPairs(exams, new Set(singles.map((w) => w.word))), [exams, singles])
-  const [kind, setKind] = useState<'all' | 'one' | 'two'>('all')
-  const words = kind === 'one' ? singles : kind === 'two' ? pairs : [...singles, ...pairs]
+  // The words added by hand from the word search, exactly as written ("l’innovation").
+  const addedRaw = useEditValues()(addedId(skill)) ?? ''
+  const addedForms = useMemo(() => parseAdded(addedRaw), [addedRaw])
+  const mine = useMemo(() => addedWords(exams, addedForms), [exams, addedForms])
+  const removeAdded = (form: string) => setEdit(addedId(skill), addedForms.filter((f) => f !== form).join('|'))
+  const [kind, setKind] = useState<'all' | 'one' | 'two' | 'added'>('all')
+  const words = kind === 'one' ? singles : kind === 'two' ? pairs : kind === 'added' ? mine : [...mine, ...singles, ...pairs]
   const group = useMemo(() => questionGroups(exams), [exams])
   // Different questions whose four choices are known: a question repeated in several tests counts once.
   const checked = useMemo(() => new Set(exams.flatMap((e) => e.rows.filter((r) => r.opts).map((r) => group(`${e.id}-${r.no}`)))).size, [exams, group])
@@ -132,7 +138,7 @@ export default function AnswerWords({ skill, exams }: { skill: Skill; exams: Exa
         <PdfButton label="PDF: with answers" pdf={`answer-words-${skill === 'reading' ? 'lecture' : 'ecoute'}-answers`} disabled={!shown.length} sheet={sheet} />
       </div>
       <div className="chip-row ws-show" role="group" aria-label="Show">
-        {([['all', 'All', singles.length + pairs.length], ['one', 'One word', singles.length], ['two', 'Two words', pairs.length]] as const).map(([k, label, n]) => (
+        {([['all', 'All', mine.length + singles.length + pairs.length], ['one', 'One word', singles.length], ['two', 'Two words', pairs.length], ...(mine.length ? [['added', 'Added', mine.length]] as const : [])] as const).map(([k, label, n]) => (
           <button key={k} className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{label} ({n})</button>
         ))}
       </div>
@@ -142,11 +148,17 @@ export default function AnswerWords({ skill, exams }: { skill: Skill; exams: Exa
       <ul className="words-list" aria-label="Answer words">
         {shown.map((w) => (
           <li key={w.word}>
-            <details className={`word-card ${w.pair ? 'is-pair' : ''}`.trim()} data-forms={w.forms.join('|')}>
+            <details className={`word-card ${w.pair ? 'is-pair' : ''} ${w.exact ? 'is-added' : ''}`.trim()} data-forms={w.forms.join('|')}>
               <summary>
                 <span className="word-name">
                   <strong lang="fr">{w.form}</strong>
                   {w.pair && <span className="pair-tag">2 words</span>}
+                  {w.exact && <span className="pair-tag added-tag">Added</span>}
+                  {w.exact && (
+                    <button className="icon-btn word-remove" aria-label={`Remove ${w.form} from Answer words`} title="Remove" onClick={(e) => { e.preventDefault(); e.stopPropagation(); removeAdded(w.word) }}>
+                      <Trash2 size={15} aria-hidden="true" />
+                    </button>
+                  )}
                   {meaning(w) && <span className="word-mean" lang="ar" dir="rtl">{meaning(w)}</span>}
                 </span>
                 <span className="word-count" aria-label={`in ${w.uses.length} correct answers`}>×{w.uses.length}</span>

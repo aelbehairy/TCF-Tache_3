@@ -7,7 +7,47 @@ import { contentWords, isContent, normWord, stem, WORD } from './examKeywords'
 
 export type AnswerUse = { test: string; no: number; answer: string; ar: string }
 /** `word` is the stem; `forms` the words as compared (no accents), `form` how it is written most often. */
-export type AnswerWord = { word: string; form: string; forms: string[]; uses: AnswerUse[]; pair?: boolean }
+export type AnswerWord = { word: string; form: string; forms: string[]; uses: AnswerUse[]; pair?: boolean; exact?: boolean }
+
+/**
+ * A word exactly as written, with its elision, case and accents aside: "L’innovation" is "l’innovation",
+ * apart from "d’innovation" and "innovations".
+ */
+export const exactForm = (raw: string) => raw.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replaceAll("'", '’')
+
+/** Where the words added by hand from the word search are kept, synced like the other changes. */
+export const addedId = (skill: string) => `\u0002aw ${skill}`
+export const parseAdded = (v?: string) => (v ? v.split('|').filter(Boolean) : [])
+
+/** In the correct answers and the wrong choices: in how many questions a word is, exactly as written. */
+export function exactUses(exams: Exam[], form: string) {
+  const group = questionGroups(exams)
+  const right: (AnswerUse & { group: string })[] = []
+  const wrong = new Set<string>()
+  for (const e of exams) {
+    for (const r of e.rows) {
+      const g = group(`${e.id}-${r.no}`)
+      const at = 'ABCD'.indexOf(r.letter)
+      const choices = r.opts ?? [r.fr]
+      choices.forEach((o, i) => {
+        if (!(o.match(WORD) ?? []).some((raw) => exactForm(raw) === form)) return
+        if (r.opts && i !== at) wrong.add(g)
+        else if (!right.some((u) => u.group === g)) right.push({ test: String(e.id), no: r.no, answer: o, ar: r.ar, group: g })
+      })
+    }
+  }
+  return { right: right.map(({ group: _, ...u }) => u), wrong: wrong.size }
+}
+
+/** The words added by hand, each with the correct answers it is in. */
+export function addedWords(exams: Exam[], forms: string[]): AnswerWord[] {
+  return forms.map((f) => {
+    const uses = exactUses(exams, f).right
+    // Shown as written in its first answer: "L’innovation".
+    const form = uses.flatMap((u) => u.answer.match(WORD) ?? []).find((raw) => exactForm(raw) === f) ?? f
+    return { word: f, form, forms: [f], uses, exact: true }
+  })
+}
 
 /**
  * The same question in several tests, as one group: each question lists the tests it is also in
@@ -142,12 +182,13 @@ export function answerPairs(exams: Exam[], singles: Set<string>, min = 2): Answe
 
 /** The answer words and the pairs, as the choices are marked: which words of a text to show in red. */
 export function answerMarks(words: AnswerWord[]) {
-  const singles = new Set(words.filter((w) => !w.pair).map((w) => w.word))
+  const singles = new Set(words.filter((w) => !w.pair && !w.exact).map((w) => w.word))
   const pairs = new Set(words.filter((w) => w.pair).map((w) => w.word))
+  const exact = new Set(words.filter((w) => w.exact).map((w) => w.word))
   /** For each word of the text, in order, whether it is an answer word or part of an answer pair. */
   return (text: string) => {
     const t = tokens(text)
-    const hit = t.map((x) => singles.has(x.stem))
+    const hit = t.map((x) => singles.has(x.stem) || (exact.size > 0 && exact.has(exactForm(x.raw))))
     t.forEach((x, i) => { if (i && pairs.has(`${t[i - 1].stem} ${x.stem}`)) hit[i - 1] = hit[i] = true })
     return hit
   }
