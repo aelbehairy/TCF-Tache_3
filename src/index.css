@@ -956,6 +956,16 @@ mark.aw { color: var(--contre); }
 .ws-wrong-at .tag { text-transform: none; text-decoration: none; }
 .added-tag { color: var(--ok, #1a7f37); }
 .word-remove { width: 30px; height: 30px; }
+/* A word selected in a test: is it only in correct answers? */
+.sel-lookup { position: absolute; z-index: 60; display: grid; gap: .45rem; padding: .7rem .8rem; background: var(--surface, #fff); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgb(0 0 0 / .18); font-size: .92rem; }
+.sel-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.sel-head strong { font-size: 1.05rem; overflow-wrap: anywhere; }
+.sel-head .icon-btn { width: 28px; height: 28px; flex: none; }
+.sel-line { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; margin: 0; }
+.sel-line .is-right { color: var(--ok, #1a7f37); }
+.sel-line .is-wrong { color: var(--bad, #b42318); }
+.sel-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.sel-actions .btn { padding: .35rem .7rem; font-size: .88rem; }
 /* The result of the whole test, once every question is answered. */
 .exam-result { margin: 1.5rem 0; padding: 1.1rem 1.2rem; background: var(--rec-bg); border: 2px solid color-mix(in srgb, var(--rec) 45%, var(--line)); border-radius: 14px; scroll-margin-top: 1rem; }
 .exam-result h2 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .8rem; font-size: 1.3rem; }

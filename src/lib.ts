@@ -31,6 +31,9 @@ export function parseHash(hash: string): Route {
   if (path === '/ecrit') return { name: 'ecrit' }
   if (path === '/about') return { name: 'about' }
   if (path === '/settings') return { name: 'settings' }
+  // The word search with words already in it: "#/exam-lecture/search/soi-même".
+  const words = path.match(/^\/(exam-lecture|exam-ecoute)\/search\/(.+)$/)
+  if (words) return { name: words[1] as 'exam-lecture' | 'exam-ecoute', id: 'search', q: words[2] }
   // A question of a test, shown one at a time: "#/exam-lecture/14/12" is question 12 of test 14.
   const question = path.match(/^\/(exam-lecture|exam-ecoute)\/([\w-]+)\/(\d+)$/)
   if (question) return { name: question[1] as 'exam-lecture' | 'exam-ecoute', id: question[2], q: question[3] }

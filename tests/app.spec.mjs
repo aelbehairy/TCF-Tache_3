@@ -1825,3 +1825,30 @@ test('word search: a word exactly as written, only in correct answers, can be ad
   await page.getByRole('button', { name: 'Remove L’innovation from Answer words' }).click()
   await expect(page.locator('.word-card.is-added')).toHaveCount(0)
 })
+
+test('exams: selecting a word says whether it is only in correct answers, and opens it in the word search', async ({ page, go }) => {
+  await go('#/exam-lecture/21/29')
+  const choice = page.locator('.exam-row li', { hasText: 'soi-même' }).first()
+  await choice.scrollIntoViewIfNeeded()
+  await page.evaluate(() => {
+    const walk = document.createTreeWalker(document.querySelector('.exam-row'), NodeFilter.SHOW_TEXT)
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const i = n.data.indexOf('soi-même')
+      if (i < 0) continue
+      const r = document.createRange()
+      r.setStart(n, i)
+      r.setEnd(n, i + 'soi-même'.length)
+      getSelection().removeAllRanges()
+      getSelection().addRange(r)
+      return
+    }
+  })
+  const card = page.getByRole('dialog', { name: 'soi-même in the choices' })
+  await expect(card).toBeVisible()
+  await expect(card).toContainText('Only in correct answers')
+  await expect(card).toContainText('Not in Answer words')
+  await expect(card.getByRole('button', { name: 'Add to Answer words' })).toBeVisible()
+  await card.getByRole('link', { name: 'Word search' }).click()
+  await expect(page.getByLabel('Words to search for')).toHaveValue('soi-même')
+  await expect(page.locator('.ws-table')).toContainText('soi-même')
+})

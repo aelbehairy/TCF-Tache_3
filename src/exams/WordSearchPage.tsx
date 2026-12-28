@@ -34,10 +34,12 @@ function verdict(r: Result) {
   return <span className="ws-verdict is-mixed">In both</span>
 }
 
-export default function WordSearch({ skill, exams }: { skill: Skill; exams: Exam[] }) {
+export default function WordSearch({ skill, exams, q }: { skill: Skill; exams: Exam[]; q?: string }) {
   const rows = useMemo(() => searchIndex(exams), [exams])
   const vocab = useMemo(() => vocabulary(rows), [rows])
-  const [query, setQuery] = useState('')
+  // Words sent from a selection on another page come in the link.
+  const [query, setQuery] = useState(q ?? '')
+  useEffect(() => { if (q !== undefined) setQuery(q) }, [q])
   const [open, setOpen] = useState<string | null>(null)
   const [show, setShow] = useState<Where | 'all'>('all')
   useEffect(() => {
