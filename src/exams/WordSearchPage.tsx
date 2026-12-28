@@ -124,7 +124,17 @@ export default function WordSearch({ skill, exams }: { skill: Skill; exams: Exam
             {isAdded ? <button className="btn ghost" onClick={() => saveAdded(added.filter((f) => f !== x.form))}><Trash2 size={15} aria-hidden="true" /> Remove</button>
               : x.already ? <a className="btn ghost" href={`${examHref(skill, '').slice(0, -1)}/words`}><KeyRound size={15} aria-hidden="true" /> See Answer words</a>
               : unique ? <button className="btn" onClick={() => saveAdded([...added, x.form])}><Plus size={15} aria-hidden="true" /> Add to Answer words</button>
-              : <span className="muted small">{x.right.length ? 'Cannot be added: it is also in a wrong choice.' : x.wrong ? 'Cannot be added: it is only in wrong choices.' : 'Cannot be added: it is in no choice.'}</span>}
+              : <span className="muted small">{x.right.length ? 'Not unique: it is also in a wrong choice.' : x.wrong ? 'Cannot be added: it is only in wrong choices.' : 'Cannot be added: it is in no choice.'}</span>}
+            {/* Where it is in a wrong choice, every copy of a repeated question included: it may be a typo. */}
+            {!inList && x.wrongAt.length > 0 && (
+              <span className="ws-wrong-at">
+                <span>Wrong choice:</span>
+                {x.wrongAt.map((w) => (
+                  <a key={`${w.test}-${w.no}`} href={`${examHref(skill, w.test)}/${w.no}`} className="tag tag-id" title={w.text} lang="fr">Test {w.test} · Q{w.no}: {w.text}</a>
+                ))}
+                {x.right.length > 0 && <button className="btn ghost" onClick={() => saveAdded([...added, x.form])}><Plus size={15} aria-hidden="true" /> Add anyway</button>}
+              </span>
+            )}
           </p>
         )
       })}

@@ -1800,7 +1800,12 @@ test('word search: a word exactly as written, only in correct answers, can be ad
   await box.fill('innovations')
   await expect(page.locator('.ws-exact')).toContainText('Not in Answer words')
   await expect(page.locator('.ws-exact')).toContainText('Cannot be added')
-  await expect(page.getByRole('button', { name: 'Add to Answer words' })).toHaveCount(0)
+  // Where the wrong choice is, as a link, in every copy of a repeated question.
+  await expect(page.locator('.ws-wrong-at a').first()).toContainText('innovations')
+  // "soi-même": the typo "Le soi-même" (for "Le soir-même") in a repeated question is fixed, so it can be added.
+  await box.fill('soi-même')
+  await expect(page.locator('.ws-exact')).toContainText('in 1 correct answer and 0 wrong choices')
+  await expect(page.getByRole('button', { name: 'Add to Answer words' })).toBeVisible()
   await box.fill('L’innovation')
   await expect(page.locator('.ws-exact')).toContainText('in 2 correct answers and 0 wrong choices')
   await page.getByRole('button', { name: 'Add to Answer words' }).click()

@@ -952,6 +952,8 @@ mark.aw { color: var(--contre); }
 .ws-exact.is-unique, .ws-exact.is-in { border-color: color-mix(in srgb, var(--ok, #1a7f37) 45%, var(--line)); }
 .ws-exact .btn { margin-left: auto; }
 .ws-exact .ws-verdict { flex: none; }
+.ws-wrong-at { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; flex-basis: 100%; font-size: .88rem; }
+.ws-wrong-at .tag { text-transform: none; text-decoration: none; }
 .added-tag { color: var(--ok, #1a7f37); }
 .word-remove { width: 30px; height: 30px; }
 /* The result of the whole test, once every question is answered. */

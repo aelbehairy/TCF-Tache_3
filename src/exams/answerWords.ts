@@ -24,6 +24,7 @@ export function exactUses(exams: Exam[], form: string) {
   const group = questionGroups(exams)
   const right: (AnswerUse & { group: string })[] = []
   const wrong = new Set<string>()
+  const wrongAt: { test: string; no: number; text: string }[] = []
   for (const e of exams) {
     for (const r of e.rows) {
       const g = group(`${e.id}-${r.no}`)
@@ -31,12 +32,12 @@ export function exactUses(exams: Exam[], form: string) {
       const choices = r.opts ?? [r.fr]
       choices.forEach((o, i) => {
         if (!(o.match(WORD) ?? []).some((raw) => exactForm(raw) === form)) return
-        if (r.opts && i !== at) wrong.add(g)
+        if (r.opts && i !== at) { wrong.add(g); wrongAt.push({ test: String(e.id), no: r.no, text: o }) }
         else if (!right.some((u) => u.group === g)) right.push({ test: String(e.id), no: r.no, answer: o, ar: r.ar, group: g })
       })
     }
   }
-  return { right: right.map(({ group: _, ...u }) => u), wrong: wrong.size }
+  return { right: right.map(({ group: _, ...u }) => u), wrong: wrong.size, wrongAt }
 }
 
 /** The words added by hand, each with the correct answers it is in. */
