@@ -1850,6 +1850,7 @@ test('exams: exam mode shows every question, without filters, and the arrow keys
 
 test('exams: starting exam mode goes to the first question', async ({ page, go }) => {
   await go('#/exam-lecture/4/12')
+  await expect(page.locator('.exam-row')).toHaveCount(1)
   await expect(page.locator('.exam-row .tag-id')).toHaveText('CE · Test 4 · Q12')
   await toggle(page, 'Exam mode')
   await expect(page.locator('.exam-row .tag-id')).toHaveText('CE · Test 4 · Q1')
@@ -1936,7 +1937,47 @@ test('exams: selecting a word says whether it is only in correct answers, and op
   await expect(card).toContainText('Only in correct answers')
   await expect(card).toContainText('Not in Answer words')
   await expect(card.getByRole('button', { name: 'Add to Answer words' })).toBeVisible()
+  // Added, then taken off again from the same card.
+  await card.getByRole('button', { name: 'Add to Answer words' }).click()
+  await expect(card).toContainText('Already in Answer words')
+  await card.getByRole('button', { name: 'Remove from Answer words' }).click()
+  await expect(card).toContainText('Not in Answer words')
   await card.getByRole('link', { name: 'Word search' }).click()
   await expect(page.getByLabel('Words to search for')).toHaveValue('soi-même')
   await expect(page.locator('.ws-table')).toContainText('soi-même')
+})
+
+test('exams: a found answer word can be removed from the selection card, and put back on the Answer words page', async ({ page, go }) => {
+  await go('#/exam-lecture/4/27')
+  const word = 'stéréotypes'
+  await expect(page.locator('.exam-row')).toHaveCount(1)
+  await expect(page.locator('.exam-row')).toContainText(word)
+  await page.evaluate((w) => {
+    const walk = document.createTreeWalker(document.querySelector('.exam-row'), NodeFilter.SHOW_TEXT)
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const i = n.data.indexOf(w)
+      if (i < 0) continue
+      const r = document.createRange()
+      r.setStart(n, i)
+      r.setEnd(n, i + w.length)
+      getSelection().removeAllRanges()
+      getSelection().addRange(r)
+      return
+    }
+  }, word)
+  const card = page.getByRole('dialog', { name: `${word} in the choices` })
+  await expect(card).toContainText('Already in Answer words')
+  // Marked as an answer word in the choices.
+  const red = page.locator('.exam-row .aw', { hasText: word })
+  await expect(red.first()).toBeVisible()
+  await card.getByRole('button', { name: 'Remove from Answer words' }).click()
+  await expect(card).toContainText('Not in Answer words')
+  // No longer red in the choices, and listed as removed, from where it is put back.
+  await expect(red).toHaveCount(0)
+  await go('#/exam-lecture/words')
+  await expect(page.locator('.word-card').filter({ hasText: /^stéréotyp/ })).toHaveCount(0)
+  await page.getByRole('button', { name: /^Removed \(1\)/ }).click()
+  await page.getByRole('button', { name: /^Put .* back in Answer words$/ }).click()
+  await page.getByRole('button', { name: /^All/ }).click()
+  await expect(page.locator('.word-card summary', { hasText: 'stéréotyp' }).first()).toBeVisible()
 })

@@ -1,10 +1,10 @@
 // The words found only in correct answers, for one comprehension section.
 import { useEffect, useMemo, useState } from 'react'
-import { Search, Trash2 } from 'lucide-react'
+import { RotateCcw, Search, Trash2 } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import type { Skill } from './marks'
-import { addedId, addedWords, answerMarks, answerPairs, answerWords, parseAdded, questionGroups, type AnswerWord } from './answerWords'
+import { addedId, addedWords, answerMarks, foundWords, keptWords, parseAdded, questionGroups, removedId, type AnswerWord } from './answerWords'
 import { setEdit, useEditValues } from './edits'
 import { normWord, stem, WORD } from './examKeywords'
 import ExamTabs from './ExamTabs'
@@ -34,15 +34,21 @@ function Marked({ text, word }: { text: string; word: AnswerWord }) {
 
 export default function AnswerWords({ skill, exams }: { skill: Skill; exams: Exam[] }) {
   // The words alone, then the pairs of words side by side whose words are not answer words alone.
-  const singles = useMemo(() => answerWords(exams), [exams])
-  const pairs = useMemo(() => answerPairs(exams, new Set(singles.map((w) => w.word))), [exams, singles])
+  // Without those taken off by hand, which can be put back.
+  const value = useEditValues()
+  const removedRaw = value(removedId(skill)) ?? ''
+  const removedKeys = useMemo(() => parseAdded(removedRaw), [removedRaw])
+  const { singles, pairs } = useMemo(() => keptWords(exams, removedKeys), [exams, removedKeys])
+  const removed = useMemo(() => { const f = foundWords(exams); return [...f.singles, ...f.pairs].filter((w) => removedKeys.includes(w.word)) }, [exams, removedKeys])
+  const removeFound = (word: string) => setEdit(removedId(skill), [...removedKeys, word].join('|'))
+  const putBack = (word: string) => setEdit(removedId(skill), removedKeys.filter((k) => k !== word).join('|'))
   // The words added by hand from the word search, exactly as written ("l’innovation").
-  const addedRaw = useEditValues()(addedId(skill)) ?? ''
+  const addedRaw = value(addedId(skill)) ?? ''
   const addedForms = useMemo(() => parseAdded(addedRaw), [addedRaw])
   const mine = useMemo(() => addedWords(exams, addedForms), [exams, addedForms])
   const removeAdded = (form: string) => setEdit(addedId(skill), addedForms.filter((f) => f !== form).join('|'))
-  const [kind, setKind] = useState<'all' | 'one' | 'two' | 'added'>('all')
-  const words = kind === 'one' ? singles : kind === 'two' ? pairs : kind === 'added' ? mine : [...mine, ...singles, ...pairs]
+  const [kind, setKind] = useState<'all' | 'one' | 'two' | 'added' | 'removed'>('all')
+  const words = kind === 'one' ? singles : kind === 'two' ? pairs : kind === 'added' ? mine : kind === 'removed' ? removed : [...mine, ...singles, ...pairs]
   const group = useMemo(() => questionGroups(exams), [exams])
   // Different questions whose four choices are known: a question repeated in several tests counts once.
   const checked = useMemo(() => new Set(exams.flatMap((e) => e.rows.filter((r) => r.opts).map((r) => group(`${e.id}-${r.no}`)))).size, [exams, group])
@@ -138,7 +144,7 @@ export default function AnswerWords({ skill, exams }: { skill: Skill; exams: Exa
         <PdfButton label="PDF: with answers" pdf={`answer-words-${skill === 'reading' ? 'lecture' : 'ecoute'}-answers`} disabled={!shown.length} sheet={sheet} />
       </div>
       <div className="chip-row ws-show" role="group" aria-label="Show">
-        {([['all', 'All', mine.length + singles.length + pairs.length], ['one', 'One word', singles.length], ['two', 'Two words', pairs.length], ...(mine.length ? [['added', 'Added', mine.length]] as const : [])] as const).map(([k, label, n]) => (
+        {([['all', 'All', mine.length + singles.length + pairs.length], ['one', 'One word', singles.length], ['two', 'Two words', pairs.length], ...(mine.length ? [['added', 'Added', mine.length]] as const : []), ...(removed.length || kind === 'removed' ? [['removed', 'Removed', removed.length]] as const : [])] as const).map(([k, label, n]) => (
           <button key={k} className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>{label} ({n})</button>
         ))}
       </div>
@@ -154,8 +160,12 @@ export default function AnswerWords({ skill, exams }: { skill: Skill; exams: Exa
                   <strong lang="fr">{w.form}</strong>
                   {w.pair && <span className="pair-tag">2 words</span>}
                   {w.exact && <span className="pair-tag added-tag">Added</span>}
-                  {w.exact && (
-                    <button className="icon-btn word-remove" aria-label={`Remove ${w.form} from Answer words`} title="Remove" onClick={(e) => { e.preventDefault(); e.stopPropagation(); removeAdded(w.word) }}>
+                  {kind === 'removed' ? (
+                    <button className="icon-btn word-remove" aria-label={`Put ${w.form} back in Answer words`} title="Put back" onClick={(e) => { e.preventDefault(); e.stopPropagation(); putBack(w.word) }}>
+                      <RotateCcw size={15} aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <button className="icon-btn word-remove" aria-label={`Remove ${w.form} from Answer words`} title="Remove" onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (w.exact) removeAdded(w.word); else removeFound(w.word) }}>
                       <Trash2 size={15} aria-hidden="true" />
                     </button>
                   )}

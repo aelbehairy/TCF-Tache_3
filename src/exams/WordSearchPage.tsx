@@ -7,7 +7,7 @@ import type { Skill } from './marks'
 import { WORD, normWord } from './examKeywords'
 import { matcher, nearWords, parseTerms, searchIndex, searchWords, vocabulary, type Result, type Where } from './wordSearch'
 import ExamTabs from './ExamTabs'
-import { addedId, answerMarks, answerPairs, answerWords, exactForm, exactUses, parseAdded } from './answerWords'
+import { addedId, answerMarks, exactForm, exactUses, keptWords, parseAdded, removedId } from './answerWords'
 import { setEdit, useEditValues } from './edits'
 
 const TITLE: Record<Skill, string> = { reading: 'Compréhension écrite', listening: 'Compréhension orale' }
@@ -61,8 +61,10 @@ export default function WordSearch({ skill, exams, q }: { skill: Skill; exams: E
   const all = useMemo(() => { const ms = terms.map(matcher); return (w: string) => ms.some((m) => m(w)) }, [terms])
   // A word exactly as typed ("L’innovation", not "d’innovation" nor "innovations"): when it is only ever in
   // correct answers, it can be added to the Answer words by hand.
-  const auto = useMemo(() => { const singles = answerWords(exams); return answerMarks([...singles, ...answerPairs(exams, new Set(singles.map((w) => w.word)))]) }, [exams])
-  const added = parseAdded(useEditValues()(addedId(skill)))
+  const value = useEditValues()
+  const removedRaw = value(removedId(skill)) ?? ''
+  const auto = useMemo(() => { const k = keptWords(exams, parseAdded(removedRaw)); return answerMarks([...k.singles, ...k.pairs]) }, [exams, removedRaw])
+  const added = parseAdded(value(addedId(skill)))
   const saveAdded = (forms: string[]) => setEdit(addedId(skill), forms.join('|'))
   const exact = useMemo(() => {
     const seen = new Set<string>()

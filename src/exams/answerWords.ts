@@ -18,6 +18,27 @@ export const exactForm = (raw: string) => raw.normalize('NFD').replace(/\p{M}/gu
 /** Where the words added by hand from the word search are kept, synced like the other changes. */
 export const addedId = (skill: string) => `\u0002aw ${skill}`
 export const parseAdded = (v?: string) => (v ? v.split('|').filter(Boolean) : [])
+/** Where the found words taken off the list by hand are kept (by `word`: the stem, or the two stems of a pair). */
+export const removedId = (skill: string) => `\u0002awx ${skill}`
+
+const found = new WeakMap<Exam[], { singles: AnswerWord[]; pairs: AnswerWord[] }>()
+/** The words and pairs found in the data, worked out once for a list of tests. */
+export function foundWords(exams: Exam[]) {
+  let f = found.get(exams)
+  if (!f) {
+    const singles = answerWords(exams)
+    f = { singles, pairs: answerPairs(exams, new Set(singles.map((w) => w.word))) }
+    found.set(exams, f)
+  }
+  return f
+}
+/** The found words, without those taken off by hand. */
+export function keptWords(exams: Exam[], removed: string[]) {
+  const { singles, pairs } = foundWords(exams)
+  if (!removed.length) return { singles, pairs }
+  const off = new Set(removed)
+  return { singles: singles.filter((w) => !off.has(w.word)), pairs: pairs.filter((w) => !off.has(w.word)) }
+}
 
 /** In the correct answers and the wrong choices: in how many questions a word is, exactly as written. */
 export function exactUses(exams: Exam[], form: string) {

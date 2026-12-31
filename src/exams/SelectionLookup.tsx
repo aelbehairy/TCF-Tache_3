@@ -1,13 +1,13 @@
 // Select a word anywhere in a test, and a small card says whether it is only ever in correct answers:
 // in all its forms, and exactly as written. From there it can be added to the Answer words, or searched.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, KeyRound, Plus, Search, X } from 'lucide-react'
+import { Check, KeyRound, Plus, Search, Trash2, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import type { Skill } from './marks'
 import { WORD } from './examKeywords'
 import { parseTerms, searchIndex, searchWords, type Result } from './wordSearch'
-import { addedId, answerMarks, answerPairs, answerWords, exactForm, exactUses, parseAdded } from './answerWords'
+import { addedId, answerMarks, exactForm, exactUses, keptWords, parseAdded, removedId } from './answerWords'
 import { setEdit, useEditValues } from './edits'
 
 /** Where the words are, in the page: the card scrolls with them. */
@@ -56,8 +56,12 @@ export default function SelectionLookup({ skill, exams }: { skill: Skill; exams:
   }, [])
 
   const rows = useMemo(() => searchIndex(exams), [exams])
-  const auto = useMemo(() => { const singles = answerWords(exams); return answerMarks([...singles, ...answerPairs(exams, new Set(singles.map((w) => w.word)))]) }, [exams])
-  const added = parseAdded(useEditValues()(addedId(skill)))
+  const value = useEditValues()
+  const added = parseAdded(value(addedId(skill)))
+  const removedRaw = value(removedId(skill)) ?? ''
+  const removed = useMemo(() => parseAdded(removedRaw), [removedRaw])
+  const kept = useMemo(() => { const k = keptWords(exams, removed); return [...k.singles, ...k.pairs] }, [exams, removed])
+  const auto = useMemo(() => answerMarks(kept), [kept])
   if (!found) return null
 
   const terms = parseTerms(found.text)
@@ -71,6 +75,12 @@ export default function SelectionLookup({ skill, exams }: { skill: Skill; exams:
   const isAdded = one && added.includes(form)
   const inList = isAdded || auto(found.text).some(Boolean)
   const canAdd = one && !inList && !!exact && exact.right.length > 0 && exact.wrong === 0
+  // Taking it off: the word added by hand, and the found words or pairs the selection has.
+  const remove = () => {
+    if (isAdded) setEdit(addedId(skill), added.filter((f) => f !== form).join('|'))
+    const hits = kept.filter((w) => answerMarks([w])(found.text).some(Boolean)).map((w) => w.word)
+    if (hits.length) setEdit(removedId(skill), [...removed, ...hits].join('|'))
+  }
   const width = 350
   const left = Math.max(8, Math.min(document.documentElement.clientWidth - width - 8, found.left - width / 2))
   // Under the words, or over them when there is no room below.
@@ -97,6 +107,7 @@ export default function SelectionLookup({ skill, exams }: { skill: Skill; exams:
           : <span className="ws-verdict is-wrong"><X size={14} aria-hidden="true" /> Not in Answer words</span>}
       </p>
       <div className="sel-actions">
+        {inList && <button className="btn ghost sel-remove" onClick={remove}><Trash2 size={15} aria-hidden="true" /> Remove from Answer words</button>}
         {canAdd && <button className="btn" onClick={() => setEdit(addedId(skill), [...added, form].join('|'))}><Plus size={15} aria-hidden="true" /> Add to Answer words</button>}
         <a className="btn ghost" href={`${examHref(skill, 'search')}/${encodeURIComponent(found.text)}`}><Search size={15} aria-hidden="true" /> Word search</a>
       </div>

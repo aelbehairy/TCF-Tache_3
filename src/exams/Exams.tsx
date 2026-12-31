@@ -10,7 +10,7 @@ import { useEditsSync } from './edits'
 import { setImportant, useImportant, useImportantSync } from './important'
 import { similarChoices } from './similar'
 import { keywordIndex } from './examKeywords'
-import { addedId, answerMarks, answerPairs, answerWords, parseAdded } from './answerWords'
+import { addedId, answerMarks, keptWords, parseAdded, removedId } from './answerWords'
 import { setEdit, useEditValues } from './edits'
 import type { Picker } from './Marked'
 import { sameAnswerElsewhere, wrongElsewhere, type OtherQuestion, type WrongElsewhere } from './sameAnswer'
@@ -139,12 +139,15 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   }
   const keywords = useMemo(() => keywordIndex(exams), [exams])
   // The words and pairs of words only ever in correct answers (the Answer words page): shown in red in the choices.
+  // Without those taken off by hand.
+  const editValue = useEditValues()
+  const removedAnswers = editValue(removedId(skill)) ?? ''
   const autoAnswers = useMemo(() => {
-    const singles = answerWords(exams)
-    return [...singles, ...answerPairs(exams, new Set(singles.map((w) => w.word)))]
-  }, [exams])
+    const k = keptWords(exams, parseAdded(removedAnswers))
+    return [...k.singles, ...k.pairs]
+  }, [exams, removedAnswers])
   // With the words added by hand from the word search, exactly as written.
-  const added = useEditValues()(addedId(skill)) ?? ''
+  const added = editValue(addedId(skill)) ?? ''
   const answerStems = useMemo(() => answerMarks([...autoAnswers, ...parseAdded(added).map((f) => ({ word: f, form: f, forms: [f], uses: [], exact: true }))]), [autoAnswers, added])
   const hasAnswerWord = (text: string) => answerStems(text).some(Boolean)
   const kw = (no: number) => (showKw && !examMode ? keywords.get(`${exam.id}-${no}`) : undefined)
@@ -152,7 +155,6 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   // "+part:n" highlighted, "-part:n" a key word's highlight taken away. Parts: q the question, d the text,
   // o0–o3 the choices, a the answer when there are no choices.
   const [markMode, setMarkMode] = useState(false)
-  const editValue = useEditValues()
   const userId = (no: number) => `\u0002kw ${skill} ${exam.id}-${no}`
   const userMarks = (no: number) => {
     const add = new Set<string>(), remove = new Set<string>()
