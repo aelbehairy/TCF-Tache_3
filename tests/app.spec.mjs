@@ -5,7 +5,26 @@ const load = (n) => JSON.parse(readFileSync(new URL(`../src/data/${n}.json`, imp
 const t2 = load('eo-tache2')
 const qs = load('eo-questions')
 const ot = load('eo-outils')
-const exams = { lecture: load('exam-reading'), ecoute: load('exam-listening') }
+// The tests the site shows: Free tests 1 and 2 and the old 41 are hidden, also from each "also in" list.
+const HIDDEN = new Set(['F1', 'F2', '41'])
+const shown = (n) => load(n).filter((e) => !HIDDEN.has(String(e.id))).map((e) => ({ ...e, rows: e.rows.map((r) => ({ ...r, dup: r.dup && r.dup.split(',').filter((d) => !HIDDEN.has(d.split('-')[0])).join(',') })) }))
+const exams = { lecture: shown('exam-reading'), ecoute: shown('exam-listening') }
+// The reading bank as the site shows it: the PDF's questions, then each B2–C2 question of the tests it does not have, once.
+function readingBank() {
+  const bank = load('qcm-reading').questions
+  const known = new Set(bank.flatMap((q) => q.tests.map((t) => t.replace(/^0+(?=\d)/, ''))))
+  const added = new Map()
+  let n = 1000
+  for (const e of exams.lecture) for (const r of e.rows) {
+    const here = `${e.id}-${r.no}`, answer = 'ABCD'.indexOf(r.letter)
+    if (r.no < 20 || !r.opts || !r.q || !r.doc || answer < 0 || known.has(here)) continue
+    const others = (r.dup ? r.dup.split(',') : []).map((d) => d.split('>')[0]).filter(Boolean)
+    const key = [here, ...others].sort().join(' ')
+    if (others.some((o) => known.has(o)) || added.has(key)) continue
+    added.set(key, { id: `ce-t${here}`, level: r.no >= 36 ? 'C2' : r.no >= 30 ? 'C1' : 'B2', n: n++, tests: [here, ...others], question: r.q, text: r.doc, options: r.opts, answer, answerAr: r.ar })
+  }
+  return [...bank, ...added.values()]
+}
 const topics = load('topics').topics
 const KEY = 'tcf-tache3:v1'
 // The exam options: which questions in the Filter panel, how they look in the View panel.
@@ -774,7 +793,7 @@ test('sources page lists all sections and footers credit the right source', asyn
 test('every reading and listening test shows exactly its data', async ({ page, go }) => {
   for (const [tab, list] of Object.entries(exams)) {
     await go(`#/exam-${tab}/1`)
-    await expect(page.getByLabel('Choose a test').locator('option')).toHaveCount(47)
+    await expect(page.getByLabel('Choose a test').locator('option')).toHaveCount(list.length)
     for (const e of list) {
       await page.evaluate((h) => { location.hash = h }, `#/exam-${tab}/${e.id}`)
       await expect(page.locator('.exam h2')).toHaveText(e.opt ?? `Compréhension ${e.id}`)
@@ -818,8 +837,6 @@ test('exams: every choice with the correct one marked, or the correct answer onl
   await expect(await option(page, 'Correct answer only')).toBeChecked()
   await page.keyboard.press('Escape')
   await toggle(page, 'Correct answer only')
-  await go('#/exam-lecture/43')
-  await expect(page.getByText('The choices of this test are not available')).toBeVisible()
   // Écoute has its choices too, except where the source has only pictures or audio.
   const co = exams.ecoute.find((e) => e.id === 1)
   const c = co.rows.find((x) => x.opts)
@@ -829,8 +846,24 @@ test('exams: every choice with the correct one marked, or the correct answer onl
   await expect(page.getByRole('list', { name: `Choices of question ${c.no}`, exact: true }).locator('.is-correct span[lang="fr"]')).toHaveText(c.fr)
   await expect(await option(page, 'Correct answer only')).toBeVisible()
   await page.keyboard.press('Escape')
-  await go('#/exam-ecoute/F1')
+  await go('#/exam-ecoute/42')
   await expect(page.getByText('The choices of this test are not available')).toBeVisible()
+})
+
+test('exams: Free tests 1 and 2 and the old test 41 are hidden', async ({ page, go }) => {
+  for (const s of ['lecture', 'ecoute']) {
+    await go(`#/exam-${s}/1`)
+    await expect(page.getByLabel('Choose a test').locator('option')).toHaveCount(44)
+    const names = await page.getByLabel('Choose a test').locator('option').allTextContents()
+    expect(names.some((n) => /Free test|قديم/.test(n))).toBe(false)
+    expect(names).toContain('Compréhension 41 (جديد)')
+    await go(`#/exam-${s}/F1`)
+    await expect(page.getByRole('alert')).toContainText('does not exist')
+  }
+  // The last test leads to no hidden test, and no question says it is also in one.
+  await go('#/exam-lecture/44')
+  await expect(page.getByRole('navigation', { name: 'Tests', exact: true }).getByRole('button', { name: /^Next test/ })).toBeDisabled()
+  await expect(page.locator('.exam-dup', { hasText: /(^|, )(41|F1|F2)-/ })).toHaveCount(0)
 })
 
 test('exams: one question at a time, with next and previous', async ({ page, go }) => {
@@ -1205,14 +1238,14 @@ test('exams: next, arrow keys, chooser and last test', async ({ page, go }) => {
   await expect(page.locator('.exam h2')).toHaveText('Compréhension 2')
   await page.keyboard.press('ArrowRight')
   await expect(page.locator('.exam h2')).toHaveText('Compréhension 3')
-  await page.getByLabel('Choose a test').selectOption({ label: 'Free test 1' })
-  await expect(page).toHaveURL(/exam-lecture\/F1$/)
+  await page.getByLabel('Choose a test').selectOption({ label: 'Compréhension 44' })
+  await expect(page).toHaveURL(/exam-lecture\/44$/)
   // The first page of a section offers to continue with the last test opened there.
   await go('#/exam-ecoute')
   await expect(page.getByRole('link', { name: /^Continue/ })).toHaveText(/Compréhension 1/)
   await go('#/exam-lecture')
   await page.getByRole('link', { name: /^Continue/ }).click()
-  await expect(page.locator('.exam h2')).toHaveText('Free test 1')
+  await expect(page.locator('.exam h2')).toHaveText('Compréhension 44')
   await go('#/exam-lecture/999')
   await expect(page.getByRole('alert')).toContainText('does not exist')
 })
@@ -1344,7 +1377,7 @@ test('translations: a correction shows on the question bank too, and is kept wit
 test('question banks: most repeated first, filters, answers shown or hidden for practice', async ({ page, go }) => {
   const LV = ['B2', 'C1', 'C2']
   for (const [path, file] of [['lecture', 'qcm-reading'], ['ecoute', 'qcm-listening']]) {
-    const qs = load(file).questions
+    const qs = file === 'qcm-reading' ? readingBank() : load(file).questions
     const sorted = [...qs].sort((a, b) => b.tests.length - a.tests.length || LV.indexOf(a.level) - LV.indexOf(b.level) || a.n - b.n)
     await go(`#/exam-${path}/1`)
     await page.getByRole('link', { name: 'Questions B2–C2' }).click()
@@ -1395,6 +1428,48 @@ test('question banks: most repeated first, filters, answers shown or hidden for 
   }
 })
 
+test('reading bank: the questions of tests 41 to 44 once, one by one, and linked answers under each other', async ({ page, go }) => {
+  const qs = readingBank()
+  await go('#/exam-lecture/qcm')
+  await expect(page.locator('.result-count')).toHaveText(`${qs.length} questions`)
+  await expect(page.locator('.hero')).toContainText(`${qs.length} questions from 44 tests`)
+  // A question of test 44, found by its words, once.
+  const r = exams.lecture.find((e) => String(e.id) === '44').rows.find((x) => x.no === 39)
+  await page.getByRole('searchbox').fill('adaptation climatique')
+  await expect(page.locator('.qcm-card')).toHaveCount(1)
+  await expect(page.locator('.qcm-card .qcm-q')).toHaveText(r.q)
+  await expect(page.locator('.qcm-card .opt.is-correct')).toContainText(r.opts['ABCD'.indexOf(r.letter)])
+  await expect(page.locator('.qcm-card .qcm-meta')).toContainText('T44 Q39')
+  await page.getByRole('searchbox').fill('')
+  // One by one, with the buttons and the arrow keys; remembered on this device.
+  await filterBy(page, 'One by one')
+  await expect(page.locator('.qcm-card')).toHaveCount(1)
+  const nav = page.getByRole('navigation', { name: 'Questions' })
+  await expect(nav).toContainText(`1 / ${qs.length}`)
+  await nav.getByRole('button', { name: 'Next question' }).click()
+  await expect(nav).toContainText(`2 / ${qs.length}`)
+  await page.locator('h1').click()
+  await page.keyboard.press('ArrowRight')
+  await expect(nav).toContainText(`3 / ${qs.length}`)
+  await page.keyboard.press('ArrowLeft')
+  await expect(nav).toContainText(`2 / ${qs.length}`)
+  await page.reload()
+  await expect(page.locator('.qcm-card')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Remove filter: One by one' }).click()
+  await expect(page.locator('.qcm-card')).toHaveCount(20)
+  // Linked answers: the questions under each other, a group at a time, each saying where its answer is alike.
+  await filterBy(page, 'Linked answers', 'checkbox')
+  await expect(page.locator('.qcm-group-head').first()).toHaveText(/Linked answers · group 1/)
+  const cards = page.locator('.qcm-card')
+  expect(await cards.count()).toBeGreaterThanOrEqual(2)
+  await expect(cards.locator('.qcm-links')).toHaveCount(await cards.count())
+  // « Elle modifie le rapport au temps. » is right in one question and a wrong choice in another.
+  await expect(page.locator('.qcm-link', { hasText: 'Elle modifie le rapport au temps' }).first()).toBeVisible()
+  // Hidden in practice until answered: they would give the answer away.
+  await page.getByRole('button', { name: /Hide all answers/ }).click()
+  await expect(page.locator('.qcm-links')).toHaveCount(0)
+})
+
 for (const width of [320, 360, 390, 768, 1024, 1280]) {
   test(`no horizontal overflow and one-line tabs at ${width}px`, async ({ page, go }) => {
     await page.setViewportSize({ width, height: 800 })
@@ -1442,7 +1517,7 @@ test('each test says how many of its questions come in other tests and how many 
 })
 
 test('the first page of Lecture lists every test with its repeated, new, wrong and important questions', async ({ page, go }) => {
-  const reading = load('exam-reading')
+  const reading = exams.lecture
   await go('#/exam-lecture/1')
   await page.getByLabel('Question 7 wrong').check()
   await page.getByLabel('Question 3 important').check()
@@ -1458,7 +1533,7 @@ test('the first page of Lecture lists every test with its repeated, new, wrong a
   const totals = page.getByRole('list', { name: 'All tests' })
   await expect(totals).toContainText(`${reading.length} tests`)
   // A question repeated in several tests counts once.
-  await expect(totals).toContainText('1106 unique questions')
+  await expect(totals).toContainText('1017 unique questions')
   await expect(totals).toContainText('1 wrong')
   await first.click()
   await expect(page.locator('.exam h2')).toHaveText(/^Compréhension 1/)
@@ -1471,7 +1546,7 @@ test('answer words: only in correct answers, never in a wrong choice, each linke
   const stems = (t) => (t.match(/[\p{L}\p{N}][\p{L}\p{N}’'-]*/gu) ?? []).map((x) => stem(norm(x)))
   const meanings = load('answer-words-ar')
   for (const [tab, file] of [['lecture', 'exam-reading'], ['ecoute', 'exam-listening']]) {
-    const data = load(file)
+    const data = shown(file)
     await go(`#/exam-${tab}/words`)
     await expect(page.getByRole('link', { name: 'Answer words' })).toHaveAttribute('aria-current', 'page')
     const cards = page.getByRole('list', { name: 'Answer words' }).locator(':scope > li')
@@ -1701,6 +1776,9 @@ test('exams: filter the questions that come again in a later test', async ({ pag
 test('exams: exam mode shows the question and its choices only; a wrong choice shows the answer and ticks it wrong', async ({ page, go }) => {
   await go('#/exam-lecture/4/27')
   await toggle(page, 'Exam mode')
+  // Exam mode starts at question 1; a link still opens any question.
+  await expect(page).toHaveURL(/exam-lecture\/4\/1$/)
+  await page.getByLabel('Go to question').selectOption({ label: 'Question 27' })
   const row = page.locator('.exam-row')
   // Nothing gives the answer away: no translation, no highlight, no answer word, no note.
   await expect(row.locator('[lang="ar"]:visible')).toHaveCount(0)
@@ -1738,6 +1816,8 @@ test('exams: in exam mode, a wrong choice shows the translation even when it is 
   await go('#/exam-lecture/4/27')
   await toggle(page, 'Hide translation')
   await toggle(page, 'Exam mode')
+  await expect(page).toHaveURL(/exam-lecture\/4\/1$/)
+  await page.getByLabel('Go to question').selectOption({ label: 'Question 27' })
   const row = page.locator('.exam-row')
   await page.getByRole('list', { name: 'Choices of question 27' }).getByRole('button', { name: /^A/ }).click()
   // The text, the question and the correct answer, in Arabic.
@@ -1766,6 +1846,14 @@ test('exams: exam mode shows every question, without filters, and the arrow keys
   await page.keyboard.press('ArrowLeft')
   await page.waitForTimeout(200)
   expect(page.url()).toBe(at)
+})
+
+test('exams: starting exam mode goes to the first question', async ({ page, go }) => {
+  await go('#/exam-lecture/4/12')
+  await expect(page.locator('.exam-row .tag-id')).toHaveText('CE · Test 4 · Q12')
+  await toggle(page, 'Exam mode')
+  await expect(page.locator('.exam-row .tag-id')).toHaveText('CE · Test 4 · Q1')
+  await expect(page).toHaveURL(/exam-lecture\/4\/1$/)
 })
 
 test('exams: after the last question in exam mode, the result of the whole test', async ({ page, go }) => {

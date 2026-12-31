@@ -195,6 +195,11 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   const toggleExamMode = () => {
     setExamMode(!examMode)
     try { localStorage.setItem(PRACTICE_KEY, examMode ? '0' : '1') } catch { /* storage unavailable */ }
+    // Starting exam mode goes straight to the first question of the test.
+    if (!examMode) {
+      setQ(0)
+      requestAnimationFrame(() => document.querySelector('.exam-row')?.scrollIntoView({ block: 'start' }))
+    }
   }
   /** The choice made, by "test-question": its place, or -1 when the answer was only asked for. */
   const [picks, setPicks] = useState<Record<string, number>>({})

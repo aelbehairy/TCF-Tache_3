@@ -1030,3 +1030,10 @@ mark.aw { color: var(--contre); }
 .pdf-sheet .ps-table strong { font-size: 16px; }
 .pdf-sheet .ps-table .ps-num { width: 1%; white-space: nowrap; color: #666; }
 .pdf-sheet .ps-pair { font-size: 11px; color: #8a5a00; }
+
+/* Question bank: one at a time, and the questions whose answers are alike, under each other. */
+.qcm-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; }
+.qcm-group-head { display: flex; align-items: center; gap: 6px; margin: 22px 0 8px; font-weight: 700; color: #8a5a00; }
+.qcm-list > li.in-group { border-left: 3px solid #e7c27a; padding-left: 10px; }
+.qcm-links { list-style: none; margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #fff7e6; border: 1px solid #f1d9a6; font-size: 14px; display: grid; gap: 6px; }
+.qcm-link svg { vertical-align: -2px; color: #8a5a00; }

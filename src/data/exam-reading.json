@@ -28388,275 +28388,665 @@
    {
     "no": 1,
     "letter": "C",
+    "q": "Que souhaite cette personne ?",
+    "qar": "ماذا يريد هذا الشخص؟",
+    "doc": "Il pleut beaucoup et j’ai oublié mon parapluie. Tu peux me prêter le tien pour rentrer ?",
+    "docar": "السماء تمطر كثيرًا ونسيت مظلتي. هل يمكنك أن تعيرني مظلتك لأعود إلى البيت؟",
     "fr": "Emprunter un parapluie.",
     "ar": "استعارة مظلة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Acheter un manteau.",
+     "Attendre la fin de la pluie.",
+     "Emprunter un parapluie.",
+     "Prendre un taxi."
+    ]
    },
    {
     "no": 2,
     "letter": "D",
+    "q": "Où se trouve Thomas ?",
+    "qar": "أين يوجد توما؟",
+    "doc": "Salut Emma, je t’attends à la boulangerie, juste en face de la mairie. J’ai déjà commandé deux cafés.\nThomas",
+    "docar": "مرحبًا إيما، أنتظرك في المخبز المقابل للبلدية مباشرة. لقد طلبت فنجانَي قهوة.\nتوما",
     "fr": "À la boulangerie près de la mairie.",
     "ar": "في المخبز القريب من مبنى البلدية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "À l’intérieur de la mairie.",
+     "Chez Emma.",
+     "Dans un café de la gare.",
+     "À la boulangerie près de la mairie."
+    ]
    },
    {
     "no": 3,
     "letter": "B",
+    "q": "Pourquoi Lucie écrit-elle à Amine ?",
+    "qar": "لماذا تكتب لوسي إلى أمين؟",
+    "doc": "Salut Amine, je ne pourrai pas venir au pique-nique de samedi. Une canalisation fuit dans ma cuisine et le plombier doit passer dans l’après-midi. Je vous rejoindrai une prochaine fois.\nBonne journée !\nLucie",
+    "docar": "مرحبًا أمين، لن أتمكن من حضور النزهة يوم السبت. هناك أنبوب يسرّب الماء في مطبخي، والسبّاك سيأتي بعد الظهر. سألحق بكم في مرة قادمة.\nيومًا سعيدًا!\nلوسي",
     "fr": "Pour expliquer son absence.",
     "ar": "لتوضيح سبب غيابه.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Pour déplacer le pique-nique.",
+     "Pour expliquer son absence.",
+     "Pour demander l’adresse d’un plombier.",
+     "Pour inviter Amine chez elle."
+    ]
    },
    {
     "no": 4,
     "letter": "B",
+    "q": "Quel renseignement donne cette annonce ?",
+    "qar": "ما المعلومة التي يقدمها هذا الإعلان؟",
+    "doc": "TRAIN 8642 À DESTINATION DE NANTES\nEn raison d’un incident technique, le départ prévu à 16 h 20 est retardé de quarante minutes. Les voyageurs ayant une correspondance sont priés de se présenter au guichet numéro 3.",
+    "docar": "القطار 8642 المتجه إلى نانت\nبسبب عطل تقني، تأخر موعد الانطلاق المقرر في الساعة 16:20 أربعين دقيقة. يُرجى من المسافرين الذين لديهم رحلة متصلة التوجه إلى الشباك رقم 3.",
     "fr": "Le départ aura lieu plus tard.",
     "ar": "سيتم الانطلاق في وقت لاحق.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Le train change de destination.",
+     "Le départ aura lieu plus tard.",
+     "Les billets doivent être remplacés.",
+     "La correspondance part du quai 3."
+    ]
    },
    {
     "no": 5,
     "letter": "B",
+    "q": "Quelle activité est proposée aux enfants ?",
+    "qar": "ما النشاط المقترح على الأطفال؟",
+    "doc": "VACANCES DE PRINTEMPS\nLes enfants de 9 à 12 ans réaliseront une émission de radio : choix du sujet, préparation des questions, enregistrement et montage. Le dernier jour, les familles écouteront le programme en direct.",
+    "docar": "عطلة الربيع\nسيُعدّ الأطفال من 9 إلى 12 سنة برنامجًا إذاعيًا: اختيار الموضوع، وتحضير الأسئلة، والتسجيل، والمونتاج. وفي اليوم الأخير، ستستمع العائلات إلى البرنامج على الهواء مباشرة.",
     "fr": "Produire une émission de radio.",
     "ar": "إنتاج برنامج إذاعي.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Écrire un journal illustré.",
+     "Produire une émission de radio.",
+     "Visiter une chaîne de télévision.",
+     "Jouer dans une pièce de théâtre."
+    ]
    },
    {
     "no": 6,
     "letter": "C",
+    "q": "Que doit faire madame Medina ?",
+    "qar": "ماذا يجب أن تفعل السيدة مدينة؟",
+    "doc": "Madame Medina, votre rendez-vous chez le dentiste est prévu jeudi à 15 h. Le cabinet sera exceptionnellement fermé cet après-midi-là. Merci d’appeler le secrétariat afin de choisir un nouvel horaire la semaine prochaine.",
+    "docar": "السيدة مدينة، موعدك عند طبيب الأسنان مقرر يوم الخميس في الساعة 15:00. ستكون العيادة مغلقة بشكل استثنائي بعد ظهر ذلك اليوم. يُرجى الاتصال بالسكرتارية لاختيار موعد جديد في الأسبوع القادم.",
     "fr": "Fixer une nouvelle heure de rendez-vous.",
     "ar": "تحديد موعد جديد.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Se présenter jeudi matin.",
+     "Consulter un autre dentiste.",
+     "Fixer une nouvelle heure de rendez-vous.",
+     "Envoyer son dossier au cabinet."
+    ]
    },
    {
     "no": 7,
     "letter": "A",
+    "q": "Quel événement cette publicité annonce-t-elle ?",
+    "qar": "ما الحدث الذي يعلن عنه هذا الإعلان؟",
+    "doc": "SAMEDI AU MUSÉE\nPour la première fois, les galeries resteront ouvertes jusqu’à minuit. Visites éclair, musique dans la cour et rencontre avec les restaurateurs d’œuvres sont au programme. L’entrée sera gratuite à partir de 18 h.",
+    "docar": "السبت في المتحف\nلأول مرة، ستبقى القاعات مفتوحة حتى منتصف الليل. في البرنامج: زيارات سريعة، وموسيقى في الساحة، ولقاء مع مرمّمي الأعمال الفنية. سيكون الدخول مجانيًا ابتداءً من الساعة 18:00.",
     "fr": "Une ouverture nocturne exceptionnelle.",
     "ar": "ليلة افتتاح استثنائية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Une ouverture nocturne exceptionnelle.",
+     "La fermeture d’une galerie.",
+     "Un concours destiné aux musiciens.",
+     "La vente d’œuvres restaurées."
+    ]
    },
    {
     "no": 8,
     "letter": "B",
+    "q": "Que doit faire Nora demain matin ?",
+    "qar": "ماذا يجب أن تفعل نورا صباح الغد؟",
+    "doc": "Message\nNora, monsieur Leduc a confirmé sa visite de jeudi. Il souhaite voir l’espace où seront installées les nouvelles machines. Peux-tu lui envoyer le plan de l’atelier demain matin et prévenir l’équipe de son arrivée ? Merci.\nBastien",
+    "docar": "رسالة\nنورا، أكّد السيد لودوك زيارته يوم الخميس. يريد أن يرى المكان الذي ستُركَّب فيه الآلات الجديدة. هل يمكنك أن ترسلي له مخطط الورشة صباح الغد وأن تُعلمي الفريق بقدومه؟ شكرًا.\nباستيان",
     "fr": "Envoyer un plan à monsieur Leduc.",
     "ar": "إرسال خريطة إلى السيد ليدوك.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Installer de nouvelles machines.",
+     "Envoyer un plan à monsieur Leduc.",
+     "Annuler la visite de l’atelier.",
+     "Réunir toute l’équipe."
+    ]
    },
    {
     "no": 9,
     "letter": "D",
+    "q": "Qu’est-ce que « Nuit paisible » ?",
+    "qar": "ما هي «ليلة هادئة»؟",
+    "doc": "NUIT PAISIBLE\nVous dormez mal depuis plusieurs semaines ? Un conseiller analyse gratuitement vos habitudes pendant un entretien de trente minutes et vous oriente, si nécessaire, vers un spécialiste. Rendez-vous par téléphone du lundi au vendredi.",
+    "docar": "ليلة هادئة\nهل تنام نومًا سيئًا منذ عدة أسابيع؟ يحلل مستشار عاداتك مجانًا خلال مقابلة مدتها ثلاثون دقيقة، ويوجّهك عند الحاجة إلى أخصائي. المواعيد عبر الهاتف من الاثنين إلى الجمعة.",
     "fr": "Un service de conseil sur le sommeil.",
     "ar": "خدمة استشارية في مجال النوم.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Un magasin de literie.",
+     "Une émission de radio.",
+     "Un hôtel ouvert la nuit.",
+     "Un service de conseil sur le sommeil."
+    ]
    },
    {
     "no": 10,
     "letter": "C",
+    "q": "Qu’explique ce texte ?",
+    "qar": "ماذا يشرح هذا النص؟",
+    "doc": "Votre carte de bibliothèque arrive à expiration ? Vous pouvez la renouveler en ligne depuis votre espace personnel. Vérifiez votre adresse, ajoutez un justificatif récent, puis validez la demande. La nouvelle date de validité apparaîtra immédiatement.",
+    "docar": "هل توشك بطاقة المكتبة الخاصة بك على الانتهاء؟ يمكنك تجديدها عبر الإنترنت من حسابك الشخصي. تحقق من عنوانك، وأضف وثيقة إثبات حديثة، ثم أكّد الطلب. سيظهر تاريخ الصلاحية الجديد فورًا.",
     "fr": "Comment prolonger une carte de lecteur.",
     "ar": "كيفية تجديد بطاقة القارئ.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Comment réserver un livre rare.",
+     "Pourquoi la bibliothèque demande une adresse.",
+     "Comment prolonger une carte de lecteur.",
+     "Où retirer un nouveau justificatif."
+    ]
    },
    {
     "no": 11,
     "letter": "D",
+    "q": "Qui est principalement invité à cette réunion ?",
+    "qar": "من المدعو أساسًا إلى هذا الاجتماع؟",
+    "doc": "RÉUNION DES RÉSIDENTS\nLes habitants de l’immeuble sont invités mardi à 19 h dans le hall. Nous discuterons du nouveau local à vélos et de l’organisation du jardin commun. Les propriétaires qui louent leur appartement peuvent aussi venir.\nLe conseil de résidence",
+    "docar": "اجتماع السكان\nسكان العمارة مدعوون يوم الثلاثاء في الساعة 19:00 في البهو. سنناقش المكان الجديد المخصص للدراجات وتنظيم الحديقة المشتركة. ويمكن أيضًا للمالكين الذين يؤجرون شققهم الحضور.\nمجلس السكان",
     "fr": "Les personnes qui vivent dans l’immeuble.",
     "ar": "الأشخاص الذين يعيشون في المبنى.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Les employés de la mairie.",
+     "Les clients d’un magasin de vélos.",
+     "Les jardiniers professionnels.",
+     "Les personnes qui vivent dans l’immeuble."
+    ]
    },
    {
     "no": 12,
     "letter": "A",
+    "q": "Quel service offre ce site ?",
+    "qar": "ما الخدمة التي يقدمها هذا الموقع؟",
+    "doc": "Sur Plantes entre voisins, publiez la photo d’une bouture ou d’un pot dont vous n’avez plus besoin. Les personnes proches de chez vous peuvent proposer un échange. Le site indique un lieu public pour la rencontre et donne des conseils pour transporter les végétaux sans les abîmer.",
+    "docar": "على موقع «نباتات بين الجيران»، انشر صورة لعُقلة نبات أو أصيص لم تعد بحاجة إليه. يمكن للأشخاص القريبين منك أن يقترحوا تبادلًا. ويحدد الموقع مكانًا عامًا للقاء، ويقدم نصائح لنقل النباتات دون إتلافها.",
     "fr": "L’échange de plantes entre particuliers.",
     "ar": "تبادل النباتات بين الأفراد.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "L’échange de plantes entre particuliers.",
+     "La livraison de fleurs par des professionnels.",
+     "La réservation de jardins municipaux.",
+     "La vente de matériel agricole."
+    ]
    },
    {
     "no": 13,
     "letter": "C",
+    "q": "Que propose l’association Voix Claire ?",
+    "qar": "ماذا تقترح جمعية «صوت واضح»؟",
+    "doc": "PARLER DEVANT UN GROUPE VOUS INQUIÈTE ?\nVous n’êtes pas seul. Nos ateliers en petit groupe vous apprennent à respirer, à organiser vos idées et à prendre la parole avec plus d’assurance. Trois séances sont proposées chaque mois. Informations et inscriptions auprès de l’association Voix Claire.",
+    "docar": "هل يقلقك التحدث أمام مجموعة؟\nلست وحدك. تعلّمك ورشاتنا في مجموعات صغيرة كيف تتنفس، وكيف تنظم أفكارك، وكيف تتكلم بثقة أكبر. نقترح ثلاث جلسات كل شهر. المعلومات والتسجيل لدى جمعية «صوت واضح».",
     "fr": "Des ateliers pour gagner en assurance.",
     "ar": "ورش عمل لتعزيز الثقة بالنفس.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Des conférences publiques.",
+     "Des cours de chant.",
+     "Des ateliers pour gagner en assurance.",
+     "Des consultations médicales."
+    ]
    },
    {
     "no": 14,
     "letter": "B",
+    "q": "Que pourra faire le public entre les concerts ?",
+    "qar": "ماذا سيتمكن الجمهور من فعله بين الحفلات؟",
+    "doc": "FESTIVAL DES RYTHMES\nPendant trois jours, des groupes venus de six pays se produiront sur la place du Port. Entre les concerts, le public pourra apprendre quelques pas de danse traditionnelle avec les artistes. Les ateliers sont gratuits, sans réservation, dans la limite des places disponibles.",
+    "docar": "مهرجان الإيقاعات\nعلى مدى ثلاثة أيام، ستقدم فرق قادمة من ستة بلدان عروضها في ساحة الميناء. وبين الحفلات، سيتمكن الجمهور من تعلّم بعض خطوات الرقص التقليدي مع الفنانين. الورشات مجانية ودون حجز، في حدود الأماكن المتاحة.",
     "fr": "Essayer des danses traditionnelles.",
     "ar": "تجربة الرقصات التقليدية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Rencontrer des producteurs de musique.",
+     "Essayer des danses traditionnelles.",
+     "Acheter des instruments étrangers.",
+     "Participer à un concours international."
+    ]
    },
    {
     "no": 15,
     "letter": "B",
+    "q": "Que permet de découvrir cette célébration ?",
+    "qar": "ماذا يتيح هذا الاحتفال اكتشافه؟",
+    "doc": "Chaque printemps, les habitants de Port-aux-Brumes célèbrent le retour des bateaux de pêche. Au lever du jour, une flottille décorée traverse la baie, puis les équipages rejoignent le quai au son des tambours. Des familles y préparent une grande table composée de soupe de palourdes, de poisson fumé et de pains aux algues. Des artisans expliquent également la fabrication des casiers et la réparation des filets. L’auberge des Goélands, située face au port, constitue un point de départ idéal pour assister à la parade et goûter les spécialités maritimes servies pendant toute la journée.",
+    "docar": "في كل ربيع، يحتفل سكان «بور-أو-برووم» بعودة قوارب الصيد. عند الفجر، يعبر أسطول صغير مزيّن الخليج، ثم تصل الطواقم إلى الرصيف على وقع الطبول. وتُعدّ العائلات هناك مائدة كبيرة فيها حساء المحار والسمك المدخن وخبز الطحالب. ويشرح الحرفيون أيضًا كيفية صنع أقفاص الصيد وإصلاح الشباك. ويُعدّ نُزل «النوارس» المقابل للميناء نقطة انطلاق مثالية لمشاهدة الموكب وتذوق الأطباق البحرية التي تُقدَّم طوال اليوم.",
     "fr": "Les traditions culinaires du littoral.",
     "ar": "تقاليد الطهي في المناطق الساحلية",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Une compétition sportive en mer.",
+     "Les traditions culinaires du littoral.",
+     "La construction d’une nouvelle auberge.",
+     "Un musée consacré aux tambours."
+    ]
    },
    {
     "no": 16,
     "letter": "B",
+    "q": "Quel est le principal défaut de ce café ?",
+    "qar": "ما العيب الرئيسي في هذا المقهى؟",
+    "doc": "Le nouveau café du quartier promettait une ambiance chaleureuse. Pourtant, ses fauteuils immenses bloquent le passage, les tables sont si basses qu’on mange difficilement et les lampes suspendues obligent les clients à se pencher. Les boissons sont excellentes, mais l’aménagement transforme chaque déplacement en parcours d’obstacles. Le décor est photogénique, pas pratique.",
+    "docar": "كان مقهى الحي الجديد يعد بأجواء دافئة. ومع ذلك، فإن مقاعده الضخمة تسد الممر، والطاولات منخفضة جدًا إلى درجة يصعب معها الأكل، والمصابيح المعلقة تجبر الزبائن على الانحناء. المشروبات ممتازة، لكن ترتيب المكان يحوّل كل تنقّل إلى سباق حواجز. الديكور جميل في الصور، لكنه غير عملي.",
     "fr": "L’organisation de son espace.",
     "ar": "تنظيم المساحة الخاصة به.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "La qualité de ses boissons.",
+     "L’organisation de son espace.",
+     "Le manque de lumière naturelle.",
+     "Le comportement de ses clients."
+    ]
    },
    {
     "no": 17,
     "letter": "A",
+    "q": "Quel projet ces élèves veulent-ils réaliser ?",
+    "qar": "ما المشروع الذي يريد هؤلاء التلاميذ إنجازه؟",
+    "doc": "Les élèves de première souhaitent recueillir les souvenirs des habitants sur l’ancien quartier industriel. Par groupes, ils prépareront des questions, enregistreront les entretiens et choisiront des extraits pour une exposition sonore. Ils recherchent des personnes ayant travaillé dans les usines ou connu leur transformation. Les témoignages seront conservés aux archives municipales.",
+    "docar": "يرغب تلاميذ السنة الثانية ثانوي في جمع ذكريات السكان عن الحي الصناعي القديم. سيُعدّون الأسئلة في مجموعات، ويسجلون المقابلات، ويختارون مقتطفات لمعرض صوتي. وهم يبحثون عن أشخاص عملوا في المصانع أو عاشوا تحوّلها. وستُحفظ الشهادات في الأرشيف البلدي.",
     "fr": "Constituer une mémoire orale du quartier.",
     "ar": "تكوين ذاكرة شفوية للحي.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Constituer une mémoire orale du quartier.",
+     "Organiser une visite des usines encore actives.",
+     "Écrire un manuel sur les métiers industriels.",
+     "Créer une entreprise d’enregistrement."
+    ]
    },
    {
     "no": 18,
     "letter": "B",
+    "q": "Dans quel but ce texte a-t-il été rédigé ?",
+    "qar": "لأي غرض كُتب هذا النص؟",
+    "doc": "La renouée du Japon forme des massifs denses le long des rivières et repousse à partir d’un très petit fragment de tige. La couper sans précaution peut donc favoriser sa dispersion. Les services municipaux demandent aux promeneurs de ne pas emporter de pousses, de signaler les nouvelles zones et de nettoyer leurs chaussures après un passage. Les déchets doivent être traités séparément, jamais déposés dans un compost ordinaire.",
+    "docar": "تُكوّن عُشبة «عقدة اليابان» كتلًا كثيفة على طول الأنهار، وتنمو من جديد انطلاقًا من قطعة صغيرة جدًا من الساق. لذلك قد يؤدي قطعها دون حذر إلى انتشارها. وتطلب المصالح البلدية من المتنزهين عدم أخذ البراعم، والإبلاغ عن المناطق الجديدة، وتنظيف أحذيتهم بعد المرور. ويجب معالجة النفايات بشكل منفصل، وعدم وضعها أبدًا في سماد عادي.",
     "fr": "Éviter la propagation d’une espèce envahissante.",
     "ar": "تجنب انتشار أحد الأنواع الغازية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Promouvoir une plante décorative.",
+     "Éviter la propagation d’une espèce envahissante.",
+     "Présenter un nouveau parcours de randonnée.",
+     "Expliquer le fonctionnement d’un compost."
+    ]
    },
    {
     "no": 19,
     "letter": "A",
+    "q": "Pourquoi ces jeunes poursuivent-ils leur bénévolat ?",
+    "qar": "لماذا يواصل هؤلاء الشباب عملهم التطوعي؟",
+    "doc": "Chaque mercredi, des étudiants aident des personnes âgées à utiliser leur téléphone ou à effectuer une démarche en ligne. Beaucoup disent participer pour se rendre utiles, mais aussi pour découvrir une génération qu’ils connaissent peu. Les échanges ne vont pas dans un seul sens : les aînés racontent leur métier, leur quartier ou des événements vécus, tandis que les jeunes expliquent les outils numériques. Cette réciprocité fidélise les bénévoles davantage qu’une mission limitée à l’assistance technique.",
+    "docar": "كل يوم أربعاء، يساعد طلاب جامعيون كبار السن على استخدام هواتفهم أو إنجاز معاملة عبر الإنترنت. يقول كثير منهم إنهم يشاركون ليكونوا نافعين، ولكن أيضًا للتعرف على جيل لا يعرفونه جيدًا. والتبادل لا يسير في اتجاه واحد: فالكبار يحكون عن مهنهم وأحيائهم أو أحداث عاشوها، بينما يشرح الشباب الأدوات الرقمية. هذا التبادل المتبادل يجعل المتطوعين يستمرون أكثر من مهمة تقتصر على المساعدة التقنية.",
     "fr": "Ils apprécient l’échange entre générations.",
     "ar": "إنهم يقدرون التبادل بين الأجيال.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Ils apprécient l’échange entre générations.",
+     "Ils obtiennent un diplôme informatique.",
+     "Ils sont rémunérés par la mairie.",
+     "Ils préparent un métier médical."
+    ]
    },
    {
     "no": 20,
     "letter": "C",
+    "q": "Selon Chloé et Clément, quel est l’intérêt de voyager avec un âne ?",
+    "qar": "بحسب كلوي وكليمان، ما فائدة السفر مع حمار؟",
+    "doc": "Chloé et Clément ont parcouru une partie des Cévennes avec un âne qui portait leurs bagages. Ils craignaient d’être ralentis ; ils ont découvert que cette lenteur donnait un autre rythme au voyage. Les pauses nécessaires permettaient d’observer les villages, de parler avec les habitants et d’improviser l’étape suivante. Il fallait bien sûr nourrir l’animal, vérifier ses sabots et choisir des chemins adaptés. Ces contraintes ont créé une relation et rendu l’itinéraire plus vivant qu’une randonnée menée uniquement pour atteindre l’arrivée.",
+    "docar": "قطعت كلوي وكليمان جزءًا من منطقة السيفين برفقة حمار يحمل أمتعتهما. كانا يخشيان أن يبطئهما ذلك، فاكتشفا أن هذا البطء أعطى للرحلة إيقاعًا مختلفًا. فالاستراحات الضرورية سمحت لهما بمشاهدة القرى، والتحدث مع السكان، وارتجال المرحلة التالية. وكان لا بد بالطبع من إطعام الحيوان، وفحص حوافره، واختيار طرق مناسبة. وقد خلقت هذه القيود علاقة وجعلت المسار أكثر حيوية من نزهة هدفها الوحيد الوصول إلى النهاية.",
     "fr": "Découvrir le territoire à un rythme différent.",
     "ar": "اكتشاف المنطقة بوتيرة مختلفة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Éviter de préparer les étapes à l’avance.",
+     "Parcourir une distance plus grande.",
+     "Découvrir le territoire à un rythme différent.",
+     "Ne transporter aucun équipement."
+    ]
    },
    {
     "no": 21,
     "letter": "D",
+    "q": "Quelle mesure cette députée propose-t-elle ?",
+    "qar": "ما الإجراء الذي تقترحه هذه النائبة؟",
+    "doc": "Une députée souhaite que toute publicité utilisant une image fortement retouchée porte une mention visible. Selon elle, modifier la silhouette, la peau ou les proportions sans l’indiquer entretient des normes irréalistes, surtout chez les adolescents. Les professionnels répondent qu’une frontière précise sera difficile à tracer entre correction technique et transformation trompeuse. La proposition ne vise pas à interdire la retouche ni à contrôler les choix artistiques. Elle veut permettre au public de savoir qu’il regarde une construction visuelle et non le corps réel de la personne photographiée.",
+    "docar": "تريد نائبة برلمانية أن تحمل كل إعلان يستخدم صورة معدّلة بشكل كبير إشارة واضحة. فهي ترى أن تعديل القوام أو البشرة أو النِّسَب دون الإشارة إلى ذلك يرسّخ معايير غير واقعية، خاصة لدى المراهقين. ويرد المهنيون بأنه سيكون من الصعب رسم حد دقيق بين التصحيح التقني والتحويل المضلِّل. ولا يهدف الاقتراح إلى منع التعديل ولا إلى مراقبة الخيارات الفنية، بل يريد أن يتيح للجمهور معرفة أنه يرى بناءً بصريًا لا الجسد الحقيقي للشخص المصوَّر.",
     "fr": "Signaler clairement les images fortement modifiées.",
     "ar": "يجب الإشارة بوضوح إلى الصور التي خضعت لتعديلات كبيرة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Interdire les publicités destinées aux adolescents.",
+     "Limiter la diffusion des photographies de mannequins.",
+     "Faire valider les images par un organisme public.",
+     "Signaler clairement les images fortement modifiées."
+    ]
    },
    {
     "no": 22,
     "letter": "D",
+    "q": "Que déplore principalement ce dirigeant ?",
+    "qar": "على ماذا يأسف هذا المدير أساسًا؟",
+    "doc": "Le dirigeant d’un fabricant d’électroménager se félicite de vendre davantage de pièces détachées. Il regrette cependant le manque de techniciens capables de diagnostiquer et réparer les appareils récents. Les centres reçoivent des candidats motivés, mais peu ont été formés à l’électronique, à la sécurité et au dialogue avec le client. Allonger la durée de disponibilité des pièces ne suffit donc pas : sans professionnels répartis sur le territoire, les consommateurs continueront à remplacer un appareil réparable. L’entreprise finance désormais des formations courtes avec plusieurs lycées professionnels.",
+    "docar": "يرحّب مدير شركة لتصنيع الأجهزة المنزلية ببيع كمية أكبر من قطع الغيار، لكنه يأسف لنقص الفنيين القادرين على تشخيص الأجهزة الحديثة وإصلاحها. فالمراكز تستقبل مرشحين متحمسين، لكن قليلًا منهم تلقوا تكوينًا في الإلكترونيات والسلامة والتواصل مع الزبون. لذلك لا يكفي تمديد مدة توفر قطع الغيار: فمن دون مهنيين موزعين على كامل التراب، سيواصل المستهلكون استبدال جهاز قابل للإصلاح. وتموّل الشركة الآن دورات تكوينية قصيرة مع عدة ثانويات مهنية.",
     "fr": "La pénurie de réparateurs qualifiés.",
     "ar": "نقص الفنيين المؤهلين.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Le prix élevé des pièces détachées.",
+     "La faible demande de réparation.",
+     "L’absence de normes pour les appareils.",
+     "La pénurie de réparateurs qualifiés."
+    ]
    },
    {
     "no": 23,
     "letter": "B",
+    "q": "Pourquoi existe-t-il un risque de restrictions d’eau ?",
+    "qar": "لماذا يوجد خطر فرض قيود على المياه؟",
+    "doc": "L’agence régionale de l’eau prévoit des restrictions cet été. Le principal réservoir doit être vidé en partie pour réparer une vanne défectueuse, tandis que le canal utilisé habituellement comme solution de secours sera fermé pour consolider ses berges. Les pluies du printemps ont pourtant été normales et les usines de traitement fonctionnent correctement. Les autorités demandent aux communes de réduire l’arrosage des espaces publics et de reporter le remplissage des piscines. Le risque de pénurie ne vient donc pas d’un manque durable de ressource, mais de l’indisponibilité simultanée de deux voies d’approvisionnement.",
+    "docar": "تتوقع الوكالة الجهوية للمياه فرض قيود هذا الصيف. فيجب تفريغ الخزان الرئيسي جزئيًا لإصلاح صمام معطّل، في حين ستُغلق القناة المستخدمة عادة كحل احتياطي لتقوية ضفافها. ومع ذلك كانت أمطار الربيع عادية، ومحطات المعالجة تعمل بشكل جيد. وتطلب السلطات من البلديات تقليل سقي الأماكن العامة وتأجيل ملء المسابح. فخطر النقص لا يأتي إذن من قلة دائمة في الموارد، بل من تعذّر استخدام طريقين للتزويد في الوقت نفسه.",
     "fr": "Parce que les voies d’approvisionnement sont temporairement réduites.",
     "ar": "لأن قنوات الإمداد قد تقلصت مؤقتًا.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Parce que les pluies ont été insuffisantes.",
+     "Parce que les voies d’approvisionnement sont temporairement réduites.",
+     "Parce que les usines de traitement sont en panne.",
+     "Parce que les habitants remplissent trop de piscines."
+    ]
    },
    {
     "no": 24,
     "letter": "D",
+    "q": "Où travaille la personne décrite ?",
+    "qar": "أين يعمل الشخص الموصوف؟",
+    "doc": "Je n’ai pas retenu son nom, mais la guide qui accompagne les visiteurs dans les grottes du Mont-Cendre transforme chaque arrêt en expérience. Elle raconte comment la lave a creusé les tunnels, puis éteint les lampes pour faire entendre le goutte-à-goutte de l’eau dans l’obscurité. Plus loin, elle invite le groupe à poser la main sur une paroi encore tiède et à comparer les couleurs des minéraux. Elle plaisante sur notre démarche hésitante, sans jamais minimiser les consignes de sécurité. À la sortie, le paysage paraît soudain lisible : les plis du terrain, les roches noires et les anciennes coulées racontent la même éruption.",
+    "docar": "لم أحفظ اسمها، لكن المرشدة التي ترافق الزوار في كهوف «مون-ساندر» تحوّل كل توقف إلى تجربة. فهي تحكي كيف حفرت الحمم الأنفاق، ثم تطفئ المصابيح لتُسمعنا تقطّر الماء في الظلام. وبعد ذلك تدعو المجموعة إلى وضع اليد على جدار ما زال دافئًا ومقارنة ألوان المعادن. وتمزح بشأن مشيتنا المترددة، دون أن تقلل أبدًا من تعليمات السلامة. وعند الخروج يبدو المنظر فجأة مفهومًا: فطيّات الأرض والصخور السوداء ومجاري الحمم القديمة تحكي كلها عن الثوران نفسه.",
     "fr": "Dans un site naturel volcanique.",
     "ar": "في موقع طبيعي بركاني.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Dans un centre de recherche médicale.",
+     "Dans une galerie de peinture.",
+     "Dans une mine industrielle.",
+     "Dans un site naturel volcanique."
+    ]
    },
    {
     "no": 25,
     "letter": "D",
+    "q": "Quelle particularité caractérise les œuvres de cette exposition ?",
+    "qar": "ما الخاصية التي تميّز أعمال هذا المعرض؟",
+    "doc": "Dans l’exposition Flux, aucune image n’est fixée une fois pour toutes. Des capteurs enregistrent le déplacement des visiteurs, le niveau sonore et la lumière extérieure. Ces données modifient en temps réel les couleurs et les formes projetées sur les murs. L’artiste a défini les règles du système, mais il ne peut prévoir le résultat précis de chaque journée. Deux personnes présentes au même moment voient la même transformation, tandis qu’une visite le lendemain produit une autre œuvre. Le musée conserve donc le programme et des captations, non un objet stable. Cette instabilité n’est pas un défaut technique : elle constitue le matériau même du projet.",
+    "docar": "في معرض «تدفّق»، لا تُثبَّت أي صورة بشكل نهائي. فأجهزة استشعار تسجل حركة الزوار، ومستوى الصوت، والضوء الخارجي. وتغيّر هذه البيانات في الوقت الفعلي الألوان والأشكال المعروضة على الجدران. وقد وضع الفنان قواعد النظام، لكنه لا يستطيع توقع النتيجة الدقيقة لكل يوم. فشخصان حاضران في اللحظة نفسها يريان التحول نفسه، بينما تُنتج زيارة في اليوم التالي عملًا آخر. لذلك يحتفظ المتحف بالبرنامج وبتسجيلات، لا بشيء ثابت. وهذا عدم الثبات ليس خللًا تقنيًا، بل هو المادة نفسها التي يقوم عليها المشروع.",
     "fr": "Elles évoluent selon leur environnement et le public.",
     "ar": "فهي تتطور وفقًا لبيئتها وجمهورها.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Elles reproduisent des tableaux disparus.",
+     "Elles sont choisies directement par le musée.",
+     "Elles utilisent uniquement la lumière naturelle.",
+     "Elles évoluent selon leur environnement et le public."
+    ]
    },
    {
     "no": 26,
     "letter": "D",
+    "q": "Quelle tendance ce texte décrit-il ?",
+    "qar": "ما الاتجاه الذي يصفه هذا النص؟",
+    "doc": "Après le télétravail à domicile, certains actifs expérimentent le travail depuis un village pendant plusieurs semaines. Des communes rénovent d’anciennes écoles pour proposer bureaux partagés, logement temporaire et connexion rapide. Les participants ne cherchent pas seulement un décor de vacances : ils veulent maintenir leur activité tout en testant un autre rythme de vie. Les commerces locaux gagnent de nouveaux clients hors saison, mais les élus craignent aussi une hausse des loyers si les séjours se multiplient. Le phénomène reste limité, pourtant il révèle un désir croissant de dissocier l’emploi de la grande ville sans rompre avec une équipe professionnelle.",
+    "docar": "بعد العمل عن بعد من المنزل، يجرّب بعض العاملين العمل من قرية لعدة أسابيع. وتجدد بلديات مدارس قديمة لتوفير مكاتب مشتركة وسكن مؤقت واتصال سريع بالإنترنت. ولا يبحث المشاركون عن مجرد ديكور للعطلة، بل يريدون الحفاظ على عملهم مع تجربة إيقاع حياة مختلف. وتكسب المحلات المحلية زبائن جددًا خارج الموسم، لكن المنتخبين يخشون أيضًا ارتفاع الإيجارات إذا تكاثرت هذه الإقامات. وتبقى الظاهرة محدودة، لكنها تكشف عن رغبة متزايدة في فصل العمل عن المدينة الكبيرة دون قطع الصلة بفريق العمل.",
     "fr": "Le travail temporaire depuis des territoires ruraux.",
     "ar": "العمل المؤقت من المناطق الريفية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Le retour définitif des salariés au bureau.",
+     "La fermeture des services dans les villages.",
+     "La transformation des logements en hôtels classiques.",
+     "Le travail temporaire depuis des territoires ruraux."
+    ]
    },
    {
     "no": 27,
     "letter": "A",
+    "q": "Quelle position cet enseignant défend-il sur le téléphone en classe ?",
+    "qar": "ما الموقف الذي يدافع عنه هذا المدرّس بخصوص الهاتف في القسم؟",
+    "doc": "Interdire totalement le téléphone en classe serait, selon cet enseignant, une réponse trop simple. L’appareil distrait lorsqu’il vibre sur la table, mais il peut aussi servir à photographier une expérience, enregistrer une prononciation ou répondre rapidement à un questionnaire. Le professeur défend des règles visibles : téléphones rangés par défaut, sortis uniquement sur consigne, puis remis dans les sacs. Les élèves apprennent ainsi à choisir le moment et la finalité de l’outil. L’école ne doit pas ignorer un objet omniprésent ; elle doit enseigner un usage maîtrisé.",
+    "docar": "يرى هذا المدرّس أن منع الهاتف تمامًا في القسم سيكون ردًا مبسطًا أكثر من اللازم. فالجهاز يشتت الانتباه عندما يهتز على الطاولة، لكنه قد يُستخدم أيضًا لتصوير تجربة، أو تسجيل نطق، أو الإجابة بسرعة عن استبيان. ويدافع الأستاذ عن قواعد واضحة: الهواتف موضوعة جانبًا افتراضيًا، ولا تُخرج إلا بتعليمات، ثم تُعاد إلى الحقائب. وهكذا يتعلم التلاميذ اختيار وقت استخدام الأداة والغرض منها. فلا يجب على المدرسة أن تتجاهل شيئًا حاضرًا في كل مكان، بل يجب أن تعلّم استخدامًا متحكَّمًا فيه.",
     "fr": "L’encadrer plutôt que l’interdire systématiquement.",
     "ar": "توجيهه بدلاً من حظره بشكل منهجي.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "L’encadrer plutôt que l’interdire systématiquement.",
+     "Le laisser disponible pendant tout le cours.",
+     "Le réserver aux élèves les plus autonomes.",
+     "Le remplacer par des appareils fournis par l’école."
+    ]
    },
    {
     "no": 28,
     "letter": "B",
+    "q": "Qu’apprend-on sur cet indice environnemental ?",
+    "qar": "ماذا نعرف عن هذا المؤشر البيئي؟",
+    "doc": "Un nouvel indice environnemental apparaît sur certains vêtements. Il prend en compte l’eau, l’énergie, le transport et la durée de vie estimée. Les premiers essais montrent que les consommateurs le regardent, mais ne modifient pas toujours leur choix : un chiffre isolé reste difficile à interpréter, surtout lorsque deux produits obtiennent des résultats proches. Les chercheurs recommandent d’accompagner la note d’une échelle claire et d’expliquer quels critères pèsent le plus. L’affichage peut guider l’achat, à condition de ne pas donner l’illusion qu’une mesure complexe se résume sans contexte.",
+    "docar": "يظهر مؤشر بيئي جديد على بعض الملابس. وهو يأخذ في الحسبان الماء والطاقة والنقل ومدة الاستعمال المقدّرة. وتُظهر التجارب الأولى أن المستهلكين ينظرون إليه، لكنهم لا يغيرون اختيارهم دائمًا: فرقم منفرد يبقى صعب التفسير، خاصة عندما يحصل منتجان على نتائج متقاربة. ويوصي الباحثون بإرفاق العلامة بسلّم واضح وشرح المعايير الأكثر تأثيرًا. يمكن للملصق أن يوجّه الشراء، بشرط ألا يوهم بأن قياسًا معقدًا يمكن تلخيصه دون سياق.",
     "fr": "Son influence dépend de la clarté des explications.",
     "ar": "يعتمد تأثيره على مدى وضوح التفسيرات.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Il est refusé par la majorité des clients.",
+     "Son influence dépend de la clarté des explications.",
+     "Il mesure uniquement la consommation d’eau.",
+     "Son calcul est identique dans tous les pays."
+    ]
    },
    {
     "no": 29,
     "letter": "B",
+    "q": "Que montre cette étude sur le présentéisme numérique ?",
+    "qar": "ماذا تُظهر هذه الدراسة عن الحضور الرقمي المفرط؟",
+    "doc": "Avec le travail à distance, le présentéisme n’a pas disparu : il a changé de forme. Certains salariés restent connectés tard, répondent immédiatement à chaque message et multiplient les signes de disponibilité pour prouver leur engagement. Une étude montre pourtant que cette présence numérique prolongée ne garantit ni la qualité du travail ni l’avancement des projets. Elle peut même fragmenter l’attention et empêcher la récupération. Les chercheurs invitent les responsables à évaluer des objectifs atteints plutôt que des indicateurs de connexion, et à ne pas féliciter implicitement ceux qui répondent pendant leur repos.",
+    "docar": "مع العمل عن بعد، لم يختفِ «الحضورية» (الحضور المفرط)، بل غيّر شكله. فبعض الموظفين يبقون متصلين حتى وقت متأخر، ويردّون فورًا على كل رسالة، ويكثرون من إشارات التوفر لإثبات التزامهم. ومع ذلك تُظهر دراسة أن هذا الحضور الرقمي المطوّل لا يضمن جودة العمل ولا تقدم المشاريع، بل قد يشتت الانتباه ويمنع الاستراحة. ويدعو الباحثون المسؤولين إلى تقييم الأهداف المحققة بدلًا من مؤشرات الاتصال، وإلى عدم الثناء ضمنيًا على من يردّون أثناء راحتهم.",
     "fr": "Il ne prouve pas une meilleure productivité.",
     "ar": "وهو لا يثبت تحسنًا في الإنتاجية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Il améliore la coopération entre équipes.",
+     "Il ne prouve pas une meilleure productivité.",
+     "Il concerne uniquement les cadres supérieurs.",
+     "Il réduit le nombre de messages échangés."
+    ]
    },
    {
     "no": 30,
     "letter": "D",
+    "q": "Quel est l’objectif du collectif Tarif Clair ?",
+    "qar": "ما هدف تجمّع «تعريفة واضحة»؟",
+    "doc": "Les plateformes de livraison prélèvent parfois des commissions difficiles à comprendre, ce qui nourrit la méfiance des restaurateurs et des clients. Le collectif Tarif Clair propose un label aux services qui publient la répartition exacte de chaque commande : part versée au restaurant, rémunération du livreur, frais techniques et marge de la plateforme. Pour obtenir le label, l’entreprise accepte un contrôle annuel réalisé par un organisme indépendant. Le collectif ne fixe pas les prix et ne garantit pas la qualité des repas. Il veut surtout permettre au public de savoir qui reçoit l’argent payé et de comparer les modèles économiques avant de choisir un service.",
+    "docar": "تقتطع منصات التوصيل أحيانًا عمولات يصعب فهمها، مما يغذي عدم ثقة المطاعم والزبائن. ويقترح تجمّع «تعريفة واضحة» علامة للخدمات التي تنشر التوزيع الدقيق لكل طلب: الحصة المدفوعة للمطعم، وأجر عامل التوصيل، والمصاريف التقنية، وهامش المنصة. وللحصول على العلامة، تقبل الشركة مراقبة سنوية تجريها هيئة مستقلة. ولا يحدد التجمّع الأسعار ولا يضمن جودة الوجبات، بل يريد أساسًا أن يتيح للجمهور معرفة من يتلقى المال المدفوع، ومقارنة النماذج الاقتصادية قبل اختيار خدمة.",
     "fr": "Rendre la répartition de l’argent plus transparente.",
     "ar": "جعل توزيع الأموال أكثر شفافية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Réduire le prix de tous les repas livrés.",
+     "Recruter de nouveaux livreurs.",
+     "Contrôler la qualité des restaurants.",
+     "Rendre la répartition de l’argent plus transparente."
+    ]
    },
    {
     "no": 31,
     "letter": "B",
+    "q": "Quelle démarche le journaliste adopte-t-il ?",
+    "qar": "ما المنهج الذي يتبعه الصحفي؟",
+    "doc": "Dans une première ville, les repas scolaires sont préparés dans une grande cuisine centrale puis livrés chaque matin. Cette organisation garantit des menus identiques et simplifie les achats, mais laisse peu de marge aux équipes locales. Une autre commune a choisi de petites cuisines dans chaque école. Les cuisiniers adaptent davantage les quantités et travaillent avec des producteurs proches, au prix d’équipements et de personnel supplémentaires. Aucun modèle n’est parfait : la qualité dépend aussi de la formation, du temps accordé aux repas et du dialogue avec les enfants. Le journaliste invite donc à comparer les effets concrets plutôt qu’à défendre une solution par principe.",
+    "docar": "في مدينة أولى، تُحضَّر الوجبات المدرسية في مطبخ مركزي كبير ثم تُوزَّع كل صباح. ويضمن هذا التنظيم قوائم طعام متماثلة ويبسّط المشتريات، لكنه يترك هامشًا ضيقًا للفرق المحلية. واختارت بلدية أخرى مطابخ صغيرة في كل مدرسة، فيكيّف الطهاة الكميات أكثر ويعملون مع منتجين قريبين، مقابل معدات وموظفين إضافيين. ولا يوجد نموذج مثالي: فالجودة تتوقف أيضًا على التكوين، والوقت المخصص للوجبات، والحوار مع الأطفال. لذلك يدعو الصحفي إلى مقارنة الآثار الملموسة بدلًا من الدفاع عن حل بدافع المبدأ.",
     "fr": "Il met en regard deux modes d’organisation.",
     "ar": "وهو يقارن بين نمطين من أنماط التنظيم.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Il réclame la fermeture des cuisines centrales.",
+     "Il met en regard deux modes d’organisation.",
+     "Il raconte son expérience de cuisinier scolaire.",
+     "Il classe les communes selon leurs dépenses."
+    ]
    },
    {
     "no": 32,
     "letter": "C",
+    "q": "Que critique l’auteur dans ce texte ?",
+    "qar": "ماذا ينتقد الكاتب في هذا النص؟",
+    "doc": "Le discours contemporain valorise chaque minute utile : apprendre pendant le trajet, écouter un balado en faisant du sport, transformer un loisir en compétence. Même le repos devrait améliorer les performances futures. Cette injonction donne au temps libre l’apparence d’un projet à réussir. Or, les psychologues rappellent que certaines activités sans objectif mesurable permettent à l’attention de se relâcher et aux idées de se recomposer. Défendre l’oisiveté ne signifie pas refuser l’effort ; c’est reconnaître que l’existence ne se réduit pas à une suite d’investissements. Le culte de l’optimisation risque de faire naître de la culpabilité précisément au moment où l’on devrait récupérer.",
+    "docar": "يُعلي الخطاب المعاصر من قيمة كل دقيقة مفيدة: التعلم أثناء التنقل، والاستماع إلى بودكاست أثناء ممارسة الرياضة، وتحويل الهواية إلى مهارة. حتى الراحة يُفترض أن تحسّن الأداء مستقبلًا. وهذا الأمر يعطي وقت الفراغ مظهر مشروع يجب إنجاحه. غير أن علماء النفس يذكّرون بأن بعض الأنشطة دون هدف قابل للقياس تسمح للانتباه بالاسترخاء وللأفكار بإعادة التشكل. والدفاع عن الكسل لا يعني رفض الجهد، بل هو اعتراف بأن الحياة لا تُختزل في سلسلة من الاستثمارات. وقد يؤدي تقديس التحسين المستمر إلى الشعور بالذنب في اللحظة التي ينبغي فيها بالضبط أن نستريح.",
     "fr": "L’obligation de rendre tout moment productif.",
     "ar": "الالتزام بجعل كل لحظة مثمرة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "L’abandon des activités physiques.",
+     "Le manque de formations accessibles.",
+     "L’obligation de rendre tout moment productif.",
+     "La durée excessive des trajets quotidiens."
+    ]
    },
    {
     "no": 33,
     "letter": "B",
+    "q": "Comment l’auteur conçoit-il l’enseignement des valeurs ?",
+    "qar": "كيف يتصور الكاتب تعليم القيم؟",
+    "doc": "Enseigner des valeurs communes ne consiste pas à dicter une liste de réponses correctes. Une valeur devient concrète lorsque les élèves rencontrent une situation où plusieurs principes entrent en tension : liberté d’expression et respect, solidarité et responsabilité individuelle, égalité et prise en compte des besoins. Le débat encadré oblige à écouter les arguments, à justifier une position et parfois à la modifier. L’enseignant ne renonce pas à rappeler la loi ni les droits fondamentaux ; il crée les conditions pour comprendre pourquoi ils existent. Une leçon purement déclarative produit facilement des formules apprises, tandis que l’examen de cas rend visible la complexité des choix.",
+    "docar": "تعليم القيم المشتركة لا يعني إملاء قائمة من الأجوبة الصحيحة. فالقيمة تصبح ملموسة عندما يواجه التلاميذ موقفًا تتعارض فيه عدة مبادئ: حرية التعبير والاحترام، والتضامن والمسؤولية الفردية، والمساواة ومراعاة الاحتياجات. ويُلزم النقاش المؤطَّر بالاستماع إلى الحجج، وتبرير موقف ما، وأحيانًا تعديله. ولا يتخلى المدرّس عن التذكير بالقانون ولا بالحقوق الأساسية، بل يهيئ الظروف لفهم سبب وجودها. فالدرس التصريحي البحت ينتج بسهولة عبارات محفوظة، بينما تكشف دراسة الحالات عن تعقيد الاختيارات.",
     "fr": "Comme une réflexion guidée à partir de situations concrètes.",
     "ar": "كأنها عملية تفكير مستوحاة من مواقف واقعية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Comme la mémorisation de principes indiscutables.",
+     "Comme une réflexion guidée à partir de situations concrètes.",
+     "Comme une discussion sans aucune règle commune.",
+     "Comme une responsabilité réservée aux familles."
+    ]
    },
    {
     "no": 34,
     "letter": "D",
+    "q": "À quoi s’intéresse principalement Lina Morel ?",
+    "qar": "بماذا تهتم لينا موريل أساسًا؟",
+    "doc": "La géographe Lina Morel étudie les émotions liées aux transformations d’un lieu familier. Une forêt ravagée, une rivière asséchée ou un quartier détruit ne provoquent pas seulement une inquiétude abstraite pour la planète. Ils affectent le sentiment d’appartenance, les souvenirs et parfois l’identité de ceux qui les habitent. Morel recueille des récits, cartographie les espaces regrettés et observe les pratiques par lesquelles les habitants recréent des liens. Elle refuse de réduire cette souffrance à une fragilité individuelle : elle y voit une réponse cohérente à la perte d’un environnement partagé. Son travail cherche aussi les conditions collectives qui permettent d’agir plutôt que de rester dans l’impuissance.",
+    "docar": "تدرس الجغرافية لينا موريل المشاعر المرتبطة بتحولات مكان مألوف. فغابة مدمّرة أو نهر جاف أو حي مهدّم لا يثير فقط قلقًا مجردًا على الكوكب، بل يمس الشعور بالانتماء والذكريات، وأحيانًا هوية من يسكنونه. وتجمع موريل الروايات، وترسم خرائط للأماكن التي يُحنّ إليها، وتلاحظ الممارسات التي يعيد بها السكان بناء الروابط. وهي ترفض اختزال هذه المعاناة في هشاشة فردية، بل ترى فيها استجابة منطقية لفقدان بيئة مشتركة. ويسعى عملها أيضًا إلى البحث عن الظروف الجماعية التي تسمح بالتحرك بدلًا من البقاء في العجز.",
     "fr": "Aux effets affectifs de la transformation des lieux.",
     "ar": "التأثيرات العاطفية الناجمة عن التحول الذي طرأ على الأماكن.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Aux techniques de restauration des forêts.",
+     "Aux déplacements économiques vers les villes.",
+     "Aux traitements médicaux de l’anxiété.",
+     "Aux effets affectifs de la transformation des lieux."
+    ]
    },
    {
     "no": 35,
     "letter": "A",
+    "q": "Par quel moyen l’auteur veut-il renforcer la résilience urbaine ?",
+    "qar": "بأي وسيلة يريد الكاتب تعزيز قدرة المدينة على الصمود؟",
+    "doc": "Une ville résiliente ne se construit pas uniquement avec des ouvrages coûteux décidés au sommet. L’auteur propose de confier à chaque quartier un budget et un groupe permanent d’habitants chargés d’identifier les vulnérabilités locales : personnes isolées pendant une canicule, caves inondables, espaces où planter des arbres. Ces conseils travailleraient avec les services techniques, testeraient de petites solutions et documenteraient leurs résultats. Le but n’est pas de transférer aux citoyens des responsabilités publiques, mais de relier l’expertise professionnelle à une connaissance quotidienne du terrain. En multipliant les capacités d’initiative, la ville réagirait plus vite aux crises et apprendrait de chaque expérience.",
+    "docar": "المدينة القادرة على الصمود لا تُبنى فقط بمنشآت مكلفة تُقرَّر من القمة. ويقترح الكاتب أن يُمنح كل حي ميزانية ومجموعة دائمة من السكان مكلفة بتحديد نقاط الضعف المحلية: الأشخاص المعزولون أثناء موجة حر، والأقبية المعرّضة للفيضان، والأماكن التي يمكن غرس الأشجار فيها. وستعمل هذه المجالس مع المصالح التقنية، وتجرب حلولًا صغيرة وتوثق نتائجها. والهدف ليس نقل مسؤوليات عامة إلى المواطنين، بل ربط الخبرة المهنية بالمعرفة اليومية بالميدان. ومن خلال مضاعفة القدرة على المبادرة، ستتفاعل المدينة بسرعة أكبر مع الأزمات وتتعلم من كل تجربة.",
     "fr": "En donnant aux quartiers un pouvoir d’expérimentation local.",
     "ar": "من خلال منح الأحياء صلاحية التجريب على المستوى المحلي.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "En donnant aux quartiers un pouvoir d’expérimentation local.",
+     "En remplaçant les services techniques par des bénévoles.",
+     "En centralisant toutes les décisions de prévention.",
+     "En construisant les mêmes équipements partout."
+    ]
    },
    {
     "no": 36,
     "letter": "B",
+    "q": "Que défend l’auteur de cet article ?",
+    "qar": "عمّ يدافع كاتب هذا المقال؟",
+    "doc": "Les emballages à usage unique ont longtemps simplifié le transport des repas, mais leur accumulation n’est plus soutenable. Certaines entreprises affirment qu’aucune alternative ne peut fonctionner à grande échelle. Une enquête menée dans trois villes montre pourtant qu’un réseau de contenants réutilisables devient efficace lorsque les restaurants emploient des formats communs, que les clients peuvent rapporter les boîtes dans plusieurs commerces et qu’un centre unique assure le lavage. Le succès ne repose donc pas seulement sur un nouveau matériau, mais sur l’organisation de toute la chaîne. En associant suivi numérique, consigne et logistique partagée, ce système réduit les déchets sans compliquer durablement le travail des restaurateurs.",
+    "docar": "لطالما سهّلت العبوات ذات الاستعمال الواحد نقل الوجبات، لكن تراكمها لم يعد قابلًا للاستمرار. وتؤكد بعض الشركات أنه لا يوجد بديل يمكن أن ينجح على نطاق واسع. ومع ذلك يُظهر تحقيق أُجري في ثلاث مدن أن شبكة من الحاويات القابلة لإعادة الاستعمال تصبح فعالة عندما تستعمل المطاعم أحجامًا موحّدة، ويستطيع الزبائن إعادة العلب في عدة محلات، ويتولى مركز واحد الغسل. فالنجاح لا يقوم إذن على مادة جديدة فحسب، بل على تنظيم السلسلة كلها. ومن خلال الجمع بين التتبع الرقمي ونظام الإيداع واللوجستيك المشترك، يقلل هذا النظام النفايات دون أن يعقّد عمل المطاعم بشكل دائم.",
     "fr": "L’innovation dans l’organisation du réemploi.",
     "ar": "الابتكار في تنظيم إعادة الاستخدام.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "La gratuité de tous les emballages alimentaires.",
+     "L’innovation dans l’organisation du réemploi.",
+     "Le retour aux commerces sans service de livraison.",
+     "L’interdiction immédiate de la vente à emporter."
+    ]
    },
    {
     "no": 37,
     "letter": "C",
+    "q": "Quel risque les opposants associent-ils à la semaine de quatre jours ?",
+    "qar": "ما الخطر الذي يربطه المعارضون بالأسبوع ذي الأيام الأربعة؟",
+    "doc": "Des députés proposent d’organiser la semaine scolaire sur quatre jours pour réduire les déplacements et donner une journée entière aux activités culturelles. Leurs opposants soulignent que le volume annuel d’enseignement resterait inchangé. Les autres journées devraient donc être plus longues et plus denses, surtout pour les plus jeunes. Les familles qui ne peuvent pas financer d’activité le jour libre dépendraient en outre de l’offre municipale, très variable selon les territoires. La réforme pourrait ainsi déplacer la fatigue au lieu de la réduire et creuser des écarts qu’elle prétend combattre. Avant toute généralisation, les critiques réclament des expériences comparant attention, apprentissages et organisation familiale sur plusieurs années.",
+    "docar": "يقترح نواب برلمانيون تنظيم الأسبوع الدراسي على أربعة أيام لتقليل التنقلات وتخصيص يوم كامل للأنشطة الثقافية. ويؤكد معارضوهم أن الحجم السنوي للتدريس سيبقى دون تغيير، وبالتالي ستكون الأيام الأخرى أطول وأكثر كثافة، خاصة بالنسبة للأصغر سنًا. كما أن العائلات التي لا تستطيع تمويل نشاط في يوم العطلة ستعتمد على العرض البلدي الذي يختلف كثيرًا من منطقة إلى أخرى. وهكذا قد ينقل الإصلاح التعب بدلًا من تقليله، ويعمّق الفوارق التي يدّعي محاربتها. وقبل أي تعميم، يطالب المنتقدون بتجارب تقارن الانتباه والتعلّمات والتنظيم العائلي على مدى عدة سنوات.",
     "fr": "Des journées plus lourdes et des inégalités accrues.",
     "ar": "أيام أكثر صعوبة وتفاوتات متزايدة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Une diminution du nombre total de cours.",
+     "La suppression des activités culturelles.",
+     "Des journées plus lourdes et des inégalités accrues.",
+     "Une hausse uniforme des dépenses municipales."
+    ]
    },
    {
     "no": 38,
     "letter": "D",
+    "q": "Quelle conséquence de l’automatisation l’auteur met-il en avant ?",
+    "qar": "ما نتيجة الأتمتة التي يبرزها الكاتب؟",
+    "doc": "L’automatisation ne se contente pas de remplacer certaines tâches. Elle redistribue aussi la responsabilité. Lorsqu’un logiciel recommande un crédit, classe une candidature ou signale une anomalie, l’employé peut être tenté de suivre l’avis sans l’examiner, tandis que l’entreprise affirme qu’un humain garde la décision finale. Chacun conserve alors formellement un pouvoir, mais personne ne se sent pleinement auteur du résultat. Plus le système paraît objectif, plus contester sa proposition demande du courage et du temps. Le défi professionnel n’est donc pas seulement d’apprendre à utiliser les outils : il faut préciser qui doit vérifier, qui peut déroger et qui répond des conséquences.",
+    "docar": "لا تكتفي الأتمتة باستبدال بعض المهام، بل تعيد أيضًا توزيع المسؤولية. فعندما يوصي برنامج بمنح قرض، أو يصنّف طلب ترشح، أو ينبّه إلى خلل، قد يميل الموظف إلى اتباع الرأي دون فحصه، بينما تؤكد الشركة أن الإنسان يحتفظ بالقرار النهائي. وهكذا يحتفظ كل طرف رسميًا بسلطة ما، لكن لا أحد يشعر بأنه صاحب النتيجة بالكامل. وكلما بدا النظام موضوعيًا أكثر، تطلّب الاعتراض على اقتراحه شجاعة ووقتًا أكبر. فالتحدي المهني لا يقتصر إذن على تعلّم استخدام الأدوات، بل يجب تحديد من عليه التحقق، ومن يمكنه الاستثناء، ومن يتحمل مسؤولية العواقب.",
     "fr": "Elle peut rendre la responsabilité plus difficile à attribuer.",
     "ar": "وقد تجعل تحديد المسؤولية أكثر صعوبة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Elle garantit l’impartialité des décisions.",
+     "Elle supprime la nécessité de former les salariés.",
+     "Elle facilite toujours la contestation des résultats.",
+     "Elle peut rendre la responsabilité plus difficile à attribuer."
+    ]
    },
    {
     "no": 39,
     "letter": "B",
+    "q": "Quelle attitude l’auteur adopte-t-il à l’égard du téléphone intelligent ?",
+    "qar": "ما الموقف الذي يتخذه الكاتب تجاه الهاتف الذكي؟",
+    "doc": "Le téléphone intelligent n’est pas seulement un outil que nous consultons ; il façonne la durée même de notre attention. Une vibration suffit à couper une lecture, puis l’écran propose plusieurs autres chemins avant le retour au texte initial. Chacune de ces interruptions paraît insignifiante, mais leur répétition installe une attente permanente de nouveauté. On accuse volontiers l’utilisateur de manquer de discipline, comme si les applications n’étaient pas précisément conçues pour rappeler leur présence. L’auteur ne réclame ni nostalgie ni interdiction. Il souhaite que l’on cesse de présenter comme un choix purement individuel une architecture commerciale qui gagne de l’argent lorsque notre attention se fragmente.",
+    "docar": "الهاتف الذكي ليس مجرد أداة نستشيرها، بل يشكّل المدة نفسها التي يدوم فيها انتباهنا. فاهتزازة واحدة تكفي لقطع قراءة، ثم تقترح الشاشة عدة مسارات أخرى قبل العودة إلى النص الأصلي. وكل انقطاع من هذه الانقطاعات يبدو تافهًا، لكن تكرارها يرسّخ انتظارًا دائمًا للجديد. ويُتّهم المستخدم بسهولة بقلة الانضباط، كأن التطبيقات لم تُصمَّم بالضبط لتذكّر بوجودها. ولا يطالب الكاتب بالحنين إلى الماضي ولا بالمنع، بل يريد أن نكفّ عن تقديم بنية تجارية تربح المال عندما يتجزأ انتباهنا على أنها اختيار فردي بحت.",
     "fr": "Il critique les mécanismes qui dispersent l’attention.",
     "ar": "وهو ينتقد الآليات التي تشتت الانتباه.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Il nie l’utilité de ses fonctions quotidiennes.",
+     "Il critique les mécanismes qui dispersent l’attention.",
+     "Il demande son interdiction dans les lieux publics.",
+     "Il attribue tous les problèmes au manque de volonté."
+    ]
    }
   ]
  },
@@ -28669,275 +29059,665 @@
    {
     "no": 1,
     "letter": "B",
+    "q": "Que veut faire cette lycéenne ?",
+    "qar": "ماذا تريد أن تفعل هذه التلميذة؟",
+    "doc": "J’adore chanter et je voudrais rejoindre la chorale du lycée. Savez-vous quand ont lieu les auditions ?",
+    "docar": "أحب الغناء وأود الانضمام إلى جوقة الثانوية. هل تعرفون متى تُجرى تجارب الأداء؟",
     "fr": "Entrer dans une chorale.",
     "ar": "الانضمام إلى جوقة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Écouter un concert depuis la salle.",
+     "Entrer dans une chorale.",
+     "Organiser une audition.",
+     "Prendre des cours particuliers."
+    ]
    },
    {
     "no": 2,
     "letter": "B",
+    "q": "Quelle est la nationalité d’origine de Katerina ?",
+    "qar": "ما الجنسية الأصلية لكاترينا؟",
+    "doc": "Katerina est née à Thessalonique, en Grèce. Elle vit maintenant à Montréal, où elle travaille dans une librairie française. Elle retourne voir sa famille grecque chaque été et parle aussi anglais avec ses collègues.",
+    "docar": "وُلدت كاترينا في سالونيك باليونان. وهي تعيش الآن في مونتريال، حيث تعمل في مكتبة فرنسية لبيع الكتب. وتعود لزيارة عائلتها اليونانية كل صيف، كما تتحدث الإنجليزية مع زملائها.",
     "fr": "D’origine grecque.",
     "ar": "من أصل يوناني.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "D’origine canadienne.",
+     "D’origine grecque.",
+     "D’origine française.",
+     "D’origine anglaise."
+    ]
    },
    {
     "no": 3,
     "letter": "A",
+    "q": "Que propose Marianne à Alice ?",
+    "qar": "ماذا تقترح ماريان على أليس؟",
+    "doc": "Bonjour Alice, samedi nous partons marcher autour du lac Vert. Le parcours est facile et nous pique-niquerons près de la cascade. Il reste une place dans ma voiture.\nSi tu veux venir, réponds-moi avant jeudi.\nMarianne",
+    "docar": "مرحبًا أليس، يوم السبت سنذهب للمشي حول البحيرة الخضراء. المسار سهل، وسنتناول نزهة طعام قرب الشلال. بقي مكان واحد في سيارتي.\nإذا أردتِ المجيء، أجيبيني قبل الخميس.\nماريان",
     "fr": "De participer à une randonnée.",
     "ar": "المشاركة في رحلة مشي.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "De participer à une randonnée.",
+     "De conduire jusqu’à la cascade.",
+     "De visiter sa nouvelle maison.",
+     "De réserver un emplacement de camping."
+    ]
    },
    {
     "no": 4,
     "letter": "B",
+    "q": "Quelle modification ce message annonce-t-il pour mercredi ?",
+    "qar": "ما التغيير الذي تعلنه هذه الرسالة بخصوص يوم الأربعاء؟",
+    "doc": "COURS DE PHOTOGRAPHIE\nExceptionnellement, la séance de mercredi n’aura pas lieu au centre culturel. Rendez-vous à 18 h devant la serre du jardin municipal. En cas de pluie, le cours sera déplacé dans la salle B de la médiathèque.",
+    "docar": "دروس التصوير الفوتوغرافي\nبشكل استثنائي، لن تُعقد حصة الأربعاء في المركز الثقافي. الموعد في الساعة 18:00 أمام البيت الزجاجي في الحديقة البلدية. وفي حالة المطر، سيُنقل الدرس إلى القاعة B في المكتبة.",
     "fr": "Le lieu habituel du cours change.",
     "ar": "سيتغير المكان المعتاد لعقد الدورة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Le cours commencera une heure plus tard.",
+     "Le lieu habituel du cours change.",
+     "La séance est définitivement annulée.",
+     "Le matériel sera fourni par la mairie."
+    ]
    },
    {
     "no": 5,
     "letter": "A",
+    "q": "Quelle démarche les parents doivent-ils accomplir avant mardi ?",
+    "qar": "ما الإجراء الذي يجب على الأولياء القيام به قبل الثلاثاء؟",
+    "doc": "SORTIE À LA FERME\nLa classe ira à la ferme pédagogique jeudi 14 mai. Les parents doivent signer l’autorisation distribuée aujourd’hui et la rendre avant mardi. Prévoir des bottes et un vêtement de pluie. Le déjeuner sera fourni par l’école.",
+    "docar": "رحلة إلى المزرعة\nسيذهب القسم إلى المزرعة التعليمية يوم الخميس 14 ماي. يجب على الأولياء توقيع الإذن الذي وُزّع اليوم وإعادته قبل الثلاثاء. يُرجى إحضار أحذية مطاطية وملابس للمطر. وستوفر المدرسة وجبة الغداء.",
     "fr": "Rendre l’autorisation signée.",
     "ar": "تسليم الإذن الموقع.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Rendre l’autorisation signée.",
+     "Préparer le déjeuner.",
+     "Accompagner la classe à la ferme.",
+     "Acheter des bottes à l’école."
+    ]
    },
    {
     "no": 6,
     "letter": "C",
+    "q": "Quel service Émilie demande-t-elle à Myriam ?",
+    "qar": "ما الخدمة التي تطلبها إيميلي من مريم؟",
+    "doc": "Salut Myriam, je pars chez mes cousins de vendredi soir à dimanche. Est-ce que tu pourrais passer samedi pour donner de l’eau et du foin à mon lapin ? Sa nourriture est dans le placard de l’entrée. Je laisserai la clé à ta voisine.\nMerci !\nÉmilie",
+    "docar": "مرحبًا مريم، سأذهب عند أبناء عمي من مساء الجمعة إلى الأحد. هل يمكنك أن تمرّي يوم السبت لتعطي الماء والتبن لأرنبي؟ طعامه في خزانة المدخل. سأترك المفتاح عند جارتك.\nشكرًا!\nإيميلي",
     "fr": "S’occuper de son lapin samedi.",
     "ar": "الاعتناء بأرنبه يوم السبت.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Garder ses cousins pendant le week-end.",
+     "Acheter de la nourriture pour sa voisine.",
+     "S’occuper de son lapin samedi.",
+     "L’accompagner chez ses cousins."
+    ]
    },
    {
     "no": 7,
     "letter": "D",
+    "q": "Quel service l’association Pas à pas offre-t-elle ?",
+    "qar": "ما الخدمة التي تقدمها جمعية «خطوة بخطوة»؟",
+    "doc": "PAS À PAS\nVous avez des difficultés à vous déplacer seul ? Nos bénévoles vous accompagnent à pied ou en transport en commun pour un rendez-vous médical, une démarche administrative ou des courses. Le service est gratuit et doit être réservé deux jours à l’avance.",
+    "docar": "خطوة بخطوة\nهل تجد صعوبة في التنقل وحدك؟ يرافقك متطوعونا سيرًا على الأقدام أو في وسائل النقل العامة إلى موعد طبي، أو معاملة إدارية، أو للتسوق. الخدمة مجانية ويجب حجزها قبل يومين.",
     "fr": "Un accompagnement pour certains déplacements.",
     "ar": "توفير الدعم في بعض الرحلات.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Des consultations médicales à domicile.",
+     "La livraison quotidienne de repas.",
+     "Des cours de conduite gratuits.",
+     "Un accompagnement pour certains déplacements."
+    ]
    },
    {
     "no": 8,
     "letter": "A",
+    "q": "Quel événement sera célébré samedi au jardin des Remparts ?",
+    "qar": "ما الحدث الذي سيُحتفل به يوم السبت في حديقة الأسوار؟",
+    "doc": "Samedi, la ville célèbre la réouverture du jardin des Remparts après un an de travaux. Les habitants découvriront les nouveaux chemins accessibles, le verger collectif et l’aire de repos. Des jardiniers présenteront les plantations, puis un concert commencera à 18 h.",
+    "docar": "يوم السبت، تحتفل المدينة بإعادة افتتاح حديقة الأسوار بعد عام من الأشغال. سيكتشف السكان الممرات الجديدة الميسّرة، والبستان الجماعي، ومنطقة الاستراحة. وسيقدم البستانيون المغروسات، ثم يبدأ حفل موسيقي في الساعة 18:00.",
     "fr": "Sa réouverture après rénovation.",
     "ar": "إعادة افتتاحه بعد التجديد.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Sa réouverture après rénovation.",
+     "La vente de ses arbres fruitiers.",
+     "Le départ de ses jardiniers.",
+     "Sa transformation en salle de concert."
+    ]
    },
    {
     "no": 9,
     "letter": "B",
+    "q": "Quelle rencontre l’association organise-t-elle ?",
+    "qar": "ما اللقاء الذي تنظمه الجمعية؟",
+    "doc": "L’association Voisins du Parc organise un petit-déjeuner dans la cour de la résidence dimanche à 10 h. Apportez une boisson ou quelque chose à partager. Des tables seront installées, et un espace de jeux accueillera les enfants. L’activité est ouverte à tous les habitants.",
+    "docar": "تنظم جمعية «جيران الحديقة» فطورًا في ساحة الإقامة يوم الأحد في الساعة 10:00. أحضروا مشروبًا أو شيئًا للمشاركة. ستُنصب طاولات، وسيستقبل فضاء للألعاب الأطفال. النشاط مفتوح لجميع السكان.",
     "fr": "Un repas matinal entre voisins.",
     "ar": "وجبة صباحية بين الجيران.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Une réunion sur les travaux de la résidence.",
+     "Un repas matinal entre voisins.",
+     "Une sortie familiale dans un parc.",
+     "Un marché de produits locaux."
+    ]
    },
    {
     "no": 10,
     "letter": "B",
+    "q": "Qu’apprend-on sur le parcours de Lucie ?",
+    "qar": "ماذا نعرف عن مسار لوسي؟",
+    "doc": "Lucie travaillait comme comptable lorsqu’elle a commencé à réparer bénévolement l’horloge du village. Après deux ans de recherches et l’aide d’un horloger, le mécanisme fonctionne de nouveau. Elle anime maintenant des visites pour expliquer cette restauration aux habitants.",
+    "docar": "كانت لوسي تعمل محاسبة عندما بدأت بإصلاح ساعة القرية تطوعًا. وبعد عامين من البحث وبمساعدة صانع ساعات، عادت الآلية إلى العمل. وهي تنظم الآن زيارات لتشرح هذا الترميم للسكان.",
     "fr": "Elle a restauré une horloge malgré une formation différente.",
     "ar": "لقد قامت بترميم ساعة على الرغم من أن تخصصها الدراسي كان مختلفًا.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Elle a toujours exercé le métier d’horlogère.",
+     "Elle a restauré une horloge malgré une formation différente.",
+     "Elle a vendu le mécanisme à la mairie.",
+     "Elle refuse de présenter son travail au public."
+    ]
    },
    {
     "no": 11,
     "letter": "B",
+    "q": "Quelle expérience le centre d’astronomie propose-t-il ?",
+    "qar": "ما التجربة التي يقترحها مركز علم الفلك؟",
+    "doc": "UNE NUIT SOUS LES ÉTOILES\nLe centre d’astronomie ouvre exceptionnellement ses coupoles jusqu’à 2 h du matin. Après une présentation du ciel, les visiteurs observeront Saturne et plusieurs amas d’étoiles avec les télescopes.\nRéservation obligatoire ; vêtements chauds conseillés.",
+    "docar": "ليلة تحت النجوم\nيفتح مركز علم الفلك قِبابه بشكل استثنائي حتى الساعة الثانية صباحًا. وبعد تقديم للسماء، سيرصد الزوار كوكب زحل وعدة عناقيد نجمية بواسطة التلسكوبات.\nالحجز إلزامي، ويُنصح بارتداء ملابس دافئة.",
     "fr": "Une soirée d’observation du ciel.",
     "ar": "أمسية لمراقبة السماء.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Un cours pour construire un télescope.",
+     "Une soirée d’observation du ciel.",
+     "Une exposition sur les vêtements polaires.",
+     "Un voyage vers une station spatiale."
+    ]
    },
    {
     "no": 12,
     "letter": "A",
+    "q": "Que doit faire M. Gagnon pour conserver sa chambre ?",
+    "qar": "ماذا يجب أن يفعل السيد غانيون للاحتفاظ بغرفته؟",
+    "doc": "Monsieur Gagnon, nous gardons votre chambre jusqu’à demain midi. Pour confirmer la réservation, cliquez sur le bouton du message et saisissez le numéro de votre carte bancaire. Aucun montant ne sera prélevé avant votre arrivée. Sans confirmation, la chambre sera remise en vente.",
+    "docar": "السيد غانيون، نحتفظ بغرفتك حتى ظهر الغد. لتأكيد الحجز، انقر على الزر الموجود في الرسالة وأدخل رقم بطاقتك البنكية. لن يُقتطع أي مبلغ قبل وصولك. ومن دون تأكيد، ستُعرض الغرفة للبيع من جديد.",
     "fr": "Valider sa réservation avec sa carte.",
     "ar": "تأكيد الحجز باستخدام البطاقة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Valider sa réservation avec sa carte.",
+     "Régler tout le prix avant son arrivée.",
+     "Arriver avant midi aujourd’hui.",
+     "Téléphoner à sa banque."
+    ]
    },
    {
     "no": 13,
     "letter": "A",
+    "q": "Quel service est présenté dans cet article consacré au Vieux-Port ?",
+    "qar": "ما الخدمة المقدَّمة في هذا المقال المخصص للميناء القديم؟",
+    "doc": "Cet été, une bibliothèque légère s’installe sur la plage du Vieux-Port. Les visiteurs peuvent emprunter gratuitement un roman, une bande dessinée ou un magazine pendant la journée, à condition de le rendre avant 19 h.\nDes lectures pour enfants auront lieu sous la tente les mardis et jeudis.",
+    "docar": "هذا الصيف، تُقام مكتبة خفيفة على شاطئ الميناء القديم. يمكن للزوار استعارة رواية أو قصة مصورة أو مجلة مجانًا خلال النهار، بشرط إعادتها قبل الساعة 19:00.\nوستُقام قراءات للأطفال تحت الخيمة أيام الثلاثاء والخميس.",
     "fr": "Une bibliothèque saisonnière installée sur la plage.",
     "ar": "مكتبة موسمية أقيمت على الشاطئ.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Une bibliothèque saisonnière installée sur la plage.",
+     "Une librairie spécialisée dans les magazines.",
+     "Un club de natation pour les enfants.",
+     "Un marché nocturne ouvert chaque jour."
+    ]
    },
    {
     "no": 14,
     "letter": "C",
+    "q": "Que pourra faire le public pendant cette fête ?",
+    "qar": "ماذا سيتمكن الجمهور من فعله خلال هذا العيد؟",
+    "doc": "FÊTE DES SCIENCES AU CENTRE LUMIÈRE\nObservez une cellule au microscope, fabriquez une petite pile avec des fruits et testez la résistance d’un pont en papier. Les chercheurs guideront les expériences et répondront aux questions. Un spectacle sur l’espace terminera la journée. Entrée gratuite, ateliers à partir de 8 ans.",
+    "docar": "عيد العلوم في مركز «لوميير»\nلاحظ خلية تحت المجهر، واصنع بطارية صغيرة من الفواكه، واختبر متانة جسر من الورق. سيوجّه الباحثون التجارب ويجيبون عن الأسئلة. وسيختتم عرض عن الفضاء اليوم. الدخول مجاني، والورشات ابتداءً من 8 سنوات.",
     "fr": "Réaliser des expériences scientifiques.",
     "ar": "إجراء تجارب علمية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Acheter du matériel de laboratoire.",
+     "Présenter un projet devant un jury.",
+     "Réaliser des expériences scientifiques.",
+     "Suivre une formation professionnelle."
+    ]
    },
    {
     "no": 15,
     "letter": "D",
+    "q": "À quoi cette annonce invite-t-elle les conducteurs ?",
+    "qar": "إلى ماذا يدعو هذا الإعلان السائقين؟",
+    "doc": "CONDUITE ÉCONOME\nVous utilisez une voiture pour vos déplacements professionnels ? Notre formation vous apprend à anticiper, à maintenir une vitesse régulière et à réduire la consommation de carburant. Une partie théorique précède un parcours commenté avec un instructeur. Sessions de trois heures, réservées aux conducteurs titulaires du permis depuis plus d’un an.",
+    "docar": "القيادة الاقتصادية\nهل تستعمل سيارة في تنقلاتك المهنية؟ يعلّمك تكويننا كيف تتوقع، وتحافظ على سرعة منتظمة، وتقلل استهلاك الوقود. يسبق جزءٌ نظري مسارًا مع شرح مدرّب. حصص من ثلاث ساعات، مخصصة للسائقين الحاصلين على رخصة السياقة منذ أكثر من عام.",
     "fr": "À apprendre une conduite plus économique.",
     "ar": "لتعلم أسلوب قيادة أكثر اقتصادية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "À essayer un véhicule électrique.",
+     "À participer à une compétition.",
+     "À renouveler leur permis.",
+     "À apprendre une conduite plus économique."
+    ]
    },
    {
     "no": 16,
     "letter": "A",
+    "q": "Pourquoi monsieur Cellier écrit-il au théâtre ?",
+    "qar": "لماذا يكتب السيد سيلييه إلى المسرح؟",
+    "doc": "Madame, j’avais acheté deux places pour la représentation du 18 janvier, annulée en raison d’une panne technique. Votre site indique que les billets seront reportés au mois de mars. Or, je serai absent à cette période et aucune autre date ne me convient. Je vous demande donc le remboursement sur la carte utilisée lors de l’achat, plutôt qu’un avoir. Vous trouverez en pièce jointe les billets et la confirmation d’annulation.\nCordialement,\nMarc Cellier",
+    "docar": "سيدتي، كنت قد اشتريت مقعدين لعرض 18 يناير، الذي أُلغي بسبب عطل تقني. ويشير موقعكم إلى أن التذاكر ستؤجَّل إلى شهر مارس. غير أنني سأكون غائبًا في تلك الفترة ولا يناسبني أي تاريخ آخر. لذلك أطلب استرداد المبلغ على البطاقة المستعملة عند الشراء بدلًا من رصيد. تجدون في المرفق التذاكر وتأكيد الإلغاء.\nمع التحية،\nمارك سيلييه",
     "fr": "Pour obtenir le remboursement de billets annulés.",
     "ar": "للحصول على استرداد قيمة التذاكر الملغاة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Pour obtenir le remboursement de billets annulés.",
+     "Pour réserver une représentation en mars.",
+     "Pour signaler une erreur de placement.",
+     "Pour proposer une nouvelle date de spectacle."
+    ]
    },
    {
     "no": 17,
     "letter": "C",
+    "q": "Sur quel principe repose ce service de vêtements pour enfants ?",
+    "qar": "على أي مبدأ تقوم خدمة ملابس الأطفال هذه؟",
+    "doc": "Un service d’abonnement propose aux familles des lots de vêtements pour enfants adaptés à chaque saison et à chaque taille. Quand les habits deviennent trop petits, ils sont renvoyés, contrôlés, réparés puis attribués à une autre famille. Le modèle repose moins sur la propriété que sur l’accès temporaire à un stock circulant. Pour fonctionner, il exige toutefois des vêtements conçus pour durer plusieurs usages, une logistique de retour efficace et une confiance dans le contrôle sanitaire. Les économies de matière ne sont réelles que si les transports et les remplacements ne les annulent pas. Ce mode de consommation associe donc mutualisation, entretien et mesure du cycle complet.",
+    "docar": "تقترح خدمة اشتراك على العائلات مجموعات من ملابس الأطفال مناسبة لكل فصل ولكل مقاس. وعندما تصبح الملابس صغيرة، تُعاد وتُفحص وتُصلح ثم تُمنح لعائلة أخرى. ويقوم النموذج على الوصول المؤقت إلى مخزون متداول أكثر مما يقوم على الملكية. ولكي يعمل، يتطلب ملابس مصممة لتدوم عدة استعمالات، ولوجستيك إرجاع فعالًا، وثقة في الرقابة الصحية. ولا يكون توفير المواد حقيقيًا إلا إذا لم يُلغِه النقل والاستبدال. فهذا النمط من الاستهلاك يجمع إذن بين التشارك والصيانة وقياس الدورة الكاملة.",
     "fr": "La circulation de vêtements durables utilisés successivement.",
     "ar": "تداول الملابس المستدامة التي يتم استخدامها تباعًا.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "La fabrication d’un vêtement neuf à chaque changement de taille.",
+     "La revente directe entre familles sans contrôle.",
+     "La circulation de vêtements durables utilisés successivement.",
+     "La conservation définitive de tous les lots reçus."
+    ]
    },
    {
     "no": 18,
     "letter": "C",
+    "q": "Quel est le but du concours Haltes fraîches ?",
+    "qar": "ما هدف مسابقة «محطات منعشة»؟",
+    "doc": "CONCOURS HALTES FRAÎCHES\nDes équipes de jeunes architectes doivent imaginer comment transformer d’anciens abribus inutilisés en petits espaces ombragés. Les projets peuvent prévoir des plantes, des bancs et un point d’eau, mais doivent réutiliser la structure existante. Le projet lauréat sera réalisé dans trois quartiers dès l’été prochain.",
+    "docar": "مسابقة «محطات منعشة»\nعلى فرق من المهندسين المعماريين الشباب أن تتخيل كيفية تحويل محطات حافلات قديمة غير مستعملة إلى فضاءات صغيرة مظللة. يمكن للمشاريع أن تتضمن نباتات ومقاعد ونقطة ماء، لكن يجب أن تعيد استعمال الهيكل الموجود. وسيُنجز المشروع الفائز في ثلاثة أحياء ابتداءً من الصيف القادم.",
     "fr": "Réaménager des structures inutilisées en lieux ombragés.",
     "ar": "تحويل المباني غير المستخدمة إلى أماكن مظللة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Construire une nouvelle gare routière.",
+     "Supprimer les abribus des quartiers.",
+     "Réaménager des structures inutilisées en lieux ombragés.",
+     "Créer un réseau de transport pour architectes."
+    ]
    },
    {
     "no": 19,
     "letter": "B",
+    "q": "Quel sujet cet article aborde-t-il ?",
+    "qar": "ما الموضوع الذي يتناوله هذا المقال؟",
+    "doc": "Plusieurs immeubles installent des potagers sur leur toit. Ces espaces produisent rarement assez de légumes pour nourrir tous les habitants, mais ils offrent d’autres bénéfices : ils retiennent une partie de l’eau de pluie, limitent la chaleur et créent un lieu de rencontre. Leur entretien exige toutefois une structure solide et une organisation régulière.",
+    "docar": "تُنشئ عدة عمارات حدائق خضر على أسطحها. ونادرًا ما تنتج هذه الفضاءات ما يكفي من الخضر لإطعام جميع السكان، لكنها تقدم فوائد أخرى: فهي تحتجز جزءًا من مياه الأمطار، وتحد من الحرارة، وتخلق مكانًا للقاء. غير أن صيانتها تتطلب هيكلًا متينًا وتنظيمًا منتظمًا.",
     "fr": "Les avantages et contraintes des potagers sur les toits.",
     "ar": "مزايا وعيوب حدائق الخضروات على أسطح المباني.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "La construction de logements en hauteur.",
+     "Les avantages et contraintes des potagers sur les toits.",
+     "La vente de légumes dans les immeubles.",
+     "Les nouvelles règles de sécurité des ascenseurs."
+    ]
    },
    {
     "no": 20,
     "letter": "B",
+    "q": "Quelle démarche artistique le collectif Oreilles ouvertes propose-t-il ?",
+    "qar": "ما المقاربة الفنية التي يقترحها تجمّع «آذان مفتوحة»؟",
+    "doc": "Le collectif Oreilles ouvertes invite les habitants à parcourir la ville les yeux fermés, guidés par un artiste et reliés deux par deux par une corde légère. Le trajet évite les rues dangereuses et traverse une cour, un passage couvert et le bord d’un canal. Les participants écoutent les machines, les voix et les résonances avant de décrire ce qu’ils ont imaginé. Les artistes ne cherchent pas à faire deviner les lieux. Ils proposent une expérience où le paysage urbain se construit par le son et où des espaces familiers deviennent soudain difficiles à reconnaître.",
+    "docar": "يدعو تجمّع «آذان مفتوحة» السكان إلى التجول في المدينة مغمضي العيون، يقودهم فنان ويرتبطون اثنين اثنين بحبل خفيف. يتجنب المسار الشوارع الخطرة ويمر عبر ساحة وممر مسقوف وحافة قناة. ويستمع المشاركون إلى الآلات والأصوات والأصداء قبل أن يصفوا ما تخيّلوه. ولا يسعى الفنانون إلى جعلهم يخمّنون الأماكن، بل يقترحون تجربة يُبنى فيها المشهد الحضري عبر الصوت، وتصبح فيها أماكن مألوفة فجأة صعبة التعرف.",
     "fr": "Découvrir la ville principalement par l’écoute.",
     "ar": "اكتشاف المدينة من خلال الاستماع في المقام الأول.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Enregistrer un album avec les habitants.",
+     "Découvrir la ville principalement par l’écoute.",
+     "Peindre les rues les plus bruyantes.",
+     "Apprendre à guider les touristes aveugles."
+    ]
    },
    {
     "no": 21,
     "letter": "D",
+    "q": "Quel rôle les volontaires jouent-ils dans cette expérience musicale ?",
+    "qar": "ما الدور الذي يؤديه المتطوعون في هذه التجربة الموسيقية؟",
+    "doc": "Pour étudier la perception des émotions musicales, des chercheurs font écouter de courts extraits inconnus à des volontaires. Ceux-ci indiquent l’émotion ressentie, son intensité et le moment précis où elle change. Ils ne doivent pas deviner le titre ni reconnaître l’instrument. Leurs réponses sont comparées aux variations de rythme et d’harmonie, puis discutées lors d’un entretien. Les participants fournissent donc la description subjective indispensable à l’expérience ; les scientifiques se chargent ensuite de relier ces impressions aux caractéristiques sonores.",
+    "docar": "لدراسة إدراك المشاعر الموسيقية، يُسمِع باحثون متطوعين مقتطفات قصيرة غير معروفة. ويحدد هؤلاء الشعور الذي أحسّوا به وشدته واللحظة الدقيقة التي يتغير فيها. ولا يُطلب منهم تخمين العنوان ولا التعرف على الآلة. وتُقارَن إجاباتهم بتغيرات الإيقاع والتناغم، ثم تُناقش خلال مقابلة. فالمشاركون يقدمون إذن الوصف الذاتي الضروري للتجربة، ثم يتولى العلماء ربط هذه الانطباعات بالخصائص الصوتية.",
     "fr": "Ils décrivent précisément les émotions ressenties pendant l’écoute.",
     "ar": "وهي تصف بدقة المشاعر التي انتابتهم أثناء الاستماع.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Ils composent les extraits utilisés par les chercheurs.",
+     "Ils identifient obligatoirement chaque instrument.",
+     "Ils calculent eux-mêmes les variations harmoniques.",
+     "Ils décrivent précisément les émotions ressenties pendant l’écoute."
+    ]
    },
    {
     "no": 22,
     "letter": "D",
+    "q": "Quel effet constate-t-on chez les très jeunes participants ?",
+    "qar": "ما الأثر الذي يُلاحَظ لدى المشاركين الصغار جدًا؟",
+    "doc": "Dans plusieurs écoles, les enfants suivent un programme sur l’économie de l’eau dès la maternelle. Ils mesurent la quantité utilisée pour se laver les mains, repèrent les fuites et imaginent des affiches pour les sanitaires. Quelques mois plus tard, les familles déclarent laisser moins longtemps couler le robinet et récupérer davantage l’eau de pluie. Les chercheurs restent prudents : les réponses des parents ne prouvent pas toujours une baisse réelle de consommation. Ils observent néanmoins que les enfants rappellent spontanément les gestes appris et deviennent souvent les ambassadeurs de ces pratiques à la maison.",
+    "docar": "في عدة مدارس، يتابع الأطفال برنامجًا حول ترشيد استهلاك الماء منذ الروضة. فهم يقيسون الكمية المستعملة لغسل اليدين، ويرصدون التسربات، ويتخيلون ملصقات للمرافق الصحية. وبعد بضعة أشهر، تصرّح العائلات بأنها تترك الحنفية مفتوحة لمدة أقل وتجمع مياه الأمطار أكثر. ويبقى الباحثون حذرين: فإجابات الأولياء لا تثبت دائمًا انخفاضًا حقيقيًا في الاستهلاك. ومع ذلك يلاحظون أن الأطفال يذكّرون تلقائيًا بالتصرفات التي تعلموها، ويصبحون غالبًا سفراء لهذه الممارسات في البيت.",
     "fr": "Ils transmettent les bonnes pratiques à leur famille.",
     "ar": "وهم ينقلون الممارسات الجيدة إلى أسرهم.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Ils refusent d’utiliser l’eau à l’école.",
+     "Ils comprennent immédiatement toutes les factures.",
+     "Ils réparent eux-mêmes les installations.",
+     "Ils transmettent les bonnes pratiques à leur famille."
+    ]
    },
    {
     "no": 23,
     "letter": "C",
+    "q": "Quelle particularité caractérise la sélection du festival Nouvelle Vague ?",
+    "qar": "ما الخاصية التي تميّز اختيارات مهرجان «الموجة الجديدة»؟",
+    "doc": "Le festival Nouvelle Vague présente plusieurs films d’abord diffusés sous forme de courtes séries sur Internet. Leurs réalisateurs avaient mis en ligne un épisode par semaine et échangé avec le public pendant le tournage. Les versions de cinéma ne reproduisent pas toujours le montage initial : certaines intrigues ont été resserrées, des personnages ont changé et les réactions des spectateurs ont parfois inspiré une nouvelle fin. Les producteurs présentent ces films comme des œuvres achevées, non comme de simples assemblages d’épisodes. Cette circulation entre diffusion progressive et projection en salle brouille la frontière entre série ouverte, création collective et version définitive.",
+    "docar": "يقدم مهرجان «الموجة الجديدة» عدة أفلام بُثّت أولًا في شكل مسلسلات قصيرة على الإنترنت. وقد نشر مخرجوها حلقة كل أسبوع وتفاعلوا مع الجمهور أثناء التصوير. ولا تعيد النسخ السينمائية دائمًا المونتاج الأصلي: فقد اختُصرت بعض الحبكات، وتغيرت شخصيات، وألهمت ردود فعل المشاهدين أحيانًا نهاية جديدة. ويقدم المنتجون هذه الأفلام على أنها أعمال مكتملة، لا مجرد تجميع لحلقات. وهذا التنقل بين البث التدريجي والعرض في القاعات يطمس الحدود بين المسلسل المفتوح والإبداع الجماعي والنسخة النهائية.",
     "fr": "Plusieurs films proviennent de séries numériques retravaillées.",
     "ar": "تستمد العديد من الأفلام محتواها من مسلسلات رقمية أعيدت صياغتها.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Tous les films sont réalisés sans producteur.",
+     "Les œuvres ne sont visibles que sur Internet.",
+     "Plusieurs films proviennent de séries numériques retravaillées.",
+     "Les spectateurs tournent toutes les scènes à la place des réalisateurs."
+    ]
    },
    {
     "no": 24,
     "letter": "B",
+    "q": "Quelle mesure de sécurité ce texte recommande-t-il en priorité pour un compte en ligne ?",
+    "qar": "ما إجراء الأمان الذي يوصي به هذا النص أولًا لحساب على الإنترنت؟",
+    "doc": "Conserver ses documents importants dans un service en ligne permet de les retrouver en cas de panne ou de vol de l’ordinateur. Cette solution n’est pourtant sûre que si le compte est correctement protégé. Il faut choisir un mot de passe unique et long, puis activer la vérification en deux étapes. Le code supplémentaire doit arriver sur un appareil contrôlé par l’utilisateur. Il est aussi conseillé de vérifier régulièrement les connexions récentes et de supprimer l’accès des anciens téléphones. Enfin, les fichiers les plus sensibles peuvent être chiffrés avant leur envoi afin que le fournisseur ne puisse pas les lire.",
+    "docar": "يتيح حفظ الوثائق المهمة في خدمة على الإنترنت استرجاعها في حالة عطل الحاسوب أو سرقته. لكن هذا الحل لا يكون آمنًا إلا إذا كان الحساب محميًا جيدًا. يجب اختيار كلمة مرور فريدة وطويلة، ثم تفعيل التحقق بخطوتين. ويجب أن يصل الرمز الإضافي إلى جهاز يتحكم فيه المستخدم. ويُنصح أيضًا بالتحقق بانتظام من عمليات الدخول الأخيرة وحذف صلاحية الهواتف القديمة. وأخيرًا، يمكن تشفير الملفات الأكثر حساسية قبل إرسالها حتى لا يتمكن المزوّد من قراءتها.",
     "fr": "Activer une vérification en deux étapes.",
     "ar": "تفعيل المصادقة الثنائية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Utiliser le même mot de passe partout.",
+     "Activer une vérification en deux étapes.",
+     "Partager le code avec le fournisseur.",
+     "Garder tous les anciens appareils connectés."
+    ]
    },
    {
     "no": 25,
     "letter": "A",
+    "q": "Qu’est-ce qui explique principalement le succès de ces écouteurs ?",
+    "qar": "ما الذي يفسر أساسًا نجاح هذه السماعات؟",
+    "doc": "Les écouteurs à réduction de bruit séduisent des usagers qui ne veulent pas augmenter le volume dans les transports. Des microphones analysent les sons environnants et adaptent la correction sans interrompre la musique. Les utilisateurs peuvent rester attentifs aux annonces grâce à un mode transparent, puis retrouver le calme d’un geste. Ce succès tient moins à une qualité sonore révolutionnaire qu’à l’adaptation continue obtenue avec peu d’effort. Les spécialistes rappellent néanmoins que l’isolation peut devenir dangereuse dans la rue et qu’elle ne protège pas l’audition si le volume reste élevé. L’appareil gagne ainsi par sa discrétion, mais son usage dépend toujours du contexte.",
+    "docar": "تجذب سماعات إلغاء الضوضاء المستخدمين الذين لا يريدون رفع الصوت في وسائل النقل. فميكروفونات تحلل الأصوات المحيطة وتكيّف التصحيح دون قطع الموسيقى. ويمكن للمستخدمين البقاء منتبهين للإعلانات بفضل وضع الشفافية، ثم استعادة الهدوء بحركة واحدة. ولا يعود هذا النجاح إلى جودة صوت ثورية بقدر ما يعود إلى التكيف المستمر الذي يتحقق بجهد قليل. ومع ذلك يذكّر المختصون بأن العزل قد يصبح خطيرًا في الشارع، وأنه لا يحمي السمع إذا بقي الصوت مرتفعًا. فالجهاز ينجح إذن بفضل تكتمه، لكن استعماله يتوقف دائمًا على السياق.",
     "fr": "Leur adaptation discrète et continue au bruit environnant.",
     "ar": "تكيفهم الخفي والمستمر مع الضوضاء المحيطة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Leur adaptation discrète et continue au bruit environnant.",
+     "Leur capacité à protéger l’audition dans toutes les situations.",
+     "Le volume très élevé qu’ils imposent automatiquement.",
+     "La suppression définitive de tous les sons extérieurs."
+    ]
    },
    {
     "no": 26,
     "letter": "A",
+    "q": "Quel constat l’auteur fait-il sur ces librairies temporaires nantaises ?",
+    "qar": "ما الملاحظة التي يبديها الكاتب حول هذه المكتبات المؤقتة في نانت؟",
+    "doc": "À Nantes, de jeunes libraires ouvrent des boutiques temporaires dans des locaux disponibles pour quelques mois. Cette formule réduit l’investissement initial et leur permet de tester une sélection avant de chercher un bail durable. L’auteur constate toutefois que cette tendance ne se limite plus à une étape provisoire. Certains choisissent de déplacer régulièrement leurs rayons, de collaborer avec différents quartiers et de modifier leur catalogue selon le lieu. La librairie mobile devient alors un modèle assumé, pas seulement une solution faute de moyens. Cette souplesse attire des lecteurs nouveaux, mais elle exige une communication constante et rend plus difficile la création d’une équipe stable.",
+    "docar": "في نانت، يفتح بائعو كتب شباب محلات مؤقتة في أماكن متاحة لبضعة أشهر. وتقلل هذه الصيغة الاستثمار الأولي وتسمح لهم بتجربة تشكيلة قبل البحث عن عقد إيجار دائم. غير أن الكاتب يلاحظ أن هذا الاتجاه لم يعد يقتصر على مرحلة مؤقتة. فبعضهم يختار نقل رفوفه بانتظام، والتعاون مع أحياء مختلفة، وتغيير قائمة كتبه حسب المكان. فتصبح المكتبة المتنقلة نموذجًا مقصودًا، لا مجرد حل بسبب قلة الإمكانيات. وتجذب هذه المرونة قراء جددًا، لكنها تتطلب تواصلًا مستمرًا وتجعل تكوين فريق مستقر أكثر صعوبة.",
     "fr": "Elles deviennent parfois un modèle durable choisi par les libraires.",
     "ar": "وتصبح أحيانًا نموذجًا مستدامًا يختاره أصحاب المكتبات.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Elles deviennent parfois un modèle durable choisi par les libraires.",
+     "Elles disparaissent dès qu’un livre rencontre du succès.",
+     "Elles sont toujours imposées par l’absence de financement.",
+     "Elles fonctionnent sans lecteurs ni employés."
+    ]
    },
    {
     "no": 27,
     "letter": "A",
+    "q": "Comment l’auteur explique-t-il l’essor simultané des centres de stockage ?",
+    "qar": "كيف يفسر الكاتب الانتشار المتزامن لمراكز التخزين؟",
+    "doc": "La multiplication rapide des centres de stockage en libre-service n’est pas seulement due à une soudaine passion des habitants pour l’accumulation. L’auteur montre que ces bâtiments occupent facilement d’anciens terrains commerciaux, nécessitent peu de personnel et peuvent être construits avant qu’un projet urbain plus complexe soit financé. Certaines règles locales les classent comme entrepôts, avec des procédures plus courtes que pour le logement ou les commerces. Cette combinaison de foncier disponible, de délais réduits et de faibles coûts accélère les ouvertures. La demande existe, mais le cadre immobilier explique pourquoi plusieurs centres apparaissent simultanément, parfois sans stratégie locale sur l’usage durable du quartier.",
+    "docar": "إن التكاثر السريع لمراكز التخزين ذاتية الخدمة لا يعود فقط إلى شغف مفاجئ لدى السكان بالتكديس. فالكاتب يبيّن أن هذه المباني تشغل بسهولة أراضي تجارية قديمة، ولا تحتاج إلا إلى عدد قليل من الموظفين، ويمكن بناؤها قبل تمويل مشروع حضري أكثر تعقيدًا. وتصنّفها بعض القواعد المحلية كمستودعات، بإجراءات أقصر من تلك الخاصة بالسكن أو المحلات. وهذا المزيج من الأراضي المتاحة والآجال القصيرة والتكاليف المنخفضة يسرّع الافتتاحات. فالطلب موجود، لكن الإطار العقاري يفسر لماذا تظهر عدة مراكز في الوقت نفسه، أحيانًا دون استراتيجية محلية حول الاستعمال الدائم للحي.",
     "fr": "Par un foncier disponible et des procédures favorisant des projets rapides.",
     "ar": "من خلال توفر الأراضي والإجراءات التي تشجع على تنفيذ المشاريع بسرعة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Par un foncier disponible et des procédures favorisant des projets rapides.",
+     "Par l’interdiction complète des logements dans toutes les villes.",
+     "Par une décision ancienne prise par chaque quartier.",
+     "Par la disparition de toute contrainte immobilière."
+    ]
    },
    {
     "no": 28,
     "letter": "D",
+    "q": "Quel aspect du chantier de Montfaucon Nadia Kassem met-elle en valeur ?",
+    "qar": "ما الجانب الذي تبرزه نادية قاسم في ورش مونفوكون؟",
+    "doc": "Le chantier de la tour de Montfaucon ne vise pas à reconstruire rapidement un monument médiéval parfait. Les équipes utilisent des outils inspirés de l’époque pour tester les hypothèses des historiens : combien de temps faut-il pour tailler une pierre, lever une poutre ou fabriquer un mortier ? Lors de sa visite, Nadia Kassem a surtout retenu cette méthode expérimentale. Les erreurs, les gestes abandonnés et les modifications du plan lui ont paru aussi instructifs que les murs terminés. Selon elle, le site montre la recherche en train de se faire, avec ses incertitudes, plutôt qu’une image figée et spectaculaire du passé.",
+    "docar": "لا يهدف ورش برج مونفوكون إلى إعادة بناء معلم من القرون الوسطى بسرعة وبشكل مثالي. فالفرق تستعمل أدوات مستوحاة من تلك الحقبة لاختبار فرضيات المؤرخين: كم يلزم من الوقت لنحت حجر، أو رفع عارضة، أو صنع ملاط؟ وخلال زيارتها، احتفظت نادية قاسم خصوصًا بهذا المنهج التجريبي. فقد بدت لها الأخطاء والحركات المتروكة وتعديلات المخطط مفيدة بقدر الجدران المكتملة. وترى أن الموقع يُظهر البحث وهو يُنجز، بشكوكه، بدلًا من صورة جامدة ومذهلة عن الماضي.",
     "fr": "L’expérimentation qui permet de vérifier des hypothèses historiques.",
     "ar": "التجربة التي تتيح التحقق من الفرضيات التاريخية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "La vitesse exceptionnelle de la construction.",
+     "La fidélité parfaite d’un monument déjà achevé.",
+     "La beauté des spectacles organisés sur le site.",
+     "L’expérimentation qui permet de vérifier des hypothèses historiques."
+    ]
    },
    {
     "no": 29,
     "letter": "C",
+    "q": "Quel apprentissage l’usage de ce réseau interne favorise-t-il ?",
+    "qar": "ما التعلم الذي يعززه استعمال هذه الشبكة الداخلية؟",
+    "doc": "Dans une classe de troisième, l’enseignante utilise un réseau social interne pour commenter l’actualité scientifique. Chaque élève doit résumer un article en trois phrases, ajouter sa source et répondre à une objection formulée par un camarade. Le format court oblige à choisir les informations essentielles, tandis que les échanges rendent visibles les raisonnements incomplets. Les élèves lisent davantage de textes qu’auparavant et apprennent à distinguer une affirmation d’une preuve. L’outil n’est pas utilisé pour noter la popularité des messages : l’évaluation porte sur la précision du résumé, la fiabilité de la source et la qualité de la réponse.",
+    "docar": "في قسم السنة الثالثة متوسط، تستعمل المدرّسة شبكة اجتماعية داخلية للتعليق على المستجدات العلمية. يجب على كل تلميذ تلخيص مقال في ثلاث جمل، وإضافة مصدره، والرد على اعتراض يطرحه زميل. ويُلزم الشكل القصير باختيار المعلومات الأساسية، بينما تكشف التبادلات عن الاستدلالات الناقصة. ويقرأ التلاميذ نصوصًا أكثر من ذي قبل، ويتعلمون التمييز بين الادعاء والدليل. ولا تُستعمل الأداة لتقييم شعبية الرسائل: فالتقييم يتعلق بدقة الملخص وموثوقية المصدر وجودة الرد.",
     "fr": "La synthèse et l’argumentation à partir d’informations vérifiées.",
     "ar": "التلخيص وتقديم الحجج استنادًا إلى معلومات تم التحقق من صحتها.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "La recherche du message le plus populaire.",
+     "La rédaction de longs articles sans source.",
+     "La synthèse et l’argumentation à partir d’informations vérifiées.",
+     "La mémorisation de toutes les publications."
+    ]
    },
    {
     "no": 30,
     "letter": "C",
+    "q": "Quel rôle ce texte attribue-t-il aux documentalistes ?",
+    "qar": "ما الدور الذي يمنحه هذا النص للموثّقين؟",
+    "doc": "Le centre de documentation doit donner accès à des ressources communes, mais il ne peut pas prévoir la recherche de chaque usager. Les documentalistes occupent une position particulière entre ces deux exigences. Ils proposent des méthodes, des catalogues et des règles qui rendent l’enquête possible. En même temps, ils laissent chacun formuler une question, comparer des sources et modifier sa piste sans l’enfermer dans une réponse attendue. Leur expertise ne consiste donc ni à choisir le sujet à la place du visiteur ni à s’effacer complètement. Elle crée un cadre assez stable pour que chacun puisse progressivement prendre la responsabilité de sa recherche.",
+    "docar": "يجب على مركز التوثيق أن يتيح الوصول إلى موارد مشتركة، لكنه لا يستطيع توقع بحث كل مستخدم. ويحتل الموثّقون موقعًا خاصًا بين هذين المطلبين. فهم يقترحون مناهج وفهارس وقواعد تجعل البحث ممكنًا. وفي الوقت نفسه، يتركون لكل شخص صياغة سؤاله ومقارنة المصادر وتغيير مساره دون حصره في جواب متوقع. فخبرتهم لا تتمثل إذن في اختيار الموضوع مكان الزائر ولا في الانسحاب كليًا، بل في خلق إطار مستقر بما يكفي ليتمكن كل شخص تدريجيًا من تحمل مسؤولية بحثه.",
     "fr": "Offrir un cadre qui favorise une recherche autonome.",
     "ar": "توفير بيئة تشجع على البحث المستقل.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Choisir définitivement le sujet de chaque visiteur.",
+     "Renoncer à toute méthode commune de recherche.",
+     "Offrir un cadre qui favorise une recherche autonome.",
+     "Fournir une réponse unique sans présenter de sources."
+    ]
    },
    {
     "no": 31,
     "letter": "A",
+    "q": "Qu’explique ce texte sur l’analyse des erreurs au conservatoire ?",
+    "qar": "ماذا يشرح هذا النص عن تحليل الأخطاء في المعهد الموسيقي؟",
+    "doc": "Dans plusieurs conservatoires, les erreurs d’interprétation sont enregistrées et discutées avant une nouvelle répétition. L’objectif n’est pas de célébrer une fausse note, mais d’identifier la décision qui l’a provoquée. Un départ trop rapide peut révéler une mauvaise écoute du groupe, tandis qu’un passage juste peut rester mécaniquement appris. En comparant plusieurs versions, les élèves repèrent le moment où leur intention musicale cesse d’être partagée. Le professeur garde la responsabilité de préciser le rythme et le style attendus. Cette pratique transforme l’erreur en information sur l’écoute, sans l’opposer à l’exigence technique propre à la musique.",
+    "docar": "في عدة معاهد موسيقية، تُسجَّل أخطاء الأداء وتُناقش قبل تمرين جديد. والهدف ليس الاحتفاء بنغمة خاطئة، بل تحديد القرار الذي أدى إليها. فقد يكشف بدء سريع جدًا عن سوء إصغاء للمجموعة، بينما قد يبقى مقطع صحيح محفوظًا بشكل آلي. ومن خلال مقارنة عدة نسخ، يرصد التلاميذ اللحظة التي تتوقف فيها نيتهم الموسيقية عن أن تكون مشتركة. ويحتفظ الأستاذ بمسؤولية تحديد الإيقاع والأسلوب المطلوبين. وهذه الممارسة تحوّل الخطأ إلى معلومة عن الإصغاء، دون أن تضعه في مواجهة المتطلبات التقنية الخاصة بالموسيقى.",
     "fr": "Elle permet de comprendre les décisions et l’écoute des élèves.",
     "ar": "وهي تساعد على فهم قرارات الطلاب والاستماع إليهم.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Elle permet de comprendre les décisions et l’écoute des élèves.",
+     "Elle doit remplacer toute exigence technique.",
+     "Elle prouve que les répétitions sont inutiles.",
+     "Le professeur ne doit jamais donner d’indication."
+    ]
    },
    {
     "no": 32,
     "letter": "C",
+    "q": "Selon l’article, quel comportement les applications de livraison cherchent-elles surtout à encourager ?",
+    "qar": "بحسب المقال، ما السلوك الذي تسعى تطبيقات التوصيل أساسًا إلى تشجيعه؟",
+    "doc": "Les applications de livraison disposent de milliers de données sur les commandes, les abandons de panier et les horaires. Elles affirment s’en servir pour mieux répondre aux goûts des clients. L’article observe cependant que leurs classements privilégient surtout les restaurants capables de provoquer des commandes répétées selon un rythme prévisible. Une adresse très appréciée mais choisie une seule fois peut sembler moins intéressante qu’une enseigne créant une habitude hebdomadaire. Cette logique favorise les menus réguliers, les promotions récurrentes et les plats faciles à reproduire. La recommandation personnalise donc l’accès aux offres, tandis que la plateforme recherche une fidélité mesurable et répétée.",
+    "docar": "تمتلك تطبيقات التوصيل آلاف البيانات عن الطلبات والسلال المتروكة والأوقات. وهي تؤكد أنها تستعملها لتلبية أذواق الزبائن بشكل أفضل. غير أن المقال يلاحظ أن تصنيفاتها تفضّل خصوصًا المطاعم القادرة على إثارة طلبات متكررة وفق إيقاع يمكن توقعه. فقد يبدو عنوان محبوب جدًا لكنه يُختار مرة واحدة أقل أهمية من علامة تجارية تخلق عادة أسبوعية. ويفضّل هذا المنطق القوائم الثابتة والتخفيضات المتكررة والأطباق السهلة التكرار. فالتوصية تخصّص الوصول إلى العروض، بينما تبحث المنصة عن ولاء قابل للقياس ومتكرر.",
     "fr": "La répétition régulière des commandes.",
     "ar": "التكرار المنتظم للأوامر.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "L’achat direct de matériel de cuisine.",
+     "La visite de restaurants sans commande.",
+     "La répétition régulière des commandes.",
+     "L’abandon rapide des paniers."
+    ]
    },
    {
     "no": 33,
     "letter": "A",
+    "q": "Que constate le journaliste à propos des catalogues de formation ?",
+    "qar": "ماذا يلاحظ الصحفي بخصوص فهارس التكوين؟",
+    "doc": "Les plateformes de formation annoncent parfois des catalogues très larges, composés de dizaines de certificats. En examinant les programmes, le journaliste constate pourtant que plusieurs parcours reprennent les mêmes vidéos, les mêmes exercices et les mêmes évaluations. Seuls varient le titre, l’ordre des modules ou un entretien final facturé séparément. Cette multiplication donne au candidat le sentiment d’un choix précis, mais complique la comparaison des compétences réellement enseignées. Elle permet aussi d’occuper davantage d’espace dans les résultats de recherche. L’abondance apparente masque donc souvent quelques cours fondamentaux déclinés par des différences mineures plutôt qu’une véritable diversité pédagogique.",
+    "docar": "تعلن منصات التكوين أحيانًا عن فهارس واسعة جدًا تتكون من عشرات الشهادات. غير أن الصحفي يلاحظ، عند فحص البرامج، أن عدة مسارات تعيد استعمال الفيديوهات نفسها والتمارين نفسها والتقييمات نفسها. ولا يتغير سوى العنوان أو ترتيب الوحدات أو مقابلة نهائية تُدفع بشكل منفصل. ويعطي هذا التكاثر المترشح شعورًا باختيار دقيق، لكنه يعقّد مقارنة الكفاءات التي تُدرَّس فعلًا. كما يسمح باحتلال مساحة أكبر في نتائج البحث. فالوفرة الظاهرة تخفي إذن غالبًا بضعة دروس أساسية تُقدَّم بفروق طفيفة بدلًا من تنوع بيداغوجي حقيقي.",
     "fr": "Ils reposent souvent sur des variantes superficielles des mêmes cours.",
     "ar": "وغالبًا ما تستند إلى اختلافات سطحية في نفس الدورات الدراسية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Ils reposent souvent sur des variantes superficielles des mêmes cours.",
+     "Ils correspondent toujours à des compétences entièrement différentes.",
+     "Ils simplifient fortement la comparaison pour les candidats.",
+     "Ils garantissent un contenu original pour chaque certificat."
+    ]
    },
    {
     "no": 34,
     "letter": "B",
+    "q": "Quelle position le journaliste défend-il à propos des bancs publics ?",
+    "qar": "ما الموقف الذي يدافع عنه الصحفي بخصوص المقاعد العامة؟",
+    "doc": "La disparition progressive des bancs publics est souvent justifiée par leur entretien ou par la volonté de fluidifier la circulation. Le journaliste défend au contraire leur présence, mais refuse le modèle unique posé sans observer les usages. Un banc utile peut être orienté vers un jeu d’enfants, offrir un dossier à une personne âgée ou laisser un espace pour un fauteuil roulant. Il doit parfois permettre la conversation et parfois l’attente solitaire. Cette diversité ne transforme pas la rue en salon privé ; elle reconnaît que se déplacer suppose aussi de pouvoir s’arrêter. Concevoir des assises variées, réparables et réparties selon les besoins constitue donc, selon lui, un service urbain essentiel plutôt qu’un simple élément décoratif.",
+    "docar": "غالبًا ما يُبرَّر الاختفاء التدريجي للمقاعد العامة بصيانتها أو بالرغبة في تسهيل الحركة. أما الصحفي فيدافع على العكس عن وجودها، لكنه يرفض النموذج الموحّد الذي يوضع دون ملاحظة الاستعمالات. فالمقعد المفيد يمكن أن يكون موجّهًا نحو لعبة للأطفال، أو أن يوفر مسندًا لشخص مسن، أو أن يترك مساحة لكرسي متحرك. ويجب أحيانًا أن يسمح بالمحادثة وأحيانًا بالانتظار الفردي. وهذا التنوع لا يحوّل الشارع إلى صالون خاص، بل يعترف بأن التنقل يفترض أيضًا القدرة على التوقف. لذلك فإن تصميم مقاعد متنوعة وقابلة للإصلاح وموزعة حسب الاحتياجات يمثل في رأيه خدمة حضرية أساسية لا مجرد عنصر زخرفي.",
     "fr": "Ils doivent être variés et adaptés aux usages réels.",
     "ar": "يجب أن تكون متنوعة ومناسبة للاستخدامات الفعلية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Ils doivent disparaître des zones très fréquentées.",
+     "Ils doivent être variés et adaptés aux usages réels.",
+     "Ils servent uniquement à embellir les rues.",
+     "Ils doivent tous adopter exactement la même forme."
+    ]
    },
    {
     "no": 35,
     "letter": "C",
+    "q": "Quelle démarche Étienne Marceau adopte-t-il pour étudier ce traité ?",
+    "qar": "ما المنهج الذي يتبعه إتيان مارسو لدراسة هذه المعاهدة؟",
+    "doc": "L’historien Étienne Marceau étudie un traité commercial du XVIIIe siècle moins à travers les discours officiels que par les carnets de comptes de petits ports. Il y repère les taxes réellement payées, les retards de cargaison et les marchandises qui changent de route après la signature. Ces traces modestes révèlent que le traité n’a pas produit une rupture immédiate, contrairement au récit diplomatique. Les négociants ont adapté progressivement leurs habitudes, parfois en contournant les nouvelles règles. Marceau ne nie pas l’importance du texte politique ; il mesure ses effets concrets à partir d’archives qui enregistrent les pratiques quotidiennes.",
+    "docar": "يدرس المؤرخ إتيان مارسو معاهدة تجارية من القرن الثامن عشر من خلال دفاتر حسابات الموانئ الصغيرة أكثر من الخطابات الرسمية. فهو يرصد فيها الضرائب المدفوعة فعلًا، وتأخر الشحنات، والبضائع التي تغيّر طريقها بعد التوقيع. وتكشف هذه الآثار المتواضعة أن المعاهدة لم تُحدث قطيعة فورية، على عكس الرواية الدبلوماسية. فقد كيّف التجار عاداتهم تدريجيًا، وأحيانًا بالتحايل على القواعد الجديدة. ولا ينكر مارسو أهمية النص السياسي، بل يقيس آثاره الملموسة انطلاقًا من أرشيفات تسجّل الممارسات اليومية.",
     "fr": "Il confronte le récit officiel aux archives des pratiques commerciales.",
     "ar": "وهو يقارن الرواية الرسمية بسجلات الممارسات التجارية.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Il se limite aux discours prononcés lors de la signature.",
+     "Il reconstitue les intentions privées des diplomates.",
+     "Il confronte le récit officiel aux archives des pratiques commerciales.",
+     "Il suppose que toutes les règles ont été appliquées immédiatement."
+    ]
    },
    {
     "no": 36,
     "letter": "C",
+    "q": "Quelle origine de la mobilité nocturne le journaliste met-il en avant ?",
+    "qar": "ما أصل التنقل الليلي الذي يبرزه الصحفي؟",
+    "doc": "La mobilité nocturne est volontiers présentée comme le choix de citadins attirés par une ville active à toute heure. Le journaliste rappelle qu’elle naît aussi d’une contrainte plus ordinaire : les horaires de travail se fragmentent, tandis que les logements abordables s’éloignent des zones d’emploi. Des soignants, agents d’entretien ou cuisiniers doivent alors traverser la ville lorsque les transports sont rares. Leur déplacement tardif n’exprime pas toujours un goût pour la nuit, mais une adaptation à l’écart entre horaires professionnels et offre de mobilité. L’imaginaire de la ville continue recouvre ainsi des trajets longs, coûteux et peu visibles.",
+    "docar": "يُقدَّم التنقل الليلي عادة على أنه اختيار سكان مدن ينجذبون إلى مدينة نشطة في كل الأوقات. ويذكّر الصحفي بأنه ينشأ أيضًا من إكراه أكثر عادية: فأوقات العمل تتجزأ، بينما تبتعد المساكن ذات الأسعار المعقولة عن مناطق الشغل. فيضطر عمال الصحة وعمال النظافة والطهاة إلى عبور المدينة عندما تكون وسائل النقل نادرة. وتنقلهم المتأخر لا يعبّر دائمًا عن حب لليل، بل عن تكيّف مع الفجوة بين أوقات العمل وعرض النقل. وهكذا يخفي تصوّر المدينة التي لا تتوقف رحلات طويلة ومكلفة وقليلة الظهور.",
     "fr": "Le décalage entre horaires professionnels et offre de transport.",
     "ar": "التباين بين مواعيد العمل وخدمات النقل المتاحة.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Le goût général des habitants pour les sorties tardives.",
+     "La multiplication des logements près des lieux de travail.",
+     "Le décalage entre horaires professionnels et offre de transport.",
+     "L’obligation légale de travailler pendant la nuit."
+    ]
    },
    {
     "no": 37,
     "letter": "A",
+    "q": "Qu’apprend-on sur les dossiers anonymisés dans le recrutement ?",
+    "qar": "ماذا نعرف عن الملفات مجهولة الهوية في التوظيف؟",
+    "doc": "Les premières étapes de certains recrutements sont désormais menées sur des dossiers sans nom, photographie ni adresse. Cette méthode a augmenté la sélection de profils auparavant écartés par des préjugés. Elle ne rend pourtant pas le processus entièrement neutre. L’école fréquentée, les interruptions de carrière ou le style d’écriture peuvent encore transmettre des informations sociales. De plus, les critères de compétence ont été définis bien avant l’anonymisation. Le dossier aveugle corrige donc une partie du jugement sans supprimer les inégalités qui précèdent la candidature. Pour l’auteur, il reste utile, à condition de l’associer à une réflexion sur les critères et les entretiens.",
+    "docar": "أصبحت المراحل الأولى من بعض عمليات التوظيف تُجرى على ملفات دون اسم ولا صورة ولا عنوان. وقد زادت هذه الطريقة من اختيار ملفات كانت تُستبعد سابقًا بسبب الأحكام المسبقة. لكنها لا تجعل العملية محايدة تمامًا. فالمدرسة التي دُرس فيها، وانقطاعات المسار المهني، أو أسلوب الكتابة، ما زالت يمكن أن تنقل معلومات اجتماعية. علاوة على ذلك، حُددت معايير الكفاءة قبل إخفاء الهوية بوقت طويل. فالملف المجهول يصحح إذن جزءًا من الحكم دون أن يزيل التفاوتات التي تسبق الترشح. ويرى الكاتب أنه يبقى مفيدًا بشرط أن يُقرن بتفكير في المعايير والمقابلات.",
     "fr": "Ils réduisent certains biais sans garantir une neutralité totale.",
     "ar": "فهي تقلل من بعض أشكال التحيز دون أن تضمن الحياد التام.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Ils réduisent certains biais sans garantir une neutralité totale.",
+     "Ils rendent inutiles tous les autres changements de procédure.",
+     "Ils empêchent d’évaluer les compétences professionnelles.",
+     "Ils favorisent toujours les candidats les plus diplômés."
+    ]
    },
    {
     "no": 38,
     "letter": "A",
+    "q": "Sur quelle transformation Michel Serres attire-t-il l’attention ?",
+    "qar": "إلى أي تحول يلفت ميشيل سير الانتباه؟",
+    "doc": "Michel Serres rappelle que l’humanité a longtemps vécu dans un monde où l’information était rare, coûteuse à copier et difficile à transporter. L’école, la bibliothèque et le savant avaient notamment pour fonction de la conserver. Nous habitons désormais un environnement inverse : les documents abondent et chaque recherche produit plus de résultats qu’une personne ne peut en lire. Le problème n’est plus seulement d’accéder au savoir, mais d’accorder du temps, de hiérarchiser et de relier les éléments pertinents. Cette mutation ne rend pas les connaissances inutiles. Elle exige au contraire des repères solides pour ne pas confondre disponibilité et compréhension. L’attention devient la ressource rare que les institutions doivent apprendre à protéger.",
+    "docar": "يذكّر ميشيل سير بأن البشرية عاشت طويلًا في عالم كانت فيه المعلومة نادرة ومكلفة النسخ وصعبة النقل. وكان من وظائف المدرسة والمكتبة والعالِم خصوصًا حفظها. أما الآن فنحن نعيش في بيئة معاكسة: فالوثائق وفيرة، وكل بحث ينتج نتائج أكثر مما يستطيع شخص قراءته. ولم تعد المشكلة فقط في الوصول إلى المعرفة، بل في تخصيص الوقت والترتيب حسب الأهمية والربط بين العناصر المفيدة. وهذا التحول لا يجعل المعارف عديمة الفائدة، بل يتطلب على العكس مرجعيات متينة حتى لا نخلط بين التوفر والفهم. فالانتباه يصبح المورد النادر الذي يجب على المؤسسات أن تتعلم حمايته.",
     "fr": "L’attention devient rare dans un monde d’information abondante.",
     "ar": "أصبح الانتباه نادرًا في عالم يزخر بالمعلومات.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "L’attention devient rare dans un monde d’information abondante.",
+     "Les bibliothèques ont cessé de conserver des documents.",
+     "L’accès au savoir est redevenu plus coûteux.",
+     "Les connaissances mémorisées ne servent plus à rien."
+    ]
    },
    {
     "no": 39,
     "letter": "B",
+    "q": "Quel parti pris guide l’enquête de ces journalistes ?",
+    "qar": "ما الخيار الذي يوجّه تحقيق هؤلاء الصحفيين؟",
+    "doc": "Pour leur enquête sur l’adaptation climatique, les journalistes ont choisi de visiter des projets interrompus, réduits ou contestés plutôt que de dresser le portrait habituel de villes exemplaires. Ils examinent une place végétalisée dont les arbres meurent faute d’entretien, un refuge contre la chaleur fermé le week-end et une digue qui protège un quartier tout en aggravant l’érosion plus loin. Ce parti pris ne vise pas à prouver que toute action est inutile. Il permet de comprendre les conditions ordinaires qui décident de sa durée : budgets, responsabilités, usages et effets déplacés. Les échecs partiels rendent visibles des choix que les inaugurations réussies laissent souvent dans l’ombre.",
+    "docar": "في تحقيقهم حول التكيف مع المناخ، اختار الصحفيون زيارة مشاريع متوقفة أو مقلّصة أو متنازع عليها بدلًا من رسم الصورة المعتادة لمدن نموذجية. فهم يفحصون ساحة مزروعة تموت أشجارها بسبب غياب الصيانة، وملجأً من الحرارة يُغلق في عطلة نهاية الأسبوع، وسدًّا يحمي حيًا بينما يفاقم التآكل في مكان أبعد. ولا يهدف هذا الخيار إلى إثبات أن كل عمل عديم الجدوى، بل يسمح بفهم الظروف العادية التي تحدد مدة استمراره: الميزانيات والمسؤوليات والاستعمالات والآثار المنقولة. فالإخفاقات الجزئية تكشف عن خيارات تتركها الافتتاحات الناجحة غالبًا في الظل.",
     "fr": "Étudier les projets imparfaits pour révéler leurs conditions de réussite.",
     "ar": "دراسة المشاريع غير الناجحة للكشف عن شروط نجاحها.",
-    "dup": ""
+    "dup": "",
+    "opts": [
+     "Présenter uniquement les villes considérées comme exemplaires.",
+     "Étudier les projets imparfaits pour révéler leurs conditions de réussite.",
+     "Démontrer que toute adaptation au climat est impossible.",
+     "Comparer seulement les coûts initiaux des travaux."
+    ]
    }
   ]
  },
