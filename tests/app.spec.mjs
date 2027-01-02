@@ -1869,7 +1869,7 @@ test('exams: exam mode shows every question, without filters, and the arrow keys
   expect(page.url()).toBe(at)
 })
 
-test('exams: on the last question, Show result gives the result at any time', async ({ page, go }) => {
+test('exams: on the last question, Show result is active once a choice is made', async ({ page, go }) => {
   await go('#/exam-lecture/4/1')
   await expect(page.locator('.exam-row')).toHaveCount(1)
   await toggle(page, 'Exam mode')
@@ -1881,12 +1881,18 @@ test('exams: on the last question, Show result gives the result at any time', as
   // In place of Next question, not as another button.
   const nav = page.getByRole('navigation', { name: 'Questions' })
   await expect(nav.getByRole('button', { name: /^Next question/ })).toHaveCount(0)
-  await expect(nav.getByRole('button', { name: /^Show result/ })).toBeVisible()
-  await show.click()
+  await expect(show).toBeDisabled()
+  // A choice on the last question: the button is active, and the result waits for it.
+  const exam = load('exam-reading').find((e) => String(e.id) === '4')
+  const letter = exam.rows.find((r) => r.no === 39).letter
+  await page.getByRole('list', { name: 'Choices of question 39', exact: true }).getByRole('button', { name: new RegExp(`^${letter}`) }).click()
   const result = page.getByRole('region', { name: 'Test result' })
+  await expect(result).toHaveCount(0)
+  await expect(show).toBeEnabled()
+  await show.click()
   await expect(result).toBeVisible()
-  await expect(result).toContainText('0 / 39')
-  await expect(result.locator('.result-missed', { hasText: 'Not answered' }).locator('a')).toHaveCount(39)
+  await expect(result).toContainText('1 / 39')
+  await expect(result.locator('.result-missed', { hasText: 'Not answered' }).locator('a')).toHaveCount(38)
   await expect(show).toHaveCount(0)
   await result.getByRole('button', { name: 'Start again' }).click()
   await expect(result).toHaveCount(0)
@@ -1914,7 +1920,10 @@ test('exams: after the last question in exam mode, the result of the whole test'
     await expect(page.locator('.exam-result')).toHaveCount(0)
     await page.getByRole('list', { name: `Choices of question ${r.no}`, exact: true }).getByRole('button', { name: new RegExp(`^${pick}`) }).click()
   }
+  // The result opens with the button, active once the last question is answered.
   const result = page.getByRole('region', { name: 'Test result' })
+  await expect(result).toHaveCount(0)
+  await page.getByRole('button', { name: /^Show result/ }).click()
   await expect(result).toBeVisible()
   await expect(result).toContainText(`${good} / ${exam.rows.length}`)
   await expect(result).toContainText(`${points} / 699`)
@@ -1923,7 +1932,9 @@ test('exams: after the last question in exam mode, the result of the whole test'
   await expect(result).toHaveCount(0)
   // Questions left out: the result still comes after the last one, and lists them as not answered.
   const lastRow = exam.rows[exam.rows.length - 1]
+  await expect(page.getByRole('button', { name: /^Show result/ })).toBeDisabled()
   await page.getByRole('list', { name: `Choices of question ${lastRow.no}`, exact: true }).getByRole('button', { name: new RegExp(`^${lastRow.letter}`) }).click()
+  await page.getByRole('button', { name: /^Show result/ }).click()
   await expect(result).toBeVisible()
   await expect(result).toContainText(`1 / ${exam.rows.length}`)
   await expect(result.locator('.result-missed', { hasText: 'Not answered' }).locator('a')).toHaveCount(exam.rows.length - 1)

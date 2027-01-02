@@ -340,11 +340,12 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     }
   }
   // One at a time, the arrows and swipes move between questions, and on to the next test after the last one.
-  // Exam mode: the result, shown after the last question or when asked for.
+  // Exam mode: the result, shown with the button on the last question; the button is active once a choice is made there.
   const lastScored = exam.rows.filter((r) => r.opts).at(-1)
-  const canShowResult = !!lastScored && resultFor !== String(exam.id) && picks[`${exam.id}-${lastScored.no}`] === undefined
+  const canShowResult = !!lastScored && resultFor !== String(exam.id)
+  const lastAnswered = !!lastScored && picks[`${exam.id}-${lastScored.no}`] !== undefined
   const showResultButton = (
-    <button className="btn" onClick={() => setResultFor(String(exam.id))}>
+    <button className="btn" disabled={!lastAnswered} title={lastAnswered ? undefined : 'Choose an answer first · اختر إجابة أولًا'} onClick={() => setResultFor(String(exam.id))}>
       <GraduationCap size={17} aria-hidden="true" /> Show result <span lang="ar" dir="rtl">عرض النتيجة</span>
     </button>
   )
@@ -834,9 +835,8 @@ function SameAnswerPanel({ skill, exams, no, others, wrong }: { skill: Skill; ex
 function ExamResult({ skill, exam, picks, force, onAgain }: { skill: Skill; exam: Exam; picks: Record<string, number>; force: boolean; onAgain: () => void }) {
   const scored = exam.rows.filter((r) => r.opts)
   const pick = (no: number) => picks[`${exam.id}-${no}`] ?? -1
-  // Finished once the last question is answered (or its answer shown): a question left out counts as not correct.
-  const last = scored[scored.length - 1]
-  const finished = !!last && (force || picks[`${exam.id}-${last.no}`] !== undefined)
+  // Shown when asked for with the button: a question left out counts as not correct.
+  const finished = scored.length > 0 && force
   const box = useRef<HTMLElement>(null)
   const was = useRef(finished)
   useEffect(() => {
