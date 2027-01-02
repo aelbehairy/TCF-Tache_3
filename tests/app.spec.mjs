@@ -1977,6 +1977,21 @@ test('mistakes: tried again as in the exam, from the results, without changing t
   await expect(score).toHaveText('0 corrected of 2 · 0 still wrong · 2 to do')
 })
 
+test('correct answers PDF: one test, and every test of a section', async ({ page, go }) => {
+  await go('#/exam-lecture/43')
+  const [one] = await Promise.all([page.waitForEvent('download', { timeout: 60_000 }), page.getByRole('button', { name: 'PDF: correct answers' }).click()])
+  expect(one.suggestedFilename()).toBe('correct-answers-lecture-43.pdf')
+  // Hidden in exam mode, where the answers are hidden too.
+  await toggle(page, 'Exam mode')
+  await expect(page.getByRole('button', { name: 'PDF: correct answers' })).toHaveCount(0)
+  await toggle(page, 'Exam mode')
+  // Every test: offered on the first page of each section (made only when asked: 45 pages).
+  for (const s of ['lecture', 'ecoute']) {
+    await go(`#/exam-${s}`)
+    await expect(page.getByRole('button', { name: 'PDF: all correct answers' })).toBeEnabled()
+  }
+})
+
 test('exams: starting exam mode goes to the first question', async ({ page, go }) => {
   await go('#/exam-lecture/4/12')
   await expect(page.locator('.exam-row')).toHaveCount(1)

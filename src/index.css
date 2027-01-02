@@ -1071,3 +1071,10 @@ mark.aw { color: var(--contre); }
 .mistakes-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin: 1rem 0 .4rem; }
 .mistake-card .mistake-ar { margin-top: .6rem; color: var(--muted); }
 .mistake-card .qcm-meta .tag-id { text-decoration: none; }
+.pdf-sheet .ps-key caption { caption-side: top; text-align: left; font-weight: 700; font-size: 15px; padding: 4px 0; }
+.pdf-sheet .ps-key td small { color: #888; font-size: 9px; }
+.answer-key-bar { margin: .2rem 0 1rem; }
+.exam-dup-sum .btn { margin-left: auto; }
+@media print { .ps-key caption { caption-side: top; text-align: left; font-weight: 700; } }
+.pdf-sheet .ps-key th, .pdf-sheet .ps-key td { padding: 3px 6px; font-size: 12.5px; line-height: 1.3; }
+.pdf-sheet .ps-key td[dir="rtl"] { font-size: 14px; }

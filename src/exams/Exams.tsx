@@ -19,6 +19,8 @@ import ExamTabs from './ExamTabs'
 import { ActiveFilters, Choice, FilterGroup, FilterMenu, type ActiveFilter } from '../filters'
 import { SpeakButton } from '../shared'
 import { bandOf, LEVELS, nclcOf, pointsOf, readPicks, writePicks } from './examScore'
+import { PdfButton } from '../print'
+import AnswerKeySheet from './AnswerKeySheet'
 
 const NAMES: Record<Skill, { title: string; noun: string }> = {
   reading: { title: 'Compréhension écrite', noun: 'Reading' },
@@ -434,6 +436,8 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
             <span className="tag tag-repeat"><Repeat size={13} aria-hidden="true" /> {repeated} in other tests</span>
             <span className="tag tag-new">{exam.rows.length - repeated} new</span>
             <span className="muted small">of {exam.rows.length} questions</span>
+            {/* The correct answers of this test and their translation, as a PDF; not in exam mode, where they are hidden. */}
+            {!examMode && <PdfButton label="PDF: correct answers" pdf={`correct-answers-${skill === 'reading' ? 'lecture' : 'ecoute'}-${exam.id}`} sheet={() => <AnswerKeySheet skill={skill} exams={[exam]} />} />}
           </p>
         )
       })()}

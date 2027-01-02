@@ -9,6 +9,8 @@ import { useImportant, useImportantSync } from './important'
 import { examName } from './Exams'
 import ExamTabs from './ExamTabs'
 import { questionGroups } from './answerWords'
+import { PdfButton, PrintButton } from '../print'
+import AnswerKeySheet from './AnswerKeySheet'
 
 const NAMES: Record<Skill, { title: string; noun: string }> = {
   reading: { title: 'Compréhension écrite', noun: 'Reading' },
@@ -68,6 +70,11 @@ export default function ExamsHome({ skill, exams }: { skill: Skill; exams: Exam[
         <li className="is-important"><Star size={15} aria-hidden="true" /><strong>{sum('important')}</strong> important</li>
       </ul>
 
+      {/* The correct answers of every test, test by test, with their translation. */}
+      <div className="words-bar answer-key-bar">
+        <PdfButton label="PDF: all correct answers" pdf={`correct-answers-${skill === 'reading' ? 'lecture' : 'ecoute'}`} sheet={() => <AnswerKeySheet skill={skill} exams={exams} />} />
+        <PrintButton label="Print" sheet={() => <AnswerKeySheet skill={skill} exams={exams} />} />
+      </div>
       <ol className="test-grid" aria-label="Tests">
         {stats.map((s) => (
           <li key={s.exam.id}>
