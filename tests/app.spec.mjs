@@ -1898,6 +1898,85 @@ test('exams: on the last question, Show result is active once a choice is made',
   await expect(result).toHaveCount(0)
 })
 
+test('results: every test question by question, linked to its questions, and mistakes only', async ({ page, go }) => {
+  const exam = load('exam-reading').find((e) => String(e.id) === '4')
+  // Test 4 in exam mode: questions 1 and 2 right, question 3 wrong; question 7 of test 10 ticked wrong.
+  await go('#/exam-lecture/4/1')
+  await toggle(page, 'Exam mode')
+  for (const no of [1, 2, 3]) {
+    const r = exam.rows.find((x) => x.no === no)
+    const pick = no === 3 ? 'ABCD'.split('').find((l) => l !== r.letter) : r.letter
+    await page.getByLabel('Go to question').selectOption({ label: `Question ${no}` })
+    await page.getByRole('list', { name: `Choices of question ${no}`, exact: true }).getByRole('button', { name: new RegExp(`^${pick}`) }).click()
+  }
+  await toggle(page, 'Exam mode')
+  await go('#/exam-lecture/10/7')
+  await page.getByLabel('Question 7 wrong').check()
+  await page.getByRole('link', { name: 'Results' }).click()
+  await expect(page).toHaveURL(/#\/exam-lecture\/results$/)
+  const table = page.getByRole('table', { name: 'Results by test and question' })
+  await expect(table.locator('tbody tr')).toHaveCount(exams.lecture.length)
+  const t4 = table.getByRole('row', { name: 'Compréhension 4', exact: true })
+  await expect(t4.getByRole('link', { name: 'Compréhension 4 · Q1: correct', exact: true })).toBeVisible()
+  await expect(t4.getByRole('link', { name: 'Compréhension 4 · Q3: wrong, ticked wrong', exact: true })).toBeVisible()
+  await expect(t4.getByRole('link', { name: 'Compréhension 4 · Q4: not answered', exact: true })).toBeVisible()
+  await expect(t4).toContainText('2 / 3')
+  await expect(t4).toContainText('1 mistakes')
+  // Mistakes only: the two tests with a mistake, and only their mistakes filled in.
+  await page.getByRole('button', { name: /^Mistakes only/ }).click()
+  await expect(table.locator('tbody tr')).toHaveCount(2)
+  await expect(table.locator('.rc.is-right')).toHaveCount(0)
+  await expect(table.getByRole('row', { name: 'Compréhension 10', exact: true }).locator('.rc.has-mark')).toHaveCount(1)
+  // Each cell opens its question.
+  await t4.getByRole('link', { name: /Q3: wrong/ }).click()
+  await expect(page).toHaveURL(/#\/exam-lecture\/4\/3$/)
+  await expect(page.locator('.exam-row .tag-id')).toHaveText('CE · Test 4 · Q3')
+})
+
+test('results: opened first, it shows the ticks synced from other devices', async ({ page, go, cloud }) => {
+  cloud.data['reading-12-5'] = [1, 1000]
+  await go('#/exam-lecture/results')
+  const table = page.getByRole('table', { name: 'Results by test and question' })
+  await expect(table.getByRole('row', { name: 'Compréhension 12', exact: true }).locator('.rc.has-mark')).toHaveCount(1)
+  await expect(page.getByLabel('All tests')).toContainText('1mistakes')
+})
+
+test('mistakes: tried again as in the exam, from the results, without changing the mistakes', async ({ page, go, cloud }) => {
+  const t12 = exams.lecture.find((e) => String(e.id) === '12')
+  const [a, b] = [t12.rows.find((r) => r.no === 5), t12.rows.find((r) => r.no === 30)]
+  cloud.data['reading-12-5'] = [1, 1000]
+  cloud.data['reading-12-30'] = [1, 1000]
+  await go('#/exam-lecture/results')
+  // Ticks only: the points are worked out from them, every question not ticked counting as correct.
+  const row = page.getByRole('table', { name: 'Results by test and question' }).getByRole('row', { name: 'Compréhension 12', exact: true })
+  await expect(row).toContainText('≈ 37 / 39')
+  await expect(row).toContainText(String(699 - 9 - 26))
+  await page.getByRole('button', { name: /^Mistakes only/ }).click()
+  await page.getByRole('link', { name: /^Try these mistakes again/ }).click()
+  await expect(page).toHaveURL(/#\/exam-lecture\/mistakes$/)
+  const score = page.locator('.mistakes-score')
+  await expect(score).toHaveText('0 corrected of 2 · 0 still wrong · 2 to do')
+  // A wrong choice, then the right one on the next mistake.
+  const wrongLetter = 'ABCD'.split('').find((l) => l !== a.letter)
+  await page.getByRole('list', { name: 'Choices of question 5' }).getByRole('button', { name: new RegExp(`^${wrongLetter}`) }).click()
+  await expect(page.getByText(`Not quite: the answer is ${a.letter}.`)).toBeVisible()
+  await page.getByRole('navigation', { name: 'Mistakes' }).getByRole('button', { name: /^Next/ }).click()
+  await page.getByRole('list', { name: 'Choices of question 30' }).getByRole('button', { name: new RegExp(`^${b.letter}`) }).click()
+  await expect(page.getByText('Correct!')).toBeVisible()
+  await expect(score).toHaveText('1 corrected of 2 · 1 still wrong · 0 to do')
+  // Only those not yet right, to try again; kept after a reload.
+  await page.getByRole('button', { name: /^Not yet right \(1\)/ }).click()
+  await expect(page.locator('.mistake-card')).toHaveCount(1)
+  await page.reload()
+  await expect(score).toHaveText('1 corrected of 2 · 1 still wrong · 0 to do')
+  // The mistakes themselves are kept: still ticked, still on the results.
+  expect(cloud.data['reading-12-30'][0]).toBe(1)
+  await go('#/exam-lecture/mistakes/12')
+  await expect(page.locator('h1')).toHaveText('Compréhension 12 : mistakes')
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(score).toHaveText('0 corrected of 2 · 0 still wrong · 2 to do')
+})
+
 test('exams: starting exam mode goes to the first question', async ({ page, go }) => {
   await go('#/exam-lecture/4/12')
   await expect(page.locator('.exam-row')).toHaveCount(1)

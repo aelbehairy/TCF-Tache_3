@@ -7,6 +7,8 @@ import AnswerWords from './AnswerWordsPage'
 import WordSearch from './WordSearchPage'
 import SelectionLookup from './SelectionLookup'
 import { visibleExams } from './visible'
+import ResultsPage from './ResultsPage'
+import MistakesPage from './MistakesPage'
 
 // The question bank is large, so it loads only when its tab is opened.
 const QcmListening = lazy(() => import('./QcmListening'))
@@ -20,5 +22,5 @@ export default function Listening({ id, q }: { id?: string; q?: string }) {
 }
 
 function page(id?: string, q?: string) {
-  return id === 'words' ? <AnswerWords skill="listening" exams={exams} /> : id === 'qcm' ? <QcmListening /> : id === undefined ? <ExamsHome skill="listening" exams={exams} /> : <Exams skill="listening" exams={exams} id={id} q={q} />
+  return id === 'mistakes' ? <MistakesPage skill="listening" exams={exams} test={q} /> : id === 'results' ? <ResultsPage skill="listening" exams={exams} /> : id === 'words' ? <AnswerWords skill="listening" exams={exams} /> : id === 'qcm' ? <QcmListening /> : id === undefined ? <ExamsHome skill="listening" exams={exams} /> : <Exams skill="listening" exams={exams} id={id} q={q} />
 }

@@ -18,26 +18,8 @@ import EditableAr, { DocPair, EditableFr } from './EditableAr'
 import ExamTabs from './ExamTabs'
 import { ActiveFilters, Choice, FilterGroup, FilterMenu, type ActiveFilter } from '../filters'
 import { SpeakButton } from '../shared'
+import { bandOf, LEVELS, nclcOf, pointsOf, readPicks, writePicks } from './examScore'
 
-// Points of each question in the TCF scoring, the same in every reading and listening test (699 in all).
-const LEVELS = [
-  { level: 'A1', from: 1, to: 4, pts: 3 },
-  { level: 'A2', from: 5, to: 10, pts: 9 },
-  { level: 'B1', from: 11, to: 19, pts: 15 },
-  { level: 'B2', from: 20, to: 29, pts: 21 },
-  { level: 'C1', from: 30, to: 35, pts: 26 },
-  { level: 'C2', from: 36, to: 39, pts: 33 },
-]
-// The CEFR band of a TCF score, from 100 points a band.
-const BANDS = [
-  { band: 'C2', from: 600 }, { band: 'C1', from: 500 }, { band: 'B2', from: 400 },
-  { band: 'B1', from: 300 }, { band: 'A2', from: 200 }, { band: 'A1', from: 100 },
-]
-// The NCLC level of a TCF Canada score (IRCC tables), from the lowest score of each level.
-const NCLC: Record<Skill, [number, string][]> = {
-  reading: [[549, '10+'], [524, '9'], [499, '8'], [453, '7'], [406, '6'], [375, '5'], [342, '4']],
-  listening: [[549, '10+'], [523, '9'], [503, '8'], [458, '7'], [398, '6'], [369, '5'], [331, '4']],
-}
 const NAMES: Record<Skill, { title: string; noun: string }> = {
   reading: { title: 'Compréhension écrite', noun: 'Reading' },
   listening: { title: 'Compréhension orale', noun: 'Listening' },
@@ -70,21 +52,6 @@ const EDIT_KEY = 'tcf-exam-edit:v1'
 const PRACTICE_KEY = 'tcf-exam-practice:v1'
 const readPractice = () => { try { return localStorage.getItem(PRACTICE_KEY) === '1' } catch { return false } }
 const readEditMode = () => { try { return localStorage.getItem(EDIT_KEY) === '1' } catch { return false } }
-// Remembered on this device: the choices made in exam mode, by section.
-const PICKS_KEY = 'tcf-exam-picks:v1'
-function readPicks(skill: Skill): Record<string, number> {
-  try {
-    const p = JSON.parse(localStorage.getItem(PICKS_KEY) ?? '{}')?.[skill]
-    if (!p || typeof p !== 'object') return {}
-    return Object.fromEntries(Object.entries(p).filter(([k, v]) => /^[\w]+-\d+$/.test(k) && Number.isInteger(v) && (v as number) >= -1 && (v as number) <= 3)) as Record<string, number>
-  } catch { return {} }
-}
-function writePicks(skill: Skill, picks: Record<string, number>) {
-  try {
-    const all = JSON.parse(localStorage.getItem(PICKS_KEY) ?? '{}') || {}
-    localStorage.setItem(PICKS_KEY, JSON.stringify({ ...all, [skill]: picks }))
-  } catch { /* storage unavailable: kept in memory */ }
-}
 const readView = (): View => { try { return localStorage.getItem(VIEW_KEY) === 'one' ? 'one' : 'all' } catch { return 'all' } }
 const hasSelection =() => (window.getSelection()?.toString().trim() ?? '') !== ''
 
@@ -845,12 +812,12 @@ function ExamResult({ skill, exam, picks, force, onAgain }: { skill: Skill; exam
   }, [finished])
   if (!finished) return null
   const right = (r: Exam['rows'][number]) => 'ABCD'[pick(r.no)] === r.letter
-  const ptsOf = (no: number) => LEVELS.find((l) => no >= l.from && no <= l.to)?.pts ?? 0
+  const ptsOf = pointsOf
   const good = scored.filter(right)
   const points = good.reduce((s, r) => s + ptsOf(r.no), 0)
   const most = scored.reduce((s, r) => s + ptsOf(r.no), 0)
-  const band = BANDS.find((b) => points >= b.from)?.band ?? 'Below A1'
-  const nclc = NCLC[skill].find(([from]) => points >= from)?.[1] ?? 'Below 4'
+  const band = bandOf(points)
+  const nclc = nclcOf(skill, points)
   const missed = scored.filter((r) => pick(r.no) >= 0 && !right(r))
   const skipped = scored.filter((r) => pick(r.no) < 0)
   return (
