@@ -1848,6 +1848,29 @@ test('exams: exam mode shows every question, without filters, and the arrow keys
   expect(page.url()).toBe(at)
 })
 
+test('exams: on the last question, Show result gives the result at any time', async ({ page, go }) => {
+  await go('#/exam-lecture/4/1')
+  await expect(page.locator('.exam-row')).toHaveCount(1)
+  await toggle(page, 'Exam mode')
+  const show = page.getByRole('button', { name: /^Show result/ })
+  // Not on the first question; on the last one, before it is answered.
+  await expect(show).toHaveCount(0)
+  await page.getByLabel('Go to question').selectOption({ label: 'Question 39' })
+  await expect(page.locator('.exam-row .tag-id')).toHaveText('CE · Test 4 · Q39')
+  // In place of Next question, not as another button.
+  const nav = page.getByRole('navigation', { name: 'Questions' })
+  await expect(nav.getByRole('button', { name: /^Next question/ })).toHaveCount(0)
+  await expect(nav.getByRole('button', { name: /^Show result/ })).toBeVisible()
+  await show.click()
+  const result = page.getByRole('region', { name: 'Test result' })
+  await expect(result).toBeVisible()
+  await expect(result).toContainText('0 / 39')
+  await expect(result.locator('.result-missed', { hasText: 'Not answered' }).locator('a')).toHaveCount(39)
+  await expect(show).toHaveCount(0)
+  await result.getByRole('button', { name: 'Start again' }).click()
+  await expect(result).toHaveCount(0)
+})
+
 test('exams: starting exam mode goes to the first question', async ({ page, go }) => {
   await go('#/exam-lecture/4/12')
   await expect(page.locator('.exam-row')).toHaveCount(1)
@@ -1877,6 +1900,12 @@ test('exams: after the last question in exam mode, the result of the whole test'
   await expect(result.locator('.result-missed a')).toHaveCount(exam.rows.length - good)
   await result.getByRole('button', { name: 'Start again' }).click()
   await expect(result).toHaveCount(0)
+  // Questions left out: the result still comes after the last one, and lists them as not answered.
+  const lastRow = exam.rows[exam.rows.length - 1]
+  await page.getByRole('list', { name: `Choices of question ${lastRow.no}`, exact: true }).getByRole('button', { name: new RegExp(`^${lastRow.letter}`) }).click()
+  await expect(result).toBeVisible()
+  await expect(result).toContainText(`1 / ${exam.rows.length}`)
+  await expect(result.locator('.result-missed', { hasText: 'Not answered' }).locator('a')).toHaveCount(exam.rows.length - 1)
 })
 
 test('word search: a word exactly as written, only in correct answers, can be added to Answer words', async ({ page, go }) => {

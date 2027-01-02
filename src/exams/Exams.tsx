@@ -205,6 +205,8 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   }
   /** The choice made, by "test-question": its place, or -1 when the answer was only asked for. */
   const [picks, setPicks] = useState<Record<string, number>>({})
+  // The result asked for with the button, before the last question is answered: by test.
+  const [resultFor, setResultFor] = useState<string | null>(null)
   const choose = (no: number, i: number, right: boolean) => {
     setPicks((p) => ({ ...p, [`${exam.id}-${no}`]: i }))
     if (i >= 0 && !right) setWrong(key(no), true)
@@ -319,6 +321,14 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     }
   }
   // One at a time, the arrows and swipes move between questions, and on to the next test after the last one.
+  // Exam mode: the result, shown after the last question or when asked for.
+  const lastScored = exam.rows.filter((r) => r.opts).at(-1)
+  const canShowResult = !!lastScored && resultFor !== String(exam.id) && picks[`${exam.id}-${lastScored.no}`] === undefined
+  const showResultButton = (
+    <button className="btn" onClick={() => setResultFor(String(exam.id))}>
+      <GraduationCap size={17} aria-hidden="true" /> Show result <span lang="ar" dir="rtl">عرض النتيجة</span>
+    </button>
+  )
   const back = () => (one ? goQ(qi - 1) : open(prev))
   const forward = () => (one ? goQ(qi + 1) : open(next))
   const filter = (set: (v: boolean) => void, v: boolean) => { set(v); setQ(0) }
@@ -630,7 +640,11 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
         )
       })}
       {examMode && (
-        <ExamResult skill={skill} exam={exam} picks={picks} onAgain={() => setPicks((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !k.startsWith(`${exam.id}-`))))} />
+        <>
+          {/* The whole test on the page: the result can be asked for under it at any time. */}
+          {!current && canShowResult && <p className="exam-show-result">{showResultButton}</p>}
+          <ExamResult skill={skill} exam={exam} picks={picks} force={resultFor === String(exam.id)} onAgain={() => { setResultFor(null); setPicks((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !k.startsWith(`${exam.id}-`)))) }} />
+        </>
       )}
       {/* One at a time, the question buttons come under the question, and stay within this test. */}
       {current && (
@@ -638,9 +652,12 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
           <button className="btn ghost" disabled={qi === 0} onClick={() => goQ(qi - 1)}>
             <ArrowLeft size={18} aria-hidden="true" /> Previous question
           </button>
-          <button className="btn" disabled={qi === visible.length - 1} onClick={() => goQ(qi + 1)}>
-            Next question <ArrowRight size={18} aria-hidden="true" />
-          </button>
+          {/* In exam mode, the last question gives the result in place of the next one. */}
+          {examMode && canShowResult && qi === visible.length - 1 ? showResultButton : (
+            <button className="btn" disabled={qi === visible.length - 1} onClick={() => goQ(qi + 1)}>
+              Next question <ArrowRight size={18} aria-hidden="true" />
+            </button>
+          )}
         </nav>
       )}
 
@@ -795,10 +812,12 @@ function SameAnswerPanel({ skill, exams, no, others, wrong }: { skill: Skill; ex
 }
 
 /** In exam mode, once every question with choices is answered: the score of the whole test. */
-function ExamResult({ skill, exam, picks, onAgain }: { skill: Skill; exam: Exam; picks: Record<string, number>; onAgain: () => void }) {
+function ExamResult({ skill, exam, picks, force, onAgain }: { skill: Skill; exam: Exam; picks: Record<string, number>; force: boolean; onAgain: () => void }) {
   const scored = exam.rows.filter((r) => r.opts)
   const pick = (no: number) => picks[`${exam.id}-${no}`] ?? -1
-  const finished = scored.length > 0 && scored.every((r) => pick(r.no) >= 0)
+  // Finished once the last question is answered (or its answer shown): a question left out counts as not correct.
+  const last = scored[scored.length - 1]
+  const finished = !!last && (force || picks[`${exam.id}-${last.no}`] !== undefined)
   const box = useRef<HTMLElement>(null)
   const was = useRef(finished)
   useEffect(() => {
@@ -813,7 +832,8 @@ function ExamResult({ skill, exam, picks, onAgain }: { skill: Skill; exam: Exam;
   const most = scored.reduce((s, r) => s + ptsOf(r.no), 0)
   const band = BANDS.find((b) => points >= b.from)?.band ?? 'Below A1'
   const nclc = NCLC[skill].find(([from]) => points >= from)?.[1] ?? 'Below 4'
-  const missed = scored.filter((r) => !right(r))
+  const missed = scored.filter((r) => pick(r.no) >= 0 && !right(r))
+  const skipped = scored.filter((r) => pick(r.no) < 0)
   return (
     <section ref={box} className="exam-result" aria-label="Test result">
       <h2><GraduationCap size={22} aria-hidden="true" /> Result <span lang="ar" dir="rtl">النتيجة</span></h2>
@@ -839,6 +859,12 @@ function ExamResult({ skill, exam, picks, onAgain }: { skill: Skill; exam: Exam;
         <p className="result-missed">
           <span>Wrong answers:</span>{' '}
           {missed.map((r) => <a key={r.no} className="tag" href={qLink(skill, String(exam.id), r.no)}>Q{r.no}</a>)}
+        </p>
+      )}
+      {skipped.length > 0 && (
+        <p className="result-missed">
+          <span>Not answered:</span>{' '}
+          {skipped.map((r) => <a key={r.no} className="tag" href={qLink(skill, String(exam.id), r.no)}>Q{r.no}</a>)}
         </p>
       )}
       <p className="muted small">The points follow the TCF scale (699 in all); the level and NCLC are an estimate.</p>
