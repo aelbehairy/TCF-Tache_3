@@ -70,6 +70,21 @@ const EDIT_KEY = 'tcf-exam-edit:v1'
 const PRACTICE_KEY = 'tcf-exam-practice:v1'
 const readPractice = () => { try { return localStorage.getItem(PRACTICE_KEY) === '1' } catch { return false } }
 const readEditMode = () => { try { return localStorage.getItem(EDIT_KEY) === '1' } catch { return false } }
+// Remembered on this device: the choices made in exam mode, by section.
+const PICKS_KEY = 'tcf-exam-picks:v1'
+function readPicks(skill: Skill): Record<string, number> {
+  try {
+    const p = JSON.parse(localStorage.getItem(PICKS_KEY) ?? '{}')?.[skill]
+    if (!p || typeof p !== 'object') return {}
+    return Object.fromEntries(Object.entries(p).filter(([k, v]) => /^[\w]+-\d+$/.test(k) && Number.isInteger(v) && (v as number) >= -1 && (v as number) <= 3)) as Record<string, number>
+  } catch { return {} }
+}
+function writePicks(skill: Skill, picks: Record<string, number>) {
+  try {
+    const all = JSON.parse(localStorage.getItem(PICKS_KEY) ?? '{}') || {}
+    localStorage.setItem(PICKS_KEY, JSON.stringify({ ...all, [skill]: picks }))
+  } catch { /* storage unavailable: kept in memory */ }
+}
 const readView = (): View => { try { return localStorage.getItem(VIEW_KEY) === 'one' ? 'one' : 'all' } catch { return 'all' } }
 const hasSelection =() => (window.getSelection()?.toString().trim() ?? '') !== ''
 
@@ -192,7 +207,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
   }
   const hasOpts = exams.some((e) => e.rows.some((r) => r.opts))
   // Exam mode: no answer, translation, highlight nor note until a choice is made. A wrong choice shows the
-  // correct one, and ticks the question as wrong. The choices made are kept until the page is left.
+  // correct one, and ticks the question as wrong. The choices made are kept on this device until Start again.
   const [examMode, setExamMode] = useState(readPractice)
   const toggleExamMode = () => {
     setExamMode(!examMode)
@@ -203,8 +218,12 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
       requestAnimationFrame(() => document.querySelector('.exam-row')?.scrollIntoView({ block: 'start' }))
     }
   }
-  /** The choice made, by "test-question": its place, or -1 when the answer was only asked for. */
-  const [picks, setPicks] = useState<Record<string, number>>({})
+  /**
+   * The choice made, by "test-question": its place, or -1 when the answer was only asked for.
+   * Kept on this device, so that a test stopped half-way (the page reloaded, the tablet put away) goes on where it was.
+   */
+  const [picks, setPicks] = useState<Record<string, number>>(() => readPicks(skill))
+  useEffect(() => { writePicks(skill, picks) }, [skill, picks])
   // The result asked for with the button, before the last question is answered: by test.
   const [resultFor, setResultFor] = useState<string | null>(null)
   const choose = (no: number, i: number, right: boolean) => {

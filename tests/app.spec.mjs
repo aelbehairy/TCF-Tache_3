@@ -1812,6 +1812,27 @@ test('exams: exam mode shows the question and its choices only; a wrong choice s
   await expect(page.locator('.practice-bar')).toBeVisible()
 })
 
+test('exams: the choices made in exam mode are kept after a reload, until Start again', async ({ page, go }) => {
+  await go('#/exam-lecture/4/1')
+  await toggle(page, 'Exam mode')
+  const exam = load('exam-reading').find((e) => String(e.id) === '4')
+  const status = page.getByRole('status').filter({ hasText: 'answered' })
+  for (const r of exam.rows.slice(0, 2)) {
+    await page.getByRole('list', { name: `Choices of question ${r.no}`, exact: true }).getByRole('button', { name: new RegExp(`^${r.letter}`) }).click()
+    await page.getByRole('navigation', { name: 'Questions' }).getByRole('button', { name: 'Next question' }).click()
+  }
+  await expect(status).toHaveText('2 correct of 2 answered')
+  // The tablet reloads the page: the test goes on where it was.
+  await page.reload()
+  await expect(status).toHaveText('2 correct of 2 answered')
+  await page.getByLabel('Go to question').selectOption({ label: 'Question 1' })
+  await expect(page.getByRole('list', { name: 'Choices of question 1', exact: true }).getByLabel('correct answer, your choice')).toBeVisible()
+  await page.getByRole('button', { name: 'Start again' }).first().click()
+  await expect(status).toHaveText('0 correct of 0 answered')
+  await page.reload()
+  await expect(status).toHaveText('0 correct of 0 answered')
+})
+
 test('exams: in exam mode, a wrong choice shows the translation even when it is hidden', async ({ page, go }) => {
   await go('#/exam-lecture/4/27')
   await toggle(page, 'Hide translation')
