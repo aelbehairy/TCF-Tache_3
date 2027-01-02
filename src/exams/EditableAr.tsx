@@ -109,7 +109,29 @@ export function EditableFr({ fr, name, editable, as: Tag = 'p', className = '', 
   )
 }
 
-const paragraphs = (s: string) => s.split('\n').map((l) => l.trim()).filter(Boolean)
+const MARKS = [['A', 'B', 'C', 'D'], ['أ', 'ب', 'ج', 'د']]
+/** Where the choices A, B, C (and D) start, in this order, or nothing when the text has no such list. */
+function choiceStarts(s: string) {
+  for (const letters of MARKS) {
+    const at: number[] = []
+    let from = 0
+    for (const l of letters) {
+      const m = new RegExp(`(?:^|\\s)(${l})${at.length ? '\\s?[.),?:]?' : '\\s?[.):]'}\\s`, 'u').exec(s.slice(from))
+      if (!m) break
+      const i = from + m.index + m[0].indexOf(m[1])
+      at.push(i)
+      from = i + 1
+    }
+    if (at.length >= 3) return at
+  }
+  return []
+}
+/** Each choice of a list A–D on its own line. */
+const choiceLines = (s: string) => {
+  const at = choiceStarts(s)
+  return at.length ? [s.slice(0, at[0]), ...at.map((i, n) => s.slice(i, at[n + 1]))].join('\n') : s
+}
+const paragraphs = (s: string, choices = false) => s.split('\n').flatMap((l) => (choices ? choiceLines(l) : l).split('\n')).map((l) => l.trim()).filter(Boolean)
 
 /**
  * A text read or heard with its Arabic: each French paragraph beside its translation on a wide
@@ -117,18 +139,20 @@ const paragraphs = (s: string) => s.split('\n').map((l) => l.trim()).filter(Bool
  * texts are shown whole. In edit mode, or while the translation is being corrected, the texts are
  * shown whole too, each with its pencil.
  */
-export function DocPair({ fr, ar, name, editable, label, marks, pick }: { fr: string; ar?: string; name: string; editable: boolean; label?: string; marks?: Set<string>; pick?: Picker }) {
+export function DocPair({ fr, ar, name, editable, label, marks, pick, listen = true }: { fr: string; ar?: string; name: string; editable: boolean; label?: string; marks?: Set<string>; pick?: Picker; listen?: boolean }) {
   const frEdit = useEdit(frEditId(fr))
   const d = useDraft(fr, ar ?? '', true)
   const frText = frEdit.edited ?? fr
   const whole = !ar || editable || d.editing
 
-  const fp = paragraphs(frText), ap = paragraphs(d.text)
+  // The choices A–D on their own rows when both texts have them, else the paragraphs as written.
+  let fp = paragraphs(frText, true), ap = paragraphs(d.text, true)
+  if (fp.length !== ap.length) { fp = paragraphs(frText); ap = paragraphs(d.text) }
   const rows = !whole && fp.length === ap.length ? fp.map((f, i) => [f, ap[i]]) : [[frText, d.text]]
   return (
     <div className={`doc-pair ${whole ? 'is-whole' : ''} ${ar ? '' : 'is-fr-only'}`.trim()} role="region" aria-label={label}>
       <div className="doc-tools">
-        <SpeakButton text={frText} label={`Listen to ${name}`}>Listen</SpeakButton>
+        {listen && <SpeakButton text={frText} label={`Listen to ${name}`}>Listen</SpeakButton>}
         {ar && !whole && (
           <button ref={d.pencil} className={`icon-btn edit-ar ${d.edited ? 'is-edited' : ''}`} onClick={() => d.setDraft(d.text)} aria-label={`Edit the translation of ${name}${d.edited ? ' (edited)' : ''}`} title={d.edited ? 'معدّلة · Edited' : 'تعديل الترجمة · Edit'}>
             <Pencil size={16} aria-hidden="true" />

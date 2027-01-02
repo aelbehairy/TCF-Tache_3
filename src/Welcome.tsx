@@ -6,7 +6,7 @@ import type { Prefs } from './lib'
 
 /** The four tests of the TCF Canada, and the sections of this site that prepare for each. */
 const PARTS: { fr: string; ar: string; format: string; sections: [string, string][] }[] = [
-  { fr: 'Compréhension orale', ar: 'فهم المسموع', format: '39 questions · 35 min', sections: [['Écoute', '#/exam-ecoute']] },
+  { fr: 'Compréhension orale', ar: 'فهم المسموع', format: '39 questions · 35 min', sections: [['Orale', '#/exam-ecoute']] },
   { fr: 'Compréhension écrite', ar: 'فهم المقروء', format: '39 questions · 60 min', sections: [['Lecture', '#/exam-lecture']] },
   { fr: 'Expression écrite', ar: 'التعبير الكتابي', format: '3 tâches · 60 min', sections: [['Écrit T3', '#/ecrit'], ['Préparation', '#/exam-prep']] },
   { fr: 'Expression orale', ar: 'التعبير الشفهي', format: '3 tâches · 12 min', sections: [['Sujets T2', '#/eo-tache2'], ['Questions', '#/eo-questions'], ['Sujets T3', '#/eo-tache3'], ['Outils T3', '#/eo-outils']] },

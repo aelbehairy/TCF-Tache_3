@@ -824,7 +824,7 @@ details.exam-doc .doc-ar-box .ar-line { margin: 0; padding: 0; border: 0; }
 .tag-repeat { background: color-mix(in srgb, var(--rec, #2563eb) 14%, transparent); color: var(--ink); }
 .tag-new { background: color-mix(in srgb, #16a34a 16%, transparent); color: var(--ink); }
 
-/* The first page of Lecture and Écoute: every test as a card. */
+/* The first page of Lecture and Orale: every test as a card. */
 .home-continue { margin-top: .6rem; text-decoration: none; }
 .home-totals { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: 0; margin: .4rem 0 1.2rem; }
 .home-totals li { display: inline-flex; align-items: center; gap: .35rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: .9rem; color: var(--ink-2); }
@@ -1078,3 +1078,25 @@ mark.aw { color: var(--contre); }
 @media print { .ps-key caption { caption-side: top; text-align: left; font-weight: 700; } }
 .pdf-sheet .ps-key th, .pdf-sheet .ps-key td { padding: 3px 6px; font-size: 12.5px; line-height: 1.3; }
 .pdf-sheet .ps-key td[dir="rtl"] { font-size: 14px; }
+/* Questions B2–C2: the mistakes recorded, highest points first. */
+.qcm-mistakes { border: 1px solid #f3c4bf; background: #fff5f4; border-radius: 10px; padding: .6rem .8rem; }
+.qcm-mistakes p { margin: 0 0 .4rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; }
+.qcm-mistakes p:last-child { margin-bottom: 0; }
+.qcm-mistakes > p:first-child svg { color: #b42318; }
+.qcm-mk-level { font-size: .85rem; font-weight: 700; padding: .05rem .45rem; border-radius: 6px; background: var(--surface); border: 1px solid var(--line); }
+.qcm-mk-level.lvl-C2 { color: #b42318; border-color: #f3c4bf; }
+.qcm-mk-level.lvl-C1 { color: #8a5a00; border-color: #f0d9a8; }
+.qcm-mk { display: inline-flex; align-items: center; gap: .25rem; font-weight: 700; font-size: .78rem; padding: .1rem .45rem; border-radius: 6px; color: #b42318; background: #fde2df; }
+.qcm-mk.is-ok { color: #157a45; background: #dcf3e6; }
+.pdf-sheet .ps-key td .ps-aw, .ps-key td .ps-aw { font-weight: 800; font-size: inherit; color: inherit; }
+/* Listening: the recording of the question, and its picture. */
+.q-media { display: grid; gap: .6rem; margin: 0 auto .8rem; justify-items: center; text-align: center; max-width: 680px; }
+.q-media img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); }
+.q-media audio { width: 100%; height: 40px; }
+.q-media-say { margin: 0; font-weight: 600; color: var(--ink-2); }
+@media print { .q-media audio { display: none; } }
+.qcm-select { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; margin: 0 0 .35rem; cursor: pointer; }
+.qcm-select input { width: 18px; height: 18px; }
+.qcm-select-bar { margin-top: .4rem; }
+/* Listening: the transcript, closed until asked for. */
+.doc-toggle { margin: .2rem 0 .6rem; }

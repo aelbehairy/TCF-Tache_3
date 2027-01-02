@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, FastForward, GraduationCap, RotateCcw, KeyRound, Sparkles, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Highlighter, Languages, List, MessageCircleQuestion, Pencil, Repeat, Split, Star, TriangleAlert, X } from 'lucide-react'
+import { Check, ChevronDown, ChevronUp, FastForward, GraduationCap, RotateCcw, KeyRound, Sparkles, ArrowLeft, ArrowRight, Cloud, CloudOff, Eye, EyeOff, GalleryHorizontal, Highlighter, Languages, List, MessageCircleQuestion, Pencil, Repeat, Split, Star, TriangleAlert, X } from 'lucide-react'
 import { examHref } from '../lib'
 import type { Exam } from '../types'
 import {
@@ -21,6 +21,7 @@ import { SpeakButton } from '../shared'
 import { bandOf, LEVELS, nclcOf, pointsOf, readPicks, writePicks } from './examScore'
 import { PdfButton } from '../print'
 import AnswerKeySheet from './AnswerKeySheet'
+import QuestionMedia, { useListeningMedia } from './QuestionMedia'
 
 const NAMES: Record<Skill, { title: string; noun: string }> = {
   reading: { title: 'Compréhension écrite', noun: 'Reading' },
@@ -122,6 +123,11 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
     try { localStorage.setItem(KW_KEY, showKw ? '0' : '1') } catch { /* storage unavailable */ }
   }
   const keywords = useMemo(() => keywordIndex(exams), [exams])
+  // Listening: the recordings and pictures of the questions that have them.
+  const media = useListeningMedia(skill === 'listening')
+  // Listening: the transcripts opened, by "test-question"; closed at first.
+  const [openDocs, setOpenDocs] = useState<Set<string>>(() => new Set())
+  const toggleDoc = (id: string) => setOpenDocs((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
   // The words and pairs of words only ever in correct answers (the Answer words page): shown in red in the choices.
   // Without those taken off by hand.
   const editValue = useEditValues()
@@ -437,7 +443,7 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
             <span className="tag tag-new">{exam.rows.length - repeated} new</span>
             <span className="muted small">of {exam.rows.length} questions</span>
             {/* The correct answers of this test and their translation, as a PDF; not in exam mode, where they are hidden. */}
-            {!examMode && <PdfButton label="PDF: correct answers" pdf={`correct-answers-${skill === 'reading' ? 'lecture' : 'ecoute'}-${exam.id}`} sheet={() => <AnswerKeySheet skill={skill} exams={[exam]} />} />}
+            {!examMode && <PdfButton label="PDF: correct answers" pdf={`correct-answers-${skill === 'reading' ? 'lecture' : 'ecoute'}-${exam.id}`} sheet={() => <AnswerKeySheet skill={skill} exams={[exam]} all={exams} />} />}
           </p>
         )
       })()}
@@ -487,6 +493,22 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                 const hidden = examMode && pick === undefined
                 // A wrong choice: the translation shows, even when it is hidden.
                 const missed = examMode && pick !== undefined && pick >= 0 && 'ABCD'[pick] !== r.letter
+                // Listening in exam mode, as in the exam: the recording only, its transcript and question once answered.
+                const recorded = !!media?.tests[`${exam.id}-${r.no}`]
+                const heard = hidden && recorded
+                // Listening: the question asked, right under the recording; no reading aloud where the recording is.
+                const ask = r.q && r.qar && (
+                  <div className="exam-ask">
+                    <MessageCircleQuestion size={20} aria-hidden="true" className="exam-q-icon" />
+                    <div className="exam-q-body">
+                      <p className="exam-q-kicker">{skill === 'reading' ? 'Question' : 'Question · in the recording'}</p>
+                      <EditableFr key={`fr:${r.q}`} fr={r.q} className="exam-q-fr" editable={editMode} name={`the question of question ${r.no}`} marks={kw(r.no)?.content} pick={pickFor(r.no, 'q')} />
+                      <EditableAr key={`ar:${r.q}`} fr={r.q} ar={r.qar} name={`the question of question ${r.no}`} />
+                    </div>
+                    {!recorded && <SpeakButton text={r.q} label={`Listen to the question of question ${r.no}`} />}
+                  </div>
+                )
+                const docOpen = openDocs.has(`${exam.id}-${r.no}`)
                 return (
                   <li key={r.no} className={`arg exam-row ${wrong ? 'is-wrong' : ''} ${important ? 'is-important' : ''} ${hidden ? 'practice-hide' : ''} ${missed ? 'show-ar' : ''}`}>
                     {!hideHeads && <p className="exam-head">
@@ -500,25 +522,23 @@ export default function Exams({ skill, exams, id, q: qParam }: { skill: Skill; e
                     </p>}
                     <span className="arg-n">{r.no}</span>
                     <div>
-                      {((r.q && r.qar) || r.doc) && !hideQs && (
+                      {skill === 'listening' && <QuestionMedia kind="tests" id={`${exam.id}-${r.no}`} label={`question ${r.no}`} />}
+                      {((r.q && r.qar) || r.doc) && !hideQs && !heard && (
                         <div className="exam-q">
                           {/* The text first, as in the exam; the question asked under it, just above the choices. */}
-                          {r.doc && (skill === 'reading' ? (
-                            <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the text of question ${r.no}`} label={`Text of question ${r.no}`} marks={kw(r.no)?.content} pick={pickFor(r.no, 'd')} />
-                          ) : (
-                            <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the transcript of question ${r.no}`} label={`Transcript of question ${r.no}`} marks={kw(r.no)?.content} pick={pickFor(r.no, 'd')} />
-                          ))}
-                          {r.q && r.qar && (
-                            <div className="exam-ask">
-                              <MessageCircleQuestion size={20} aria-hidden="true" className="exam-q-icon" />
-                              <div className="exam-q-body">
-                                <p className="exam-q-kicker">{skill === 'reading' ? 'Question' : 'Question · in the recording'}</p>
-                                <EditableFr key={`fr:${r.q}`} fr={r.q} className="exam-q-fr" editable={editMode} name={`the question of question ${r.no}`} marks={kw(r.no)?.content} pick={pickFor(r.no, 'q')} />
-                                <EditableAr key={`ar:${r.q}`} fr={r.q} ar={r.qar} name={`the question of question ${r.no}`} />
-                              </div>
-                              <SpeakButton text={r.q} label={`Listen to the question of question ${r.no}`} />
-                            </div>
-                          )}
+                          {skill === 'reading' ? (<>
+                            {r.doc && <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the text of question ${r.no}`} label={`Text of question ${r.no}`} marks={kw(r.no)?.content} pick={pickFor(r.no, 'd')} />}
+                            {ask}
+                          </>) : (<>
+                            {/* Listening: the question under the recording, then the transcript, closed until asked for. */}
+                            {ask}
+                            {r.doc && (
+                              <button className="btn ghost doc-toggle" aria-expanded={docOpen} onClick={() => toggleDoc(`${exam.id}-${r.no}`)}>
+                                {docOpen ? <ChevronUp size={17} aria-hidden="true" /> : <ChevronDown size={17} aria-hidden="true" />} {docOpen ? 'Hide the transcript' : 'Show the transcript'}
+                              </button>
+                            )}
+                            {r.doc && docOpen && <DocPair key={`doc:${r.doc}`} fr={r.doc} ar={r.docar} editable={editMode} name={`the transcript of question ${r.no}`} label={`Transcript of question ${r.no}`} marks={kw(r.no)?.content} pick={pickFor(r.no, 'd')} listen={!recorded} />}
+                          </>)}
                         </div>
                       )}
                       {!examMode && <SameAnswerNote skill={skill} others={sameAnswer.get(`${exam.id}-${r.no}`)} wrong={wrongElse.get(`${exam.id}-${r.no}`)} />}

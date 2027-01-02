@@ -99,7 +99,7 @@ async function filterBy(page, name, role = 'radio') {
 
 test('navigation reaches all eight sections and the tab shows where you are', async ({ page, go }) => {
   await go()
-  for (const [name, h1] of [['Oral T2 — Sujets', /35 sujets/], ['Oral T2 — Questions', /Questions pass-partout/], ['Oral T3 — Sujets', /Tâche 3 : 45 sujets/], ['Oral T3 — Outils', /outils/], ['Lecture — Compréhension écrite', /écrite/], ['Écoute — Compréhension orale', /orale/], ['Préparation TCF', /test corrigé/], ['Écrit T3', /78 sujets/]]) {
+  for (const [name, h1] of [['Oral T2 — Sujets', /35 sujets/], ['Oral T2 — Questions', /Questions pass-partout/], ['Oral T3 — Sujets', /Tâche 3 : 45 sujets/], ['Oral T3 — Outils', /outils/], ['Lecture — Compréhension écrite', /écrite/], ['Orale — Compréhension orale', /orale/], ['Préparation TCF', /test corrigé/], ['Écrit T3', /78 sujets/]]) {
     const tab = page.getByRole('navigation', { name: 'Sections' }).getByRole('link', { name, exact: true })
     await tab.click()
     await expect(page.locator('h1')).toHaveText(h1)
@@ -797,13 +797,21 @@ test('every reading and listening test shows exactly its data', async ({ page, g
     for (const e of list) {
       await page.evaluate((h) => { location.hash = h }, `#/exam-${tab}/${e.id}`)
       await expect(page.locator('.exam h2')).toHaveText(e.opt ?? `Compréhension ${e.id}`)
+      // Listening transcripts are closed at first: open them all.
+      if (tab === 'ecoute') {
+        await expect(page.locator('.exam-row')).toHaveCount(e.rows.length)
+        await page.locator('.doc-toggle').evaluateAll((bs) => bs.forEach((b) => b.click()))
+        await expect(page.locator('.doc-toggle[aria-expanded="false"]')).toHaveCount(0)
+      }
       // The question asked, when known, is in its own card above the answer.
-      // The text and its Arabic are shown paragraph by paragraph: joined back they are the whole text.
+      // The text and its Arabic are shown paragraph by paragraph (and the choices A–D in it one by one):
+      // joined back they are the whole text, word for word.
+      const flat = (t) => t?.replace(/\s+/g, ' ').trim() ?? null
       expect(await page.locator('.exam-row').evaluateAll((els) => els.map((el) => {
-        const joined = (s) => { const all = [...el.querySelectorAll(s)].map((t) => t.textContent); return all.length ? all.join('\n') : null }
+        const joined = (s) => { const all = [...el.querySelectorAll(s)].map((t) => t.textContent); return all.length ? all.join(' ').replace(/\s+/g, ' ').trim() : null }
         return [...['.arg-n', 'li.is-correct .opt-letter', '.arg-fr', '.ar:not(.exam-q .ar)', '.exam-q-fr', '.exam-q-body .ar'].map((s) => el.querySelector(s)?.textContent ?? null), joined('.doc-pair .doc-fr'), joined('.doc-pair .doc-ar')]
       })))
-        .toEqual(e.rows.map((r) => [String(r.no), r.letter, r.fr, r.ar, r.q ?? null, r.qar ?? null, r.doc ?? null, r.docar ?? null]))
+        .toEqual(e.rows.map((r) => [String(r.no), r.letter, r.fr, r.ar, r.q ?? null, r.qar ?? null, flat(r.doc), flat(r.docar)]))
     }
   }
 })
@@ -976,11 +984,17 @@ test('exams: the question asked is shown above the choices and can be hidden', a
   await go('#/exam-ecoute/24/12')
   await expect(card.locator('.exam-q-kicker')).toHaveText('Question · in the recording')
   await expect(card.locator('.exam-q-fr')).toHaveText('Quel conseil cette étudiante donne-t-elle au jeune homme ?')
-  // The transcript is shown under the question, without opening anything.
+  // The transcript is under the question, closed until asked for; the recording replaces reading aloud.
   const transcript = card.getByRole('region', { name: 'Transcript of question 12' }).locator('.doc-fr')
+  await expect(transcript).toHaveCount(0)
+  await card.getByRole('button', { name: 'Show the transcript' }).click()
   await expect(transcript).toBeVisible()
+  await expect(page.locator('.exam-row .q-media audio')).toHaveCount(1)
+  await expect(card.getByRole('button', { name: /^Listen to the (transcript|question) of question 12$/ })).toHaveCount(0)
+  await card.getByRole('button', { name: 'Hide the transcript' }).click()
+  await expect(transcript).toHaveCount(0)
+  await card.getByRole('button', { name: 'Show the transcript' }).click()
   await expect(transcript).toContainText('Je suis Tunisien et je viens d')
-  await expect(card.getByRole('button', { name: 'Listen to the transcript of question 12' })).toBeVisible()
   await toggle(page, 'Hide questions')
   await expect(page.getByRole('list', { name: 'Active filters' })).toContainText('Questions hidden')
   await expect(card).toHaveCount(0)
@@ -1423,6 +1437,28 @@ test('question banks: most repeated first, filters, answers shown or hidden for 
     await page.getByRole('button', { name: 'Clear my answers' }).click()
     await expect(page.locator('.qcm-score')).toHaveText('0 correct of 0 answered')
     await expect(cards.nth(0).locator('button.opt')).toHaveCount(4)
+    // The wrong answer stays recorded as a mistake, with its points, after the answers are cleared.
+    const mk = page.getByRole('region', { name: 'My mistakes' })
+    await expect(mk).toContainText('1 mistake to fix')
+    await expect(mk).toContainText(`${{ B2: 21, C1: 26, C2: 33 }[q1.level]} points`)
+    await mk.getByRole('button', { name: 'Try my mistakes again' }).click()
+    await expect(page.locator('.result-count')).toHaveText('1 question')
+    await expect(cards.nth(0).locator('.qcm-mk')).toContainText('My mistake ×1')
+    await cards.nth(0).locator('button.opt').nth(q1.answer).click()
+    await expect(cards.nth(0).locator('.qcm-mk')).toContainText('Corrected ×1')
+    await expect(mk).toContainText('0 mistakes to fix')
+    // Repeat only the mistakes selected, then clear them all.
+    await expect(page.locator('.qcm-select input')).toHaveCount(1)
+    await expect(mk.getByRole('button', { name: 'Repeat selected (0)' })).toBeDisabled()
+    await page.locator('.qcm-select input').check()
+    await mk.getByRole('button', { name: 'Repeat selected (1)' }).click()
+    await expect(page.getByRole('list', { name: 'Active filters' })).toContainText('Repeating 1 selected')
+    await expect(page.locator('.result-count')).toHaveText('1 question')
+    await expect(cards.nth(0).locator('button.opt')).toHaveCount(4)
+    page.once('dialog', (d) => d.accept())
+    await mk.getByRole('button', { name: 'Clear all mistakes' }).click()
+    await expect(mk).toHaveCount(0)
+    await expect(page.locator('.result-count')).not.toHaveText('1 question')
     await page.getByRole('link', { name: 'Tests: answer keys' }).click()
     await expect(page.getByRole('list', { name: 'Tests' }).getByRole('link').first()).toBeVisible()
   }
@@ -1999,6 +2035,34 @@ test('exams: starting exam mode goes to the first question', async ({ page, go }
   await toggle(page, 'Exam mode')
   await expect(page.locator('.exam-row .tag-id')).toHaveText('CE · Test 4 · Q1')
   await expect(page).toHaveURL(/exam-lecture\/4\/1$/)
+})
+
+test('listening: each question has its recording, and its picture in the first ones', async ({ page, go }) => {
+  await go('#/exam-ecoute/1')
+  await expect(page.getByRole('region', { name: 'Level A1' }).locator('.exam-row')).toHaveCount(4)
+  await expect(page.locator('.q-media audio')).toHaveCount(39)
+  await expect(page.getByRole('img', { name: 'Picture of question 1' })).toHaveAttribute('src', /^https:\/\/.+\.webp$/)
+  await expect(page.locator('.q-media audio').first()).toHaveAttribute('src', /^https:\/\/.+\.mp3$/)
+  // The choices A–D of a transcript, each on its row beside its Arabic.
+  const q5 = page.locator('.exam-row').filter({ has: page.locator('.tag-id', { hasText: /^CO · Test 1 · Q5$/ }) })
+  await q5.getByRole('button', { name: 'Show the transcript' }).click()
+  await expect(q5.locator('.doc-row')).toHaveCount(5)
+  await expect(q5.locator('.doc-row').nth(2).locator('.doc-fr')).toHaveText(/^B\. /)
+  // In exam mode, as in the exam: the instruction, the picture and the recording; the transcript once answered.
+  await toggle(page, 'Exam mode')
+  const q1 = page.locator('.exam-row').first()
+  await expect(q1.locator('.q-media-say')).toHaveText('Écoutez les 4 propositions. Choisissez celle qui correspond à l’image.')
+  await expect(q1.locator('.doc-toggle')).toHaveCount(0)
+  await q1.locator('.practice-opt').first().click()
+  await q1.getByRole('button', { name: 'Show the transcript' }).click()
+  await expect(q1.locator('.doc-pair')).toHaveCount(1)
+  await toggle(page, 'Exam mode')
+  // In the B2–C2 bank too; never in reading.
+  await page.getByRole('link', { name: 'Questions B2–C2' }).click()
+  await expect(page.locator('.qcm-card').first().locator('.q-media audio')).toHaveCount(1)
+  await go('#/exam-lecture/1')
+  await expect(page.locator('.exam-row').first()).toBeVisible()
+  await expect(page.locator('.q-media')).toHaveCount(0)
 })
 
 test('exams: after the last question in exam mode, the result of the whole test', async ({ page, go }) => {

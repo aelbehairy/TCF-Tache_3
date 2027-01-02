@@ -1,17 +1,19 @@
 // B2–C2 question banks for reading and listening: every question with its options, the correct answer
 // marked, key words highlighted, and a practice mode that hides all answers until you pick one.
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, Link2, Repeat, RotateCcw, X } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, ArrowRight, Check, CheckSquare, Eye, EyeOff, Link2, Repeat, RotateCcw, Square, Trash2, X } from 'lucide-react'
 import { Choice, FilterGroup, SearchAndFilters, type ActiveFilter } from '../filters'
 import { normalize } from '../lib'
 import { LevelBadge, SpeakButton } from '../shared'
 import type { QcmData, QcmQuestion } from '../types'
-import type { Skill } from './marks'
+import { markKey, useCloudSync, useMarks, type Skill } from './marks'
+import { HIDDEN_TESTS } from './visible'
 import { highlight, keyStems, type Piece } from './keywords'
 import { useEditsSync } from './edits'
 import EditableAr from './EditableAr'
 import ExamTabs from './ExamTabs'
 import { answerLinks, type QcmLink } from './qcmMerge'
+import QuestionMedia from './QuestionMedia'
 
 const PAGE = 20
 const LEVELS = ['B2', 'C1', 'C2'] as const
@@ -52,6 +54,41 @@ function usePicks(skill: Skill) {
   return [picks, setPicks] as const
 }
 
+/* ------------------------------------------------------------- mistakes */
+
+// Points of a question of each level in the TCF scoring: a C2 mistake costs the most.
+const POINTS: Record<string, number> = { B2: 21, C1: 26, C2: 33 }
+// Remembered on this device, apart from the answers, so clearing the answers to try again keeps them:
+// how many times each question was answered wrong, and whether the last answer was right. off: a mistake
+// made in the tests, cleared on this page.
+const MISTAKES = 'tcf-qcm-mistakes:v1'
+type Mistake = { n: number; ok: boolean; off?: boolean }
+/** A mistake as shown: with the tests where the question was ticked wrong (reading, test-question). */
+type Shown = Mistake & { from?: string[] }
+type Mistakes = Record<string, Mistake>
+function readMistakes(skill: Skill): Mistakes {
+  try {
+    const m = JSON.parse(localStorage.getItem(MISTAKES) ?? '{}')?.[skill]
+    if (!m || typeof m !== 'object') return {}
+    return Object.fromEntries(Object.entries(m).filter(([k, v]) => /^c[eo]-[\w-]+$/.test(k) && v && Number.isInteger((v as Mistake).n) && (v as Mistake).n >= 0)
+      .map(([k, v]) => [k, { n: (v as Mistake).n, ok: !!(v as Mistake).ok, ...((v as Mistake).off ? { off: true } : {}) }])) as Mistakes
+  } catch {
+    return {}
+  }
+}
+function useMistakes(skill: Skill) {
+  const [mistakes, setMistakes] = useState<Mistakes>(() => readMistakes(skill))
+  useEffect(() => {
+    try {
+      const all = JSON.parse(localStorage.getItem(MISTAKES) ?? '{}') || {}
+      localStorage.setItem(MISTAKES, JSON.stringify({ ...all, [skill]: mistakes }))
+    } catch {
+      /* storage unavailable: keep in memory */
+    }
+  }, [skill, mistakes])
+  return [mistakes, setMistakes] as const
+}
+
 /* ----------------------------------------------------------------- page */
 
 export default function Qcm({ skill, data }: { skill: Skill; data: QcmData }) {
@@ -68,7 +105,21 @@ export default function Qcm({ skill, data }: { skill: Skill; data: QcmData }) {
     try { localStorage.setItem(VIEW_KEY, v ? 'one' : 'all') } catch { /* storage unavailable */ }
   }
   const [picks, setPicks] = usePicks(skill)
+  const [mistakes, setMistakes] = useMistakes(skill)
+  const [onlyMistakes, setOnlyMistakes] = useState(false)
+  // Mistakes ticked to be repeated, and the ones being repeated (null: every mistake).
+  const [selected, setSelected] = useState<Set<string>>(() => new Set())
+  const [repeating, setRepeating] = useState<Set<string> | null>(null)
   useEditsSync()
+  // The ticks of the tests (the wrong choices of exam mode tick too), synced like everywhere else.
+  useCloudSync()
+  const { isWrong } = useMarks()
+  const pickFor = (q: QcmQuestion, i: number) => {
+    setPicks((p) => ({ ...p, [q.id]: i }))
+    setMistakes((m) => i !== q.answer
+      ? { ...m, [q.id]: { n: (m[q.id]?.n ?? 0) + 1, ok: false } }
+      : m[q.id] || shownMistakes[q.id] ? { ...m, [q.id]: { n: m[q.id]?.n ?? 0, ok: true } } : m)
+  }
 
   useEffect(() => {
     document.title = `Questions B2–C2 — ${NAMES[skill].title}`
@@ -82,15 +133,36 @@ export default function Qcm({ skill, data }: { skill: Skill; data: QcmData }) {
   // Questions whose answers are alike: the same answer in other words, or the correct answer of one a wrong choice of the other.
   const { links, groups } = useMemo(() => answerLinks(sorted), [sorted])
   const byId = useMemo(() => new Map(sorted.map((q) => [q.id, q])), [sorted])
+  // Every mistake: answered wrong here, or (reading) ticked wrong in one of its tests; not those cleared here.
+  const shownMistakes = useMemo(() => {
+    const out: Record<string, Shown> = {}
+    for (const q of sorted) {
+      const m = mistakes[q.id]
+      const from = skill === 'reading' && !m?.off
+        ? q.tests.map((t) => t.replace(/^0+(?=\d)/, '')).filter((t) => {
+          const [e, no] = t.split('-')
+          return !HIDDEN_TESTS.has(e) && isWrong(markKey(skill, e, Number(no)))
+        })
+        : []
+      if ((m && !m.off && (m.n > 0 || from.length)) || from.length) out[q.id] = { n: m?.off ? 0 : m?.n ?? 0, ok: m?.off ? false : m?.ok ?? false, ...(from.length ? { from } : {}) }
+    }
+    return out
+  }, [sorted, mistakes, skill, isWrong])
   const results = useMemo(() => {
     const words = normalize(query).split(' ').filter(Boolean)
     const pass = (q: QcmQuestion) =>
-      (level === 'all' || q.level === level) && (!repeated || q.tests.length > 1) && words.every((w) => index.get(q)!.includes(w))
+      (level === 'all' || q.level === level) && (!repeated || q.tests.length > 1) && (!onlyMistakes || !!shownMistakes[q.id]) && (!repeating || repeating.has(q.id)) && words.every((w) => index.get(q)!.includes(w))
+    // My mistakes: the ones that cost the most points first, then the ones not yet right, then the most often wrong.
+    if (onlyMistakes) {
+      const m = (q: QcmQuestion) => shownMistakes[q.id]
+      return sorted.filter(pass).sort((a, b) => (POINTS[b.level] ?? 0) - (POINTS[a.level] ?? 0) || Number(m(a).ok) - Number(m(b).ok) || m(b).n - m(a).n)
+    }
     // Linked: each group whole, its questions under each other, when one of them passes the other choices.
     return linked ? groups.filter((g) => g.some(pass)).flat() : sorted.filter(pass)
-  }, [sorted, index, level, repeated, query, linked, groups])
+  }, [sorted, index, level, repeated, query, linked, groups, onlyMistakes, shownMistakes, repeating])
   const groupOf = useMemo(() => new Map(groups.flatMap((g, i) => g.map((q) => [q.id, i + 1] as const))), [groups])
-  useEffect(() => { setShown(PAGE); setAt(0) }, [level, repeated, query, linked])
+  useEffect(() => { setShown(PAGE); setAt(0) }, [level, repeated, query, linked, onlyMistakes, repeating])
+  useEffect(() => { if (!onlyMistakes) { setRepeating(null); setSelected(new Set()) } }, [onlyMistakes])
   const cur = Math.min(at, Math.max(results.length - 1, 0))
   const step = (d: number) => {
     const n = cur + d
@@ -117,10 +189,37 @@ export default function Qcm({ skill, data }: { skill: Skill; data: QcmData }) {
     ...(level !== 'all' ? [{ key: 'level', label: `Level ${level}`, clear: () => setLevel('all') }] : []),
     ...(repeated ? [{ key: 'rep', label: 'Repeated 2+ times', clear: () => setRepeated(false) }] : []),
     ...(linked ? [{ key: 'linked', label: 'Linked answers', clear: () => setLinked(false) }] : []),
+    ...(onlyMistakes ? [{ key: 'mistakes', label: 'My mistakes', clear: () => setOnlyMistakes(false) }] : []),
+    ...(repeating ? [{ key: 'repeating', label: `Repeating ${repeating.size} selected`, clear: () => setRepeating(null) }] : []),
     ...(one ? [{ key: 'one', label: 'One by one', clear: () => chooseOne(false) }] : []),
   ]
   const testCount = new Set(sorted.flatMap((q) => q.tests.map(plainTest))).size
   const fromTests = data.questions.filter((q) => q.id.startsWith('ce-t')).length
+  // Every recorded mistake, by level, and the points they cost.
+  const known = sorted.filter((q) => shownMistakes[q.id])
+  const open = known.filter((q) => !shownMistakes[q.id].ok)
+  const fromTestsCount = known.filter((q) => shownMistakes[q.id].from).length
+  const lost = open.reduce((t, q) => t + (POINTS[q.level] ?? 0), 0)
+  const byLevel = [...LEVELS].reverse().map((l) => [l, open.filter((q) => q.level === l).length] as const).filter(([, n]) => n > 0)
+  // Try again: only the mistakes, the highest points first, with their answers cleared and hidden.
+  const repeat = (ids: Set<string> | null) => {
+    setPicks((p) => Object.fromEntries(Object.entries(p).filter(([k]) => !(ids ? ids.has(k) : shownMistakes[k]))))
+    setOnlyMistakes(true)
+    setRepeating(ids)
+    setPractice(true)
+    setLinked(false)
+    requestAnimationFrame(() => document.querySelector('.qcm-list')?.scrollIntoView({ block: 'start' }))
+  }
+  const retry = () => repeat(null)
+  const toggleSelected = (id: string) => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n })
+  // Clear all: the mistakes answered here are forgotten, those of the tests are no longer shown here.
+  const clearAll = () => {
+    if (!confirm('Clear every mistake of this section from this page?')) return
+    setMistakes(Object.fromEntries(known.filter((q) => shownMistakes[q.id].from).map((q) => [q.id, { n: 0, ok: true, off: true }])))
+    setSelected(new Set())
+    setRepeating(null)
+    setOnlyMistakes(false)
+  }
   const repeatedCount = sorted.filter((q) => (level === 'all' || q.level === level) && q.tests.length > 1).length
 
   return (
@@ -145,6 +244,7 @@ export default function Qcm({ skill, data }: { skill: Skill; data: QcmData }) {
           <FilterGroup legend="Show" ar="عرض">
             <Choice type="checkbox" checked={repeated} onChange={() => setRepeated(!repeated)} count={repeatedCount}><Repeat size={15} aria-hidden="true" /> Repeated 2+ times only</Choice>
             <Choice type="checkbox" checked={linked} onChange={() => setLinked(!linked)} count={links.size}><Link2 size={15} aria-hidden="true" /> Linked answers, under each other</Choice>
+            <Choice type="checkbox" checked={onlyMistakes} onChange={() => setOnlyMistakes(!onlyMistakes)} count={known.length}><AlertTriangle size={15} aria-hidden="true" /> My mistakes, highest points first</Choice>
           </FilterGroup>
           <FilterGroup legend="View" ar="العرض">
             <Choice name={`${skill}-qcm-view`} checked={!one} onChange={() => chooseOne(false)}>All questions</Choice>
@@ -164,6 +264,32 @@ export default function Qcm({ skill, data }: { skill: Skill; data: QcmData }) {
             </button>
           )}
         </div>
+        {known.length > 0 && (
+          <div className="qcm-mistakes" role="region" aria-label="My mistakes">
+            <p>
+              <AlertTriangle size={17} aria-hidden="true" /> <strong>{open.length} {open.length === 1 ? 'mistake' : 'mistakes'} to fix</strong>
+              {open.length > 0 && <> · <strong>{lost} points</strong> at stake</>}
+              {byLevel.map(([l, n]) => <span key={l} className={`qcm-mk-level lvl-${l}`}>{l} ×{n} <span className="muted">({POINTS[l]} pts each)</span></span>)}
+              {known.length > open.length && <span className="muted"> · {known.length - open.length} corrected</span>}
+            </p>
+            {fromTestsCount > 0 && <p className="small muted">{fromTestsCount} of them ticked wrong in the tests, the others answered wrong on this page. Saved on this device.</p>}
+            {open.some((q) => q.level === 'C2' || q.level === 'C1') && (
+              <p className="small">Be careful first with the {open.some((q) => q.level === 'C2') ? 'C2' : 'C1'} ones: they cost the most points.</p>
+            )}
+            <p className="chip-row">
+              <button className="btn" onClick={retry}><RotateCcw size={17} aria-hidden="true" /> Try my mistakes again</button>
+              {!onlyMistakes && <button className="btn ghost" onClick={() => setOnlyMistakes(true)}><CheckSquare size={16} aria-hidden="true" /> Select mistakes to repeat</button>}
+              <button className="btn ghost sel-remove" onClick={clearAll}><Trash2 size={16} aria-hidden="true" /> Clear all mistakes</button>
+            </p>
+            {onlyMistakes && (
+              <p className="chip-row qcm-select-bar">
+                <button className="btn" disabled={!selected.size} onClick={() => repeat(new Set(selected))}><Repeat size={16} aria-hidden="true" /> Repeat selected ({selected.size})</button>
+                <button className="btn ghost" onClick={() => setSelected(new Set(results.map((q) => q.id)))}><CheckSquare size={16} aria-hidden="true" /> Select all shown</button>
+                <button className="btn ghost" disabled={!selected.size} onClick={() => setSelected(new Set())}><Square size={16} aria-hidden="true" /> Select none</button>
+              </p>
+            )}
+          </div>
+        )}
         <p className="qcm-legend small">
           <mark className="kw kw-q">key words</mark> of the question
           {' · '}<mark className="kw kw-a">words</mark> that point to the correct answer{practice && ' (shown once you answer)'}
@@ -181,7 +307,12 @@ export default function Qcm({ skill, data }: { skill: Skill; data: QcmData }) {
           return (
             <li key={q.id} className={g !== undefined ? 'in-group' : undefined}>
               {first && <p className="qcm-group-head"><Link2 size={15} aria-hidden="true" /> Linked answers · group {g}</p>}
-              <QcmCard q={q} skill={skill} practice={practice} pick={picks[q.id]} onPick={(i) => setPicks((p) => ({ ...p, [q.id]: i }))} links={links.get(q.id)} byId={byId} />
+              {onlyMistakes && (
+                <label className="qcm-select">
+                  <input type="checkbox" checked={selected.has(q.id)} onChange={() => toggleSelected(q.id)} /> Select to repeat
+                </label>
+              )}
+              <QcmCard q={q} skill={skill} practice={practice} pick={picks[q.id]} onPick={(i) => pickFor(q, i)} mistake={shownMistakes[q.id]} links={links.get(q.id)} byId={byId} />
             </li>
           )
         })}
@@ -211,8 +342,8 @@ function Marked({ pieces }: { pieces: Piece[] }) {
   return <>{pieces.map((p, i) => (p.k ? <mark key={i} className={`kw kw-${p.k}`}>{p.t}</mark> : p.t))}</>
 }
 
-function QcmCard({ q, skill, practice, pick, onPick, links, byId }: {
-  q: QcmQuestion; skill: Skill; practice: boolean; pick?: number; onPick: (i: number) => void; links?: QcmLink[]; byId: Map<string, QcmQuestion>
+function QcmCard({ q, skill, practice, pick, onPick, mistake, links, byId }: {
+  q: QcmQuestion; skill: Skill; practice: boolean; pick?: number; onPick: (i: number) => void; mistake?: Shown; links?: QcmLink[]; byId: Map<string, QcmQuestion>
 }) {
   const revealed = !practice || pick !== undefined
   const qStems = useMemo(() => keyStems(q.question), [q])
@@ -226,7 +357,14 @@ function QcmCard({ q, skill, practice, pick, onPick, links, byId }: {
         <LevelBadge level={q.level} />
         <span className={`qcm-count ${q.tests.length > 1 ? 'is-repeated' : ''}`} title={`Appeared in ${q.tests.length} ${q.tests.length === 1 ? 'test' : 'tests'}`}>×{q.tests.length}</span>
         <span className="small muted">{q.tests.map((t) => testLabel(skill, t)).join(' · ')}</span>
+        {mistake && (
+          <span className={`qcm-mk ${mistake.ok ? 'is-ok' : ''}`} title={`Answered wrong ${mistake.n} ${mistake.n === 1 ? 'time' : 'times'} on this page`}>
+            {mistake.ok ? <Check size={13} aria-hidden="true" /> : <AlertTriangle size={13} aria-hidden="true" />}
+            {mistake.ok ? 'Corrected' : 'My mistake'}{mistake.n > 0 && ` ×${mistake.n}`}{mistake.from && ` · in ${mistake.from.map((t) => `T${t.split('-')[0]} Q${t.split('-')[1]}`).join(', ')}`} · {POINTS[q.level] ?? 0} pts
+          </span>
+        )}
       </div>
+      {skill === 'listening' && <QuestionMedia kind="bank" id={q.id} label="this question" />}
       <div className="qcm-text" lang="fr">
         <div className="title-row"><p className="qcm-label">{NAMES[skill].text}</p><SpeakButton text={q.text} label={`Listen to the ${NAMES[skill].text.toLowerCase()}`} /></div>
         {paragraphs.map((p, i) => <p key={i}><Marked pieces={p} /></p>)}

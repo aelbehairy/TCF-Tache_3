@@ -49,7 +49,7 @@ export const SECTIONS: { id: SectionId; href: string; long: string; short: strin
     ar: 'مفاتيح إجابات 47 اختبار قراءة مع تعليم الأخطاء، وبنك أسئلة B2–C2 مع إبراز الكلمات المفتاحية.',
   },
   {
-    id: 'exam-ecoute', href: '#/exam-ecoute', long: 'Écoute — Compréhension orale', short: 'Écoute', tiny: 'Écoute', icon: Headphones, part: 'Compréhension orale',
+    id: 'exam-ecoute', href: '#/exam-ecoute', long: 'Orale — Compréhension orale', short: 'Orale', tiny: 'Orale', icon: Headphones, part: 'Compréhension orale',
     en: 'Answer keys for 47 listening tests, where you mark the answers you got wrong, and a bank of B2–C2 questions with transcripts you can listen to.',
     ar: 'مفاتيح إجابات 47 اختبار استماع مع تعليم الأخطاء، وبنك أسئلة B2–C2 مع نصوص يمكنك الاستماع إليها.',
   },
